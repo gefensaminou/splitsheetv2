@@ -19,8 +19,10 @@ _headers              security headers for Cloudflare Pages
 ## Launch checklist
 
 ### 1. Supabase (accounts, My events, analytics, bug reports)
-1. Create a free project at supabase.com. Pick the **London (eu-west-2)** region.
-2. Open **SQL Editor**, paste in all of `supabase/schema.sql` and run it.
+Done already: the project `splitsheet` (London, ref `mgxrfmotfrdiwvinwute`) exists, `supabase/schema.sql` has been applied, and the keys are in `config.js`. What's left is in the dashboard:
+
+1. (Done) Project created.
+2. (Done) Schema applied.
 3. Go to **Authentication > Sign In / Providers** and check that **Email** is on.
 4. Go to **Authentication > Email Templates > Magic Link** and add the code to the email, so people in Instagram's or WhatsApp's in-app browser can type it in instead of opening a link:
    ```html
@@ -29,7 +31,7 @@ _headers              security headers for Cloudflare Pages
    <p>Or <a href="{{ .ConfirmationURL }}">tap here to sign in</a>.</p>
    ```
 5. Go to **Authentication > URL Configuration**. Set **Site URL** to `https://splitsheet.co.uk`, and add `https://splitsheet.co.uk/*` and your preview URL to the redirect URLs.
-6. Go to **Settings > API**. Copy the **Project URL** and the **anon public** key into `config.js`.
+6. (Done) Keys in `config.js`.
 7. Before real traffic, set up custom SMTP (Resend or Postmark both have free tiers) under **Authentication > SMTP**. Supabase's built-in email is rate-limited to a few emails an hour.
 
 ### 2. Hosting on Cloudflare Pages (free, and it includes the analytics)

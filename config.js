@@ -3,8 +3,8 @@
 // row-level security rules in supabase/schema.sql.
 window.SPLITSHEET_CONFIG = {
   // Supabase project (Settings > API). Leave blank to run in device-only preview mode.
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://mgxrfmotfrdiwvinwute.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1neHJmbW90ZnJkaXd2aW53dXRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODUwNTksImV4cCI6MjExMjE2MTA1OX0.GLcTpvLY-w-RGgCcNlkIfR-0jGXncViUJpayHxZVSyQ',
 
   // Cloudflare Web Analytics site token (Analytics & Logs > Web Analytics). Leave blank to switch off.
   cloudflareBeaconToken: '',

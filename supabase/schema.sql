@@ -28,7 +28,7 @@ create policy "read own state"  on public.user_state for select using (auth.uid(
 create policy "add own state"   on public.user_state for insert with check (auth.uid() = user_id);
 create policy "edit own state"  on public.user_state for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
-create or replace function public.touch_updated_at() returns trigger language plpgsql as $$
+create or replace function public.touch_updated_at() returns trigger language plpgsql set search_path = '' as $$
 begin new.updated_at = now(); return new; end $$;
 drop trigger if exists nights_touch on public.nights;
 create trigger nights_touch before update on public.nights for each row execute function public.touch_updated_at();
@@ -76,7 +76,7 @@ create policy "anyone can send feedback" on public.feedback for insert to anon, 
 
 -- ============ Views to read in the SQL editor ============
 -- Visits per day, and how far each visit got
-create or replace view public.funnel_daily as
+create or replace view public.funnel_daily with (security_invoker = true) as
 select date_trunc('day', at)::date as day,
   count(distinct visit) filter (where event = 'view_main')       as landed,
   count(distinct visit) filter (where event = 'view_app')        as opened_builder,
@@ -89,7 +89,7 @@ select date_trunc('day', at)::date as day,
 from public.analytics_events group by 1 order by 1 desc;
 
 -- Which templates people actually export
-create or replace view public.template_leaderboard as
+create or replace view public.template_leaderboard with (security_invoker = true) as
 select props->>'theme' as look, props->>'font' as typeface, props->>'accent' as accent,
   props->>'size' as size, props->>'card' as card, (props->>'photo')::boolean as with_photo,
   count(*) as exports, count(distinct visit) as visits
@@ -98,7 +98,7 @@ where event in ('download','download_all','video')
 group by 1,2,3,4,5,6 order by exports desc;
 
 -- CSV imports that failed, next to the bug reports about them
-create or replace view public.csv_failures as
+create or replace view public.csv_failures with (security_invoker = true) as
 select date_trunc('day', at)::date as day, count(*) filter (where (props->>'ok')::boolean is false) as failed,
   count(*) filter (where (props->>'ok')::boolean) as worked
 from public.analytics_events where event = 'csv_import' group by 1 order by 1 desc;
