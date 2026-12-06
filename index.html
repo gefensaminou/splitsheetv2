@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://splitsheet.co.uk/og-image.png">
 <meta name="theme-color" content="#C6F432">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cmask id='m'%3E%3Crect width='40' height='40' fill='%23fff'/%3E%3Ccircle cx='18.5' cy='10' r='3' fill='%23000'/%3E%3Ccircle cx='18.5' cy='32' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='7' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='29' r='3' fill='%23000'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Crect x='2' y='10' width='16.5' height='22' rx='4' fill='%23141414'/%3E%3Crect x='21.5' y='7' width='16.5' height='22' rx='4' fill='%23C6F432'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cmask id='m'%3E%3Crect width='40' height='40' fill='%23fff'/%3E%3Ccircle cx='18.5' cy='10' r='3' fill='%23000'/%3E%3Ccircle cx='18.5' cy='32' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='7' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='29' r='3' fill='%23000'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Crect x='2' y='10' width='16.5' height='22' rx='4' fill='%23141414'/%3E%3Crect x='21.5' y='7' width='16.5' height='22' rx='4' fill='%230078BF'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Big+Shoulders+Display:wght@700;900&family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -60,6 +60,11 @@ button,input,select{font:inherit;color:inherit}
 .nav nav a.t{text-decoration:none;font-weight:700;font-size:15px}.nav nav a.t:hover{text-decoration:underline}
 .nav .btn{min-height:42px;padding:0 18px;border-color:#141414}
 .nav .btn.dark{background:#141414;color:#fff}.nav .btn.ghost{color:#141414}
+.acwrap{position:relative;display:inline-flex}
+.acmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:#141414;color:#fff;border-radius:14px;padding:6px;display:grid;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);z-index:60}
+.acmenu a,.acmenu button{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:none;color:#fff;font:700 15px/1 Manrope,sans-serif;text-decoration:none;cursor:pointer;text-align:left}
+.acmenu a:hover,.acmenu button:hover,.acmenu :focus-visible{background:rgba(255,255,255,.12)}
+.acmenu #menuOut{color:#ffb3b3}
 @media(max-width:820px){.nav nav a.t{display:none}.nav{gap:10px}.nav .btn{padding:0 14px}}
 @media(max-width:560px){.nav .hs{display:none}}
 @media(max-width:400px){.logo span{display:none}}
@@ -69,7 +74,8 @@ button,input,select{font:inherit;color:inherit}
   <nav>
     <a class="t" href="#how">How it works</a><a class="t" href="#events">My events</a>
     <button class="btn ghost hs" id="shareBtn" type="button">Share</button>
-    <button class="btn ghost" id="signIn" type="button">Sign in</button>
+    <span class="acwrap"><button class="btn ghost" id="signIn" type="button" aria-haspopup="menu" aria-expanded="false">Sign in</button>
+      <span class="acmenu" id="acMenu" role="menu" hidden><a role="menuitem" href="#events">Show my cards</a><button role="menuitem" type="button" id="menuAcct">Account</button><button role="menuitem" type="button" id="menuOut">Sign out</button></span></span>
     <a class="btn dark" href="#make">Make a card</a>
   </nav>
 </header>
@@ -550,7 +556,7 @@ details.acc>.sec{gap:12px}
 .toast.on{opacity:1}
 </style>
 <footer class="foot">
-  <span class="logo" style="--mka:#fff;--mkb:#C6F432"><svg width="34" height="34" aria-hidden="true"><use href="#mark"/></svg>splitsheet</span>
+  <span class="logo" style="--mka:#fff;--mkb:#0078BF"><svg width="34" height="34" aria-hidden="true"><use href="#mark"/></svg>splitsheet</span>
   <span>splitsheet.co.uk</span>
   <button class="lk fb" id="fbOpen" type="button">Report a bug or request a look</button><span id="dmLine" hidden></span><a href="#privacy">Privacy</a><a href="#terms">Terms</a><span>No tracking cookies</span><button class="lk" id="footShare" type="button">Share SplitSheet</button>
   <span>© 2026</span>
@@ -806,8 +812,8 @@ function drawGC(cv,s,tt){
 /* ---------- your run ---------- */
 const serOf=x=>String(x.series||'').trim()||'One-offs';
 const mon=d=>{const x=pd(d);return x?x.toLocaleDateString('en-GB',{month:'short'}).toUpperCase()+' '+x.getFullYear():''};
-const nightsAll=()=>USER&&NIGHTS.length?{list:NIGHTS,sample:false}:{list:SAMPLE_RUN,sample:true};
-function ownNights(){if(!NIGHTS.length&&USER){NIGHTS=structuredClone(SAMPLE_RUN).map(x=>Object.assign(x,{id:uid(),_from:x.id}));persist()}return NIGHTS}
+const nightsAll=()=>({list:USER?NIGHTS:[],sample:false});
+function ownNights(){return NIGHTS}
 function runData(){const{list,sample}=nightsAll(),sers=[...new Set(list.map(serOf))],key=sers.includes(S.runSeries)?S.runSeries:(sers.includes(serOf(S))?serOf(S):sers[0]||'');
   const items=list.filter(x=>serOf(x)===key).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))),ov=RUNX[key]||{};
   const sold=items.reduce((a,x)=>a+n(x.sold),0),so=items.filter(x=>has(x.cap)&&n(x.cap)>0&&n(x.sold)>=n(x.cap)).length,best=Math.max(0,...items.map(x=>n(x.sold)));
@@ -975,7 +981,7 @@ function runUI(keepRows){const R=runData();
     <div class="nums"><label>Sold<input class="ip" type="number" min="0" id="rr-s-${id}" data-rid="${id}" data-f="sold" value="${esc(x.sold)}"></label><label>Door<input class="ip" type="number" min="0" id="rr-o-${id}" data-rid="${id}" data-f="door" value="${esc(x.door)}"></label><label>Capacity<input class="ip" type="number" min="0" id="rr-c-${id}" data-rid="${id}" data-f="cap" value="${esc(x.cap)}"></label></div></div>`}).join(''):'<p class="note">No nights in this run yet.</p>';
   const ovs=[['title','Name on the card','text',R.series],['sold','Total tickets','number',fmtN(R.auto.sold)],['nights','Nights','number',R.auto.nights],['so','Nights sold out','number',R.auto.so],['best','Biggest night','number',R.auto.best],['growth','Growth % first to last','number',R.auto.growth??'']];
   if(!$('#runOv').contains(document.activeElement))$('#runOv').innerHTML=ovs.map(([k,l,ty,ph])=>`<label class="f">${l}<input class="ip" id="ov-${k}" type="${ty}" data-ov="${k}" value="${esc(R.ov[k]??'')}" placeholder="${esc(ph)}"></label>`).join('');
-  $('#runNote').textContent=R.sample?'These nights are a made-up sample. Edit them, or save your own nights, and they become yours.':'Every number here is yours to change.';
+  $('#runNote').textContent=R.items.length?'Every number here is yours to change.':'No nights yet. Make your cards, tap Save to My events, and each night lands here.';
 }
 $('#addNight').onclick=()=>{const R=runData(),ns=ownNights();ns.push(Object.assign(structuredClone(SAMPLE),BLANK,{id:uid(),series:R.series==='One-offs'?'':R.series,date:today(),theme:S.theme,font:S.font,accent:S.accent,handle:S.handle}));persist();S.runSeries=R.series;save();runUI();render(true);const l=$$('#runRows .nm');l.length&&l[l.length-1].focus()};
 
@@ -992,6 +998,7 @@ function renderEvents(){$('#evChips').hidden=!USER;if(!USER){$('#evStats').inner
   $('#evStats').innerHTML=[[list.length,'events'],[fmtN(tot),'tickets sold'],[so,'sold out'],[sers.length,sers.length===1?'run':'runs']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   $('#evNote').textContent=sample?'These are made-up sample events. Save cards from the builder and your own history starts here.':`Every night you have saved${SB?'':' on this device'}. Open one to edit it or make new cards from it.`;
   const groups=sers.map(sr=>({sr,items:list.filter(x=>serOf(x)===sr).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}));
+  if(!list.length){$('#evList').innerHTML='<div class="grp"><h2>No events yet</h2><p class="note" style="margin:8px 0 16px">Make your cards, then tap Save to My events. Every night you save shows up here, ready for your run recap.</p><a class="btn" href="#make">Make your first cards</a></div>';return}
   $('#evList').innerHTML=groups.map(g=>`<div class="grp"><div class="gh"><h2>${esc(g.sr)}</h2><p>${g.items.length} night${g.items.length===1?'':'s'} · ${fmtN(g.items.reduce((a,x)=>a+n(x.sold),0))} tickets</p><button class="btn" type="button" data-recap="${esc(g.sr)}">Run recap card</button></div>
     <div class="tiles">${g.items.map(x=>`<div class="tile"><canvas data-mini="${esc(x.id)}" width="360" height="640" aria-label="Card for ${esc(x.name)}"></canvas><b>${esc(x.name||'Untitled night')}</b><span>${esc(fdate(x.date)||'No date')}${has(x.sold)?' · '+fmtN(x.sold)+' sold':''}</span><div class="row"><button type="button" data-open="${esc(x.id)}">Open</button>${sample?'':`<button type="button" data-ev-del="${esc(x.id)}">Delete</button>`}</div></div>`).join('')}</div></div>`).join('');
   $$('[data-mini]').forEach(cv=>{const x=list.find(z=>z.id===cv.dataset.mini);if(x)drawTurnout(cv,norm(x),1)})}
@@ -1105,19 +1112,25 @@ $('#cap').onclick=async()=>{const txt=captionText()+(tab==='gc'?'':'\n\nCards ma
 
 /* ---------- accounts ---------- */
 let pending=null;
-function acctUI(){$('#signIn').textContent=USER?(USER.handle||USER.name||'Account'):'Sign in';$('#runLock').hidden=!!USER;if(!USER&&tab==='run')setTab('story');if(location.hash==='#events')renderEvents()}
+function acctUI(){const hd=USER&&USER.handle&&USER.handle!==SAMPLE.handle?USER.handle:'';$('#signIn').textContent=USER?(hd||USER.name||USER.email.split('@')[0]||'Account')+' ▾':'Sign in';if(!USER)menu(false);$('#runLock').hidden=!!USER;if(!USER&&tab==='run')setTab('story');if(location.hash==='#events')renderEvents()}
 function runPending(){if(pending){const f=pending;pending=null;setTimeout(f,0)}}
 const EMAIL_RE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const previewNote=SB?'':'<p class="note">You are on the preview copy, which can only save to this device. On splitsheet.co.uk your account and events sync to every device.</p>';
 let acWhy='',acEmail='';
 const emailInput=v=>`<label class="f">Email<input class="ip" id="ac-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(v)}"></label>`;
 function openAccount(then,why,mode){
-  if(USER)return openModal('Your account',`<p>Signed in as <b>${esc(USER.email)}</b>${USER.name?' ('+esc(USER.name)+')':''}.</p>${previewNote}<p class="note">To delete your account and all your events, <button class="add" type="button" id="delAcct">delete my account</button>.</p>`,{ok:'Open My events',alt:'Sign out',onOk:()=>{location.hash='#events'},onAlt:signOut});
+  if(USER)return openModal('Your account',`<p>Signed in as <b>${esc(USER.email)}</b>.</p>
+    <div class="st"><label class="f">Social handle<input class="ip" id="ac-handle" autocapitalize="off" spellcheck="false" placeholder="@yournight" value="${esc(USER.handle&&USER.handle!==SAMPLE.handle?USER.handle:'')}"></label>
+    <label class="f">Promoter or brand name <span class="note">(optional)</span><input class="ip" id="ac-name" autocomplete="organization" value="${esc(USER.name||'')}"></label><p class="err" id="ac-err" hidden></p></div>
+    ${previewNote}<p class="note">To delete your account and all your events, <button class="add" type="button" id="delAcct">delete my account</button>.</p>`,
+    {ok:'Save',alt:'Sign out',focus:'#ac-handle',onAlt:signOut,onOk:async()=>{let h=$('#ac-handle').value.trim().replace(/\s+/g,'');const err=$('#ac-err');if(!h||h==='@'){err.textContent='Add your social handle.';err.hidden=false;return false}if(!h.startsWith('@'))h='@'+h;
+      const nm=$('#ac-name').value.trim();if(SB){const r=await SB.auth.updateUser({data:{handle:h,name:nm}});if(r.error){err.textContent='Could not save. Try again.';err.hidden=false;return false}}
+      const old=USER.handle;USER.handle=h;USER.name=nm;if(!SB){lsSet(K.acct,USER);lsSet(K.last,USER)}if(!S.handle||S.handle===old||S.handle===SAMPLE.handle){S.handle=h;save();fill();redraw()}acctUI();toast('Saved')}});
   if(then!==undefined)pending=then||null;if(why!==undefined)acWhy=why||'';
   const last=lsGet(K.last,{})||{},reg=mode==='register',em=acEmail||last.email||'';
   const body=reg?`<div class="st"><p>${esc(acWhy||'Save your nights, track your run and pull end-of-run recaps. Making cards stays free without an account.')}</p>${emailInput(em)}
       <label class="f">Promoter or brand name <span class="note">(optional)</span><input class="ip" id="ac-name" autocomplete="organization" value="${esc(last.name||'')}"></label>
-      <label class="f">Social handle <span class="note">(optional)</span><input class="ip" id="ac-handle" autocapitalize="off" spellcheck="false" placeholder="@yournight" value="${esc(S.handle||last.handle||'')}"></label>
+      <label class="f">Social handle<input class="ip" id="ac-handle" autocapitalize="off" spellcheck="false" placeholder="@yournight" value="${esc((S.handle&&S.handle!==SAMPLE.handle?S.handle:'')||last.handle||'')}"></label>
       <p class="err" id="ac-err" hidden></p>${SB?'<p class="note">We email you a code to confirm. No password to remember.</p>':previewNote}
       <p class="note">By creating an account you agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</p>
       <p><button class="add" type="button" data-acmode="signin">Back to Sign in</button></p></div>`
@@ -1126,7 +1139,7 @@ function openAccount(then,why,mode){
   openModal(reg?'Create your account':'Sign in',body,{ok:reg?'Create account':(SB?'Email me a sign-in code':'Sign in'),alt:'Not now',focus:'#ac-email',onAlt:()=>{pending=null;acEmail=''},onOk:()=>submitAccount(reg)})}
 async function submitAccount(reg){const em=$('#ac-email').value.trim(),err=$('#ac-err'),fail=m=>{err.innerHTML=m;err.hidden=false;return false};
   if(!EMAIL_RE.test(em)){$('#ac-email').focus();return fail('Add a real email address.')}acEmail=em;
-  let prof;if(reg){let h=$('#ac-handle').value.trim();if(h&&!h.startsWith('@'))h='@'+h;prof={email:em,name:$('#ac-name').value.trim(),handle:h}}
+  let prof;if(reg){let h=$('#ac-handle').value.trim().replace(/\s+/g,'');if(!h||h==='@'){$('#ac-handle').focus();return fail('Add your social handle. It goes on your cards and in the menu.')}if(!h.startsWith('@'))h='@'+h;prof={email:em,name:$('#ac-name').value.trim(),handle:h}}
   if(!SB){const last=lsGet(K.last,{})||{};
     if(!reg){if(last.email&&last.email.toLowerCase()===em.toLowerCase()){prof=last}else return fail('No account with that email on this device yet. <button class="add" type="button" data-acmode="register">Create one</button>')}
     lsSet(K.last,prof);USER=Object.assign({},prof,{since:prof.since||today()});lsSet(K.acct,USER);NIGHTS=lsGet(K.nights,[]);RUNX=lsGet(K.runx,{})||{};acEmail='';afterSignIn();return}
@@ -1139,7 +1152,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-acmode]');
 function codeStep(em){openModal('Check your email',`<p>We sent a sign-in code to <b>${esc(em)}</b>. Type it below, or tap the link in the email.</p><label class="f">Code<input class="ip" id="ac-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*"></label><p class="err" id="ac-err" hidden></p>`,
   {ok:'Sign in',alt:'Use a different email',focus:'#ac-code',onAlt:()=>openAccount(),onOk:async()=>{const code=$('#ac-code').value.trim(),err=$('#ac-err');if(!code){err.textContent='Type the code from the email.';err.hidden=false;return false}
     $('#mClose').disabled=true;const r=await SB.auth.verifyOtp({email:em,token:code,type:'email'});$('#mClose').disabled=false;if(r.error){err.textContent='That code did not work. Check it, or ask for a new one.';err.hidden=false;return false}}})}
-function afterSignIn(){track('signed_in');acEmail='';if(USER.handle&&!S.handle){S.handle=USER.handle;save();fill();redraw()}acctUI();toast('Signed in as '+(USER.handle||USER.email));runPending()}
+function afterSignIn(){track('signed_in');acEmail='';if(USER.handle&&(!S.handle||S.handle===SAMPLE.handle)){S.handle=USER.handle;save();fill();redraw()}acctUI();toast('Signed in as '+(USER.handle||USER.email));runPending()}
 async function signOut(){if(SB)await SB.auth.signOut();else lsDel(K.acct);USER=null;NIGHTS=[];RUNX={};synced=new Map();acctUI();if(location.hash==='#events')location.hash='#top';toast('Signed out')}
 document.addEventListener('click',async e=>{if(e.target.id!=='delAcct')return;const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='tap again to delete everything';return}
   if(SB){const r=await SB.rpc('delete_my_account');if(r.error){toast('Could not delete. Email us instead.');return}await SB.auth.signOut()}else{lsDel(K.acct);lsDel(K.nights);lsDel(K.runx)}
@@ -1148,7 +1161,15 @@ if(SB)SB.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user;
   if(u){const was=USER&&USER.id===u.id;const md=u.user_metadata||{};USER={id:u.id,email:u.email,name:md.name||'',handle:md.handle||''};
     if(!was)loadRemote().then(()=>{if(!$('#modal').hidden&&$('#ac-code'))closeModal();afterSignIn();if(location.hash==='#events')renderEvents()})}
   else if(USER){USER=null;NIGHTS=[];RUNX={};acctUI()}});
-$('#signIn').onclick=()=>openAccount(null);
+const acMenu=$('#acMenu');
+function menu(open){acMenu.hidden=!open;$('#signIn').setAttribute('aria-expanded',open)}
+$('#signIn').onclick=e=>{if(!USER)return openAccount(null);e.stopPropagation();menu(acMenu.hidden)};
+$('#menuOut').onclick=()=>{menu(false);signOut()};
+$('#menuAcct').onclick=()=>{menu(false);openAccount(null)};
+$('#menuAcct').textContent='Account and handle';
+acMenu.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+document.addEventListener('click',e=>{if(!acMenu.hidden&&!e.target.closest('.acwrap'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!acMenu.hidden){menu(false);$('#signIn').focus()}});
 
 /* ---------- share kit with QR ---------- */
 function drawMark(ctx,x,y,s,a,b){ctx.save();ctx.translate(x,y);ctx.scale(s/40,s/40);ctx.fillStyle=a;rr(ctx,2,10,16.5,22,4);ctx.fillStyle=b;rr(ctx,21.5,7,16.5,22,4);
@@ -1158,7 +1179,7 @@ function drawQR(cv,text){const ctx=cv.getContext('2d'),W=cv.width;ctx.fillStyle=
   const q=qrcode(0,'H');q.addData(text);q.make();const N=q.getModuleCount(),box=W*.84,o=(W-box)/2,cs=box/(N+4);
   ctx.fillStyle='#fff';rr(ctx,o,o,box,box,W*.05);ctx.fillStyle='#141414';
   for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(q.isDark(r,c))ctx.fillRect(o+(c+2)*cs,o+(r+2)*cs,Math.ceil(cs),Math.ceil(cs));
-  const lw=box*.22,lx=W/2-lw/2;ctx.fillStyle='#fff';rr(ctx,lx,lx,lw,lw,lw*.2);const m=document.createElement('canvas');m.width=m.height=Math.round(lw);drawMark(m.getContext('2d'),m.width*.08,m.width*.08,m.width*.84,'#141414','#C6F432');ctx.drawImage(m,lx,lx);return true}
+  const lw=box*.22,lx=W/2-lw/2;ctx.fillStyle='#fff';rr(ctx,lx,lx,lw,lw,lw*.2);const m=document.createElement('canvas');m.width=m.height=Math.round(lw);drawMark(m.getContext('2d'),m.width*.08,m.width*.08,m.width*.84,'#141414','#0078BF');ctx.drawImage(m,lx,lx);return true}
 const SHARE_LINE='Made my recap cards on splitsheet.co.uk. Free for promoters, no login, about a minute.';
 function openShare(){track('share_open');openModal('Send someone SplitSheet',`<div class="kit"><canvas id="qr" width="720" height="720" aria-label="QR code that opens SplitSheet"></canvas>
   <p class="note" style="text-align:center">Scan to make cards. Opens straight into a blank one.</p>
