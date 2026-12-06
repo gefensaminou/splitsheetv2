@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitSheet</title>
+<meta name="description" content="Turn your event numbers into a set of story cards: the turnout, how it sold, and a big up for your crew. Plus a full breakdown for the group chat.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SplitSheet">
+<meta property="og:title" content="SplitSheet: your night, in numbers people actually post">
+<meta property="og:description" content="Drop your ticket CSV, get three story cards and a group chat breakdown. Free, no login.">
+<meta property="og:url" content="https://splitsheet.co.uk/">
+<meta property="og:image" content="https://splitsheet.co.uk/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three SplitSheet story cards: the turnout, how it sold, and big up">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://splitsheet.co.uk/og.png">
+<meta name="theme-color" content="#C6F432">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cmask id='m'%3E%3Crect width='40' height='40' fill='%23fff'/%3E%3Ccircle cx='18.5' cy='10' r='3' fill='%23000'/%3E%3Ccircle cx='18.5' cy='32' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='7' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='29' r='3' fill='%23000'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Crect x='2' y='10' width='16.5' height='22' rx='4' fill='%23141414'/%3E%3Crect x='21.5' y='7' width='16.5' height='22' rx='4' fill='%23C6F432'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Big+Shoulders+Display:wght@700;900&family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE occasion: a nightlife product site, loud and printed, with a calm working builder
+   IDEA a ticket torn in two (the split) and a risograph flyer: fluoro inks on white paper
+   PICTURE the real cards rendered live: the three-card story set fanned big on the lime hero, large in the blue builder
+   COLOUR white paper, lime #C6F432 site field, riso blue #0078BF builder field, ink #141414
+   TYPE Big Shoulders Display 900 for titles and figures, Manrope for everything else
+   LAYOUT lime hero: title left, the card-set list right, the fan of cards beneath; builder: one tab bar, preview left, controls right; stacks below 900px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121214);--ink:light-dark(#141414,#f4f4f5);--mu:light-dark(#5d5d66,#a5a5ae);--ln:light-dark(#e4e4e8,#2c2c33);--pn:light-dark(#fff,#1b1b20);--soft:light-dark(#f4f4f6,#222228);--site:#C6F432;--blue:#0078BF;--yel:#FFE800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}h3{font-size:26px}
+p{margin:0}a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;transition:transform .12s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.note{font-size:14px;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <mask id="mkm"><rect width="40" height="40" fill="#fff"/><circle cx="18.5" cy="10" r="3" fill="#000"/><circle cx="18.5" cy="32" r="3" fill="#000"/><circle cx="21.5" cy="7" r="3" fill="#000"/><circle cx="21.5" cy="29" r="3" fill="#000"/></mask>
+  <symbol id="mark" viewBox="0 0 40 40"><g mask="url(#mkm)"><rect x="2" y="10" width="16.5" height="22" rx="4" style="fill:var(--mka,#141414)"/><rect x="21.5" y="7" width="16.5" height="22" rx="4" style="fill:var(--mkb,#fff)"/></g></symbol>
+</svg>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);background:var(--site);color:#141414}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 32px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:-.02em}
+.nav nav{display:flex;gap:16px;margin-left:auto;align-items:center}
+.nav nav a.t{text-decoration:none;font-weight:700;font-size:15px}.nav nav a.t:hover{text-decoration:underline}
+.nav .btn{min-height:42px;padding:0 18px;border-color:#141414}
+.nav .btn.dark{background:#141414;color:#fff}.nav .btn.ghost{color:#141414}
+@media(max-width:820px){.nav nav a.t{display:none}.nav{gap:10px}.nav .btn{padding:0 14px}}
+@media(max-width:560px){.nav .hs{display:none}}
+@media(max-width:400px){.logo span{display:none}}
+</style>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="SplitSheet home" style="--mkb:#0078BF"><svg width="40" height="40" aria-hidden="true"><use href="#mark"/></svg><span>splitsheet</span></a>
+  <nav>
+    <a class="t" href="#how">How it works</a><a class="t" href="#brands">Brands</a><a class="t" href="#events">My events</a>
+    <button class="btn ghost hs" id="shareBtn" type="button">Share</button>
+    <button class="btn ghost" id="signIn" type="button">Sign in</button>
+    <a class="btn dark" href="#make">Make a card</a>
+  </nav>
+</header>
+
+<div id="main">
+<style>
+.hero{background:var(--site);color:#141414;padding-bottom:0;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 48px;align-items:stretch}
+.hero h1{font-size:clamp(48px,7.4vw,104px);line-height:.92;align-self:end}
+.setbox{background:#141414;color:#fff;border-radius:22px;padding:20px 22px;display:grid;gap:12px}
+.setbox .d{font-size:28px}
+.setbox ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:c}
+.setbox li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;counter-increment:c;font-size:15px;color:#cfcfd6}
+.setbox li::before{content:counter(c);display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--site);color:#141414;font:900 22px/1 "Big Shoulders Display",Impact,sans-serif}
+.setbox li b{display:block;color:#fff;font-size:16px}
+.setbox p{font-size:14px;color:#cfcfd6;border-top:1px solid #333;padding-top:10px}
+.hero .side{display:grid;gap:20px;align-content:space-between}
+.hero .lede{font-size:18px;font-weight:500}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.hero .btn{border-color:#141414}.hero .btn.dark{background:#141414;color:#fff}.hero .btn.ghost{color:#141414}
+.fan{position:relative;aspect-ratio:2.05/1;margin-top:clamp(84px,8vw,120px)}
+.k{position:absolute;width:29%}
+.k canvas{display:block;width:100%;height:auto;border-radius:clamp(10px,1.6vw,20px);box-shadow:0 28px 60px -26px rgba(0,0,0,.6);background:#fff}
+.k1{left:2%;bottom:-24%;transform:rotate(-6deg);z-index:1}
+.k2{left:35.5%;bottom:-14%;z-index:3}
+.k3{right:2%;bottom:-24%;transform:rotate(6deg);z-index:2}
+.tag{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);background:#141414;color:#fff;font:900 clamp(17px,1.9vw,24px)/1 "Big Shoulders Display",Impact,sans-serif;padding:9px 16px 10px;border-radius:12px;white-space:nowrap;z-index:2}
+.tag::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:#141414}
+.k1 .tag{transform:translateX(-50%) rotate(6deg)}.k3 .tag{transform:translateX(-50%) rotate(-6deg)}
+@media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}.hero .side>div:last-child{order:-1}}
+@media(max-width:600px){.fan{aspect-ratio:1/1.25;margin-top:70px}.k{width:46%}.k1{left:-3%;top:16%;bottom:auto}.k2{left:27%;top:3%;bottom:auto;width:48%}.k3{right:-3%;top:22%;bottom:auto}.tag{font-size:15px;padding:7px 10px 8px}}
+</style>
+<section class="hero band" id="top">
+  <div class="in">
+    <div class="top">
+      <h1>Your night, in numbers people actually post.</h1>
+      <div class="side">
+        <div class="setbox">
+          <span class="d">One night, three cards to post</span>
+          <ol>
+            <li><span><b>The turnout</b>Heads through the door. Sold-out energy.</span></li>
+            <li><span><b>How it sold</b>Sell-out speed, advance vs door, ticket tiers. No money on show.</span></li>
+            <li><span><b>Big up</b>Your top rep or crew, called out and ready to repost.</span></li>
+          </ol>
+          <p>Plus a full money breakdown for the group chat, and a recap for your whole run.</p>
+        </div>
+        <div>
+          <p class="lede">Type your stats or drop a ticket CSV from Skiddle, Fatsoma, Fixr or Eventbrite. Free, and no login to make cards.</p>
+          <div class="cta"><a class="btn dark" href="#make">Make your cards</a><button class="btn ghost" id="heroSample" type="button">Try a sample CSV</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="fan" aria-label="Example story set">
+      <div class="k k1"><span class="tag">1 · The turnout</span><canvas id="h1c" width="1080" height="1920"></canvas></div>
+      <div class="k k2"><span class="tag">2 · How it sold</span><canvas id="h2c" width="1080" height="1920"></canvas></div>
+      <div class="k k3"><span class="tag">3 · Big up</span><canvas id="h3c" width="1080" height="1920"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:28px}
+.step svg{width:100%;height:auto;display:block;margin-bottom:16px;border-radius:14px}
+.step h3{margin-bottom:6px}.step p{color:var(--mu)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start}.step svg{margin:0}}
+</style>
+<section class="band" id="how">
+  <div class="in">
+    <h2>Numbers in, cards out. Under a minute.</h2>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#0078BF"/><rect x="70" y="26" width="160" height="98" rx="10" fill="#fff"/><g fill="#0078BF" opacity=".25"><rect x="86" y="44" width="128" height="8" rx="4"/><rect x="86" y="62" width="100" height="8" rx="4"/><rect x="86" y="80" width="116" height="8" rx="4"/><rect x="86" y="98" width="80" height="8" rx="4"/></g><circle cx="222" cy="112" r="24" fill="#C6F432"/><path d="M222 100v24M210 112h24" stroke="#141414" stroke-width="4"/></svg>
+        <h3>Drop a CSV or type it in</h3>
+        <p>We count sales, door scans, ticket tiers and rep codes, and skip names, emails and phone numbers. The file never leaves your browser.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#C6F432"/><g transform="rotate(-6 80 75)"><rect x="52" y="22" width="58" height="104" rx="8" fill="#F4F2EE" stroke="#141414" stroke-width="2"/><rect x="62" y="70" width="38" height="16" fill="#FF48B0"/></g><rect x="121" y="18" width="58" height="104" rx="8" fill="#0E0E13"/><rect x="131" y="74" width="38" height="8" fill="#FF48B0"/><rect x="131" y="88" width="26" height="8" fill="#fff" opacity=".5"/><g transform="rotate(6 220 75)"><rect x="190" y="22" width="58" height="104" rx="8" fill="#1F3BFF"/><circle cx="219" cy="60" r="14" fill="#9FE7FF"/></g></svg>
+        <h3>Get a set of three</h3>
+        <p>The turnout, how it sold, and a big up for your top rep or crew. Four looks, three typefaces, your colour.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#FFE800"/><rect x="104" y="12" width="92" height="126" rx="14" fill="#141414"/><rect x="111" y="22" width="78" height="106" rx="8" fill="#0078BF"/><circle cx="168" cy="44" r="22" fill="#C6F432"/><path d="M60 75h30M210 75h30" stroke="#141414" stroke-width="4" stroke-linecap="round"/><path d="M80 66l10 9-10 9M230 66l10 9-10 9" stroke="#141414" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+        <h3>Post it, settle up, track it</h3>
+        <p>Download stills or animated stories. Settle up in the group chat. With a free account, every night goes in My events for the end-of-run recap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.brands .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.brands p{color:var(--mu);margin-top:12px;max-width:34em}
+.plans{display:grid;gap:12px}
+.plan{border:2px solid var(--ink);border-radius:18px;padding:18px 20px;display:grid;gap:4px}
+.plan.hot{background:var(--site);color:#141414;border-color:#141414}
+.plan .d{font-size:30px}
+@media(max-width:800px){.brands .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band brands" id="brands">
+  <div class="in">
+    <div>
+      <h2>Brands and venues: get on the cards promoters post.</h2>
+      <p>Every story card has one "presented by" line. Promoters use it for their own partners today. Later it becomes a home for co-branded templates and sponsor slots aimed at the brands, venues and services that want to reach promoters and their crowds.</p>
+    </div>
+    <div class="plans">
+      <div class="plan hot"><span class="d">Free</span><span>The three-card story set, the GC breakdown, CSV import, every look and font, animated video. No login to make cards.</span></div>
+      <div class="plan"><span class="d">Free with an account</span><span>My events: every night you've run and your run recaps, on any device.</span></div>
+      <div class="plan"><span class="d">Later, only where it costs real money</span><span>Heavy video renders, custom templates for your brand, a page on your own domain.</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+.evh{background:var(--site);color:#141414}
+.evh .in{display:grid;gap:18px}
+.evh h1{font-size:clamp(48px,7vw,88px)}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.evs div{background:#fff;border:2px solid #141414;border-radius:16px;padding:12px 16px}
+.evs b{display:block;font:900 clamp(34px,4vw,48px)/1 "Big Shoulders Display",Impact,sans-serif}
+.evs span{font-size:14px;font-weight:700}
+.evh .chip{background:#fff;color:#141414;border-color:#141414}
+.grp{margin-bottom:44px}
+.grp .gh{display:flex;flex-wrap:wrap;align-items:end;gap:10px 20px;margin-bottom:16px;border-bottom:3px solid var(--ink);padding-bottom:12px}
+.grp .gh p{color:var(--mu);font-weight:600}
+.grp .gh .btn{margin-left:auto;min-height:42px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.tile{display:grid;gap:8px;align-content:start}
+.tile canvas{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 14px 30px -18px rgba(0,0,0,.5);background:#fff}
+.tile b{font-size:15px;line-height:1.3}.tile span{font-size:13px;color:var(--mu)}
+.tile .row{display:flex;gap:6px}
+.tile .row button{flex:1;min-height:40px;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);font-weight:800;cursor:pointer;font-size:14px}
+.tile .row button.arm{background:#E5484D;color:#fff;border-color:#E5484D}
+</style>
+<main id="app" hidden>
+<style>
+.build{background:var(--blue);color:#fff;min-height:calc(100svh - 66px)}
+.build .hd{margin-bottom:20px}.build .sub{opacity:.85}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:rgba(0,0,0,.25);border-radius:18px;padding:6px;margin-bottom:22px}
+.tabs button{min-height:54px;border-radius:13px;border:0;background:transparent;color:#fff;font:900 clamp(18px,2.4vw,26px)/1 "Big Shoulders Display",Impact,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:#141414}
+.tabs .lock{font:700 12px/1 Manrope,sans-serif;opacity:.75;margin-left:6px;vertical-align:middle}
+.bw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(18px,3vw,36px);align-items:start}
+.stage{position:sticky;top:84px;display:grid;gap:14px;justify-items:center}
+.setnav{display:flex;gap:6px;background:rgba(0,0,0,.25);border-radius:999px;padding:4px;flex-wrap:wrap;justify-content:center}
+.setnav button{min-height:40px;border-radius:999px;border:0;background:transparent;color:#fff;font-weight:800;padding:0 14px;cursor:pointer}
+.setnav button[aria-pressed=true]{background:var(--site);color:#141414}
+.frame{position:relative;display:flex;align-items:center;gap:10px;max-width:100%}
+.arrow{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:22px;font-weight:800;cursor:pointer;line-height:1}
+.arrow:disabled{opacity:.3;cursor:default}
+.pv{display:block;height:auto;width:auto;max-height:min(66vh,740px);max-width:calc(100% - 108px);border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);background:#fff}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.acts .btn{border-color:#fff;background:#fff;color:#141414;min-height:44px;padding:0 18px}
+.acts .btn.ghost{background:transparent;color:#fff}
+.acts .btn.save{background:var(--site);border-color:var(--site)}
+.after{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;background:#141414;border-radius:999px;padding:6px 6px 6px 18px;font-weight:700;font-size:14px}
+.after button{min-height:38px;border:0;border-radius:999px;background:var(--site);color:#141414;font-weight:800;padding:0 16px;cursor:pointer}
+.sample{font-size:13px;opacity:.85;text-align:center}
+@media(max-width:900px){.bw{grid-template-columns:minmax(0,1fr)}.stage{position:static}.pv{max-height:min(60vh,600px)}}
+@media(max-width:480px){.arrow{display:none}.pv{max-width:100%}}
+</style>
+<section class="band build" id="build">
+  <div class="in">
+    <div class="hd"><h2>Build your cards</h2><p class="sub">Every box is filled with a sample to start. Change what you like, clear what you don't, and the cards rearrange themselves.</p></div>
+    <div class="tabs" role="tablist" aria-label="Mode">
+      <button type="button" role="tab" id="tab-story" data-tab="story" aria-selected="true">For the story</button>
+      <button type="button" role="tab" id="tab-gc" data-tab="gc" aria-selected="false">For the GC</button>
+      <button type="button" role="tab" id="tab-run" data-tab="run" aria-selected="false">Your run<span class="lock" id="runLock">Account</span></button>
+    </div>
+    <div class="bw">
+      <div class="stage">
+        <div class="setnav" id="setnav" role="group" aria-label="Story card">
+          <button type="button" data-card="0" aria-pressed="true">1 · The turnout</button>
+          <button type="button" data-card="1" aria-pressed="false">2 · How it sold</button>
+          <button type="button" data-card="2" aria-pressed="false">3 · Big up</button>
+        </div>
+        <div class="frame">
+          <button class="arrow" id="prev" type="button" aria-label="Previous card">‹</button>
+          <canvas class="pv" id="pv" width="1080" height="1920" aria-label="Card preview"></canvas>
+          <button class="arrow" id="next" type="button" aria-label="Next card">›</button>
+        </div>
+        <div class="acts">
+          <button class="btn" id="dlPng" type="button">Download this card</button>
+          <button class="btn" id="dlAll" type="button">Download all 3</button>
+          <button class="btn" id="dlVid" type="button">Export video</button>
+          <button class="btn ghost" id="cap" type="button">Copy caption</button>
+          <button class="btn save" id="saveN" type="button">Save to My events</button>
+        </div>
+        <div class="after" id="after" hidden><span>Cards saved. Know another promoter?</span><button type="button" id="afterShare">Send them SplitSheet</button></div>
+        <p class="sample" id="sampleNote">These are made-up sample numbers. Swap in your own.</p>
+      </div>
+
+<style>
+.ctl{background:var(--pn);color:var(--ink);border-radius:22px;padding:20px;display:grid;gap:18px}
+.drop{border:2px dashed var(--ln);border-radius:16px;padding:14px;display:grid;gap:8px;text-align:center;transition:border-color .15s,background .15s}
+.drop.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.drop .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+.drop .btn{min-height:42px;padding:0 16px;font-size:14px}
+.note.ok{color:var(--ink)}
+.pane{display:grid;gap:22px}
+.sec{display:grid;gap:12px}
+.sec h3{font-size:24px}.sec h3 small{font:700 13px/1 Manrope,sans-serif;color:var(--mu);margin-left:6px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label.f{display:grid;gap:5px;font-size:14px;font-weight:700}
+.ip{width:100%;min-height:44px;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg);padding:9px 12px;font-size:16px;font-weight:500}
+.ip:focus{border-color:var(--blue);outline:none}
+.ip::placeholder{color:var(--mu);opacity:.8}
+.lab{font-size:14px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px;font-size:15px;text-decoration:none}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.chip i{width:18px;height:18px;border-radius:5px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ln);cursor:pointer}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.tg{display:flex;align-items:center;gap:10px;min-height:36px;font-weight:600;cursor:pointer}
+.tg input{width:20px;height:20px;accent-color:var(--blue)}
+.list{display:grid;gap:8px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 100px 44px;gap:8px}
+.li.crew{grid-template-columns:110px minmax(0,1fr) 44px}
+.x{min-height:44px;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);cursor:pointer;font-size:18px;line-height:1;font-weight:800}
+.x.arm{font-size:12px;background:#E5484D;color:#fff;border-color:#E5484D}
+.add{justify-self:start;min-height:40px;border:0;background:none;color:var(--blue);font-weight:800;cursor:pointer;padding:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .add{color:#6cc4ff}}
+:root[data-theme=dark] .add{color:#6cc4ff}
+.sum{background:var(--soft);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px}.sum b{white-space:nowrap}
+details.style{border-top:1px solid var(--ln);padding-top:14px}
+details.style summary{cursor:pointer;font:900 24px/1.1 "Big Shoulders Display",Impact,sans-serif;min-height:36px}
+details.style[open] summary{margin-bottom:12px}
+.st{display:grid;gap:12px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 44px;grid-template-areas:"d n x" "s s s";gap:8px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.rr .dt{grid-area:d}.rr .nm{grid-area:n}.rr .x{grid-area:x}
+.rr .nums{grid-area:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rr .nums label{display:grid;gap:2px;font-size:12px;font-weight:700;color:var(--mu)}
+@media(max-width:420px){.g2{grid-template-columns:minmax(0,1fr)}.li{grid-template-columns:minmax(0,1fr) 84px 44px}.li.crew{grid-template-columns:86px minmax(0,1fr) 44px}.rr{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"d x" "n n" "s s"}}
+</style>
+      <div class="ctl">
+        <div class="drop" id="drop">
+          <div class="row"><strong>Drop a ticket CSV</strong>
+            <label class="btn" for="file">Choose CSV</label><input id="file" type="file" accept=".csv,text/csv" hidden>
+            <button class="btn ghost" id="sampleCsv" type="button">Sample</button></div>
+          <p class="note" id="csvNote">Read in your browser and never uploaded. Names, emails and phone numbers are ignored.</p>
+        </div>
+
+        <div class="pane" data-pane="story" role="tabpanel" aria-labelledby="tab-story">
+          <div class="sec"><h3>The night</h3>
+            <label class="f">Event name<input class="ip" id="f-name" data-k="name"></label>
+            <div class="g2">
+              <label class="f">Venue<input class="ip" id="f-venue" data-k="venue"></label>
+              <label class="f">City<input class="ip" id="f-city" data-k="city"></label>
+              <label class="f">Date<input class="ip" id="f-date" type="date" data-k="date"></label>
+              <label class="f">Your handle<input class="ip" id="f-handle" data-k="handle" placeholder="@yournight"></label>
+            </div>
+            <label class="f">Series or run<input class="ip" id="f-series" data-k="series" placeholder="e.g. Subframe, or Autumn term"></label>
+          </div>
+          <div class="sec"><h3>Card 1 · The turnout</h3>
+            <div class="g2">
+              <label class="f">Through the door<input class="ip" id="f-door" type="number" min="0" inputmode="numeric" data-k="door"></label>
+              <label class="f">Tickets sold<input class="ip" id="f-sold" type="number" min="0" inputmode="numeric" data-k="sold"></label>
+              <label class="f">Capacity<input class="ip" id="f-cap" type="number" min="0" inputmode="numeric" data-k="cap"></label>
+              <label class="f">Biggest thing on the card
+                <select class="ip" id="f-head" data-k="head"><option value="door">Heads through the door</option><option value="soldout">Sold out</option><option value="sold">Tickets sold</option><option value="pct">% of capacity</option></select></label>
+            </div>
+            <label class="f">Highlight line<input class="ip" id="f-hl" data-k="hl" maxlength="90"></label>
+            <div class="photo"><span class="lab">Photo behind cards 1 and 3 (optional)</span>
+              <div class="chips"><label class="chip" for="photoIn">Add a photo</label><input id="photoIn" type="file" accept="image/*" hidden><button class="chip" type="button" id="photoOff" hidden>Remove photo</button></div>
+              <p class="note">Crowd shots work best. The photo stays on this device.</p></div>
+          </div>
+          <div class="sec"><h3>Card 2 · How it sold <small>shown as % only</small></h3>
+            <div class="g2">
+              <label class="f">Sold out in<input class="ip" id="f-soin" data-k="soldIn" placeholder="e.g. 4 days"></label>
+              <span></span>
+              <label class="f">Sold in advance<input class="ip" id="f-adv" type="number" min="0" inputmode="numeric" data-k="adv"></label>
+              <label class="f">Sold on the door<input class="ip" id="f-doorSales" type="number" min="0" inputmode="numeric" data-k="doorSales"></label>
+            </div>
+            <span class="lab">Ticket tiers (tickets sold in each)</span>
+            <div class="list" id="tiers"></div><button class="add" type="button" data-add="tiers">+ Add tier</button>
+          </div>
+          <div class="sec"><h3>Card 3 · Big up</h3>
+            <label class="f">Who gets the spotlight<select class="ip" id="f-spot" data-k="spotWho"></select></label>
+            <span class="lab">Reps (tickets sold each)</span>
+            <div class="list" id="reps3"></div><button class="add" type="button" data-add="reps">+ Add rep</button>
+            <span class="lab">The crew</span>
+            <div class="list" id="crew"></div><button class="add" type="button" data-add="crew">+ Add someone</button>
+            <datalist id="roles"><option>DJ</option><option>Host</option><option>MC</option><option>Photos</option><option>Video</option><option>Promo</option><option>Visuals</option><option>Venue</option></datalist>
+          </div>
+        </div>
+
+        <div class="pane" data-pane="gc" role="tabpanel" aria-labelledby="tab-gc" hidden>
+          <p class="note">The settlement breakdown for you and your partners. It is a separate card, built for the group chat, never the story.</p>
+          <div class="sec"><h3>Money</h3>
+            <div class="g2">
+              <label class="f">Gross ticket sales £<input class="ip" id="f-gross" type="number" min="0" step="0.01" data-k="gross"></label>
+              <label class="f">Booking fees £<input class="ip" id="f-fees" type="number" min="0" step="0.01" data-k="fees"></label>
+            </div>
+            <span class="lab">Costs</span><div class="list" id="costs"></div><button class="add" type="button" data-add="costs">+ Add cost</button>
+          </div>
+          <div class="sec"><h3>The split</h3><div class="list" id="parts"></div><button class="add" type="button" data-add="parts">+ Add partner</button></div>
+          <div class="sec"><h3>Reps</h3><div class="list" id="reps"></div><button class="add" type="button" data-add="reps">+ Add rep</button></div>
+          <div class="sum" id="sum"></div>
+        </div>
+
+        <div class="pane" data-pane="run" role="tabpanel" aria-labelledby="tab-run" hidden>
+          <div class="sec">
+            <label class="f">Run to recap<select class="ip" id="f-run"></select></label>
+            <label class="f">Rename this run<input class="ip" id="f-runname"></label>
+          </div>
+          <div class="sec"><h3>Nights in this run</h3><div id="runRows"></div><button class="add" type="button" id="addNight">+ Add a night to this run</button></div>
+          <div class="sec"><h3>Card numbers</h3><p class="note">Worked out from the nights above. Type over any of them, or clear a box to go back to the worked-out number.</p><div class="g2" id="runOv"></div></div>
+          <p class="note" id="runNote"></p>
+        </div>
+
+        <details class="style" id="style">
+          <summary>Style</summary>
+          <div class="st">
+            <span class="lab">Look</span><div class="chips" id="themes"></div>
+            <span class="lab">Typeface</span><div class="chips" id="fonts"></div>
+            <span class="lab">Accent</span><div class="chips" id="accents"></div>
+            <span class="lab" id="sizeLab">Size</span>
+            <div class="chips" id="sizes"><button class="chip" type="button" data-size="story">Story 9:16</button><button class="chip" type="button" data-size="post">Post 4:5</button></div>
+            <div id="showBox" class="st"><span class="lab">Small numbers on card 1</span>
+              <label class="tg"><input type="checkbox" id="s-sold" data-show="sold">Tickets sold</label>
+              <label class="tg"><input type="checkbox" id="s-door" data-show="door">Through the door</label>
+              <label class="tg"><input type="checkbox" id="s-pct" data-show="pct">% of capacity</label></div>
+            <label class="tg"><input type="checkbox" id="s-anim" data-k="anim">Animate the preview</label>
+            <label class="f">Presented by (optional)<input class="ip" id="f-spon" data-k="sponsor" placeholder="Partner, venue or brand"></label>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<main id="ev" hidden>
+  <section class="band evh">
+    <div class="in">
+      <h1>My events</h1>
+      <p id="evNote"></p>
+      <div class="evs" id="evStats"></div>
+      <div class="chips"><a class="chip" href="#make">Make new cards</a><button class="chip" id="backup" type="button">Download a backup</button><label class="chip" for="restore">Restore a backup</label><input id="restore" type="file" accept=".json,application/json" hidden></div>
+    </div>
+  </section>
+  <section class="band"><div class="in" id="evList"></div></section>
+</main>
+
+<style>
+.legal .in{max-width:760px}
+.legal h1{font-size:clamp(44px,6vw,72px);margin-bottom:8px}
+.legal h2{font-size:30px;margin:32px 0 8px}
+.legal p,.legal li{color:var(--ink);margin-bottom:10px}
+.legal ul{padding-left:22px}
+.legal .upd{color:var(--mu)}
+.legal .blank{background:var(--yel);color:#141414;padding:0 4px;border-radius:4px}
+</style>
+<main id="legal" class="legal" hidden><section class="band"><div class="in" id="legalBody"></div></section></main>
+
+<style>
+.foot{background:#141414;color:#fff;padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.foot .logo{font-size:26px}
+.foot a,.foot button.lk{color:#fff;opacity:.8;font-size:14px;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.foot span{opacity:.7;font-size:14px}
+.foot button.fb{opacity:1;color:var(--site);font-weight:800}
+.sheet{display:grid;gap:12px}
+.sheet .imgs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.sheet img,.sheet video{width:100%;height:auto;border-radius:10px;-webkit-touch-callout:default;user-select:auto}
+.types{display:flex;flex-wrap:wrap;gap:6px}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;margin:0 auto;max-width:720px;background:#141414;color:#fff;border-radius:18px;padding:14px 14px 14px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.cookie p{flex:1 1 280px;font-size:14px}
+.cookie a{color:#fff}
+.cookie button{min-height:42px;border-radius:999px;border:0;background:var(--site);color:#141414;font-weight:800;padding:0 20px;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,10,14,.8);display:grid;place-items:center;padding:20px}
+.mbox{position:relative;background:var(--pn);color:var(--ink);border-radius:20px;padding:20px;display:grid;gap:12px;width:min(460px,100%);max-height:92vh;overflow:auto}
+.mx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;font-weight:800;cursor:pointer;line-height:1}
+.mbox #mTitle{padding-right:48px}
+.mbox img,.mbox video{max-height:62vh;max-width:100%;border-radius:12px;justify-self:center}
+.mbox p{margin-bottom:6px}
+.mbox .err{color:#E5484D;font-size:14px;font-weight:700}
+.kit{display:grid;gap:14px}
+.kit canvas{width:min(100%,240px);height:auto;justify-self:center;border-radius:18px;display:block}
+.lnk{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 8px 8px 12px;font-size:14px}
+.lnk>span,.lnk>b{flex:1;overflow-wrap:anywhere}
+.lnk button{min-height:40px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:800;padding:0 12px;cursor:pointer;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#141414;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+</style>
+<footer class="foot">
+  <span class="logo" style="--mka:#fff;--mkb:#C6F432"><svg width="34" height="34" aria-hidden="true"><use href="#mark"/></svg>splitsheet</span>
+  <span>splitsheet.co.uk</span>
+  <button class="lk fb" id="fbOpen" type="button">Report a bug or request a look</button><span id="dmLine" hidden></span><a href="#privacy">Privacy</a><a href="#terms">Terms</a><button class="lk" id="cookieOpen" type="button">Cookies</button><button class="lk" id="footShare" type="button">Share SplitSheet</button>
+  <span>© 2026</span>
+</footer>
+<div class="cookie" id="cookie" hidden role="region" aria-label="Cookies">
+  <p>We only use essential storage: to keep you signed in and to remember your draft card on this device. No ads, no tracking, no analytics cookies. <a href="#privacy">Privacy policy</a></p>
+  <button type="button" id="cookieOk">Got it</button>
+</div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox"><button class="mx" id="mX" type="button" aria-label="Close">×</button><strong id="mTitle" class="d" style="font-size:30px"></strong><div id="mBody"></div><div class="chips" style="justify-content:flex-end"><button class="btn ghost" id="mAlt" type="button" hidden>No</button><button class="btn" id="mClose" type="button">Done</button></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+/* ---------- config (see config.js) ---------- */
+const CFG=Object.assign({supabaseUrl:'',supabaseAnonKey:'',quickLink:'https://splitsheet.co.uk/#make',cloudflareBeaconToken:'',supportEmail:'',supportHandle:'',legal:{operator:'',email:'',updated:'6 December 2026'}},window.SPLITSHEET_CONFIG||{});
+const QUICK_LINK=CFG.quickLink;
+const SB=CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:true}}):null;
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* privacy-friendly analytics: Cloudflare page views (no cookies) plus anonymous funnel events (no IDs kept between visits) */
+if(CFG.cloudflareBeaconToken){const sc=document.createElement('script');sc.defer=true;sc.src='https://static.cloudflareinsights.com/beacon.min.js';sc.setAttribute('data-cf-beacon',JSON.stringify({token:CFG.cloudflareBeaconToken,spa:true}));document.head.appendChild(sc)}
+const VISIT=Math.random().toString(36).slice(2,12),SEEN=new Set();
+function track(event,props){if(!SB)return;try{SB.from('analytics_events').insert({event,visit:VISIT,view:(location.hash||'#top').slice(0,30),props:props||{},ref:document.referrer?new URL(document.referrer).hostname.slice(0,80):null,mobile:matchMedia('(pointer:coarse)').matches,in_app:/Instagram|FBAN|FBAV|WhatsApp/i.test(navigator.userAgent)}).then(()=>{},()=>{})}catch(e){}}
+const lookProps=w=>({card:w,theme:S.theme,font:S.font,accent:S.accent,size:w==='gc'?S.gcSize:S.size,photo:!!S.photo&&(w==='turnout'||w==='bigup')});
+const trackOnce=(e,p)=>{if(SEEN.has(e))return;SEEN.add(e);track(e,p)};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const K={draft:'splitsheet.v4.draft',nights:'splitsheet.v4.nights',runx:'splitsheet.v4.runx',acct:'splitsheet.v4.account',last:'splitsheet.v4.lastAccount',cookie:'splitsheet.cookieNotice'};
+const n=v=>+v||0,has=v=>v!==''&&v!=null&&!(typeof v==='number'&&isNaN(v));
+const fmtN=v=>Math.round(n(v)).toLocaleString('en-GB');
+const money=v=>(v<0?'−£':'£')+Math.abs(n(v)).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money0=v=>(v<0?'−£':'£')+Math.abs(Math.round(n(v))).toLocaleString('en-GB');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pd=d=>{const[y,m,dd]=String(d||'').split('-').map(Number);return y&&m&&dd?new Date(y,m-1,dd):null};
+const fdate=d=>{const x=pd(d);return x?x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).toUpperCase():''};
+const slug=s=>(s||'night').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'night';
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* ---------- looks ---------- */
+const THEMES={
+  riso:{name:'Riso',bg:'#F4F2EE',ink:'#0078BF',sub:'#3B3B44',acc:'#FF48B0',acc2:'#FFE800',sw:'#FF48B0'},
+  night:{name:'Afters',bg:'#0E0E13',ink:'#FFFFFF',sub:'#B4B4C0',acc:'#FF48B0',acc2:'#7A5CFF',sw:'#0E0E13'},
+  acid:{name:'Acid',bg:'#DFFF1F',ink:'#111111',sub:'#2B2B2B',acc:'#111111',acc2:'#FF48B0',sw:'#DFFF1F'},
+  chrome:{name:'Chrome',bg:'#1F3BFF',ink:'#FFFFFF',sub:'#C9D2FF',acc:'#9FE7FF',acc2:'#FF48B0',sw:'#1F3BFF'}
+};
+const FONTS={shoulders:{name:'Shoulders',f:'"Big Shoulders Display", Impact, sans-serif',w:900},archivo:{name:'Archivo',f:'"Archivo Black", Impact, sans-serif',w:400},serif:{name:'Serif',f:'"Instrument Serif", Georgia, serif',w:400}};
+const ACCENTS=['theme','#FF48B0','#FFE800','#C6F432','#FF6A2B','#9FE7FF'];
+const BODY='Manrope, system-ui, sans-serif';
+const CARDS=['turnout','velocity','bigup'];
+
+/* ---------- sample night (made up) ---------- */
+const SAMPLE={id:null,name:'Subframe: Winter Session',venue:'The Vault',city:'Leeds',date:'2026-11-28',handle:'@subframe.lds',series:'Subframe',
+  cap:450,sold:450,door:412,head:'door',hl:'Third sell-out in a row. See you in February.',
+  soldIn:'4 days',adv:410,doorSales:40,tiers:[{l:'Early Bird',v:90},{l:'Tier 1',v:160},{l:'Tier 2',v:140},{l:'Final Release',v:60}],
+  spotWho:'rep',reps:[{l:'@jordan.wav',v:96},{l:'@amira.k',v:74},{l:'@kofi.ldn',v:58},{l:'@liv.out',v:31},{l:'@cal.jpg',v:16}],
+  crew:[{l:'DJ',v:'@kwesi.wav'},{l:'DJ',v:'@nadiaxo'},{l:'Host',v:'@big.tunde'},{l:'Photos',v:'@shotbyrae'}],
+  theme:'riso',font:'shoulders',accent:'theme',size:'story',gcSize:'post',anim:true,sponsor:'',show:{sold:true,door:true,pct:true},
+  gross:3268.50,fees:294.17,costs:[{l:'Venue hire',v:900},{l:'DJs',v:650},{l:'Security',v:320},{l:'Reps commission',v:286},{l:'Ads + flyers',v:140}],
+  parts:[{l:'Dami',v:50},{l:'Reece',v:50}]};
+const BLANK={name:'',venue:'',city:'',date:'',cap:'',sold:'',door:'',hl:'',soldIn:'',adv:'',doorSales:'',tiers:[],spotWho:'rep',reps:[],crew:[],sponsor:'',gross:'',fees:'',costs:[],parts:[]};
+const LISTS=['tiers','reps','crew','costs','parts'];
+const norm=x=>{const s=Object.assign(structuredClone(SAMPLE),x||{});s.show=Object.assign({},SAMPLE.show,s.show);LISTS.forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});return s};
+const SAMPLE_RUN=[['Subframe: Freshers','2026-09-26',318,290],['Subframe: Halloween','2026-10-31',402,371],['Subframe: Reading Week','2026-11-07',356,322],['Subframe: Winter Session','2026-11-28',450,412],['Subframe: Last Dance','2026-12-05',450,430]]
+  .map(([name,date,sold,door],i)=>Object.assign(structuredClone(SAMPLE),{id:'sample-'+i,name,date,sold,door,cap:450,soldIn:sold>=450?'4 days':'',hl:''}));
+let S=norm(lsGet(K.draft,null));
+let isSample=true;try{isSample=!localStorage.getItem(K.draft)}catch(e){}
+let tab='story',cardI=0;
+
+/* ---------- storage: this device, or Supabase when configured ---------- */
+let USER=null,NIGHTS=[],RUNX={},synced=new Map(),runxSynced='{}';
+if(!SB){const a=lsGet(K.acct,null);if(a){USER=a;NIGHTS=lsGet(K.nights,[]);RUNX=lsGet(K.runx,{})||{}}}
+function persist(){if(!USER)return;if(!SB){lsSet(K.nights,NIGHTS);lsSet(K.runx,RUNX);return}clearTimeout(persist.t);persist.t=setTimeout(pushRemote,700)}
+async function pushRemote(){if(!SB||!USER)return;const now=new Map(NIGHTS.map(x=>[x.id,JSON.stringify(x)]));
+  const ups=NIGHTS.filter(x=>synced.get(x.id)!==now.get(x.id)).map(x=>({id:x.id,user_id:USER.id,series:serOf(x),date:pd(x.date)?x.date:null,data:x}));
+  const dels=[...synced.keys()].filter(id=>!now.has(id));
+  try{if(ups.length){const r=await SB.from('nights').upsert(ups);if(r.error)throw r.error}
+    if(dels.length){const r=await SB.from('nights').delete().in('id',dels);if(r.error)throw r.error}
+    const rx=JSON.stringify(RUNX);if(rx!==runxSynced){const r=await SB.from('user_state').upsert({user_id:USER.id,run_overrides:RUNX});if(r.error)throw r.error;runxSynced=rx}
+    synced=now}catch(e){toast('Could not sync. Your changes will retry.');clearTimeout(persist.t);persist.t=setTimeout(pushRemote,8000)}}
+async function loadRemote(){const r=await SB.from('nights').select('id,data').order('date',{ascending:false});if(r.error){toast('Could not load your events');return}
+  NIGHTS=(r.data||[]).map(row=>Object.assign(row.data||{},{id:row.id}));synced=new Map(NIGHTS.map(x=>[x.id,JSON.stringify(x)]));
+  const st=await SB.from('user_state').select('run_overrides').maybeSingle();RUNX=(st.data&&st.data.run_overrides)||{};runxSynced=JSON.stringify(RUNX)}
+
+/* ---------- maths ---------- */
+const capPct=s=>has(s.cap)&&n(s.cap)>0&&(has(s.door)||has(s.sold))?Math.round(n(has(s.door)?s.door:s.sold)/n(s.cap)*100):null;
+const calc=s=>{const costs=(s.costs||[]).reduce((a,c)=>a+n(c.v),0),net=n(s.gross)-n(s.fees)-costs,parts=(s.parts||[]).filter(p=>p.l||has(p.v)),pt=parts.reduce((a,p)=>a+n(p.v),0);
+  return{costs,net,pt,cuts:parts.map(p=>({l:p.l,pct:n(p.v),v:pt?net*n(p.v)/pt:0})),pct:capPct(s),noshow:has(s.sold)&&has(s.door)?Math.max(0,n(s.sold)-n(s.door)):null}};
+
+/* ---------- canvas helpers ---------- */
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-(1-x)**3;
+const F=(w,sz,f)=>`${w} ${Math.round(sz)}px ${f}`;
+function fit(ctx,txt,maxW,sz,w,f,min){while(sz>(min||10)){ctx.font=F(w,sz,f);if(ctx.measureText(txt).width<=maxW)break;sz*=.95}return sz}
+function wrap(ctx,txt,maxW){const words=String(txt).split(/\s+/).filter(Boolean),lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+function block(ctx,txt,maxW,maxLines,sz,w,f){let lines;do{ctx.font=F(w,sz,f);lines=wrap(ctx,txt,maxW);if(lines.length<=maxLines&&lines.every(l=>ctx.measureText(l).width<=maxW))break;sz*=.94}while(sz>20);return{lines,sz}}
+function clip(ctx,txt,maxW){let t=String(txt);if(ctx.measureText(t).width<=maxW)return t;while(t.length>2&&ctx.measureText(t+'…').width>maxW)t=t.slice(0,-1);return t.trimEnd()+'…'}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill()}
+const look=s=>{const t=Object.assign({},THEMES[s.theme]||THEMES.riso);if(s.accent&&s.accent!=='theme')t.acc=s.accent;return t};
+const fader=(ctx,tt,u)=>{const A=i=>ease(cl((tt-i*.08)/.38));return[A,(i,fn)=>{const a=A(i);if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(0,(1-a)*36*u);fn();ctx.restore()}]};
+const decoCache=new Map();
+function deco(s,W,H){
+  const t=look(s),key=s.theme+t.acc+W+'x'+H;if(decoCache.has(key))return decoCache.get(key);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  if(s.theme==='chrome'){const g=x.createLinearGradient(0,0,W*.3,H);g.addColorStop(0,'#2B4BFF');g.addColorStop(1,'#05051A');x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle='rgba(255,255,255,.10)';x.lineWidth=W*.004;for(let i=1;i<9;i++){x.beginPath();x.arc(W*1.02,H*.1,W*.14*i,0,7);x.stroke()}
+    const r=x.createRadialGradient(W*.9,H*.12,0,W*.9,H*.12,W*.5);r.addColorStop(0,t.acc);r.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.55;x.fillStyle=r;x.fillRect(0,0,W,H);x.globalAlpha=1}
+  else{x.fillStyle=t.bg;x.fillRect(0,0,W,H)}
+  if(s.theme==='riso'){x.globalCompositeOperation='multiply';x.fillStyle=t.acc;x.beginPath();x.arc(W*.98,H*.07,W*.42,0,7);x.fill();
+    x.fillStyle=t.acc2;x.beginPath();x.arc(W*.04,H*.99,W*.36,0,7);x.fill();
+    x.fillStyle=t.ink;x.save();x.beginPath();x.arc(W*.98,H*.07,W*.42,0,7);x.clip();const st=W*.024;for(let yy=0;yy<H*.3;yy+=st)for(let xx=W*.5;xx<W;xx+=st){x.beginPath();x.arc(xx+((yy/st)%2?st/2:0),yy,st*.18*(1+(xx-W*.5)/W),0,7);x.fill()}x.restore()}
+  if(s.theme==='night'){for(const[cx,cy,cc]of[[W*.95,H*.05,t.acc],[0,H*.95,t.acc2]]){const r=x.createRadialGradient(cx,cy,0,cx,cy,W*.75);r.addColorStop(0,cc);r.addColorStop(1,'rgba(14,14,19,0)');x.globalAlpha=.5;x.fillStyle=r;x.fillRect(0,0,W,H)}}
+  if(s.theme==='acid'){x.save();x.beginPath();x.moveTo(W*.55,0);x.lineTo(W,0);x.lineTo(W,W*.45);x.closePath();x.clip();x.strokeStyle='#111';x.lineWidth=W*.022;for(let i=-20;i<40;i++){x.beginPath();x.moveTo(W*.4+i*W*.045,0);x.lineTo(W*.4+i*W*.045+W*.6,W*.6);x.stroke()}x.restore();
+    x.fillStyle=t.acc2;x.beginPath();x.arc(W*.08,H*.96,W*.22,0,7);x.fill()}
+  decoCache.set(key,c);return c;
+}
+const hdH=([a,b],u)=>(a?46*u:0)+(b?40*u:0);
+function header(ctx,a,b,t,u,P){let y=P;ctx.textAlign='left';if(a){ctx.fillStyle=t.ink;ctx.font=F(800,34*u,BODY);ctx.fillText(a,P,y+30*u);y+=46*u}if(b){ctx.fillStyle=t.sub;ctx.font=F(700,30*u,BODY);ctx.fillText(b,P,y+28*u);y+=40*u}}
+function footer(ctx,s,W,H,u,t,P){ctx.textBaseline='alphabetic';const yb=H-P+10*u;ctx.font=F(700,26*u,BODY);const cr='made with splitsheet.co.uk',cw=ctx.measureText(cr).width;
+  ctx.textAlign='right';ctx.fillStyle=t.ink;const a0=ctx.globalAlpha;ctx.globalAlpha=a0*.7;ctx.fillText(cr,W-P,yb);ctx.globalAlpha=a0;
+  if(s.sponsor){ctx.textAlign='left';ctx.font=F(800,30*u,BODY);ctx.fillText(clip(ctx,'Presented by '+s.sponsor,W-2*P-cw-30*u),P,yb)}ctx.textAlign='left'}
+function place(blocks,top,bottom,gap,u,maxExtra){const sum=blocks.reduce((a,b,i)=>a+b.h+(i?(b.gap??gap):0),0),free=bottom-top-sum,fill=blocks.find(b=>b.fill);
+  if(fill&&free>0)fill.h+=free;const ex=!fill&&free>0?Math.min(free/(blocks.length+1),(maxExtra||150)*u):0;let y=top+ex*.6;
+  blocks.forEach((b,i)=>{if(i)y+=(b.gap??gap)+ex;b.y=y;y+=b.h})}
+const sumH=(bl,gap)=>bl.reduce((a,b,i)=>a+(b.fill?b.min||0:b.h)+(i?(b.gap??gap):0),0);
+function fitBlocks(build,top,bottom,gap){let k=1,bl;for(let i=0;i<7;i++){bl=build(k);if(sumH(bl,gap*k)<=bottom-top)break;k*=.88}
+  while(bl.length>1&&sumH(bl,gap*k)>bottom-top){const d=bl.findLastIndex(b=>b.drop);if(d<0)break;bl.splice(d,1)}return bl}
+/* a story-style card: background, header, laid-out blocks, footer */
+const PHOTO={src:null,img:null};
+function photoImg(s){if(!s.photo)return null;if(PHOTO.src!==s.photo){PHOTO.src=s.photo;PHOTO.img=null;const i=new Image();i.onload=()=>{if(PHOTO.src===s.photo){PHOTO.img=i;redraw();if(typeof renderEvents==='function'&&!$('#ev').hidden)renderEvents()}};i.src=s.photo}return PHOTO.img}
+function photoBg(ctx,img,W,H){const r=Math.max(W/img.width,H/img.height),w=img.width*r,h=img.height*r;ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.45,'rgba(0,0,0,.35)');g.addColorStop(1,'rgba(0,0,0,.8)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function storyCard(cv,s,tt,hd,build,opt){opt=opt||{};
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,u=W/1080,fo=FONTS[s.font]||FONTS.shoulders,story=H/W>1.5,P=84*u,[A,fade]=fader(ctx,tt,u),img=opt.photo?photoImg(s):null;
+  let t=look(s);ctx.clearRect(0,0,W,H);
+  if(img){photoBg(ctx,img,W,H);t=Object.assign({},t,{ink:'#FFFFFF',sub:'rgba(255,255,255,.82)',acc:t.acc==='#111111'||t.acc==='#0078BF'?'#C6F432':t.acc});s=Object.assign({},s,{theme:'photo'})}else ctx.drawImage(deco(s,W,H),0,0);
+  ctx.textBaseline='alphabetic';
+  const hh=hdH(hd,u);fade(0,()=>header(ctx,...hd,t,u,P));
+  const top=P+hh+(hh?70*u:30*u),bottom=H-P-80*u,gap=(story?(opt.gap||70):44)*u;
+  const env={ctx,W,H,u,t,fo,story,P,cw:W-2*P,img:!!img};
+  const bl=fitBlocks(k=>build(env,k),top,bottom,gap);place(bl,top,bottom,gap,u,opt.maxExtra);
+  bl.forEach((b,i)=>fade(i+1,()=>b.draw(b.y,A(i+1),b.h)));fade(bl.length+1,()=>footer(ctx,s,W,H,u,t,P));
+}
+const bTitle=(e,txt,lines,sz,col)=>{const{ctx,P,cw,fo,t}=e,nm=block(ctx,String(txt).toUpperCase(),cw,lines,sz,fo.w,fo.f);return{h:nm.sz*.92*nm.lines.length,draw:y=>{ctx.fillStyle=col||t.ink;if(col===t.acc&&e.mult)ctx.globalCompositeOperation='multiply';ctx.font=F(fo.w,nm.sz,fo.f);nm.lines.forEach((l,i)=>ctx.fillText(l,P,y+nm.sz*.8+i*nm.sz*.92));ctx.globalCompositeOperation='source-over'}}};
+const bLine=(e,txt,sz,w,col,gap)=>{const{ctx,P,cw,u,t}=e;return{h:(sz+4)*u,gap,draw:y=>{ctx.fillStyle=col||t.sub;ctx.font=F(w||700,sz*u,BODY);ctx.fillText(clip(ctx,txt,cw),P,y+sz*.85*u)}}};
+const bStats=(e,st,k)=>{const{ctx,P,cw,u,t,fo,story,W}=e,tw=cw/st.length,vsz=(story?110:88)*u*Math.max(k,.8);return{h:30*u+vsz*.85+60*u,draw:y=>{ctx.strokeStyle=t.ink;ctx.lineWidth=4*u;ctx.beginPath();ctx.moveTo(P,y);ctx.lineTo(W-P,y);ctx.stroke();
+  st.forEach(([v,l],i)=>{const x=P+i*tw,vs=fit(ctx,v,tw-24*u,vsz,fo.w,fo.f,28);ctx.fillStyle=t.ink;ctx.font=F(fo.w,vs,fo.f);ctx.fillText(v,x,y+30*u+vsz*.85);ctx.fillStyle=t.sub;ctx.font=F(700,30*u,BODY);ctx.fillText(clip(ctx,l,tw-16*u),x,y+30*u+vsz*.85+46*u)})}}};
+const bPara=(e,txt,k)=>{const{ctx,P,cw,u,t}=e,b=block(ctx,txt,cw,3,48*u*Math.max(k,.75),700,BODY);return{drop:1,h:b.lines.length*b.sz*1.25,draw:y=>{ctx.fillStyle=t.ink;ctx.font=F(700,b.sz,BODY);b.lines.forEach((l,i)=>ctx.fillText(l,P,y+b.sz*.95+i*b.sz*1.25))}}};
+
+/* ---------- card 1: the turnout ---------- */
+function headOf(s){const pct=capPct(s);const o={door:has(s.door)&&{num:n(s.door),label:'heads through the door'},sold:has(s.sold)&&{num:n(s.sold),label:'tickets sold'},pct:pct!=null&&{num:pct,suf:'%',label:'of capacity'},soldout:{txt:'SOLD OUT',label:has(s.door)?fmtN(s.door)+' heads through the door':has(s.sold)?fmtN(s.sold)+' tickets sold':''}};
+  if(o[s.head])return Object.assign({key:s.head},o[s.head]);for(const k of['door','sold','pct'])if(o[k])return Object.assign({key:k},o[k]);return null}
+function drawTurnout(cv,s,tt){storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>{const{ctx,P,cw,u,t,fo,story}=e,bl=[],h=headOf(s);
+  if(s.name)bl.push(bTitle(e,s.name,3,(story?190:150)*u*k));
+  const vn=[s.venue,s.city].filter(Boolean).join(', ');if(vn)bl.push(bLine(e,vn,40,700,t.sub,bl.length?18*u:0));
+  if(h){const fin=h.txt||fmtN(h.num)+(h.suf||''),hs=fit(ctx,fin,cw,(story?460:320)*u*k,fo.w,fo.f,50);
+    bl.push({h:hs*.8+(h.label?78*u:0),draw:(y,a)=>{ctx.font=F(fo.w,hs,fo.f);ctx.fillStyle=t.acc;if(s.theme==='riso'&&!e.img)ctx.globalCompositeOperation='multiply';ctx.fillText(h.txt||fmtN(h.num*a)+(h.suf||''),P,y+hs*.8);ctx.globalCompositeOperation='source-over';
+      if(h.label){ctx.fillStyle=t.ink;ctx.font=F(800,50*u,BODY);ctx.fillText(clip(ctx,h.label,cw),P,y+hs*.8+66*u)}}})}
+  const pct=capPct(s),st=[['sold',has(s.sold)&&fmtN(s.sold),'tickets sold'],['door',has(s.door)&&fmtN(s.door),'through the door'],['pct',pct!=null&&pct+'%','of capacity']].filter(([kk,v])=>s.show[kk]&&v&&!(h&&kk===h.key)&&!(h&&h.key==='soldout'&&kk==='door')).map(x=>[x[1],x[2]]);
+  if(st.length)bl.push(bStats(e,st,k));
+  if(s.hl)bl.push(bPara(e,s.hl,k));
+  return bl},{photo:1})}
+
+/* ---------- card 2: how it sold (percentages only) ---------- */
+function velData(s){const adv=n(s.adv),dr=n(s.doorSales),tot=adv+dr,tiers=(s.tiers||[]).filter(x=>(x.l||has(x.v))&&n(x.v)>0),tt=tiers.reduce((a,x)=>a+n(x.v),0);
+  return{soldIn:String(s.soldIn||'').trim(),split:(has(s.adv)||has(s.doorSales))&&tot>0?Math.round(adv/tot*100):null,tiers:tt?tiers.slice(0,6).map(x=>({l:x.l||'Tier',p:Math.round(n(x.v)/tt*100)})):[]}}
+function drawVelocity(cv,s,tt){const V=velData(s);storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>{const{ctx,P,cw,u,t,fo,story,W}=e,bl=[];
+  bl.push(bTitle(e,'How it sold',1,(story?170:130)*u*k));
+  if(s.name)bl.push(bLine(e,s.name,40,700,t.sub,14*u));
+  if(V.soldIn){const txt=V.soldIn.toUpperCase(),hs=fit(ctx,txt,cw,(story?300:220)*u*k,fo.w,fo.f,50);bl.push({h:hs*.8+72*u,draw:()=>{}});const b=bl[bl.length-1];
+    b.draw=y=>{ctx.font=F(fo.w,hs,fo.f);ctx.fillStyle=t.acc;if(s.theme==='riso')ctx.globalCompositeOperation='multiply';ctx.fillText(txt,P,y+hs*.8);ctx.globalCompositeOperation='source-over';ctx.fillStyle=t.ink;ctx.font=F(800,48*u,BODY);ctx.fillText('to sell out',P,y+hs*.8+62*u)}}
+  if(V.split!=null){const bh=56*u*Math.max(k,.8);bl.push({h:44*u+bh+56*u,draw:(y,a)=>{ctx.fillStyle=t.sub;ctx.font=F(800,32*u,BODY);ctx.fillText('Advance vs on the door',P,y+30*u);const by=y+44*u,w1=cw*V.split/100*a;
+    ctx.fillStyle=t.ink;ctx.globalAlpha*=.22;rr(ctx,P,by,cw,bh,bh/2);ctx.globalAlpha/=.22;ctx.fillStyle=t.acc;if(w1>bh)rr(ctx,P,by,w1,bh,bh/2);
+    ctx.fillStyle=t.ink;ctx.font=F(fo.w,44*u,fo.f);ctx.fillText(V.split+'% advance',P,by+bh+48*u);ctx.textAlign='right';ctx.fillText((100-V.split)+'% door',W-P,by+bh+48*u);ctx.textAlign='left'}})}
+  if(V.tiers.length){const rh=(story?84:66)*u*Math.max(k,.75);bl.push({drop:1,h:44*u+V.tiers.length*rh,draw:(y,a)=>{ctx.fillStyle=t.sub;ctx.font=F(800,32*u,BODY);ctx.fillText('Tickets by tier',P,y+30*u);const mx=Math.max(...V.tiers.map(x=>x.p));
+    V.tiers.forEach((x,i)=>{const ry=y+44*u+i*rh;ctx.fillStyle=t.ink;ctx.font=F(800,34*u,BODY);ctx.fillText(clip(ctx,x.l,cw-140*u),P,ry+34*u);ctx.textAlign='right';ctx.font=F(fo.w,40*u,fo.f);ctx.fillText(x.p+'%',W-P,ry+36*u);ctx.textAlign='left';
+      ctx.globalAlpha*=.18;ctx.fillStyle=t.ink;rr(ctx,P,ry+48*u,cw,14*u,7*u);ctx.globalAlpha/=.18;ctx.fillStyle=t.acc;rr(ctx,P,ry+48*u,Math.max(14*u,cw*x.p/mx*a),14*u,7*u)})}})}
+  if(bl.length<3)bl.push(bLine(e,'Add sell-out time, advance vs door or tiers.',34,600,t.sub));
+  return bl},{gap:64})}
+
+/* ---------- card 3: big up ---------- */
+function spotSubject(s){const reps=(s.reps||[]).filter(r=>r.l).sort((a,b)=>n(b.v)-n(a.v)),crew=(s.crew||[]).filter(c=>c.v);
+  if(s.spotWho==='rep'&&reps.length)return{name:reps[0].l,role:'Top seller',sub:'shifted the most tickets',others:crew.map(c=>[c.l,c.v])};
+  const m=/^c(\d+)$/.exec(s.spotWho||''),c=m&&(s.crew||[])[+m[1]];if(c&&c.v)return{name:c.v,role:c.l?c.l+' for the night':'Big up',sub:'',others:crew.filter(x=>x!==c).map(x=>[x.l,x.v])};
+  if(reps.length)return{name:reps[0].l,role:'Top seller',sub:'shifted the most tickets',others:crew.map(c=>[c.l,c.v])};
+  return{name:'',role:'',sub:'',others:crew.map(c=>[c.l,c.v])}}
+function crewLines(list){const m=new Map();list.forEach(([r,w])=>{w=String(w||'').trim();if(!w)return;r=String(r||'').trim()||'With';if(!m.has(r))m.set(r,[]);m.get(r).push(w)});return[...m].map(([r,w])=>[w.length>1&&/^(dj|mc|host)$/i.test(r)?r+'s':r,w.join('  ')])}
+function drawBigUp(cv,s,tt){const sp=spotSubject(s);storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>{const{ctx,P,cw,u,t,fo,story}=e,bl=[];e.mult=s.theme==='riso'&&!e.img;
+  if(sp.name){bl.push(bLine(e,sp.role,46,800,t.sub));bl.push(Object.assign(bTitle(e,sp.name,2,(story?250:190)*u*k,t.acc),{gap:16*u}));if(sp.sub)bl.push(bLine(e,sp.sub,44,800,t.ink,10*u))}
+  else bl.push(bTitle(e,'Big up the crew',2,(story?200:150)*u*k));
+  if(s.name){const b=bTitle(e,s.name,2,(story?96:80)*u*k);bl.push(b)}
+  const vn=[s.venue,s.city].filter(Boolean).join(', ');if(vn)bl.push(bLine(e,vn,38,700,t.sub,14*u));
+  const cr=crewLines(sp.others).slice(0,5);
+  if(cr.length){const lh=56*u;bl.push({drop:1,h:24*u+cr.length*lh,draw:y=>{ctx.strokeStyle=t.ink;ctx.lineWidth=4*u;ctx.beginPath();ctx.moveTo(P,y);ctx.lineTo(P+cw,y);ctx.stroke();
+    cr.forEach(([r,w],i)=>{const yy=y+24*u+40*u+i*lh;ctx.fillStyle=t.sub;ctx.font=F(800,30*u,BODY);ctx.fillText(r,P,yy);const rw=Math.max(150*u,ctx.measureText(r).width+28*u);ctx.fillStyle=t.ink;const fs=fit(ctx,w,cw-rw,40*u,800,BODY,24*u);ctx.font=F(800,fs,BODY);ctx.fillText(clip(ctx,w,cw-rw),P+rw,yy)})}})}
+  return bl},{gap:56,maxExtra:90,photo:1})}
+
+/* ---------- for the GC ---------- */
+function drawGC(cv,s,tt){
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,u=W/1080,fo=FONTS[s.font]||FONTS.shoulders,c=calc(s),P=70*u,tall=H/W>1.5,dark=['night','chrome'].includes(s.theme),A=i=>ease(cl((tt-i*.07)/.35));
+  const bg=dark?'#121218':'#FFFFFF',ink=dark?'#FFFFFF':'#141414',mu=dark?'#9C9CA8':'#6A6A73',ln=dark?'#2E2E38':'#E6E6EA',hi=s.accent&&s.accent!=='theme'?s.accent:(THEMES[s.theme]||THEMES.riso).sw;
+  const hink=['#FFE800','#9FE7FF','#C6F432','#DFFF1F','#FF6A2B'].includes(hi)?'#141414':'#FFFFFF',bar=hi==='#0E0E13'?'#FF48B0':hi;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);ctx.textBaseline='alphabetic';ctx.textAlign='left';
+  const sub=[s.venue,fdate(s.date)].filter(Boolean).join(' · '),nmTxt=(s.name||'').toUpperCase();
+  const ns=nmTxt?fit(ctx,nmTxt,W-2*P,(tall?110:84)*u,fo.w,fo.f,34):0;
+  const hb=P+(tall?30:10)*u+44*u+(ns?ns*.95+10*u:0)+(sub?44*u:0)+34*u;
+  ctx.fillStyle=hi;ctx.fillRect(0,0,W,hb);ctx.fillStyle=hink;
+  let y=P+(tall?30:10)*u;ctx.font=F(800,28*u,BODY);ctx.fillText('FOR THE GC · NOT FOR THE STORY',P,y+24*u);y+=44*u;
+  if(ns){ctx.font=F(fo.w,ns,fo.f);ctx.fillText(nmTxt,P,y+ns*.82);y+=ns*.95+10*u}
+  if(sub){ctx.font=F(700,28*u,BODY);ctx.fillText(sub,P,y+28*u)}
+  const sc=tall?1.12:1,rowH=50*u*sc;
+  const row=(x,w,l,v,yy,bold,col)=>{ctx.font=F(bold?800:600,(bold?34:29)*u*sc,BODY);const vw=ctx.measureText(v).width;ctx.textAlign='left';ctx.fillStyle=ink;ctx.fillText(clip(ctx,l,w-vw-20*u),x,yy);ctx.textAlign='right';ctx.fillStyle=col||ink;ctx.fillText(v,x+w,yy);ctx.textAlign='left'};
+  const head=(x,txt,yy)=>{ctx.fillStyle=mu;ctx.font=F(800,26*u*sc,BODY);ctx.fillText(txt,x,yy+22*u)};
+  const secs=[];
+  let costs=(s.costs||[]).filter(x=>x.l||has(x.v));if(costs.length>(tall?8:6)){const m=tall?7:5,rest=costs.slice(m).reduce((a,x)=>a+n(x.v),0);costs=costs.slice(0,m).concat([{l:'Other',v:rest}])}
+  const mrows=[];if(has(s.gross))mrows.push(['Gross tickets',money0(s.gross)]);if(has(s.fees))mrows.push(['Booking fees','−'+money0(s.fees),mu]);costs.forEach(x=>mrows.push([x.l||'Cost',has(x.v)?'−'+money0(x.v):'',mu]));
+  const showNet=has(s.gross),netSz=(tall?150:120)*u;
+  if(mrows.length)secs.push({k:'money',h:50*u+mrows.length*rowH+(showNet?34*u+netSz:0),draw:(x,y,w,a)=>{head(x,'MONEY',y);let ly=y+50*u+rowH*.6;mrows.forEach(r=>{row(x,w,r[0],r[1],ly,0,r[2]);ly+=rowH});
+    if(showNet){ctx.fillStyle=ln;ctx.fillRect(x,ly-rowH*.5,w,3*u);ctx.fillStyle=mu;ctx.font=F(800,26*u,BODY);ctx.fillText('NET',x,ly+8*u);const sz=fit(ctx,money0(c.net),w,netSz,fo.w,fo.f,40);ctx.font=F(fo.w,sz,fo.f);ctx.fillStyle=c.net<0?'#E5484D':ink;ctx.fillText(money0(c.net*a),x,ly+12*u+sz*.85)}}});
+  const cuts=c.cuts.slice(0,tall?6:4);
+  if(cuts.length)secs.push({k:'split',h:50*u+cuts.length*(rowH+6*u),draw:(x,y,w)=>{head(x,'THE SPLIT',y);let ry=y+50*u+rowH*.65;cuts.forEach(p=>{row(x,w,`${p.l||'Partner'}${p.pct?' · '+p.pct+'%':''}`,showNet&&c.pt?money0(p.v):'',ry,1);ry+=rowH+6*u})}});
+  const reps=(s.reps||[]).filter(r=>r.l||has(r.v)).sort((a,b)=>n(b.v)-n(a.v)).slice(0,tall?8:5),mx=Math.max(1,...reps.map(r=>n(r.v)));
+  if(reps.length)secs.push({k:'reps',h:50*u+reps.length*62*u*sc,draw:(x,y,w,a)=>{head(x,'REPS',y);let ry=y+80*u;reps.forEach((r,i)=>{row(x,w,(i+1)+'. '+(r.l||'Rep'),has(r.v)?fmtN(r.v):'',ry);ctx.fillStyle=ln;ctx.fillRect(x,ry+12*u,w,10*u);ctx.fillStyle=bar;ctx.fillRect(x,ry+12*u,w*n(r.v)/mx*a,10*u);ry+=62*u*sc})}});
+  const ds=[[has(s.sold)&&fmtN(s.sold),'sold'],[has(s.door)&&fmtN(s.door),'scanned in'],[c.noshow!=null&&fmtN(c.noshow),'no-shows'],[c.pct!=null&&c.pct+'%','of capacity']].filter(d=>d[0]);
+  const dh=ds.length?(170*sc+44)*u:0,top=hb+50*u,bottom=H-dh-(ds.length?40:90)*u;
+  const cols=tall||secs.length<2?[secs]:[[secs[0]],secs.slice(1)],gw=60*u,colW=(W-2*P-(cols.length-1)*gw)/cols.length;
+  cols.forEach((col,ci)=>{const bl=col.map(sct=>({h:sct.h,sct}));place(bl,top,bottom,(tall?60:44)*u,u,tall?90:40);
+    bl.forEach((b,i)=>{ctx.save();ctx.globalAlpha=A(1+ci+i);b.sct.draw(P+ci*(colW+gw),b.y,colW,A(1+ci+i));ctx.restore()})});
+  if(!secs.length){ctx.fillStyle=mu;ctx.font=F(700,34*u,BODY);ctx.fillText('Add money, a split or reps in For the GC.',P,top+40*u)}
+  if(ds.length){ctx.globalAlpha=A(5);const dy=H-dh;ctx.fillStyle=dark?'#1C1C24':'#F2F2F4';ctx.fillRect(0,dy,W,dh);const dw=(W-2*P)/ds.length;
+    ds.forEach(([v,l],i)=>{const x=P+i*dw;ctx.fillStyle=ink;const vs=fit(ctx,v,dw-20*u,64*u*sc,fo.w,fo.f,28);ctx.font=F(fo.w,vs,fo.f);ctx.fillText(v,x,dy+86*u*sc);ctx.fillStyle=mu;ctx.font=F(700,26*u*sc,BODY);ctx.fillText(l,x,dy+(86+40)*u*sc)});ctx.globalAlpha=1}
+  ctx.globalAlpha=A(6);ctx.textAlign='right';ctx.fillStyle=mu;ctx.font=F(700,24*u,BODY);ctx.fillText('made with splitsheet.co.uk',W-P,ds.length?H-26*u:H-P*.8);ctx.textAlign='left';ctx.globalAlpha=1;
+}
+
+/* ---------- your run ---------- */
+const serOf=x=>String(x.series||'').trim()||'One-offs';
+const mon=d=>{const x=pd(d);return x?x.toLocaleDateString('en-GB',{month:'short'}).toUpperCase()+' '+x.getFullYear():''};
+const nightsAll=()=>USER&&NIGHTS.length?{list:NIGHTS,sample:false}:{list:SAMPLE_RUN,sample:true};
+function ownNights(){if(!NIGHTS.length&&USER){NIGHTS=structuredClone(SAMPLE_RUN).map(x=>Object.assign(x,{id:uid(),_from:x.id}));persist()}return NIGHTS}
+function runData(){const{list,sample}=nightsAll(),sers=[...new Set(list.map(serOf))],key=sers.includes(S.runSeries)?S.runSeries:(sers.includes(serOf(S))?serOf(S):sers[0]||'');
+  const items=list.filter(x=>serOf(x)===key).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))),ov=RUNX[key]||{};
+  const sold=items.reduce((a,x)=>a+n(x.sold),0),so=items.filter(x=>has(x.cap)&&n(x.cap)>0&&n(x.sold)>=n(x.cap)).length,best=Math.max(0,...items.map(x=>n(x.sold)));
+  const f0=items.length?n(items[0].sold):0,fl=items.length?n(items[items.length-1].sold):0,growth=items.length>1&&f0?Math.round((fl-f0)/f0*100):null;
+  const ds=items.map(x=>x.date).filter(d=>pd(d)),a=mon(ds[0]),b=mon(ds[ds.length-1]);
+  const range=a===b?a:(a&&b&&a.slice(-4)===b.slice(-4)?a.slice(0,-5)+' – '+b:[a,b].filter(Boolean).join(' – '));
+  const auto={nights:items.length,sold,so,best,growth},val=k=>has(ov[k])?ov[k]:auto[k];
+  return{series:key,title:ov.title||key,sers,items,auto,ov,nights:val('nights'),sold:val('sold'),so:val('so'),best:val('best'),growth:val('growth'),range,sample}}
+function drawRun(cv,s,tt){const R=runData();storyCard(cv,s,tt,[s.handle,R.range],(e,k)=>{const{ctx,P,cw,u,t,fo,story}=e,bl=[];
+  if(R.title)bl.push(bTitle(e,R.title,2,(story?200:150)*u*k));
+  if(has(R.nights)&&n(R.nights))bl.push(bLine(e,`The run so far · ${fmtN(R.nights)} night${n(R.nights)===1?'':'s'}`,40,700,t.sub,18*u));
+  if(has(R.sold)&&n(R.sold)){const hs=fit(ctx,fmtN(R.sold),cw,(story?380:250)*u*k,fo.w,fo.f,50);bl.push({h:hs*.8+74*u,draw:(y,a)=>{ctx.font=F(fo.w,hs,fo.f);ctx.fillStyle=t.acc;if(s.theme==='riso')ctx.globalCompositeOperation='multiply';ctx.fillText(fmtN(n(R.sold)*a),P,y+hs*.8);ctx.globalCompositeOperation='source-over';ctx.fillStyle=t.ink;ctx.font=F(800,46*u,BODY);ctx.fillText('tickets across the run',P,y+hs*.8+62*u)}})}
+  const st=[has(R.so)&&[has(R.nights)&&n(R.nights)?fmtN(R.so)+'/'+fmtN(R.nights):fmtN(R.so),'nights sold out'],has(R.best)&&n(R.best)&&[fmtN(R.best),'biggest night'],has(R.growth)&&[(n(R.growth)>=0?'+':'')+n(R.growth)+'%','first night to last']].filter(Boolean);
+  if(st.length)bl.push(bStats(e,st,k));
+  const it=R.items.filter(x=>has(x.sold));
+  if(it.length)bl.push({fill:1,drop:1,min:180*u,h:0,draw:(y,a,bh)=>{bh-=50*u;if(bh<100*u)return;const gp=14*u,bw=Math.min(130*u,(cw-gp*(it.length-1))/it.length),mx=Math.max(1,...it.map(x=>n(x.sold))),lbl=bw>=70*u;
+    it.forEach((x,i)=>{const h2=Math.max(6*u,bh*n(x.sold)/mx*a),bx=P+i*(bw+gp),full=has(x.cap)&&n(x.cap)>0&&n(x.sold)>=n(x.cap);const a0=ctx.globalAlpha;ctx.globalAlpha=a0*(full?1:.4);ctx.fillStyle=full?t.acc:t.ink;ctx.fillRect(bx,y+bh-h2,bw,h2);ctx.globalAlpha=a0;
+      const d=pd(x.date);if(lbl&&d){ctx.fillStyle=t.sub;ctx.font=F(700,22*u,BODY);ctx.textAlign='center';ctx.fillText(d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),bx+bw/2,y+bh+34*u);ctx.textAlign='left'}})}});
+  return bl},{gap:60})}
+
+const DRAW={turnout:drawTurnout,velocity:drawVelocity,bigup:drawBigUp,gc:drawGC,run:drawRun};
+const curWhich=()=>tab==='story'?CARDS[cardI]:tab;
+const draw=(cv,s,which,tt)=>DRAW[which](cv,s,tt);
+const sizeFor=(s,which)=>(which==='gc'?s.gcSize:s.size)==='post'?[1080,1350]:[1080,1920];
+
+/* ---------- preview loop ---------- */
+const pv=$('#pv');let t0=performance.now(),raf=0;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function frame(now){const w=curWhich(),[cw,ch]=sizeFor(S,w);if(pv.width!==cw||pv.height!==ch){pv.width=cw;pv.height=ch}
+  const el=(now-t0)/1000,anim=S.anim&&!reduce,tt=anim?cl(el/1.7):1;draw(pv,S,w,tt);if(anim&&el<1.8)raf=requestAnimationFrame(frame);else raf=0}
+const render=restart=>{if(restart)t0=performance.now();if(!raf)raf=requestAnimationFrame(frame)};
+const redraw=()=>{t0=performance.now()-5000;render()};
+
+/* ---------- form ---------- */
+const save=()=>{lsSet(K.draft,S);if(isSample){isSample=false;$('#sampleNote').hidden=true}};
+function fill(){
+  $$('[data-k]').forEach(el=>{const k=el.dataset.k;if(el.id==='f-spot')return;if(el.type==='checkbox')el.checked=!!S[k];else el.value=S[k]??''});
+  $$('[data-show]').forEach(el=>el.checked=!!S.show[el.dataset.show]);
+  $('#themes').innerHTML=Object.entries(THEMES).map(([k,v])=>`<button class="chip" type="button" data-theme-k="${k}" aria-pressed="${S.theme===k}"><i style="background:${v.sw}"></i>${v.name}</button>`).join('');
+  $('#fonts').innerHTML=Object.entries(FONTS).map(([k,v])=>`<button class="chip" type="button" data-font="${k}" aria-pressed="${S.font===k}" style="font-family:${v.f.replace(/"/g,"'")};font-weight:${v.w}">${v.name}</button>`).join('');
+  $('#accents').innerHTML=ACCENTS.map(a=>a==='theme'?`<button class="chip" type="button" data-acc="theme" aria-pressed="${S.accent==='theme'}">Look's own</button>`:`<button class="sw" type="button" data-acc="${a}" aria-label="Accent ${a}" aria-pressed="${S.accent===a}" style="background:${a}"></button>`).join('');
+  sizes();lists();runUI();photoUI();$('#sampleNote').hidden=!isSample;
+}
+function sizes(){const cur=tab==='gc'?S.gcSize:S.size;$$('#sizes .chip').forEach(b=>b.setAttribute('aria-pressed',cur===b.dataset.size));$('#sizeLab').textContent=tab==='gc'?'Size for the GC':tab==='run'?'Size for the run recap':'Size for the story set';$('#showBox').hidden=tab!=='story'}
+const LIST_UI={tiers:[['tiers'],'Tier name','Tickets','1'],reps:[['reps','reps3'],'@handle or name','Tickets','1'],costs:[['costs'],'Cost','£','0.01'],parts:[['parts'],'Name','%','1']};
+function lists(){
+  for(const[key,[boxes,ph,vph,step]]of Object.entries(LIST_UI))boxes.forEach(box=>{$('#'+box).innerHTML=S[key].map((r,i)=>`<div class="li"><input class="ip" id="${box}-l-${i}" data-list="${key}" data-i="${i}" data-f="l" value="${esc(r.l)}" placeholder="${ph}" aria-label="${ph}"><input class="ip" id="${box}-v-${i}" type="number" min="0" step="${step}" data-list="${key}" data-i="${i}" data-f="v" value="${esc(r.v)}" placeholder="${vph}" aria-label="${vph}"><button class="x" type="button" data-del="${key}" data-i="${i}" aria-label="Remove">×</button></div>`).join('')});
+  $('#crew').innerHTML=S.crew.map((r,i)=>`<div class="li crew"><input class="ip" id="crew-l-${i}" list="roles" data-list="crew" data-i="${i}" data-f="l" value="${esc(r.l)}" placeholder="Role" aria-label="Role"><input class="ip" id="crew-v-${i}" data-list="crew" data-i="${i}" data-f="v" value="${esc(r.v)}" placeholder="@handle" aria-label="Name or handle"><button class="x" type="button" data-del="crew" data-i="${i}" aria-label="Remove">×</button></div>`).join('');
+  spotOptions();summary();
+}
+function spotOptions(){const top=(S.reps||[]).filter(r=>r.l).sort((a,b)=>n(b.v)-n(a.v))[0];
+  $('#f-spot').innerHTML=`<option value="rep">Top rep${top?' ('+esc(top.l)+')':''}</option>`+S.crew.map((c,i)=>c.v?`<option value="c${i}">${esc((c.l?c.l+': ':'')+c.v)}</option>`:'').join('');$('#f-spot').value=S.spotWho;if($('#f-spot').value!==S.spotWho)$('#f-spot').value='rep'}
+function summary(){const c=calc(S);$('#sum').innerHTML=`<div><span>Costs</span><b>${money(c.costs)}</b></div>`+(has(S.gross)?`<div><span>Net</span><b>${money(c.net)}</b></div>`:'')+c.cuts.map(p=>`<div><span>${esc(p.l||'Partner')} (${esc(p.pct)}%)</span><b>${has(S.gross)?money(p.v):''}</b></div>`).join('')+(c.cuts.length&&c.pt&&Math.round(c.pt)!==100?`<div><span>Split adds to ${Math.round(c.pt)}%, shared out proportionally</span></div>`:'')}
+function setTab(tb){if(tb==='run'&&!USER)return openAccount(()=>setTab('run'),'Your run tracks every night you save, so it needs a free account. Making cards never does.');
+  tab=tb;$$('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===tb));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==tb);
+  $('#setnav').hidden=tb!=='story';$('#prev').hidden=$('#next').hidden=tb!=='story';$('#dlAll').hidden=tb!=='story';$('#dlVid').hidden=tb==='gc'||!canRec();
+  $('#dlPng').textContent=tb==='story'?'Download this card':'Download image';$('#cap').textContent=tb==='gc'?'Copy GC summary':'Copy caption';sizes();if(tb==='run')runUI();render(true)}
+function setCard(i){cardI=(i+3)%3;$$('#setnav [data-card]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.card===cardI));render(true)}
+$('#prev').onclick=()=>setCard(cardI-1);$('#next').onclick=()=>setCard(cardI+1);
+pv.addEventListener('keydown',e=>{if(tab!=='story')return;if(e.key==='ArrowLeft')setCard(cardI-1);if(e.key==='ArrowRight')setCard(cardI+1)});pv.tabIndex=0;
+let sx=null;pv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});pv.addEventListener('touchend',e=>{if(sx==null||tab!=='story')return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)setCard(cardI+(dx<0?1:-1));sx=null});
+
+const val=el=>el.type==='checkbox'?el.checked:(el.type==='number'?(el.value===''?'':+el.value):el.value);
+document.addEventListener('input',e=>{const el=e.target;
+  if(el.dataset.k){const k=el.dataset.k;S[k]=val(el);save();['anim','head','spotWho'].includes(k)?render(true):redraw();if(['gross','fees'].includes(k))summary();return}
+  if(el.dataset.show){S.show[el.dataset.show]=el.checked;save();redraw();return}
+  if(el.dataset.list){const L=el.dataset.list,r=S[L][+el.dataset.i];if(!r)return;r[el.dataset.f]=val(el);save();
+    if(L==='reps'){const other=$$(`[data-list="reps"][data-i="${el.dataset.i}"][data-f="${el.dataset.f}"]`).filter(x=>x!==el);other.forEach(x=>x.value=el.value)}
+    if(L==='reps'||L==='crew')spotOptions();summary();redraw();return}
+  if(el.dataset.rid){const x=ownNights().find(z=>z.id===el.dataset.rid||z._from===el.dataset.rid);if(!x)return;x[el.dataset.f]=val(el);persist();runUI(true);redraw();return}
+  if(el.dataset.ov){const R=runData(),o=RUNX[R.series]||(RUNX[R.series]={});if(el.value==='')delete o[el.dataset.ov];else o[el.dataset.ov]=val(el);persist();redraw();return}
+  if(el.id==='f-run'){S.runSeries=el.value;save();runUI();render(true)}
+});
+document.addEventListener('change',e=>{if(e.target.id==='f-runname'){const R=runData(),nv=e.target.value.trim();if(!nv||nv===R.series)return;ownNights().forEach(x=>{if(serOf(x)===R.series)x.series=nv});
+  if(RUNX[R.series]){RUNX[nv]=RUNX[R.series];delete RUNX[R.series]}if(serOf(S)===R.series)S.series=nv;S.runSeries=nv;persist();save();fill();render(true);toast('Run renamed')}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.themeK){S.theme=b.dataset.themeK;save();fill();render(true)}
+  else if(b.dataset.font){S.font=b.dataset.font;save();fill();redraw()}
+  else if(b.dataset.acc){S.accent=b.dataset.acc;save();fill();redraw()}
+  else if(b.dataset.size){if(tab==='gc')S.gcSize=b.dataset.size;else S.size=b.dataset.size;save();sizes();render(true)}
+  else if(b.dataset.add){const L=b.dataset.add;S[L].push({l:'',v:''});save();lists();const box=b.previousElementSibling&&b.previousElementSibling.id||L;const f=$(`#${box}-${L==='crew'?'v':'l'}-${S[L].length-1}`);f&&f.focus()}
+  else if(b.dataset.del){const L=b.dataset.del,i=+b.dataset.i;S[L].splice(i,1);if(L==='crew'&&/^c\d+$/.test(S.spotWho)){const j=+S.spotWho.slice(1);if(j===i)S.spotWho='rep';else if(j>i)S.spotWho='c'+(j-1)}save();lists();redraw()}
+  else if(b.dataset.card!=null){setCard(+b.dataset.card)}
+  else if(b.dataset.tab)setTab(b.dataset.tab);
+  else if(b.dataset.ridDel){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Sure?';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='×'}},3000);return}
+    const ns=ownNights(),i=ns.findIndex(x=>x.id===b.dataset.ridDel||x._from===b.dataset.ridDel);if(i>=0)ns.splice(i,1);persist();runUI();render(true);toast('Night removed')}
+  else if(b.dataset.more){const m=$('#more');if(m)m.value=n(m.value)+n(b.dataset.more)}
+  else if(b.dataset.open){openNight(b.dataset.open)}
+  else if(b.dataset.evDel){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Sure?';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='Delete'}},3000);return}
+    const i=NIGHTS.findIndex(x=>x.id===b.dataset.evDel);if(i>=0)NIGHTS.splice(i,1);persist();renderEvents();toast('Event deleted')}
+  else if(b.dataset.recap){S.runSeries=b.dataset.recap;save();location.hash='#build';setTab('run');fill()}
+});
+
+/* ---------- photo ---------- */
+$('#photoIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f),i=new Image();
+  i.onload=()=>{const mx=1440,r=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    S.photo=c.toDataURL('image/jpeg',.82);save();photoUI();if(tab==='story'&&cardI===1)setCard(0);else render(true);track('photo_added')};
+  i.onerror=()=>{URL.revokeObjectURL(url);toast('That photo could not be read. Try a JPG or PNG.')};i.src=url};
+$('#photoOff').onclick=()=>{delete S.photo;save();photoUI();render(true)};
+function photoUI(){$('#photoOff').hidden=!S.photo}
+
+/* ---------- your run editor ---------- */
+function runUI(keepRows){const R=runData();
+  $('#f-run').innerHTML=R.sers.map(x=>`<option value="${esc(x)}" ${x===R.series?'selected':''}>${esc(x)}</option>`).join('');
+  if(document.activeElement!==$('#f-runname'))$('#f-runname').value=R.series;
+  if(!keepRows)$('#runRows').innerHTML=R.items.length?R.items.map(x=>{const id=esc(x.id);return `<div class="rr"><input class="ip dt" type="date" id="rr-d-${id}" data-rid="${id}" data-f="date" value="${esc(x.date)}" aria-label="Date"><input class="ip nm" id="rr-n-${id}" data-rid="${id}" data-f="name" value="${esc(x.name)}" placeholder="Night name" aria-label="Night name"><button class="x" type="button" data-rid-del="${id}" aria-label="Delete this night">×</button>
+    <div class="nums"><label>Sold<input class="ip" type="number" min="0" id="rr-s-${id}" data-rid="${id}" data-f="sold" value="${esc(x.sold)}"></label><label>Door<input class="ip" type="number" min="0" id="rr-o-${id}" data-rid="${id}" data-f="door" value="${esc(x.door)}"></label><label>Capacity<input class="ip" type="number" min="0" id="rr-c-${id}" data-rid="${id}" data-f="cap" value="${esc(x.cap)}"></label></div></div>`}).join(''):'<p class="note">No nights in this run yet.</p>';
+  const ovs=[['title','Name on the card','text',R.series],['sold','Total tickets','number',fmtN(R.auto.sold)],['nights','Nights','number',R.auto.nights],['so','Nights sold out','number',R.auto.so],['best','Biggest night','number',R.auto.best],['growth','Growth % first to last','number',R.auto.growth??'']];
+  if(!$('#runOv').contains(document.activeElement))$('#runOv').innerHTML=ovs.map(([k,l,ty,ph])=>`<label class="f">${l}<input class="ip" id="ov-${k}" type="${ty}" data-ov="${k}" value="${esc(R.ov[k]??'')}" placeholder="${esc(ph)}"></label>`).join('');
+  $('#runNote').textContent=R.sample?'These nights are a made-up sample. Edit them, or save your own nights, and they become yours.':'Every number here is yours to change.';
+}
+$('#addNight').onclick=()=>{const R=runData(),ns=ownNights();ns.push(Object.assign(structuredClone(SAMPLE),BLANK,{id:uid(),series:R.series==='One-offs'?'':R.series,date:today(),theme:S.theme,font:S.font,accent:S.accent,handle:S.handle}));persist();S.runSeries=R.series;save();runUI();render(true);const l=$$('#runRows .nm');l.length&&l[l.length-1].focus()};
+
+/* ---------- saving + My events ---------- */
+function snapshot(){const x=structuredClone(S);delete x.runSeries;delete x.photo;return x}
+function doSave(){track('save_night');const x=snapshot();let i=x.id?NIGHTS.findIndex(z=>z.id===x.id):-1;if(i<0){x.id=uid();S.id=x.id;NIGHTS.unshift(x)}else NIGHTS[i]=x;
+  persist();S.runSeries=serOf(S);save();runUI();toast(`Saved to My events${S.series?' in '+S.series:''}`)}
+$('#saveN').onclick=()=>USER?doSave():openAccount(doSave,'Create a free account to save this night, keep your history and track your run. Making cards stays free without one.');
+function openNight(id){const{list,sample}=nightsAll(),x=list.find(z=>z.id===id);if(!x)return;S=norm(structuredClone(x));if(sample)S.id=null;save();fill();location.hash='#build';setTab('story');setCard(0);toast('Opened '+(x.name||'night'))}
+function newNight(){S=norm(Object.assign({},BLANK,{id:null,date:today(),series:S.series,handle:S.handle||(USER&&USER.handle)||'',theme:S.theme,font:S.font,accent:S.accent,size:S.size,gcSize:S.gcSize,anim:S.anim,show:S.show}));save();fill();setTab('story');setCard(0)}
+function renderEvents(){const{list,sample}=nightsAll();
+  const tot=list.reduce((a,x)=>a+n(x.sold),0),so=list.filter(x=>has(x.cap)&&n(x.cap)>0&&n(x.sold)>=n(x.cap)).length,sers=[...new Set(list.map(serOf))];
+  $('#evStats').innerHTML=[[list.length,'events'],[fmtN(tot),'tickets sold'],[so,'sold out'],[sers.length,sers.length===1?'run':'runs']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  $('#evNote').textContent=sample?'These are made-up sample events. Save cards from the builder and your own history starts here.':`Every night you have saved${SB?'':' on this device'}. Open one to edit it or make new cards from it.`;
+  const groups=sers.map(sr=>({sr,items:list.filter(x=>serOf(x)===sr).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}));
+  $('#evList').innerHTML=groups.map(g=>`<div class="grp"><div class="gh"><h2>${esc(g.sr)}</h2><p>${g.items.length} night${g.items.length===1?'':'s'} · ${fmtN(g.items.reduce((a,x)=>a+n(x.sold),0))} tickets</p><button class="btn" type="button" data-recap="${esc(g.sr)}">Run recap card</button></div>
+    <div class="tiles">${g.items.map(x=>`<div class="tile"><canvas data-mini="${esc(x.id)}" width="360" height="640" aria-label="Card for ${esc(x.name)}"></canvas><b>${esc(x.name||'Untitled night')}</b><span>${esc(fdate(x.date)||'No date')}${has(x.sold)?' · '+fmtN(x.sold)+' sold':''}</span><div class="row"><button type="button" data-open="${esc(x.id)}">Open</button>${sample?'':`<button type="button" data-ev-del="${esc(x.id)}">Delete</button>`}</div></div>`).join('')}</div></div>`).join('');
+  $$('[data-mini]').forEach(cv=>{const x=list.find(z=>z.id===cv.dataset.mini);if(x)drawTurnout(cv,norm(x),1)})}
+$('#backup').onclick=()=>{if(!NIGHTS.length)return toast('Nothing saved yet');deliver(new Blob([JSON.stringify({nights:NIGHTS,runs:RUNX},null,1)],{type:'application/json'}),'splitsheet-events.json','file')};
+$('#restore').onchange=e=>{const f=e.target.files[0];if(!f||!USER)return;f.text().then(tx=>{const d=JSON.parse(tx),arr=Array.isArray(d)?d:d&&d.nights;if(!Array.isArray(arr))throw 0;
+  const have=new Set(NIGHTS.map(x=>x.id));let c=0;arr.filter(x=>x&&typeof x==='object').forEach(x=>{NIGHTS.push(Object.assign({},x,{name:String(x.name||''),series:String(x.series||''),date:String(x.date||''),id:x.id&&!have.has(x.id)&&/^[0-9a-f-]{36}$/i.test(x.id)?x.id:uid()}));c++});
+  if(d.runs&&typeof d.runs==='object')Object.assign(RUNX,d.runs);persist();renderEvents();runUI();toast(`Restored ${c} events`)}).catch(()=>toast('That file is not a SplitSheet backup'));e.target.value=''};
+
+/* ---------- CSV import ---------- */
+let LAST_CSV=null;
+function csvFail(msg){const nt=$('#csvNote');nt.className='note';nt.innerHTML=esc(msg)+' <button class="add" type="button" id="csvTell">Tell us about this CSV</button>';$('#csvTell').onclick=()=>openFeedback('csv');track('csv_import',{ok:false})}
+const num=v=>parseFloat(String(v??'').replace(/[£$€,\s]/g,''))||0;
+const yes=v=>/^(y|yes|true|1|checked|scanned|admitted|attended|in|used)/i.test(String(v??'').trim());
+function importRows(rows,fields,label){
+  const find=(...res)=>{for(const re of res){const f=fields.find(h=>re.test(h));if(f)return f}};
+  const qty=find(/^(qty|quantity|tickets?|no\.? of tickets)$/i),price=find(/^(ticket )?price$|face ?value|price paid|amount paid/i,/total|amount|paid|value|price|cost/i),fee=find(/fee/i),
+    code=find(/rep|promo|referr|code|discount|affiliate/i),scan=find(/scan|check|attend|admit|used|arriv/i),status=find(/status/i),tier=find(/ticket ?type|tier|release|ticket ?name|^type$/i);
+  let sold=0,gross=0,fees=0,door=0,skipped=0;const reps={},tiers={};
+  for(const r of rows){if(status&&/refund|cancel|void|declin/i.test(r[status])){skipped++;continue}
+    const q=qty?Math.max(1,parseInt(r[qty])||1):1;sold+=q;if(price&&price!==fee)gross+=num(r[price]);if(fee)fees+=num(r[fee]);if(scan&&yes(r[scan]))door+=q;
+    const cd=code&&String(r[code]||'').trim();if(cd)reps[cd]=(reps[cd]||0)+q;const tn=tier&&String(r[tier]||'').trim();if(tn)tiers[tn]=(tiers[tn]||0)+q}
+  if(!sold){LAST_CSV=fields.slice(0,40);csvFail('No ticket rows found in '+label+'. Check it is a ticket or order export.');return}
+  S.sold=sold;S.adv=sold;S.doorSales='';if(price)S.gross=Math.round(gross*100)/100;if(fee)S.fees=Math.round(fees*100)/100;if(scan)S.door=door;
+  const rl=Object.entries(reps).sort((a,b)=>b[1]-a[1]);if(rl.length)S.reps=rl.slice(0,12).map(([l,v])=>({l,v}));
+  const tl=Object.entries(tiers);if(tl.length)S.tiers=tl.slice(0,8).map(([l,v])=>({l,v}));
+  save();fill();render(true);
+  const found=[price&&'prices',fee&&'fees',scan&&'door scans',tl.length&&tl.length+' tiers',code&&rl.length+' rep codes'].filter(Boolean);
+  const nt=$('#csvNote');nt.className='note ok';nt.textContent=`Read ${fmtN(sold)} tickets from ${label}`+(found.length?', with '+found.join(', '):'')+(skipped?`. Skipped ${skipped} refunded or cancelled`:'')+'.';
+  askMore(sold);track('csv_import',{ok:true,tiers:tl.length,reps:rl.length});LAST_CSV=fields.slice(0,40);
+}
+function askMore(sold){openModal(`We counted ${fmtN(sold)} tickets`,
+  `<p>Did you sell more? Door sales, cash, guestlist or another platform don't show up in the export. Add them so your cards show the full night.</p><div class="chips" style="margin-bottom:10px"><button class="chip" type="button" data-more="10">+10</button><button class="chip" type="button" data-more="25">+25</button><button class="chip" type="button" data-more="50">+50</button></div><label class="f">Extra tickets<input class="ip" id="more" type="number" min="0" inputmode="numeric" value="0"></label>`,
+  {ok:'Add them',alt:'No, that’s it',focus:'#more',onOk:()=>{const x=Math.max(0,Math.round(n($('#more').value)));if(x){S.sold=n(S.sold)+x;S.doorSales=n(S.doorSales)+x;if(has(S.cap)&&n(S.cap)&&S.sold>=n(S.cap))S.head='soldout';save();fill();render(true);toast(`Added ${x}. Now ${fmtN(S.sold)} sold`)}}})}
+function readFile(file){if(!file)return;if(!/\.csv$/i.test(file.name)&&file.type!=='text/csv'){$('#csvNote').textContent='That is not a CSV. Export your tickets as .csv and try again.';return}
+  if(!window.Papa){$('#csvNote').textContent='The CSV reader did not load. Check your connection and reload.';return}
+  Papa.parse(file,{header:true,skipEmptyLines:true,complete:r=>{try{importRows(r.data,r.meta.fields||[],file.name)}catch(e){LAST_CSV=r.meta.fields||null;csvFail('Something went wrong reading that file.')}},error:()=>csvFail('Could not read that file.')})}
+function sampleCsv(){let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;const tiers=[['Early Bird',5.5,90],['Tier 1',6.75,160],['Tier 2',7.95,140],['Final Release',8.99,60]],codes=['@jordan.wav','@jordan.wav','@amira.k','@amira.k','@kofi.ldn','@liv.out','@cal.jpg','','','','',''];
+  const rows=[];tiers.forEach(([t,p,c])=>{for(let i=0;i<c;i++)rows.push({'Ticket Type':t,'Price':p.toFixed(2),'Booking Fee':(p*.09).toFixed(2),'Promo Code':codes[Math.floor(rnd()*codes.length)],'Checked In':rnd()<.915?'Yes':'No','Status':i===3?'Refunded':'Paid'})});
+  if(!has(S.cap))S.cap=450;importRows(rows,Object.keys(rows[0]),'the sample CSV')}
+$('#file').onchange=e=>{readFile(e.target.files[0]);e.target.value=''};
+$('#sampleCsv').onclick=sampleCsv;
+$('#heroSample').onclick=()=>{location.hash='#build';setTab('story');setCard(0);sampleCsv()};
+const dz=$('#drop');let dd=0;
+addEventListener('dragenter',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){dd++;dz.classList.add('on')}});
+addEventListener('dragleave',()=>{if(--dd<=0){dd=0;dz.classList.remove('on')}});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();dd=0;dz.classList.remove('on');const f=e.dataTransfer&&e.dataTransfer.files[0];if(f){if(location.hash!=='#build')location.hash='#build';readFile(f)}});
+
+/* ---------- modal ---------- */
+let mOk=null,mAltFn=null,lastFocus=null;
+function openModal(title,body,o){o=o||{};lastFocus=document.activeElement;$('#mTitle').textContent=title;$('#mBody').innerHTML=body;$('#mClose').textContent=o.ok||'Done';$('#mAlt').hidden=!o.alt;$('#mAlt').textContent=o.alt||'';mOk=o.onOk||null;mAltFn=o.onAlt||null;$('#modal').hidden=false;(o.focus?$(o.focus):$('#mClose')).focus()}
+function closeModal(){$('#modal').hidden=true;mOk=null;mAltFn=null;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$('#mClose').onclick=async()=>{const f=mOk;if(f){const r=await f();if(r===false)return}closeModal()};
+$('#mAlt').onclick=()=>{const f=mAltFn;closeModal();f&&f()};
+$('#mX').onclick=closeModal;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal();if(e.key==='Enter'&&['more','ac-email','ac-code'].includes(e.target.id)){e.preventDefault();$('#mClose').click()}});
+
+/* ---------- export + caption ---------- */
+const dlP=new Promise(r=>setTimeout(async()=>{try{r(window.claude&&window.claude.use?await window.claude.use('downloads'):null)}catch(e){r(null)}},0));
+let dlMode=null;
+const UA=navigator.userAgent||'',IN_APP=/Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Line\/|Snapchat|TikTok|musical_ly/i.test(UA),TOUCH=matchMedia('(pointer:coarse)').matches;
+const toData=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
+/* phones and in-app browsers block normal downloads: show the cards to long-press, plus the native share sheet */
+async function saveSheet(items){const imgs=await Promise.all(items.map(async it=>it.kind==='video'?{...it,url:URL.createObjectURL(it.blob)}:{...it,url:await toData(it.blob)}));
+  const files=items.map(it=>new File([it.blob],it.name,{type:it.blob.type||'image/png'})),canShare=navigator.canShare&&navigator.canShare({files});
+  openModal(items.length>1?'Save your cards':'Save your card',`<div class="sheet">${canShare?'<button class="btn" type="button" id="shareFiles">Save or share</button>':''}
+    <p class="note">${imgs.some(i=>i.kind==='video')?'Tap Save or share, then Save Video.':(canShare?'Tap Save or share, then Save Image. Or press and hold a card to save it.':'Press and hold a card, then tap Save to Photos or Add to Photos.')}${IN_APP?' If nothing happens, open this page in Safari or Chrome from the ••• menu.':''}</p>
+    <div class="imgs">${imgs.map(i=>i.kind==='video'?`<video src="${i.url}" controls playsinline muted loop></video>`:`<img src="${i.url}" alt="${esc(i.name)}">`).join('')}</div></div>`,{ok:'Done'});
+  const sb=$('#shareFiles');if(sb)sb.onclick=async()=>{try{await navigator.share({files});track('saved',{how:'share',n:files.length});$('#after').hidden=false}catch(e){if(e&&e.name!=='AbortError')toast('Press and hold a card to save it instead')}};
+  $('#after').hidden=false}
+function fallback(blob,kind){if(kind==='file'){openModal('Copy your backup','<textarea class="ip" rows="8" readonly id="bk"></textarea><p class="note">Saving files is not available here. Copy this text into a note and keep it.</p>');blob.text().then(t=>$('#bk').value=t);return}
+  return saveSheet([{blob,name:'card',kind}])}
+async function deliverMany(items){if(dlMode===null){const d=await dlP;dlMode=d||false}
+  if(dlMode){for(const it of items){try{await dlMode.save({filename:it.name,data:it.blob});toast('Saved '+it.name)}catch(e){if(e&&e.code==='declined'){toast('Not saved');return false}if(e&&e.code==='rate_limited'){toast('One moment, then try again');return false}await saveSheet([it]);return false}await new Promise(r=>setTimeout(r,300))}if(items.some(i=>i.kind!=='qr'&&i.kind!=='file'))$('#after').hidden=false;return true}
+  if(TOUCH||IN_APP){if(items[0].kind==='file')return fallback(items[0].blob,'file');return saveSheet(items)}
+  for(const it of items){const a=document.createElement('a');a.href=URL.createObjectURL(it.blob);a.download=it.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);await new Promise(r=>setTimeout(r,300))}
+  if(items.some(i=>i.kind==='image'||i.kind==='video'))$('#after').hidden=false;return true}
+const deliver=(blob,name,kind)=>deliverMany([{blob,name,kind}]);
+const fname=w=>slug(w==='run'?runData().title:S.name)+'-'+({turnout:'1-turnout',velocity:'2-how-it-sold',bigup:'3-big-up',gc:'for-the-gc',run:'run-recap'})[w];
+const pngOf=w=>new Promise(res=>{const[cw,ch]=sizeFor(S,w),c=document.createElement('canvas');c.width=cw;c.height=ch;draw(c,S,w,1);c.toBlob(res,'image/png')});
+$('#dlPng').onclick=async()=>{const w=curWhich(),b=await pngOf(w);if(b){deliver(b,fname(w)+'.png','image');track('download',lookProps(w))}};
+$('#dlAll').onclick=async()=>{const items=[];for(const w of CARDS){const b=await pngOf(w);if(b)items.push({blob:b,name:fname(w)+'.png',kind:'image'})}deliverMany(items);track('download_all',lookProps('set'))};
+const mime=()=>window.MediaRecorder?['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)):null;
+const canRec=()=>!!(mime()&&HTMLCanvasElement.prototype.captureStream);
+$('#dlVid').onclick=async()=>{const b=$('#dlVid'),m=mime();if(!m)return;b.disabled=true;b.textContent='Recording…';
+  const which=curWhich(),[w,h]=sizeFor(S,which),c=document.createElement('canvas');c.width=w;c.height=h;draw(c,S,which,0);
+  const rec=new MediaRecorder(c.captureStream(30),{mimeType:m,videoBitsPerSecond:8e6}),parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  const done=new Promise(r=>rec.onstop=r);rec.start();const st=performance.now();
+  await new Promise(r=>{const step=()=>{const el=(performance.now()-st)/1000;draw(c,S,which,cl(el/1.7));if(el<5)requestAnimationFrame(step);else r()};step()});
+  rec.stop();await done;b.disabled=false;b.textContent='Export video';track('video',lookProps(which));deliver(new Blob(parts,{type:m.split(';')[0]}),fname(which)+'.'+(m.includes('mp4')?'mp4':'webm'),'video')};
+function captionText(){const w=curWhich();
+  if(w==='run'){const R=runData();return `${R.title||'The run'}, the run so far: ${has(R.sold)?fmtN(R.sold)+' tickets':''}${has(R.nights)?' across '+fmtN(R.nights)+' nights':''}${has(R.so)&&n(R.so)?', '+fmtN(R.so)+' sold out':''}. Thank you to everyone who came.`}
+  if(w==='gc'){const c=calc(S),L=[`${S.name||'The night'}${S.date?' ('+fdate(S.date)+')':''}`];if(has(S.gross))L.push(`Gross ${money(S.gross)}`);if(has(S.fees))L.push(`Fees −${money(S.fees)}`);(S.costs||[]).filter(x=>has(x.v)).forEach(x=>L.push(`${x.l||'Cost'} −${money(x.v)}`));if(has(S.gross))L.push(`Net ${money(c.net)}`);
+    c.cuts.forEach(p=>L.push(`${p.l||'Partner'} (${p.pct}%): ${has(S.gross)?money(p.v):''}`));const r=(S.reps||[]).filter(x=>x.l).sort((a,b)=>n(b.v)-n(a.v));if(r.length)L.push('Reps: '+r.map(x=>`${x.l} ${n(x.v)}`).join(', '));if(has(S.sold))L.push(`Sold ${fmtN(S.sold)}${has(S.door)?', scanned '+fmtN(S.door):''}`);return L.join('\n')}
+  if(w==='bigup'){const sp=spotSubject(S),tags=[sp.name,...sp.others.map(o=>o[1])].filter(Boolean);return `Big up ${tags.join(' ')||'the crew'}${S.name?' for '+S.name:''}. ${sp.role==='Top seller'?sp.name+' shifted the most tickets. ':''}${S.hl||'Couldn’t do it without you.'}`}
+  if(w==='velocity'){const V=velData(S);return [`${S.name||'This one'}${V.soldIn?' sold out in '+V.soldIn:' flew'}.`,V.split!=null?`${V.split}% went in advance.`:'','Get your tickets early next time.'].filter(Boolean).join(' ')}
+  const bits=[];if(S.name)bits.push(S.name+(S.venue?' at '+S.venue:'')+'.');if(has(S.door))bits.push(fmtN(S.door)+' through the door'+(S.head==='soldout'?', sold out':'')+'.');else if(has(S.sold))bits.push(fmtN(S.sold)+' tickets'+(S.head==='soldout'?', sold out':'')+'.');
+  bits.push(S.hl||'Thank you to everyone who came.');if(S.sponsor)bits.push('Presented by '+S.sponsor+'.');return bits.join(' ')}
+$('#cap').onclick=async()=>{const txt=captionText()+(tab==='gc'?'':'\n\nCards made on splitsheet.co.uk');try{await navigator.clipboard.writeText(txt);toast(tab==='gc'?'Summary copied':'Caption copied');track('caption',lookProps(curWhich()))}catch(e){openModal('Copy this',`<textarea class="ip" rows="7" readonly>${esc(txt)}</textarea>`)}};
+
+/* ---------- accounts ---------- */
+let pending=null;
+function acctUI(){$('#signIn').textContent=USER?(USER.handle||USER.name||'Account'):'Sign in';$('#runLock').hidden=!!USER;if(!USER&&tab==='run')setTab('story');if(location.hash==='#events')route()}
+function runPending(){if(pending){const f=pending;pending=null;setTimeout(f,0)}}
+const EMAIL_RE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const previewNote=SB?'':'<p class="note">Preview: until SplitSheet launches, your account and events are kept on this device only.</p>';
+function openAccount(then,why){
+  if(USER)return openModal('Your account',`<p>Signed in as <b>${esc(USER.email)}</b>${USER.name?' ('+esc(USER.name)+')':''}.</p>${previewNote}<p class="note">To delete your account and all your events, <button class="add" type="button" id="delAcct">delete my account</button>.</p>`,{ok:'Open My events',alt:'Sign out',onOk:()=>{location.hash='#events'},onAlt:signOut});
+  pending=then||null;const last=lsGet(K.last,{})||{};
+  openModal('Sign in or create an account',`<p>${esc(why||'Save your nights, track your run and pull end-of-run recaps. Making cards stays free without an account.')}</p>
+    <div class="st"><label class="f">Email<input class="ip" id="ac-email" type="email" autocomplete="email" value="${esc(last.email||'')}"></label>
+    <label class="f">Promoter or brand name<input class="ip" id="ac-name" autocomplete="organization" value="${esc(last.name||'')}"></label>
+    <label class="f">Instagram handle<input class="ip" id="ac-handle" placeholder="@yournight" value="${esc(last.handle||S.handle||'')}"></label>
+    <p class="err" id="ac-err" hidden></p>${SB?'<p class="note">We email you a sign-in code. No password to remember.</p>':previewNote}
+    <p class="note">By continuing you agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</p></div>`,
+    {ok:SB?'Email me a code':'Continue',alt:'Not now',focus:'#ac-email',onAlt:()=>{pending=null},onOk:async()=>{const em=$('#ac-email').value.trim(),err=$('#ac-err');
+      if(!EMAIL_RE.test(em)){err.textContent='Add a real email address.';err.hidden=false;$('#ac-email').focus();return false}
+      let h=$('#ac-handle').value.trim();if(h&&!h.startsWith('@'))h='@'+h;const prof={email:em,name:$('#ac-name').value.trim(),handle:h};lsSet(K.last,prof);
+      if(!SB){USER=Object.assign(prof,{since:today()});lsSet(K.acct,USER);NIGHTS=lsGet(K.nights,[]);RUNX=lsGet(K.runx,{})||{};afterSignIn();return}
+      $('#mClose').disabled=true;const r=await SB.auth.signInWithOtp({email:em,options:{data:{name:prof.name,handle:prof.handle},emailRedirectTo:location.origin+location.pathname}});$('#mClose').disabled=false;
+      if(r.error){err.textContent=r.error.message||'Could not send the email. Try again.';err.hidden=false;return false}
+      setTimeout(()=>codeStep(em),0)}})}
+function codeStep(em){openModal('Check your email',`<p>We sent a sign-in code to <b>${esc(em)}</b>. Type it below, or tap the link in the email.</p><label class="f">Code<input class="ip" id="ac-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label><p class="err" id="ac-err" hidden></p>`,
+  {ok:'Sign in',alt:'Use a different email',focus:'#ac-code',onAlt:()=>openAccount(pending),onOk:async()=>{const code=$('#ac-code').value.trim(),err=$('#ac-err');if(!code){err.textContent='Type the code from the email.';err.hidden=false;return false}
+    $('#mClose').disabled=true;const r=await SB.auth.verifyOtp({email:em,token:code,type:'email'});$('#mClose').disabled=false;if(r.error){err.textContent='That code did not work. Check it, or ask for a new one.';err.hidden=false;return false}}})}
+function afterSignIn(){track('signed_in');if(USER.handle&&!S.handle){S.handle=USER.handle;save();fill();redraw()}acctUI();toast('Signed in as '+(USER.handle||USER.email));runPending()}
+async function signOut(){if(SB)await SB.auth.signOut();else lsDel(K.acct);USER=null;NIGHTS=[];RUNX={};synced=new Map();acctUI();if(location.hash==='#events')location.hash='#top';toast('Signed out')}
+document.addEventListener('click',async e=>{if(e.target.id!=='delAcct')return;const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='tap again to delete everything';return}
+  if(SB){const r=await SB.rpc('delete_my_account');if(r.error){toast('Could not delete. Email us instead.');return}await SB.auth.signOut()}else{lsDel(K.acct);lsDel(K.nights);lsDel(K.runx)}
+  USER=null;NIGHTS=[];RUNX={};synced=new Map();closeModal();acctUI();toast('Account and events deleted')});
+if(SB)SB.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user;
+  if(u){const was=USER&&USER.id===u.id;const md=u.user_metadata||{};USER={id:u.id,email:u.email,name:md.name||'',handle:md.handle||''};
+    if(!was)loadRemote().then(()=>{if(!$('#modal').hidden&&$('#ac-code'))closeModal();afterSignIn();if(location.hash==='#events')renderEvents()})}
+  else if(USER){USER=null;NIGHTS=[];RUNX={};acctUI()}});
+$('#signIn').onclick=()=>openAccount(null);
+
+/* ---------- share kit with QR ---------- */
+function drawMark(ctx,x,y,s,a,b){ctx.save();ctx.translate(x,y);ctx.scale(s/40,s/40);ctx.fillStyle=a;rr(ctx,2,10,16.5,22,4);ctx.fillStyle=b;rr(ctx,21.5,7,16.5,22,4);
+  ctx.globalCompositeOperation='destination-out';[[18.5,10],[18.5,32],[21.5,7],[21.5,29]].forEach(([cx,cy])=>{ctx.beginPath();ctx.arc(cx,cy,3,0,7);ctx.fill()});ctx.restore()}
+function drawQR(cv,text){const ctx=cv.getContext('2d'),W=cv.width;ctx.fillStyle='#C6F432';ctx.fillRect(0,0,W,W);
+  if(!window.qrcode){ctx.fillStyle='#141414';ctx.font=F(800,W*.06,BODY);ctx.textAlign='center';ctx.fillText('QR did not load',W/2,W/2);ctx.textAlign='left';return false}
+  const q=qrcode(0,'H');q.addData(text);q.make();const N=q.getModuleCount(),box=W*.84,o=(W-box)/2,cs=box/(N+4);
+  ctx.fillStyle='#fff';rr(ctx,o,o,box,box,W*.05);ctx.fillStyle='#141414';
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(q.isDark(r,c))ctx.fillRect(o+(c+2)*cs,o+(r+2)*cs,Math.ceil(cs),Math.ceil(cs));
+  const lw=box*.22,lx=W/2-lw/2;ctx.fillStyle='#fff';rr(ctx,lx,lx,lw,lw,lw*.2);const m=document.createElement('canvas');m.width=m.height=Math.round(lw);drawMark(m.getContext('2d'),m.width*.08,m.width*.08,m.width*.84,'#141414','#C6F432');ctx.drawImage(m,lx,lx);return true}
+const SHARE_LINE='Made my recap cards on splitsheet.co.uk. Free for promoters, no login, about a minute.';
+function openShare(){track('share_open');openModal('Send someone SplitSheet',`<div class="kit"><canvas id="qr" width="720" height="720" aria-label="QR code that opens SplitSheet"></canvas>
+  <p class="note" style="text-align:center">Scan to make cards. Opens straight into a blank one.</p>
+  <div class="lnk"><b>${esc(QUICK_LINK.replace(/^https:\/\//,''))}</b><button type="button" data-copy="link">Copy link</button></div>
+  <div class="lnk"><span>${esc(SHARE_LINE)}</span><button type="button" data-copy="line">Copy</button></div>
+  <button class="btn ghost" type="button" id="qrDl">Download QR for flyers</button></div>`,{ok:'Done'});drawQR($('#qr'),QUICK_LINK)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(b){const t=b.dataset.copy==='link'?QUICK_LINK:SHARE_LINE;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(er){b.textContent='Select and copy'}}
+  if(e.target.id==='qrDl'){const c=document.createElement('canvas');c.width=c.height=1200;if(drawQR(c,QUICK_LINK))c.toBlob(bl=>bl&&deliver(bl,'splitsheet-qr.png','qr'),'image/png')}});
+['#shareBtn','#footShare','#afterShare'].forEach(id=>$(id).onclick=openShare);
+
+/* ---------- feedback: report a bug or request a look ---------- */
+if(CFG.supportHandle){const d=$('#dmLine');d.hidden=false;d.textContent='or DM '+CFG.supportHandle}
+function openFeedback(kind){const types=[['bug','Something broke'],['csv','My CSV did not work'],['look','Request a look'],['idea','Idea']];let pick=kind||'bug';
+  openModal('Tell us what happened',`<div class="st"><div class="types">${types.map(([k,l])=>`<button class="chip" type="button" data-fb="${k}" aria-pressed="${k===pick}">${l}</button>`).join('')}</div>
+    <label class="f">What happened, or what you want<textarea class="ip" id="fb-msg" rows="4" style="resize:vertical"></textarea></label>
+    <label class="f">How can we reply? (optional)<input class="ip" id="fb-who" placeholder="Email or @handle" value="${esc(USER?USER.email:'')}"></label>
+    ${LAST_CSV?`<label class="tg"><input type="checkbox" id="fb-csv" checked>Include the column names from my last CSV (no ticket data)</label>`:''}
+    <p class="err" id="fb-err" hidden></p></div>`,{ok:'Send',focus:'#fb-msg',onOk:async()=>{const msg=$('#fb-msg').value.trim(),err=$('#fb-err');if(!msg){err.textContent='Add a few words first.';err.hidden=false;return false}
+      const body={kind:pick,message:msg.slice(0,4000),contact:$('#fb-who').value.trim().slice(0,200),csv_columns:$('#fb-csv')&&$('#fb-csv').checked?LAST_CSV:null,page:(location.hash||'#top').slice(0,30),ua:navigator.userAgent.slice(0,300)};
+      if(SB){const r=await SB.from('feedback').insert(body);if(!r.error){toast('Sent. Thank you.');track('feedback',{kind:pick});return}}
+      if(CFG.supportEmail){location.href=`mailto:${CFG.supportEmail}?subject=${encodeURIComponent('SplitSheet: '+pick)}&body=${encodeURIComponent(msg+(body.csv_columns?'\n\nCSV columns: '+body.csv_columns.join(', '):'')+'\n\n'+body.ua)}`;toast('Opening your email app. The address is '+CFG.supportEmail);return}
+      err.textContent=CFG.supportHandle?'Could not send from here. DM '+CFG.supportHandle+' instead.':'Sending is not set up yet.';err.hidden=false;return false}});
+  $$('[data-fb]').forEach(b=>b.onclick=()=>{pick=b.dataset.fb;$$('[data-fb]').forEach(x=>x.setAttribute('aria-pressed',x===b))})}
+$('#fbOpen').onclick=()=>openFeedback();
+
+/* ---------- privacy, terms, cookies ---------- */
+const L=CFG.legal||{},who=L.operator?esc(L.operator):'<span class="blank">operator name, add before launch</span>',mail=L.email?`<a href="mailto:${esc(L.email)}">${esc(L.email)}</a> (${esc(L.email)})`:'<span class="blank">contact email, add before launch</span>';
+const LEGAL={privacy:`<h1>Privacy policy</h1><p class="upd">Last updated ${esc(L.updated||'')}</p>
+<p>SplitSheet (splitsheet.co.uk) is run by ${who}. This policy explains what we collect, why, and what you can do about it. Contact: ${mail}.</p>
+<h2>Making cards without an account</h2><p>You can make every card without signing up. What you type, and any CSV you drop in, is processed in your browser. CSV files are never uploaded to us. Columns with names, emails and phone numbers are ignored; we only count tickets, prices, fees, tiers, door scans and promo codes. Your current draft is kept in your browser's local storage so it is still there next time. You can clear it by clearing your browser data.</p>
+<h2>If you create an account</h2><ul><li><b>Account details:</b> your email address, and the promoter name and Instagram handle you give us.</li><li><b>Your events:</b> the nights you save, including event details, ticket numbers, crew and rep handles, and any money figures you enter for the group chat card.</li><li><b>Sign-in data:</b> a session token kept in your browser so you stay signed in.</li></ul>
+<p>We use this to run your account and show you your history (performance of a contract), and to keep the service secure (legitimate interests). We do not sell your data, and we do not use it for advertising.</p>
+<h2>Photos</h2><p>A photo you add to a card is resized in your browser and kept on your device. It is not uploaded or saved to your account.</p>
+<h2>Analytics and feedback</h2><p>We count visits with Cloudflare Web Analytics, which uses no cookies and does not track you across sites. We also log anonymous steps, such as opening the builder or downloading a card, with a random ID that only lasts for that visit, so we can see where people get stuck. If you send feedback, we keep your message, the contact you give, your browser type and, only if you tick the box, your CSV column names (never the ticket data).</p>
+<h2>Handles of other people</h2><p>If you add crew or rep handles, only add people who are happy to be tagged. They are only stored if you save the night to an account.</p>
+<h2>Who processes it</h2><ul><li><b>Supabase</b> hosts our database and sign-in emails.</li><li><b>Cloudflare</b> hosts the site and counts page views.</li><li><b>Google Fonts</b> serves the typefaces, which means your browser sends your IP address to Google.</li><li><b>cdnjs and jsDelivr</b> serve the code libraries the site uses.</li></ul><p>Some of these providers may process data outside the UK. Where they do, they use safeguards recognised under UK data protection law.</p>
+<h2>How long we keep it</h2><p>Events stay until you delete them. If you delete your account, your account and all your events are deleted straight away. Backups roll off within 30 days.</p>
+<h2>Your rights</h2><p>You can ask to see, correct, export or delete your data, or object to how we use it. You can export everything yourself with "Download a backup" in My events, and delete your account from the account menu. For anything else, contact us. If you are unhappy with how we handle your data, you can complain to the Information Commissioner's Office at ico.org.uk.</p>
+<h2>Cookies and storage</h2><p>We only use storage that the site needs to work: local storage for your draft card and, if you sign in, a sign-in session. We use no advertising, tracking or analytics cookies, so there is nothing to opt into.</p>
+<h2>Children</h2><p>SplitSheet is for event promoters and is not meant for anyone under 13.</p>
+<h2>Changes</h2><p>If this policy changes, we will update the date at the top. For big changes we will tell account holders by email.</p>`,
+terms:`<h1>Terms of use</h1><p class="upd">Last updated ${esc(L.updated||'')}</p>
+<p>These terms cover your use of SplitSheet (splitsheet.co.uk), run by ${who}. Contact: ${mail}. By using the site you agree to them.</p>
+<h2>The service</h2><p>SplitSheet makes recap cards from numbers you give it, and lets account holders keep a history of their events. Making cards is free. We may change or add features, and we will give notice before charging for anything that is currently free.</p>
+<h2>Your content and your numbers</h2><p>You own what you put into SplitSheet and the cards you make. Every number on a card is the one you entered or edited, and you are responsible for what you post. The group chat breakdown is a convenience, not accounting or financial advice: check figures before you pay anyone.</p>
+<h2>Fair use</h2><ul><li>Only tag people who are happy to be tagged.</li><li>Do not upload other people's personal data you do not need.</li><li>Do not use SplitSheet to break the law, harass anyone, or pass cards off as official statements from a ticketing company or venue.</li><li>Do not try to break, overload or reverse-engineer the service.</li></ul>
+<h2>Your account</h2><p>Keep access to your email secure, since that is how you sign in. You can delete your account at any time. We may suspend accounts that break these terms.</p>
+<h2>Our responsibility</h2><p>We work to keep SplitSheet running and your data safe, but the service is provided as it is, and we cannot promise it will always be available or error-free. Keep backups of anything important. Nothing in these terms limits liability that cannot be limited by law.</p>
+<h2>Brand names</h2><p>Skiddle, Fatsoma, Fixr, Eventbrite and Instagram are trademarks of their owners. SplitSheet is not connected to or endorsed by them.</p>
+<h2>Law</h2><p>These terms are governed by the law of England and Wales.</p>`};
+function showCookie(){$('#cookie').hidden=false}
+if(!lsGet(K.cookie,false))showCookie();
+$('#cookieOk').onclick=()=>{lsSet(K.cookie,true);$('#cookie').hidden=true};
+$('#cookieOpen').onclick=showCookie;
+
+/* ---------- routing ---------- */
+function route(){const h=location.hash;let view='main';
+  if(h==='#events'){if(USER)view='ev';else openAccount(()=>route(),'My events keeps every night you have run and your run recaps. Create a free account to open it.')}
+  if(h==='#privacy'||h==='#terms'){view='legal';$('#legalBody').innerHTML=LEGAL[h.slice(1)]}
+  if(h==='#build'||h==='#make')view='app';
+  $('#main').hidden=view!=='main';$('#app').hidden=view!=='app';$('#ev').hidden=view!=='ev';$('#legal').hidden=view!=='legal';
+  trackOnce('view_'+view);
+  if(view==='ev'){renderEvents();scrollTo(0,0);return}if(view==='legal'){scrollTo(0,0);return}
+  if(view==='app'){scrollTo(0,0);if(h==='#make'){newNight();$('#f-name').focus({preventScroll:true})}render(true);return}
+  const el=h&&document.getElementById(h.slice(1));if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)setTimeout(route,0)});
+
+/* ---------- hero (made-up examples) ---------- */
+function hero(){
+  drawTurnout($('#h1c'),norm({theme:'night'}),1);
+  drawVelocity($('#h2c'),SAMPLE,1);
+  drawBigUp($('#h3c'),norm({theme:'chrome'}),1);
+}
+
+fill();setTab('story');acctUI();hero();route();
+const fl=['900 100px "Big Shoulders Display"','400 100px "Archivo Black"','400 100px "Instrument Serif"','800 40px Manrope','700 40px Manrope','600 40px Manrope'];
+if(document.fonts)Promise.all(fl.map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{decoCache.clear();hero();render(true);if(location.hash==='#events'&&USER)renderEvents()});
+}
+</script>
+</body>
+</html>
