@@ -10,13 +10,14 @@
 <meta property="og:title" content="SplitSheet: your night, in numbers people actually post">
 <meta property="og:description" content="Drop your ticket CSV, get three story cards and a group chat breakdown. Free, no login.">
 <meta property="og:url" content="https://splitsheet.co.uk/">
-<meta property="og:image" content="https://splitsheet.co.uk/og.png">
+<meta property="og:image" content="https://splitsheet.co.uk/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Three SplitSheet story cards: the turnout, how it sold, and big up">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://splitsheet.co.uk/og.png">
+<meta name="twitter:image" content="https://splitsheet.co.uk/og-image.png">
 <meta name="theme-color" content="#C6F432">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cmask id='m'%3E%3Crect width='40' height='40' fill='%23fff'/%3E%3Ccircle cx='18.5' cy='10' r='3' fill='%23000'/%3E%3Ccircle cx='18.5' cy='32' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='7' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='29' r='3' fill='%23000'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Crect x='2' y='10' width='16.5' height='22' rx='4' fill='%23141414'/%3E%3Crect x='21.5' y='7' width='16.5' height='22' rx='4' fill='%23C6F432'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Big+Shoulders+Display:wght@700;900&family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -66,7 +67,7 @@ button,input,select{font:inherit;color:inherit}
 <header class="nav">
   <a class="logo" href="#top" aria-label="SplitSheet home" style="--mkb:#0078BF"><svg width="40" height="40" aria-hidden="true"><use href="#mark"/></svg><span>splitsheet</span></a>
   <nav>
-    <a class="t" href="#how">How it works</a><a class="t" href="#brands">Brands</a><a class="t" href="#events">My events</a>
+    <a class="t" href="#how">How it works</a><a class="t" href="#events">My events</a>
     <button class="btn ghost hs" id="shareBtn" type="button">Share</button>
     <button class="btn ghost" id="signIn" type="button">Sign in</button>
     <a class="btn dark" href="#make">Make a card</a>
@@ -159,27 +160,34 @@ button,input,select{font:inherit;color:inherit}
 </section>
 
 <style>
-.brands .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-.brands p{color:var(--mu);margin-top:12px;max-width:34em}
-.plans{display:grid;gap:12px}
-.plan{border:2px solid var(--ink);border-radius:18px;padding:18px 20px;display:grid;gap:4px}
-.plan.hot{background:var(--site);color:#141414;border-color:#141414}
-.plan .d{font-size:30px}
-@media(max-width:800px){.brands .in{grid-template-columns:minmax(0,1fr)}}
+.look{padding-top:0}
+.look .lt{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:22px}
+.look .lt p{color:var(--mu);font-size:17px;max-width:30em}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.tri div{border-radius:22px;padding:22px 22px 24px;display:grid;gap:6px;align-content:start;min-height:230px;color:#141414;position:relative;overflow:hidden}
+.tri b{font:900 clamp(64px,7vw,96px)/.8 "Big Shoulders Display",Impact,sans-serif;letter-spacing:-.02em;margin-bottom:auto}
+.tri h3{font-size:clamp(28px,3vw,36px);margin-top:18px}
+.tri p{font-size:16px;font-weight:600}
+.tri .c1{background:var(--site)}.tri .c2{background:#FF48B0}.tri .c3{background:#1F3BFF;color:#fff}
+.tri div::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.22) 1.6px,transparent 2px) 0 0/12px 12px}
+.tri .c3::after{background:radial-gradient(circle,rgba(255,255,255,.3) 1.6px,transparent 2px) 0 0/12px 12px}
+.for{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.for span{font:900 clamp(22px,2.6vw,32px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;border:2.5px solid var(--ink);border-radius:999px;padding:8px 18px 9px}
+.for em{font-style:normal;font-weight:700;color:var(--mu);margin-right:6px}
+@media(max-width:760px){.tri{grid-template-columns:minmax(0,1fr)}.tri div{min-height:0}.tri h3{margin-top:8px}}
 </style>
-<section class="band brands" id="brands">
+<section class="band look" id="look">
   <div class="in">
-    <div>
-      <h2>Brands and venues: get on the cards promoters post.</h2>
-      <p>Every story card has one "presented by" line. Promoters use it for their own partners today. Later it becomes a home for co-branded templates and sponsor slots aimed at the brands, venues and services that want to reach promoters and their crowds.</p>
+    <div class="lt"><h2>Your night. Your numbers. Your look.</h2><p>No two nights look the same, so your recap shouldn't either.</p></div>
+    <div class="tri">
+      <div class="c1"><b>1</b><h3>Pick a look</h3><p>Riso, Afters, Acid or Chrome. Three typefaces, your accent colour.</p></div>
+      <div class="c2"><b>2</b><h3>Make it yours</h3><p>Your name, your crowd shot, your crew and your stats.</p></div>
+      <div class="c3"><b>3</b><h3>Put it out</h3><p>Story stills or video, a breakdown for the GC, and a recap for the run.</p></div>
     </div>
-    <div class="plans">
-      <div class="plan hot"><span class="d">Free</span><span>The three-card story set, the GC breakdown, CSV import, every look and font, animated video. No login to make cards.</span></div>
-      <div class="plan"><span class="d">Free with an account</span><span>My events: every night you've run and your run recaps, on any device.</span></div>
-      <div class="plan"><span class="d">Later, only where it costs real money</span><span>Heavy video renders, custom templates for your brand, a page on your own domain.</span></div>
-    </div>
+    <div class="for"><em>Made for</em><span>Uni nights</span><span>Club promoters</span><span>Live shows</span><span>Pop-ups</span></div>
   </div>
 </section>
+
 </div>
 
 <style>
@@ -410,7 +418,7 @@ details.style[open] summary{margin-bottom:12px}
       <h1>My events</h1>
       <p id="evNote"></p>
       <div class="evs" id="evStats"></div>
-      <div class="chips"><a class="chip" href="#make">Make new cards</a><button class="chip" id="backup" type="button">Download a backup</button><label class="chip" for="restore">Restore a backup</label><input id="restore" type="file" accept=".json,application/json" hidden></div>
+      <div class="chips" id="evChips"><a class="chip" href="#make">Make new cards</a><button class="chip" id="backup" type="button">Download a backup</button><label class="chip" for="restore">Restore a backup</label><input id="restore" type="file" accept=".json,application/json" hidden></div>
     </div>
   </section>
   <section class="band"><div class="in" id="evList"></div></section>
@@ -437,10 +445,6 @@ details.style[open] summary{margin-bottom:12px}
 .sheet .imgs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 .sheet img,.sheet video{width:100%;height:auto;border-radius:10px;-webkit-touch-callout:default;user-select:auto}
 .types{display:flex;flex-wrap:wrap;gap:6px}
-.cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;margin:0 auto;max-width:720px;background:#141414;color:#fff;border-radius:18px;padding:14px 14px 14px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
-.cookie p{flex:1 1 280px;font-size:14px}
-.cookie a{color:#fff}
-.cookie button{min-height:42px;border-radius:999px;border:0;background:var(--site);color:#141414;font-weight:800;padding:0 20px;cursor:pointer}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(10,10,14,.8);display:grid;place-items:center;padding:20px}
 .mbox{position:relative;background:var(--pn);color:var(--ink);border-radius:20px;padding:20px;display:grid;gap:12px;width:min(460px,100%);max-height:92vh;overflow:auto}
 .mx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;font-weight:800;cursor:pointer;line-height:1}
@@ -459,13 +463,9 @@ details.style[open] summary{margin-bottom:12px}
 <footer class="foot">
   <span class="logo" style="--mka:#fff;--mkb:#C6F432"><svg width="34" height="34" aria-hidden="true"><use href="#mark"/></svg>splitsheet</span>
   <span>splitsheet.co.uk</span>
-  <button class="lk fb" id="fbOpen" type="button">Report a bug or request a look</button><span id="dmLine" hidden></span><a href="#privacy">Privacy</a><a href="#terms">Terms</a><button class="lk" id="cookieOpen" type="button">Cookies</button><button class="lk" id="footShare" type="button">Share SplitSheet</button>
+  <button class="lk fb" id="fbOpen" type="button">Report a bug or request a look</button><span id="dmLine" hidden></span><a href="#privacy">Privacy</a><a href="#terms">Terms</a><span>No tracking cookies</span><button class="lk" id="footShare" type="button">Share SplitSheet</button>
   <span>© 2026</span>
 </footer>
-<div class="cookie" id="cookie" hidden role="region" aria-label="Cookies">
-  <p>We only use essential storage: to keep you signed in and to remember your draft card on this device. No ads, no tracking, no analytics cookies. <a href="#privacy">Privacy policy</a></p>
-  <button type="button" id="cookieOk">Got it</button>
-</div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="mbox"><button class="mx" id="mX" type="button" aria-label="Close">×</button><strong id="mTitle" class="d" style="font-size:30px"></strong><div id="mBody"></div><div class="chips" style="justify-content:flex-end"><button class="btn ghost" id="mAlt" type="button" hidden>No</button><button class="btn" id="mClose" type="button">Done</button></div></div>
 </div>
@@ -824,7 +824,8 @@ function doSave(){track('save_night');const x=snapshot();let i=x.id?NIGHTS.findI
 $('#saveN').onclick=()=>USER?doSave():openAccount(doSave,'Create a free account to save this night, keep your history and track your run. Making cards stays free without one.');
 function openNight(id){const{list,sample}=nightsAll(),x=list.find(z=>z.id===id);if(!x)return;S=norm(structuredClone(x));if(sample)S.id=null;save();fill();location.hash='#build';setTab('story');setCard(0);toast('Opened '+(x.name||'night'))}
 function newNight(){S=norm(Object.assign({},BLANK,{id:null,date:today(),series:S.series,handle:S.handle||(USER&&USER.handle)||'',theme:S.theme,font:S.font,accent:S.accent,size:S.size,gcSize:S.gcSize,anim:S.anim,show:S.show}));save();fill();setTab('story');setCard(0)}
-function renderEvents(){const{list,sample}=nightsAll();
+function renderEvents(){$('#evChips').hidden=!USER;if(!USER){$('#evStats').innerHTML='';$('#evNote').textContent='Every night you run and every run recap, in one place. Free, and it takes 20 seconds.';$('#evList').innerHTML='<div class="grp"><h2>Sign in to see your events</h2><p class="note" style="margin:8px 0 16px">Making cards never needs an account. Saving and tracking your run does.</p><button class="btn" type="button" id="evSignIn">Sign in or create an account</button></div>';$('#evSignIn').onclick=()=>openAccount(()=>renderEvents());return}
+  const{list,sample}=nightsAll();
   const tot=list.reduce((a,x)=>a+n(x.sold),0),so=list.filter(x=>has(x.cap)&&n(x.cap)>0&&n(x.sold)>=n(x.cap)).length,sers=[...new Set(list.map(serOf))];
   $('#evStats').innerHTML=[[list.length,'events'],[fmtN(tot),'tickets sold'],[so,'sold out'],[sers.length,sers.length===1?'run':'runs']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   $('#evNote').textContent=sample?'These are made-up sample events. Save cards from the builder and your own history starts here.':`Every night you have saved${SB?'':' on this device'}. Open one to edit it or make new cards from it.`;
@@ -932,17 +933,17 @@ $('#cap').onclick=async()=>{const txt=captionText()+(tab==='gc'?'':'\n\nCards ma
 
 /* ---------- accounts ---------- */
 let pending=null;
-function acctUI(){$('#signIn').textContent=USER?(USER.handle||USER.name||'Account'):'Sign in';$('#runLock').hidden=!!USER;if(!USER&&tab==='run')setTab('story');if(location.hash==='#events')route()}
+function acctUI(){$('#signIn').textContent=USER?(USER.handle||USER.name||'Account'):'Sign in';$('#runLock').hidden=!!USER;if(!USER&&tab==='run')setTab('story');if(location.hash==='#events')renderEvents()}
 function runPending(){if(pending){const f=pending;pending=null;setTimeout(f,0)}}
 const EMAIL_RE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const previewNote=SB?'':'<p class="note">Preview: until SplitSheet launches, your account and events are kept on this device only.</p>';
+const previewNote=SB?'':'<p class="note">You are on the preview copy, which can only save to this device. On splitsheet.co.uk your account and events sync to every device.</p>';
 function openAccount(then,why){
   if(USER)return openModal('Your account',`<p>Signed in as <b>${esc(USER.email)}</b>${USER.name?' ('+esc(USER.name)+')':''}.</p>${previewNote}<p class="note">To delete your account and all your events, <button class="add" type="button" id="delAcct">delete my account</button>.</p>`,{ok:'Open My events',alt:'Sign out',onOk:()=>{location.hash='#events'},onAlt:signOut});
   pending=then||null;const last=lsGet(K.last,{})||{};
   openModal('Sign in or create an account',`<p>${esc(why||'Save your nights, track your run and pull end-of-run recaps. Making cards stays free without an account.')}</p>
     <div class="st"><label class="f">Email<input class="ip" id="ac-email" type="email" autocomplete="email" value="${esc(last.email||'')}"></label>
     <label class="f">Promoter or brand name<input class="ip" id="ac-name" autocomplete="organization" value="${esc(last.name||'')}"></label>
-    <label class="f">Instagram handle<input class="ip" id="ac-handle" placeholder="@yournight" value="${esc(last.handle||S.handle||'')}"></label>
+    <label class="f">Social handle<input class="ip" id="ac-handle" placeholder="@yournight" value="${esc(last.handle||S.handle||'')}"></label>
     <p class="err" id="ac-err" hidden></p>${SB?'<p class="note">We email you a sign-in code. No password to remember.</p>':previewNote}
     <p class="note">By continuing you agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</p></div>`,
     {ok:SB?'Email me a code':'Continue',alt:'Not now',focus:'#ac-email',onAlt:()=>{pending=null},onOk:async()=>{const em=$('#ac-email').value.trim(),err=$('#ac-err');
@@ -1005,7 +1006,7 @@ const L=CFG.legal||{},who=L.operator?esc(L.operator):'<span class="blank">operat
 const LEGAL={privacy:`<h1>Privacy policy</h1><p class="upd">Last updated ${esc(L.updated||'')}</p>
 <p>SplitSheet (splitsheet.co.uk) is run by ${who}. This policy explains what we collect, why, and what you can do about it. Contact: ${mail}.</p>
 <h2>Making cards without an account</h2><p>You can make every card without signing up. What you type, and any CSV you drop in, is processed in your browser. CSV files are never uploaded to us. Columns with names, emails and phone numbers are ignored; we only count tickets, prices, fees, tiers, door scans and promo codes. Your current draft is kept in your browser's local storage so it is still there next time. You can clear it by clearing your browser data.</p>
-<h2>If you create an account</h2><ul><li><b>Account details:</b> your email address, and the promoter name and Instagram handle you give us.</li><li><b>Your events:</b> the nights you save, including event details, ticket numbers, crew and rep handles, and any money figures you enter for the group chat card.</li><li><b>Sign-in data:</b> a session token kept in your browser so you stay signed in.</li></ul>
+<h2>If you create an account</h2><ul><li><b>Account details:</b> your email address, and the promoter name and social handle you give us.</li><li><b>Your events:</b> the nights you save, including event details, ticket numbers, crew and rep handles, and any money figures you enter for the group chat card.</li><li><b>Sign-in data:</b> a session token kept in your browser so you stay signed in.</li></ul>
 <p>We use this to run your account and show you your history (performance of a contract), and to keep the service secure (legitimate interests). We do not sell your data, and we do not use it for advertising.</p>
 <h2>Photos</h2><p>A photo you add to a card is resized in your browser and kept on your device. It is not uploaded or saved to your account.</p>
 <h2>Analytics and feedback</h2><p>We count visits with Cloudflare Web Analytics, which uses no cookies and does not track you across sites. We also log anonymous steps, such as opening the builder or downloading a card, with a random ID that only lasts for that visit, so we can see where people get stuck. If you send feedback, we keep your message, the contact you give, your browser type and, only if you tick the box, your CSV column names (never the ticket data).</p>
@@ -1025,14 +1026,10 @@ terms:`<h1>Terms of use</h1><p class="upd">Last updated ${esc(L.updated||'')}</p
 <h2>Our responsibility</h2><p>We work to keep SplitSheet running and your data safe, but the service is provided as it is, and we cannot promise it will always be available or error-free. Keep backups of anything important. Nothing in these terms limits liability that cannot be limited by law.</p>
 <h2>Brand names</h2><p>Skiddle, Fatsoma, Fixr, Eventbrite and Instagram are trademarks of their owners. SplitSheet is not connected to or endorsed by them.</p>
 <h2>Law</h2><p>These terms are governed by the law of England and Wales.</p>`};
-function showCookie(){$('#cookie').hidden=false}
-if(!lsGet(K.cookie,false))showCookie();
-$('#cookieOk').onclick=()=>{lsSet(K.cookie,true);$('#cookie').hidden=true};
-$('#cookieOpen').onclick=showCookie;
 
 /* ---------- routing ---------- */
 function route(){const h=location.hash;let view='main';
-  if(h==='#events'){if(USER)view='ev';else openAccount(()=>route(),'My events keeps every night you have run and your run recaps. Create a free account to open it.')}
+  if(h==='#events')view='ev';
   if(h==='#privacy'||h==='#terms'){view='legal';$('#legalBody').innerHTML=LEGAL[h.slice(1)]}
   if(h==='#build'||h==='#make')view='app';
   $('#main').hidden=view!=='main';$('#app').hidden=view!=='app';$('#ev').hidden=view!=='ev';$('#legal').hidden=view!=='legal';

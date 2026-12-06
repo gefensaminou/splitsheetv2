@@ -4,5 +4,5 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
 
-/og.png
+/og-image.png
   Cache-Control: public, max-age=86400

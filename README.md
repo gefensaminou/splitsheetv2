@@ -11,8 +11,9 @@ It is one static page (`index.html`) plus `config.js`. There's no build step. Ac
 ```
 index.html            the whole site
 config.js             your keys and contact details (all safe to be public)
-og.png                the link preview image for WhatsApp, Instagram and iMessage
+og-image.png          the link preview image for WhatsApp, Instagram and iMessage
 supabase/schema.sql   database tables, security rules and analytics views
+apple-touch-icon.png  the square icon iMessage and iPhone home screens use
 _headers              security headers for Cloudflare Pages
 ```
 
