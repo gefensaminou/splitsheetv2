@@ -291,8 +291,8 @@ body[data-role=dj] .pro-only,body[data-role=photo] .pro-only{display:none!import
 body[data-role=dj] .role-only,body[data-role=photo] .role-only{display:block}
 body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
 .li.rm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.gen{position:sticky;bottom:10px;z-index:5;display:grid;gap:6px;background:var(--pn);padding-top:4px}
-.gen .btn{min-height:60px;font-size:20px;background:var(--site);border-color:#141414;color:#141414;box-shadow:5px 5px 0 #0078BF}
+.gen{display:grid;width:100%;max-width:420px}
+.gen .btn{min-height:58px;width:100%;font-size:20px;background:var(--site);border-color:#141414;color:#141414;box-shadow:5px 5px 0 #0078BF}
 .gen .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #0078BF}
 .gen .note{text-align:center;margin:0}
 #cfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
@@ -304,7 +304,7 @@ body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
 .msi span{display:block;font-size:12px;font-weight:700;opacity:.75;margin-top:2px}
 #exportBox.pulse{animation:xp 1.4s ease-out 1}
 @keyframes xp{0%{box-shadow:0 0 0 0 rgba(198,244,50,.9)}100%{box-shadow:0 0 0 26px rgba(198,244,50,0)}}
-@media(max-width:768px){.roles{grid-template-columns:minmax(0,1fr)}.role{min-height:0;grid-template-columns:1fr;box-shadow:4px 4px 0 #0078BF}.role b{font-size:clamp(34px,11vw,46px)}#msStack{bottom:14px;left:12px;right:12px;max-width:none;justify-items:stretch}.gen{bottom:6px}}
+@media(max-width:768px){.gen{max-width:none}.roles{grid-template-columns:minmax(0,1fr)}.role{min-height:0;grid-template-columns:1fr;box-shadow:4px 4px 0 #0078BF}.role b{font-size:clamp(34px,11vw,46px)}#msStack{bottom:14px;left:12px;right:12px;max-width:none;justify-items:stretch}.gen{bottom:6px}}
 @media(prefers-reduced-motion:reduce){.msi,.role,.angle{transition:none}#exportBox.pulse{animation:none}}
 </style>
 <style>
@@ -420,6 +420,7 @@ body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
             </div></details>
           </div>
         </div>
+        <div class="gen" id="genWrap"><button class="btn" id="genBtn" type="button">✨ Generate Card</button></div>
         <div class="frame">
           <button class="arrow" id="prev" type="button" aria-label="Previous card">‹</button>
           <canvas class="pv" id="pv" width="1080" height="1920" aria-label="Card preview"></canvas>
@@ -588,8 +589,6 @@ details.acc>.sec{gap:12px}
           <div class="sec"><h3>Card numbers</h3><p class="note">Worked out from the nights above. Type over any of them, or clear a box to go back to the worked-out number.</p><div class="g2" id="runOv"></div></div>
           <p class="note" id="runNote"></p>
         </div>
-
-        <div class="gen" id="genWrap"><button class="btn" id="genBtn" type="button">Generate Card</button><p class="note">Counts up your numbers and unlocks your milestone badges.</p></div>
 
       </div>
     </div>
@@ -1498,7 +1497,7 @@ function generate(){if(genBusy)return;genBusy=true;closeQ();const keys=earned(S)
   ph('card_generated',{role:isRM(S)?S.role:'promoter',milestones:keys.length});
   if(tab!=='story')setTab('story');setCard(0);
   const st=performance.now(),dur=reduce?1:1000;CU=0;confetti();
-  (function f(now){const p=cl((now-st)/dur);CU=ease(p);redraw();if(p<1)requestAnimationFrame(f);else{CU=1;redraw();genBusy=false;msToasts(keys)}})(st);
+  (function f(now){const p=cl((now-st)/dur);CU=ease(p);redraw();if(p<1)requestAnimationFrame(f);else{CU=1;redraw();genBusy=false;msToasts(keys);$('#genBtn').textContent='↻ Replay the reveal'}})(st);
   setTimeout(()=>{const xb=$('#exportBox');xb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});xb.classList.remove('pulse');void xb.offsetWidth;xb.classList.add('pulse');setTimeout(()=>{const b=$('#dlPng');b&&b.focus({preventScroll:true})},450)},reduce?0:1400)}
 $('#genBtn').onclick=generate;
 
