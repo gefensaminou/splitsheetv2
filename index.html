@@ -18,6 +18,10 @@
 <meta name="theme-color" content="#C6F432">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cmask id='m'%3E%3Crect width='40' height='40' fill='%23fff'/%3E%3Ccircle cx='18.5' cy='10' r='3' fill='%23000'/%3E%3Ccircle cx='18.5' cy='32' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='7' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='29' r='3' fill='%23000'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Crect x='2' y='10' width='16.5' height='22' rx='4' fill='%23141414'/%3E%3Crect x='21.5' y='7' width='16.5' height='22' rx='4' fill='%230078BF'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_mz4TfM97jkoPNjo3kN5q4h6mVBCUaszwsnSCq7URHBKQ',{api_host:'https://eu.i.posthog.com',defaults:'2026-08-30',person_profiles:'identified_only',persistence:'memory'});
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Big+Shoulders+Display:wght@700;900&family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -577,7 +581,8 @@ details.acc>.sec{gap:12px}
 {
 /* ---------- config (see config.js) ---------- */
 const CFG=Object.assign({supabaseUrl:'',supabaseAnonKey:'',quickLink:'https://splitsheet.co.uk/#make',cloudflareBeaconToken:'',supportEmail:'',supportHandle:'',legal:{operator:'',email:'',updated:'6 December 2026'}},window.SPLITSHEET_CONFIG||{});
-const QUICK_LINK=CFG.quickLink;
+const QUICK_LINK_BASE=CFG.quickLink;let QUICK_LINK=QUICK_LINK_BASE;
+const refLink=()=>{const tag=(USER&&USER.handle&&USER.handle!=='@subframe.lds'?USER.handle.replace(/^@/,''):'share').replace(/[^a-z0-9._-]/gi,'');const[u,h]=QUICK_LINK_BASE.split('#');return u+(u.includes('?')?'&':'?')+'ref='+encodeURIComponent(tag)+(h?'#'+h:'')};
 const SB=CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:true}}):null;
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -586,6 +591,9 @@ if(CFG.cloudflareBeaconToken){const sc=document.createElement('script');sc.defer
 const VISIT=Math.random().toString(36).slice(2,12),SEEN=new Set();
 function track(event,props){if(!SB)return;try{SB.from('analytics_events').insert({event,visit:VISIT,view:(location.hash||'#top').slice(0,30),props:props||{},ref:document.referrer?new URL(document.referrer).hostname.slice(0,80):null,mobile:matchMedia('(pointer:coarse)').matches,in_app:/Instagram|FBAN|FBAV|WhatsApp/i.test(navigator.userAgent)}).then(()=>{},()=>{})}catch(e){}}
 const lookProps=w=>({card:w,theme:S.theme,font:S.font,accent:S.accent,size:w==='gc'?S.gcSize:S.size,photo:!!S.photo&&(w==='turnout'||w==='bigup')});
+const ph=(ev,props)=>{try{window.posthog&&window.posthog.capture(ev,props||{})}catch(e){}};
+const REF=(()=>{try{const q=new URLSearchParams(location.search),r=(q.get('ref')||q.get('share')||q.get('event')||'').slice(0,80);if(r){sessionStorage.setItem('splitsheet.ref',r);ph('shared_link_visited',{ref:r})}return r||sessionStorage.getItem('splitsheet.ref')||''}catch(e){return ''}})();
+let SIGNING_UP=false;
 const trackOnce=(e,p)=>{if(SEEN.has(e))return;SEEN.add(e);track(e,p)};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -987,7 +995,7 @@ $('#addNight').onclick=()=>{const R=runData(),ns=ownNights();ns.push(Object.assi
 
 /* ---------- saving + My events ---------- */
 function snapshot(){const x=structuredClone(S);delete x.runSeries;delete x.photo;return x}
-function doSave(){track('save_night');const x=snapshot();let i=x.id?NIGHTS.findIndex(z=>z.id===x.id):-1;if(i<0){x.id=uid();S.id=x.id;NIGHTS.unshift(x)}else NIGHTS[i]=x;
+function doSave(){track('save_night');ph('event_created',{source:'save'});const x=snapshot();let i=x.id?NIGHTS.findIndex(z=>z.id===x.id):-1;if(i<0){x.id=uid();S.id=x.id;NIGHTS.unshift(x)}else NIGHTS[i]=x;
   persist();S.runSeries=serOf(S);save();runUI();toast(`Saved to My events${S.series?' in '+S.series:''}`)}
 $('#saveN').onclick=()=>USER?doSave():openAccount(doSave,'Create a free account to save this night, keep your history and track your run. Making cards stays free without one.');
 function openNight(id){const{list,sample}=nightsAll(),x=list.find(z=>z.id===id);if(!x)return;S=norm(structuredClone(x));if(sample)S.id=null;save();fill();location.hash='#build';setTab('story');setCard(0);toast('Opened '+(x.name||'night'))}
@@ -1027,7 +1035,7 @@ function importRows(rows,fields,label){
   save();fill();render(true);
   const found=[price&&'prices',fee&&'fees',scan&&'door scans',chan&&'door sales',tl.length&&tl.length+' tiers',code&&rl.length+' rep codes'].filter(Boolean);
   const nt=$('#csvNote');nt.className='note ok';nt.textContent=`Read ${fmtN(sold)} tickets from ${label}`+(found.length?', with '+found.join(', '):'')+(skipped?`. Skipped ${skipped} refunded or cancelled`:'')+'.';
-  $('#csvShort').textContent=`${fmtN(sold)} tickets loaded`;askMore(sold);track('csv_import',{ok:true,tiers:tl.length,reps:rl.length});LAST_CSV=fields.slice(0,40);
+  $('#csvShort').textContent=`${fmtN(sold)} tickets loaded`;askMore(sold);ph('event_created',{source:'csv'});track('csv_import',{ok:true,tiers:tl.length,reps:rl.length});LAST_CSV=fields.slice(0,40);
 }
 function askMore(sold){openModal(`We counted ${fmtN(sold)} tickets`,
   `<p>Did you sell more? Door sales, cash, guestlist or another platform don't show up in the export. Add them so your cards show the full night.</p><div class="chips" style="margin-bottom:10px"><button class="chip" type="button" data-more="10">+10</button><button class="chip" type="button" data-more="25">+25</button><button class="chip" type="button" data-more="50">+50</button></div><label class="f">Extra tickets<input class="ip" id="more" type="number" min="0" inputmode="numeric" value="0"></label>`,
@@ -1071,7 +1079,7 @@ async function saveSheet(items){const imgs=await Promise.all(items.map(async it=
   openModal(items.length>1?'Save your cards':'Save your card',`<div class="sheet">${canShare?'<button class="btn" type="button" id="shareFiles">Save or share</button>':''}
     <p class="note">${imgs.some(i=>i.kind==='video')?'Tap Save or share, then Save Video.':(canShare?'Tap Save or share, then Save Image. Or press and hold a card to save it.':'Press and hold a card, then tap Save to Photos or Add to Photos.')}${IN_APP?' If nothing happens, open this page in Safari or Chrome from the ••• menu.':''}</p>
     <div class="imgs">${imgs.map(i=>i.kind==='video'?`<video src="${i.url}" controls playsinline muted loop></video>`:`<img src="${i.url}" alt="${esc(i.name)}">`).join('')}</div></div>`,{ok:'Done'});
-  const sb=$('#shareFiles');if(sb)sb.onclick=async()=>{try{await navigator.share({files});track('saved',{how:'share',n:files.length});$('#after').hidden=false}catch(e){if(e&&e.name!=='AbortError')toast('Press and hold a card to save it instead')}};
+  const sb=$('#shareFiles');if(sb)sb.onclick=async()=>{try{await navigator.share({files});track('saved',{how:'share',n:files.length});ph('card_shared',{method:'native_share'});$('#after').hidden=false}catch(e){if(e&&e.name!=='AbortError')toast('Press and hold a card to save it instead')}};
   $('#after').hidden=false}
 function fallback(blob,kind){if(kind==='file'){openModal('Copy your backup','<textarea class="ip" rows="8" readonly id="bk"></textarea><p class="note">Saving files is not available here. Copy this text into a note and keep it.</p>');blob.text().then(t=>$('#bk').value=t);return}
   return saveSheet([{blob,name:'card',kind}])}
@@ -1088,10 +1096,10 @@ let VER=0,shareReady=null,shareT=null;
 function bump(){VER++;shareReady=null;if(!CAN_SHARE_FILES||!(TOUCH||IN_APP))return;clearTimeout(shareT);shareT=setTimeout(async()=>{const v=VER,w=curWhich(),b=await pngOf(w);if(b&&v===VER)shareReady={v,file:new File([b],fname(w)+'.png',{type:'image/png'})}},450)}
 if(CAN_SHARE_FILES&&(TOUCH||IN_APP)){$('#shareCard').hidden=false}
 $('#shareCard').onclick=async()=>{const w=curWhich();
-  if(shareReady&&shareReady.v===VER){try{await navigator.share({files:[shareReady.file]});track('share_card',lookProps(w));$('#after').hidden=false}catch(e){if(e&&e.name!=='AbortError'){const b=await pngOf(w);saveSheet([{blob:b,name:fname(w)+'.png',kind:'image'}])}}return}
+  if(shareReady&&shareReady.v===VER){try{await navigator.share({files:[shareReady.file]});track('share_card',lookProps(w));ph('card_shared',{method:'native_share'});$('#after').hidden=false}catch(e){if(e&&e.name!=='AbortError'){const b=await pngOf(w);saveSheet([{blob:b,name:fname(w)+'.png',kind:'image'}])}}return}
   const b=await pngOf(w);if(b)saveSheet([{blob:b,name:fname(w)+'.png',kind:'image'}])};
-$('#dlPng').onclick=async()=>{const w=curWhich(),b=await pngOf(w);if(b){deliver(b,fname(w)+'.png','image');track('download',lookProps(w))}};
-$('#dlAll').onclick=async()=>{const items=[];for(const w of CARDS){const b=await pngOf(w);if(b)items.push({blob:b,name:fname(w)+'.png',kind:'image'})}deliverMany(items);track('download_all',lookProps('set'))};
+$('#dlPng').onclick=async()=>{const w=curWhich(),b=await pngOf(w);if(b){deliver(b,fname(w)+'.png','image');track('download',lookProps(w));ph('card_exported',{format:'png',card_index:tab==='story'?cardI+1:w})}};
+$('#dlAll').onclick=async()=>{const items=[];for(const w of CARDS){const b=await pngOf(w);if(b)items.push({blob:b,name:fname(w)+'.png',kind:'image'})}deliverMany(items);ph('card_exported',{format:'png_set',card_index:'all'});track('download_all',lookProps('set'))};
 const mime=()=>window.MediaRecorder?['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)):null;
 const canRec=()=>!!(mime()&&HTMLCanvasElement.prototype.captureStream);
 $('#dlVid').onclick=async()=>{const b=$('#dlVid'),m=mime();if(!m)return;b.disabled=true;b.textContent='Recording…';
@@ -1099,7 +1107,7 @@ $('#dlVid').onclick=async()=>{const b=$('#dlVid'),m=mime();if(!m)return;b.disabl
   const rec=new MediaRecorder(c.captureStream(30),{mimeType:m,videoBitsPerSecond:8e6}),parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
   const done=new Promise(r=>rec.onstop=r);rec.start();const st=performance.now();
   await new Promise(r=>{const step=()=>{const el=(performance.now()-st)/1000;draw(c,S,which,cl(el/1.7));if(el<5)requestAnimationFrame(step);else r()};step()});
-  rec.stop();await done;b.disabled=false;b.textContent='Export video';track('video',lookProps(which));deliver(new Blob(parts,{type:m.split(';')[0]}),fname(which)+'.'+(m.includes('mp4')?'mp4':'webm'),'video')};
+  rec.stop();await done;b.disabled=false;b.textContent='Export video';track('video',lookProps(which));ph('card_exported',{format:'video',card_index:tab==='story'?cardI+1:which});deliver(new Blob(parts,{type:m.split(';')[0]}),fname(which)+'.'+(m.includes('mp4')?'mp4':'webm'),'video')};
 function captionText(){const w=curWhich();
   if(w==='run'){const R=runData();return `${R.title||'The run'}, the run so far: ${has(R.sold)?fmtN(R.sold)+' tickets':''}${has(R.nights)?' across '+fmtN(R.nights)+' nights':''}${has(R.so)&&n(R.so)?', '+fmtN(R.so)+' sold out':''}. Thank you to everyone who came.`}
   if(w==='gc'){const c=calc(S),L=[`${S.name||'The night'}${S.date?' ('+fdate(S.date)+')':''}`];if(has(S.gross))L.push(`Gross ${money(S.gross)}`);if(has(S.fees))L.push(`Fees −${money(S.fees)}`);(S.costs||[]).filter(x=>has(x.v)).forEach(x=>L.push(`${x.l||'Cost'} −${money(x.v)}`));if(has(S.gross))L.push(`Net ${money(c.net)}`);
@@ -1108,7 +1116,7 @@ function captionText(){const w=curWhich();
   if(w==='velocity'){const V=velData(S);return [`${S.name||'This one'}${V.soldIn?' sold out in '+V.soldIn:' flew'}.`,V.split!=null?`${V.split}% went in advance.`:'','Get your tickets early next time.'].filter(Boolean).join(' ')}
   const bits=[];if(S.name)bits.push(S.name+(S.venue?' at '+S.venue:'')+'.');if(has(S.door))bits.push(fmtN(S.door)+' through the door'+(S.head==='soldout'?', sold out':'')+'.');else if(has(S.sold))bits.push(fmtN(S.sold)+' tickets'+(S.head==='soldout'?', sold out':'')+'.');
   bits.push(S.hl||'Thank you to everyone who came.');if(S.sponsor)bits.push('Presented by '+S.sponsor+'.');return bits.join(' ')}
-$('#cap').onclick=async()=>{const txt=captionText()+(tab==='gc'?'':'\n\nCards made on splitsheet.co.uk');try{await navigator.clipboard.writeText(txt);toast(tab==='gc'?'Summary copied':'Caption copied');track('caption',lookProps(curWhich()))}catch(e){openModal('Copy this',`<textarea class="ip" rows="7" readonly>${esc(txt)}</textarea>`)}};
+$('#cap').onclick=async()=>{const txt=captionText()+(tab==='gc'?'':'\n\nCards made on splitsheet.co.uk');try{await navigator.clipboard.writeText(txt);toast(tab==='gc'?'Summary copied':'Caption copied');ph('card_shared',{method:tab==='gc'?'gc_summary':'caption'});track('caption',lookProps(curWhich()))}catch(e){openModal('Copy this',`<textarea class="ip" rows="7" readonly>${esc(txt)}</textarea>`)}};
 
 /* ---------- accounts ---------- */
 let pending=null;
@@ -1142,23 +1150,23 @@ async function submitAccount(reg){const em=$('#ac-email').value.trim(),err=$('#a
   let prof;if(reg){let h=$('#ac-handle').value.trim().replace(/\s+/g,'');if(!h||h==='@'){$('#ac-handle').focus();return fail('Add your social handle. It goes on your cards and in the menu.')}if(!h.startsWith('@'))h='@'+h;prof={email:em,name:$('#ac-name').value.trim(),handle:h}}
   if(!SB){const last=lsGet(K.last,{})||{};
     if(!reg){if(last.email&&last.email.toLowerCase()===em.toLowerCase()){prof=last}else return fail('No account with that email on this device yet. <button class="add" type="button" data-acmode="register">Create one</button>')}
-    lsSet(K.last,prof);USER=Object.assign({},prof,{since:prof.since||today()});lsSet(K.acct,USER);NIGHTS=lsGet(K.nights,[]);RUNX=lsGet(K.runx,{})||{};acEmail='';afterSignIn();return}
+    if(reg)SIGNING_UP=true;lsSet(K.last,prof);USER=Object.assign({},prof,{since:prof.since||today()});lsSet(K.acct,USER);NIGHTS=lsGet(K.nights,[]);RUNX=lsGet(K.runx,{})||{};acEmail='';afterSignIn();return}
   $('#mClose').disabled=true;
   const r=await SB.auth.signInWithOtp({email:em,options:reg?{shouldCreateUser:true,data:{name:prof.name,handle:prof.handle},emailRedirectTo:location.origin+location.pathname}:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
   $('#mClose').disabled=false;
   if(r.error){if(!reg&&/sign ?ups? not allowed|not found|no user/i.test(r.error.message||''))return fail('We could not find an account with that email. <button class="add" type="button" data-acmode="register">Create an account</button>');return fail(esc(r.error.message||'Could not send the email. Try again.'))}
-  if(reg)lsSet(K.last,prof);track(reg?'account_start':'signin_start');setTimeout(()=>codeStep(em),0)}
+  if(reg){lsSet(K.last,prof);SIGNING_UP=true}track(reg?'account_start':'signin_start');setTimeout(()=>codeStep(em),0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-acmode]');if(!b)return;const i=$('#ac-email');if(i)acEmail=i.value.trim();openAccount(undefined,undefined,b.dataset.acmode)});
 function codeStep(em){openModal('Check your email',`<p>We sent a sign-in code to <b>${esc(em)}</b>. Type it below, or tap the link in the email.</p><label class="f">Code<input class="ip" id="ac-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*"></label><p class="err" id="ac-err" hidden></p>`,
   {ok:'Sign in',alt:'Use a different email',focus:'#ac-code',onAlt:()=>openAccount(),onOk:async()=>{const code=$('#ac-code').value.trim(),err=$('#ac-err');if(!code){err.textContent='Type the code from the email.';err.hidden=false;return false}
     $('#mClose').disabled=true;const r=await SB.auth.verifyOtp({email:em,token:code,type:'email'});$('#mClose').disabled=false;if(r.error){err.textContent='That code did not work. Check it, or ask for a new one.';err.hidden=false;return false}}})}
-function afterSignIn(){track('signed_in');acEmail='';if(USER.handle&&(!S.handle||S.handle===SAMPLE.handle)){S.handle=USER.handle;save();fill();redraw()}acctUI();toast('Signed in as '+(USER.handle||USER.email));runPending()}
-async function signOut(){if(SB)await SB.auth.signOut();else lsDel(K.acct);USER=null;NIGHTS=[];RUNX={};synced=new Map();acctUI();if(location.hash==='#events')location.hash='#top';toast('Signed out')}
+function afterSignIn(){track('signed_in');try{window.posthog&&posthog.identify(USER.id||USER.email,{email:USER.email})}catch(e){}if(SIGNING_UP&&REF)ph('shared_link_signup',{ref:REF});SIGNING_UP=false;acEmail='';if(USER.handle&&(!S.handle||S.handle===SAMPLE.handle)){S.handle=USER.handle;save();fill();redraw()}acctUI();toast('Signed in as '+(USER.handle||USER.email));runPending()}
+async function signOut(){try{window.posthog&&posthog.reset()}catch(e){}if(SB)await SB.auth.signOut();else lsDel(K.acct);USER=null;NIGHTS=[];RUNX={};synced=new Map();acctUI();if(location.hash==='#events')location.hash='#top';toast('Signed out')}
 document.addEventListener('click',async e=>{if(e.target.id!=='delAcct')return;const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='tap again to delete everything';return}
   if(SB){const r=await SB.rpc('delete_my_account');if(r.error){toast('Could not delete. Email us instead.');return}await SB.auth.signOut()}else{lsDel(K.acct);lsDel(K.nights);lsDel(K.runx)}
   USER=null;NIGHTS=[];RUNX={};synced=new Map();closeModal();acctUI();toast('Account and events deleted')});
 if(SB)SB.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user;
-  if(u){const was=USER&&USER.id===u.id;const md=u.user_metadata||{};USER={id:u.id,email:u.email,name:md.name||'',handle:md.handle||''};
+  if(u){try{window.posthog&&posthog.identify(u.id,{email:u.email})}catch(e){}const was=USER&&USER.id===u.id;const md=u.user_metadata||{};USER={id:u.id,email:u.email,name:md.name||'',handle:md.handle||''};
     if(!was)loadRemote().then(()=>{if(!$('#modal').hidden&&$('#ac-code'))closeModal();afterSignIn();if(location.hash==='#events')renderEvents()})}
   else if(USER){USER=null;NIGHTS=[];RUNX={};acctUI()}});
 const acMenu=$('#acMenu');
@@ -1181,12 +1189,12 @@ function drawQR(cv,text){const ctx=cv.getContext('2d'),W=cv.width;ctx.fillStyle=
   for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(q.isDark(r,c))ctx.fillRect(o+(c+2)*cs,o+(r+2)*cs,Math.ceil(cs),Math.ceil(cs));
   const lw=box*.22,lx=W/2-lw/2;ctx.fillStyle='#fff';rr(ctx,lx,lx,lw,lw,lw*.2);const m=document.createElement('canvas');m.width=m.height=Math.round(lw);drawMark(m.getContext('2d'),m.width*.08,m.width*.08,m.width*.84,'#141414','#0078BF');ctx.drawImage(m,lx,lx);return true}
 const SHARE_LINE='Made my recap cards on splitsheet.co.uk. Free for promoters, no login, about a minute.';
-function openShare(){track('share_open');openModal('Send someone SplitSheet',`<div class="kit"><canvas id="qr" width="720" height="720" aria-label="QR code that opens SplitSheet"></canvas>
+function openShare(){track('share_open');QUICK_LINK=refLink();openModal('Send someone SplitSheet',`<div class="kit"><canvas id="qr" width="720" height="720" aria-label="QR code that opens SplitSheet"></canvas>
   <p class="note" style="text-align:center">Scan to make cards. Opens straight into a blank one.</p>
   <div class="lnk"><b>${esc(QUICK_LINK.replace(/^https:\/\//,''))}</b><button type="button" data-copy="link">Copy link</button></div>
   <div class="lnk"><span>${esc(SHARE_LINE)}</span><button type="button" data-copy="line">Copy</button></div>
   <button class="btn ghost" type="button" id="qrDl">Download QR for flyers</button></div>`,{ok:'Done'});drawQR($('#qr'),QUICK_LINK)}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(b){const t=b.dataset.copy==='link'?QUICK_LINK:SHARE_LINE;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(er){b.textContent='Select and copy'}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(b){const t=b.dataset.copy==='link'?QUICK_LINK:SHARE_LINE;try{await navigator.clipboard.writeText(t);b.textContent='Copied';ph('card_shared',{method:b.dataset.copy==='link'?'link':'share_line'})}catch(er){b.textContent='Select and copy'}}
   if(e.target.id==='qrDl'){const c=document.createElement('canvas');c.width=c.height=1200;if(drawQR(c,QUICK_LINK))c.toBlob(bl=>bl&&deliver(bl,'splitsheet-qr.png','qr'),'image/png')}});
 ['#shareBtn','#footShare','#afterShare'].forEach(id=>$(id).onclick=openShare);
 
@@ -1213,9 +1221,9 @@ const LEGAL={privacy:`<h1>Privacy policy</h1><p class="upd">Last updated ${esc(L
 <h2>If you create an account</h2><ul><li><b>Account details:</b> your email address, and the promoter name and social handle you give us.</li><li><b>Your events:</b> the nights you save, including event details, ticket numbers, crew and rep handles, and any money figures you enter for the group chat card.</li><li><b>Sign-in data:</b> a session token kept in your browser so you stay signed in.</li></ul>
 <p>We use this to run your account and show you your history (performance of a contract), and to keep the service secure (legitimate interests). We do not sell your data, and we do not use it for advertising.</p>
 <h2>Photos</h2><p>A photo you add to a card is resized in your browser and kept on your device. It is not uploaded or saved to your account.</p>
-<h2>Analytics and feedback</h2><p>We count visits with Cloudflare Web Analytics, which uses no cookies and does not track you across sites. We also log anonymous steps, such as opening the builder or downloading a card, with a random ID that only lasts for that visit, so we can see where people get stuck. If you send feedback, we keep your message, the contact you give, your browser type and, only if you tick the box, your CSV column names (never the ticket data).</p>
+<h2>Analytics and feedback</h2><p>We count visits with Cloudflare Web Analytics, which uses no cookies and does not track you across sites. We also log steps, such as saving an event, downloading or sharing a card, or arriving from a shared link, using our own database and PostHog (hosted in the EU), so we can see what works and where people get stuck. PostHog is set up without cookies: for visitors it only lasts for that visit, and if you are signed in it is linked to your account ID and email. If you send feedback, we keep your message, the contact you give, your browser type and, only if you tick the box, your CSV column names (never the ticket data).</p>
 <h2>Handles of other people</h2><p>If you add crew or rep handles, only add people who are happy to be tagged. They are only stored if you save the night to an account.</p>
-<h2>Who processes it</h2><ul><li><b>Supabase</b> hosts our database and sign-in emails.</li><li><b>Cloudflare</b> hosts the site and counts page views.</li><li><b>Google Fonts</b> serves the typefaces, which means your browser sends your IP address to Google.</li><li><b>cdnjs and jsDelivr</b> serve the code libraries the site uses.</li></ul><p>Some of these providers may process data outside the UK. Where they do, they use safeguards recognised under UK data protection law.</p>
+<h2>Who processes it</h2><ul><li><b>Supabase</b> hosts our database and sign-in emails.</li><li><b>PostHog</b> (EU) receives product analytics events.</li><li><b>Cloudflare</b> hosts the site and counts page views.</li><li><b>Google Fonts</b> serves the typefaces, which means your browser sends your IP address to Google.</li><li><b>cdnjs and jsDelivr</b> serve the code libraries the site uses.</li></ul><p>Some of these providers may process data outside the UK. Where they do, they use safeguards recognised under UK data protection law.</p>
 <h2>How long we keep it</h2><p>Events stay until you delete them. If you delete your account, your account and all your events are deleted straight away. Backups roll off within 30 days.</p>
 <h2>Your rights</h2><p>You can ask to see, correct, export or delete your data, or object to how we use it. You can export everything yourself with "Download a backup" in My events, and delete your account from the account menu. For anything else, contact us. If you are unhappy with how we handle your data, you can complain to the Information Commissioner's Office at ico.org.uk.</p>
 <h2>Cookies and storage</h2><p>We only use storage that the site needs to work: local storage for your draft card and, if you sign in, a sign-in session. We use no advertising, tracking or analytics cookies, so there is nothing to opt into.</p>
