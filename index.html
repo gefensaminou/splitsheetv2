@@ -309,7 +309,11 @@ body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
 </style>
 <style>
 .gate.g1{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px 48px;align-items:center;max-width:1100px}
-.gate.g1 .gl{display:grid;gap:20px}
+.gate .gl{display:grid;gap:20px;min-width:0}
+.gstep{display:grid;gap:20px}.gstep[hidden]{display:none}
+.gogo{background:var(--site);border-color:#141414;color:#141414;min-height:54px;box-shadow:4px 4px 0 #0078BF}.gogo:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.arow .arr{font-size:22px}.arow[aria-pressed=true]{border-color:var(--site);box-shadow:0 0 0 2px var(--site),0 14px 36px rgba(0,0,0,.5)}.arow[aria-pressed=true] .arr{opacity:1;transform:none}.arow span{font-style:italic}
+@media(max-width:820px){.gate.s2 .pvwrap{order:-1}.gate.s2 .pvwrap .float{width:min(44%,160px)}.gate.s2 .pvprog,.gate.s2 .ticker{display:none}.gate.s2 .pvwrap{padding:6px 0;position:sticky;top:66px;z-index:6;background:#16161A;box-shadow:0 10px 16px #16161A}.gate.s2 .pvtag{display:none}}
 .gate .roles{grid-template-columns:1fr;gap:12px}
 .gate .roles .role{perspective:700px;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:linear-gradient(180deg,#26262e,#1d1d23);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .18s ease-out,border-color .15s,box-shadow .15s}
 .gate .roles .role:hover,.gate .roles .role:focus-visible{border-color:var(--site);box-shadow:0 14px 36px rgba(0,0,0,.5),0 0 0 1px var(--site);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px);outline:none}
@@ -329,6 +333,7 @@ body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
 .pvcard canvas{width:100%;height:auto;aspect-ratio:9/16;display:block}
 .pvtag{position:relative;font:800 13px/1 Manrope,sans-serif;letter-spacing:.1em;color:var(--site);text-transform:uppercase;min-height:14px}
 .pvprog{position:relative;display:flex;gap:6px;width:min(100%,290px)}
+.pvprog[hidden]{display:none}
 .pvprog i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;position:relative}
 .pvprog i::after{content:"";position:absolute;inset:0;background:var(--site);transform:scaleX(0);transform-origin:left}
 .pvprog i.on::after{animation:pf 2.8s linear forwards}
@@ -350,9 +355,9 @@ body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
 @media(max-width:820px){.gate.g1{grid-template-columns:minmax(0,1fr)}.pvwrap .float{width:min(70%,260px)}.gate .roles .role{padding:16px}}
 @media(prefers-reduced-motion:reduce){.pvwrap .glow,.pvwrap .float,.ticker .tk,#dropov .fr,#dropov i{animation:none}.pvprog i.on::after{animation:none;transform:scaleX(1)}.pvcard,.pvcard.out{transition:none}}
 </style>
-<div class="gate" id="gate" hidden>
-  <div id="g1" class="gate g1">
-    <div class="gl">
+<div class="gate g1" id="gate" hidden>
+  <div class="gl">
+   <div id="g1" class="gstep">
       <p class="gk">Step 1 of 3</p>
       <h2>Who is making<br>the card?</h2>
       <p class="gs">One tap sets up the right numbers and card layouts. You can change every label after.</p>
@@ -362,7 +367,15 @@ body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
         <button class="role" type="button" data-role-pick="photo" data-pv="2"><div><em>03 · For shoots</em><b>Photographer</b><span>Shot counts, gallery drops &amp; turnaround speed</span></div><i class="arr" aria-hidden="true">→</i></button>
       </div>
       <div class="row"><button class="skip" type="button" id="gSkip">Skip straight to editor</button><span class="gs" style="font-size:14px">Have a ticket CSV? Drop it anywhere on this page.</span></div>
-    </div>
+   </div>
+   <div id="g2" class="gstep" hidden>
+    <p class="gk">Step 2 of 3</p>
+    <h2 id="g2h">What is the story?</h2>
+    <p class="gs">Pick an angle. The card on the right updates as you go. It writes the highlight line and picks the milestone badge, and you can change both after.</p>
+    <div class="roles" id="gAngles" role="group" aria-label="Story angle"></div>
+    <div class="row"><button class="btn gogo" type="button" id="gGo" disabled>Continue →</button><button class="skip" type="button" id="gNoAngle">No angle, just build</button><button class="skip" type="button" id="gBack">Back</button></div>
+   </div>
+  </div>
     <div class="pvwrap" aria-hidden="true">
       <div class="glow"></div>
       <div class="float"><div class="pvcard" id="pvcard"><canvas id="gpv" width="540" height="960"></canvas></div></div>
@@ -371,13 +384,7 @@ body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
     </div>
     <div class="ticker" aria-hidden="true"><div class="tk"><span>SOLD OUT</span><span>412 HEADS</span><span>24HR TURNAROUND</span><span>92% CAPACITY</span><span>PEAK SET</span><span>480 SHOTS</span><span>SOLD OUT</span><span>412 HEADS</span><span>24HR TURNAROUND</span><span>92% CAPACITY</span><span>PEAK SET</span><span>480 SHOTS</span></div></div>
   </div>
-  <div id="g2" class="gate" hidden>
-    <p class="gk">Step 2 of 3</p>
-    <h2 id="g2h">Pick your angle</h2>
-    <p class="gs">One tap writes the highlight line and picks the milestone badge. Change either after.</p>
-    <div class="angles" id="gAngles"></div>
-    <div class="row"><button class="skip" type="button" id="gBack">Back</button><button class="skip" type="button" id="gNoAngle">No angle, just build</button></div>
-  </div>
+
 </div>
     <div class="hd" id="bhd"><h2>Build your cards</h2><p class="sub">Starts with a sample night. Change what you like, clear what you don't, and the cards rearrange themselves.</p></div>
     <div class="tabs" id="btabs" role="tablist" aria-label="Mode">
@@ -1424,15 +1431,16 @@ terms:`<h1>Terms of use</h1><p class="upd">Last updated ${esc(L.updated||'')}</p
 <h2>Law</h2><p>These terms are governed by the law of England and Wales.</p>`};
 
 /* ---------- routing ---------- */
-function route(){const h=location.hash;let view='main';
+function route(){let h=location.hash;if(h==='#make'){history.replaceState(null,'','#make/role');h='#make/role';FRESH=true}
+  const mk=/^#make\/(role|story|build)$/.test(h);if(!mk)MKIN=false;let view='main';
   if(h==='#events')view='ev';
   if(h==='#privacy'||h==='#terms'){view='legal';$('#legalBody').innerHTML=LEGAL[h.slice(1)]}
-  if(h==='#build'||h==='#make')view='app';
+  if(h==='#build'||mk)view='app';
   $('#main').hidden=view!=='main';$('#app').hidden=view!=='app';$('#ev').hidden=view!=='ev';$('#legal').hidden=view!=='legal';
   trackOnce('view_'+view);
   if(view==='ev'){renderEvents();scrollTo(0,0);return}if(view==='legal'){scrollTo(0,0);return}
-  if(view==='app'){scrollTo(0,0);if(h==='#make'){newNight();GATE_SEEN=false;showGate(true);render(true);return}
-    if(h==='#build'&&isSample&&!GATE_SEEN){showGate(true);render(true);return}
+  if(view==='app'){scrollTo(0,0);if(mk){makeRoute(h);return}
+    if(h==='#build'&&isSample&&!GATE_SEEN){MKIN=true;showGate(true,'role');render(true);return}
     showGate(false);render(true);return}
   const el=h&&document.getElementById(h.slice(1));if(el)requestAnimationFrame(()=>el.scrollIntoView())}
 addEventListener('hashchange',route);
@@ -1445,21 +1453,31 @@ function hero(){
   drawBigUp($('#h3c'),norm({theme:'chrome'}),1);
 }
 
-/* ---------- guided start: role, angle, then the builder ---------- */
-let GATE_SEEN=false,gRole=null;
-function showGate(on){$('#gate').hidden=!on;$('#btabs').hidden=on;$('#bbw').hidden=on;$('#bhd').hidden=on;
-  if(on){gRole=null;$('#g1').hidden=false;$('#g2').hidden=true;closeQ()}else GATE_SEEN=true}
-function enterBuilder(focusFirst){showGate(false);fill();setTab('story');setCard(0);render(true);scrollTo(0,0);if(focusFirst&&!MOB()){const f=$('#f-name');f&&f.focus({preventScroll:true})}}
-function pickRole(r){gRole=r;ph('role_selected',{role:r});track('role_selected',{role:r});newNight(r==='promoter'?null:r);
-  const R=ROLES[r];$('#g2h').textContent=R.pick;$('#gAngles').innerHTML=R.angles.map((a,i)=>`<button class="angle" type="button" data-angle="${i}">${esc(a.l)}<small>${esc(MS[a.badge][0])} badge</small></button>`).join('');
-  $('#g1').hidden=true;$('#g2').hidden=false;scrollTo(0,0);const b=$('#gAngles button');b&&b.focus({preventScroll:true})}
-function pickAngle(i){const a=ROLES[gRole].angles[i];if(a){S.hl=a.hl;S.badge=a.badge;S.badgeOn=true;if(a.head&&!isRM(S))S.head=a.head;save();ph('story_angle_selected',{role:gRole,angle:a.l})}enterBuilder(false)}
+/* ---------- guided start: #make/role, #make/story, #make/build ---------- */
+let GATE_SEEN=false,gRole=null,gAngle=null,MKIN=false,FRESH=false,FOCUS_NEXT=false;
+function showGate(on,step){$('#gate').hidden=!on;$('#btabs').hidden=on;$('#bbw').hidden=on;$('#bhd').hidden=on;
+  if(on){closeQ();const s2=step==='story';$('#g1').hidden=s2;$('#g2').hidden=!s2;$('#gate').classList.toggle('s2',s2);pvMode(s2)}else GATE_SEEN=true}
+function renderAngles(){const R=ROLES[gRole];$('#g2h').textContent=R.pick;
+  $('#gAngles').innerHTML=R.angles.map((a,i)=>`<button class="role arow" type="button" data-angle="${i}" aria-pressed="${gAngle===i}"><div><em>${esc(MS[a.badge][0])} badge</em><b>${esc(a.l)}</b><span>${esc(a.hl)}</span></div><i class="arr" aria-hidden="true">${gAngle===i?'✓':'→'}</i></button>`).join('');
+  $$('#gAngles .role').forEach((b,i)=>{attachTilt(b);b.addEventListener('mouseenter',()=>pvAngle(R.angles[i]));b.addEventListener('focus',()=>pvAngle(R.angles[i]));
+    const back=()=>pvAngle(gAngle!=null?R.angles[gAngle]:null);b.addEventListener('mouseleave',back);b.addEventListener('blur',back)});
+  $('#gGo').disabled=gAngle==null;pvAngle(gAngle!=null?R.angles[gAngle]:null)}
+function pickRole(r){gRole=r;gAngle=null;ph('role_selected',{role:r});track('role_selected',{role:r});newNight(r==='promoter'?null:r);location.hash='#make/story'}
+function applyAngle(){const a=gAngle!=null&&ROLES[gRole].angles[gAngle];if(a){S.hl=a.hl;S.badge=a.badge;S.badgeOn=true;if(a.head&&!isRM(S))S.head=a.head;save();ph('story_angle_selected',{role:gRole,angle:a.l})}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.rolePick)pickRole(b.dataset.rolePick);
-  else if(b.dataset.angle!=null)pickAngle(+b.dataset.angle);
-  else if(b.id==='gBack'){$('#g2').hidden=true;$('#g1').hidden=false}
-  else if(b.id==='gNoAngle')enterBuilder(true);
-  else if(b.id==='gSkip'){ph('gate_skipped');newNight();enterBuilder(true)}});
+  else if(b.dataset.angle!=null){gAngle=+b.dataset.angle;renderAngles();const nb=$(`#gAngles [data-angle="${gAngle}"]`);nb&&nb.focus({preventScroll:true})}
+  else if(b.id==='gGo'){applyAngle();location.hash='#make/build'}
+  else if(b.id==='gBack'){if(history.length>1)history.back();else location.hash='#make/role'}
+  else if(b.id==='gNoAngle'){FOCUS_NEXT=true;location.hash='#make/build'}
+  else if(b.id==='gSkip'){ph('gate_skipped');newNight();FOCUS_NEXT=true;location.hash='#make/build'}});
+function makeRoute(h){const m=/^#make(?:\/(role|story|build))?$/.exec(h)||[],step=m[1]||'role';
+  if(FRESH||(!MKIN&&step==='role')){newNight();gRole=null;gAngle=null;GATE_SEEN=false}FRESH=false;MKIN=true;
+  let st=step;if(st==='story'&&!gRole){history.replaceState(null,'','#make/role');st='role'}
+  if(st==='role'){showGate(true,'role')}
+  else if(st==='story'){showGate(true,'story');renderAngles()}
+  else{showGate(false);fill();setTab('story');setCard(0);render(true);if(FOCUS_NEXT&&!MOB()){const f=$('#f-name');f&&f.focus({preventScroll:true})}FOCUS_NEXT=false}
+  scrollTo(0,0);render(true)}
 
 /* ---------- Generate: count-up, confetti, milestone toasts, jump to the export bar ---------- */
 function confetti(){if(reduce)return;const c=$('#cfx'),d=Math.min(2,devicePixelRatio||1);c.hidden=false;c.width=innerWidth*d;c.height=innerHeight*d;const x=c.getContext('2d');x.scale(d,d);
@@ -1483,15 +1501,19 @@ const PV=[
   {tag:'02:00 peak set · 3 reloads',s:()=>norm({theme:'night',role:'dj',name:'Winter Session',venue:'The Vault',city:'Leeds',handle:'@yourset',date:'2026-11-28',rm:[{l:'Peak set',v:'02:00'},{l:'Reloads',v:'3'},{l:'Crowd size',v:'650'}],hl:'Back-to-back till close.',badgeOn:false}),w:'turnout'},
   {tag:'480 shots · 24hr drop',s:()=>norm({theme:'acid',role:'photo',name:'Winter Session',venue:'The Vault',city:'Leeds',handle:'@yourlens',date:'2026-11-28',rm:[{l:'Shots',v:'480'},{l:'Drop',v:'24hr'},{l:'Events shot',v:'5'}],hl:'Gallery is live. Go find yourself.',badgeOn:false}),w:'turnout'}];
 let pvI=0,pvT=0,pvHold=false;
-function pvDraw(){const c=$('#gpv');if(!c)return;draw(c,PV[pvI].s(),PV[pvI].w,1);$('#pvtag').textContent=PV[pvI].tag;
+function pvDraw(){const c=$('#gpv');if(!c)return;const sm=PV[pvI].s();if(pvOv){Object.assign(sm,{hl:pvOv.hl,badge:pvOv.badge,badgeOn:true});if(pvOv.head&&!isRM(sm))sm.head=pvOv.head}draw(c,sm,PV[pvI].w,1);$('#pvtag').textContent=PV[pvI].tag;
   $$('#pvprog i').forEach((x,k)=>{x.classList.remove('on');if(k===pvI){void x.offsetWidth;x.classList.add('on')}});$('#pvprog').classList.toggle('hold',pvHold)}
 function pvSet(i){const c=$('#pvcard');if(i===pvI&&c.dataset.ready){pvDraw();return}c.dataset.ready=1;pvI=i;if(reduce){pvDraw();return}c.classList.add('out');setTimeout(()=>{pvDraw();c.classList.remove('out')},170)}
-function pvSched(){clearTimeout(pvT);if(pvHold||reduce)return;pvT=setTimeout(()=>{const on=!$('#gate').hidden&&!$('#g1').hidden&&!document.hidden;if(on)pvSet((pvI+1)%3);pvSched()},2800)}
-$$('#roles .role').forEach(b=>{const i=+b.dataset.pv;
+function pvSched(){clearTimeout(pvT);if(pvHold||reduce||pvLock)return;pvT=setTimeout(()=>{const on=!$('#gate').hidden&&!$('#g1').hidden&&!document.hidden;if(on)pvSet((pvI+1)%3);pvSched()},2800)}
+function attachTilt(b){if(!reduce&&matchMedia('(hover:hover)').matches){b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--ry',(x*9).toFixed(2)+'deg');b.style.setProperty('--rx',(-y*9).toFixed(2)+'deg')});
+    b.addEventListener('mouseleave',()=>{b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg')})}}
+let pvOv=null,pvLock=false;
+function pvMode(lock){pvLock=lock;pvOv=null;clearTimeout(pvT);$('#pvprog').hidden=lock;if(lock){const i={promoter:0,dj:1,photo:2}[gRole]??0;pvSet(i);pvDraw()}else{pvHold=false;pvDraw();pvSched()}}
+function pvAngle(a){pvOv=a||null;pvDraw()}
+$$('#roles .role').forEach(b=>{const i=+b.dataset.pv;attachTilt(b);
   const hold=()=>{pvHold=true;clearTimeout(pvT);pvSet(i);$('#pvprog').classList.add('hold')},rel=()=>{pvHold=false;$('#pvprog').classList.remove('hold');pvDraw();pvSched()};
   b.addEventListener('mouseenter',hold);b.addEventListener('focus',hold);b.addEventListener('mouseleave',rel);b.addEventListener('blur',rel);
-  if(!reduce&&matchMedia('(hover:hover)').matches){b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--ry',(x*9).toFixed(2)+'deg');b.style.setProperty('--rx',(-y*9).toFixed(2)+'deg')});
-    b.addEventListener('mouseleave',()=>{b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg')})}});
+  });
 pvDraw();pvSched();
 if(document.fonts)document.fonts.ready.then(()=>{decoCache.clear();pvDraw()});
 /* full-screen drag overlay */
