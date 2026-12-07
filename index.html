@@ -264,13 +264,75 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <section class="band build" id="build">
   <div class="in">
-    <div class="hd"><h2>Build your cards</h2><p class="sub">Starts with a sample night. Change what you like, clear what you don't, and the cards rearrange themselves.</p></div>
-    <div class="tabs" role="tablist" aria-label="Mode">
+    <style>
+.gate{display:grid;gap:22px;max-width:1020px;margin:0 auto;padding:clamp(4px,2vw,24px) 0 24px}
+.gate[hidden]{display:none}
+.gate .gk{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--site);margin:0}
+.gate h2{font-size:clamp(44px,8vw,92px);line-height:.92;margin:0}
+.gate .gs{opacity:.8;font-size:16px;max-width:52ch;margin:0}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.role{appearance:none;text-align:left;cursor:pointer;border:3px solid #141414;border-radius:20px;background:var(--site);color:#141414;padding:22px 20px 20px;display:grid;gap:10px;align-content:space-between;min-height:210px;box-shadow:6px 6px 0 #0078BF;transition:transform .12s,box-shadow .12s;font:inherit}
+.role:hover,.role:focus-visible{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #0078BF;outline:none}
+.role:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #0078BF}
+.role b{overflow-wrap:anywhere;font:900 clamp(34px,4.2vw,52px)/.92 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+.role span{font-weight:700;font-size:15px;line-height:1.3}
+.role em{font-style:normal;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.gate .skip{justify-self:start;background:none;border:0;color:#fff;opacity:.75;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:700;font-size:15px;min-height:44px;padding:0}
+.gate .skip:hover{opacity:1}
+.gate .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.angles{display:flex;flex-wrap:wrap;gap:12px}
+.angle{appearance:none;cursor:pointer;border:3px solid #141414;border-radius:999px;background:var(--site);color:#141414;min-height:56px;padding:0 26px;font:900 26px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;box-shadow:4px 4px 0 #0078BF;transition:transform .12s,box-shadow .12s}
+.angle:hover,.angle:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0078BF;outline:none}
+.angle small{display:block;font:700 12px/1.2 Manrope,sans-serif;letter-spacing:.04em;opacity:.7;text-transform:none;margin-top:3px}
+.angle.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);box-shadow:none;font-size:20px}
+body[data-role=dj] .pro-only,body[data-role=photo] .pro-only{display:none!important}
+.role-only{display:none}
+body[data-role=dj] .role-only,body[data-role=photo] .role-only{display:block}
+body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
+.li.rm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.gen{position:sticky;bottom:10px;z-index:5;display:grid;gap:6px;background:var(--pn);padding-top:4px}
+.gen .btn{min-height:60px;font-size:20px;background:var(--site);border-color:#141414;color:#141414;box-shadow:5px 5px 0 #0078BF}
+.gen .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #0078BF}
+.gen .note{text-align:center;margin:0}
+#cfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+#msStack{position:fixed;top:78px;right:16px;display:grid;gap:8px;z-index:75;pointer-events:none;justify-items:end}
+.msi{display:flex;align-items:center;gap:12px;background:#141414;color:#fff;border:2px solid var(--site);border-radius:16px;padding:10px 16px 10px 12px;box-shadow:4px 4px 0 #0078BF;transform:translateX(30px);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
+.msi.on{transform:none;opacity:1}
+.msi i{width:34px;height:34px;border-radius:50%;background:var(--site);color:#141414;display:grid;place-items:center;font:900 18px/1 Manrope,sans-serif;font-style:normal;flex:none}
+.msi b{display:block;font:900 24px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.msi span{display:block;font-size:12px;font-weight:700;opacity:.75;margin-top:2px}
+#exportBox.pulse{animation:xp 1.4s ease-out 1}
+@keyframes xp{0%{box-shadow:0 0 0 0 rgba(198,244,50,.9)}100%{box-shadow:0 0 0 26px rgba(198,244,50,0)}}
+@media(max-width:768px){.roles{grid-template-columns:minmax(0,1fr)}.role{min-height:0;grid-template-columns:1fr;box-shadow:4px 4px 0 #0078BF}.role b{font-size:clamp(34px,11vw,46px)}#msStack{top:70px;left:12px;right:12px;justify-items:stretch}.gen{bottom:6px}}
+@media(prefers-reduced-motion:reduce){.msi,.role,.angle{transition:none}#exportBox.pulse{animation:none}}
+</style>
+<div class="gate" id="gate" hidden>
+  <div id="g1" class="gate">
+    <p class="gk">Step 1 of 3</p>
+    <h2>Who is making<br>the card?</h2>
+    <p class="gs">One tap sets up the right numbers and card layouts. You can change every label after.</p>
+    <div class="roles" role="group" aria-label="Choose your role">
+      <button class="role" type="button" data-role-pick="promoter"><em>01 · For nights</em><b>Promoter</b><span>Turnout, ticket sales &amp; capacity flex</span></button>
+      <button class="role" type="button" data-role-pick="dj"><em>02 · For sets</em><b>Artist / DJ</b><span>Set times, crowd energy &amp; booking recaps</span></button>
+      <button class="role" type="button" data-role-pick="photo"><em>03 · For shoots</em><b>Photographer</b><span>Shot counts, gallery drops &amp; turnaround speed</span></button>
+    </div>
+    <div class="row"><button class="skip" type="button" id="gSkip">Skip straight to editor</button><span class="gs" style="font-size:14px">Have a ticket CSV? Drop it anywhere on this page.</span></div>
+  </div>
+  <div id="g2" class="gate" hidden>
+    <p class="gk">Step 2 of 3</p>
+    <h2 id="g2h">Pick your angle</h2>
+    <p class="gs">One tap writes the highlight line and picks the milestone badge. Change either after.</p>
+    <div class="angles" id="gAngles"></div>
+    <div class="row"><button class="skip" type="button" id="gBack">Back</button><button class="skip" type="button" id="gNoAngle">No angle, just build</button></div>
+  </div>
+</div>
+    <div class="hd" id="bhd"><h2>Build your cards</h2><p class="sub">Starts with a sample night. Change what you like, clear what you don't, and the cards rearrange themselves.</p></div>
+    <div class="tabs" id="btabs" role="tablist" aria-label="Mode">
       <button type="button" role="tab" id="tab-story" data-tab="story" aria-selected="true">For the story</button>
       <button type="button" role="tab" id="tab-gc" data-tab="gc" aria-selected="false">For the GC</button>
       <button type="button" role="tab" id="tab-run" data-tab="run" aria-selected="false">Your run<span class="lock" id="runLock">Account</span></button>
     </div>
-    <div class="bw">
+    <div class="bw" id="bbw">
       <div class="stage">
         <div class="toprow">
           <div class="setnav" id="setnav" role="group" aria-label="Story card">
@@ -288,10 +350,11 @@ button,input,select{font:inherit;color:inherit}
             <span class="lab" id="sizeLab">Size</span>
             <div class="chips" id="sizes"><button class="chip" type="button" data-size="story">Story 9:16</button><button class="chip" type="button" data-size="post">Post 4:5</button></div>
             <details class="more"><summary>More options</summary><div class="st">
-            <div id="showBox" class="st"><span class="lab">Small numbers on card 1</span>
+            <div id="showBox" class="st pro-only"><span class="lab">Small numbers on card 1</span>
               <label class="tg"><input type="checkbox" id="s-sold" data-show="sold">Tickets sold</label>
               <label class="tg"><input type="checkbox" id="s-door" data-show="door">Through the door</label>
               <label class="tg"><input type="checkbox" id="s-pct" data-show="pct">% of capacity</label></div>
+            <label class="tg"><input type="checkbox" id="s-badge" data-k="badgeOn">Milestone badge on card 1</label>
             <label class="tg"><input type="checkbox" id="s-anim" data-k="anim">Animate the preview</label>
             <label class="f">Presented by (optional)<input class="ip" id="f-spon" data-k="sponsor" placeholder="Partner, venue or brand"></label>
             </div></details>
@@ -314,6 +377,7 @@ button,input,select{font:inherit;color:inherit}
           <button class="btn ghost" id="cap" type="button">Copy caption</button>
         </div>
         <div class="acts2"><button id="saveN" type="button">Save to My events</button></div>
+        <canvas id="cfx" hidden aria-hidden="true"></canvas><div id="msStack" aria-live="polite"></div>
         <div class="after" id="after" hidden><span>Cards saved. Know another promoter?</span><button type="button" id="afterShare">Send them SplitSheet</button></div>
         <p class="sample" id="sampleNote">These are made-up sample numbers. Swap in your own.</p>
         </div>
@@ -394,18 +458,22 @@ details.acc>.sec{gap:12px}
             <label class="f">Series or run<input class="ip" id="f-series" data-k="series" placeholder="e.g. Subframe, or Autumn term"></label>
           </div>
           </details>
-          <details class="acc" data-acc="0" open><summary><h3>Card 1 · The turnout</h3></summary><div class="sec">
-            <div class="g2">
+          <details class="acc role-only" data-acc="rm" open><summary><h3 id="rmH">Your numbers</h3></summary><div class="sec">
+            <p class="note">Rename any label or change any number. Leave a number empty and it drops off the cards.</p>
+            <div class="list" id="rmList"></div>
+          </div></details>
+          <details class="acc" data-acc="0" open><summary><h3 id="c1H">Card 1 · The turnout</h3></summary><div class="sec">
+            <div class="g2 pro-only">
               <label class="f">Through the door<input class="ip" id="f-door" type="number" min="0" inputmode="numeric" data-k="door"></label>
               <label class="f">Tickets sold<input class="ip" id="f-sold" type="number" min="0" inputmode="numeric" data-k="sold"></label>
               <label class="f">Capacity<input class="ip" id="f-cap" type="number" min="0" inputmode="numeric" data-k="cap"></label>
               <label class="f">Biggest thing on the card
                 <select class="ip" id="f-head" data-k="head"><option value="door">Heads through the door</option><option value="soldout">Sold out</option><option value="sold">Tickets sold</option><option value="pct">% of capacity</option><option value="custom">Custom…</option></select></label>
             </div>
-            <div class="chips picks" id="headPicks"></div>
+            <div class="chips picks pro-only" id="headPicks"></div>
             <div class="g2" hidden>
             </div>
-            <div class="g2" id="customHead" hidden>
+            <div class="g2 pro-only" id="customHead" hidden>
               <label class="f">Your big text<input class="ip" id="f-headTxt" data-k="headTxt" maxlength="24" placeholder="SOLD OUT IN 48 HRS"></label>
               <label class="f">Line under it<input class="ip" id="f-headLbl" data-k="headLbl" maxlength="60" placeholder="heads through the door"></label>
             </div>
@@ -416,7 +484,7 @@ details.acc>.sec{gap:12px}
               <p class="note">Crowd shots work best. The photo stays on this device.</p></div>
           </div>
           </details>
-          <details class="acc" data-acc="1"><summary><h3>Card 2 · How it sold <small>shown as % only</small></h3></summary><div class="sec">
+          <details class="acc pro-only" data-acc="1"><summary><h3>Card 2 · How it sold <small>shown as % only</small></h3></summary><div class="sec">
             <div class="g2">
               <label class="f">Sold out in<input class="ip" id="f-soin" data-k="soldIn" placeholder="e.g. 4 days"></label>
               <span></span>
@@ -429,8 +497,8 @@ details.acc>.sec{gap:12px}
           </details>
           <details class="acc" data-acc="2"><summary><h3>Card 3 · Big up</h3></summary><div class="sec">
             <label class="f">Who gets the spotlight<select class="ip" id="f-spot" data-k="spotWho"></select></label>
-            <span class="lab">Reps (tickets sold each)</span>
-            <div class="list" id="reps3"></div><button class="add" type="button" data-add="reps">+ Add rep</button>
+            <span class="lab pro-only">Reps (tickets sold each)</span>
+            <div class="list pro-only" id="reps3"></div><button class="add pro-only" type="button" data-add="reps">+ Add rep</button>
             <span class="lab">The crew</span>
             <div class="list" id="crew"></div><button class="add" type="button" data-add="crew">+ Add someone</button>
             <datalist id="roles"><option>DJ</option><option>Host</option><option>MC</option><option>Photos</option><option>Video</option><option>Promo</option><option>Visuals</option><option>Venue</option></datalist>
@@ -460,6 +528,8 @@ details.acc>.sec{gap:12px}
           <div class="sec"><h3>Card numbers</h3><p class="note">Worked out from the nights above. Type over any of them, or clear a box to go back to the worked-out number.</p><div class="g2" id="runOv"></div></div>
           <p class="note" id="runNote"></p>
         </div>
+
+        <div class="gen" id="genWrap"><button class="btn" id="genBtn" type="button">Generate Card</button><p class="note">Counts up your numbers and unlocks your milestone badges.</p></div>
 
       </div>
     </div>
@@ -633,9 +703,9 @@ const SAMPLE={id:null,name:'Subframe: Winter Session',venue:'The Vault',city:'Le
   crew:[{l:'DJ',v:'@kwesi.wav'},{l:'DJ',v:'@nadiaxo'},{l:'Host',v:'@big.tunde'},{l:'Photos',v:'@shotbyrae'}],
   theme:'riso',font:'shoulders',accent:'theme',size:'story',gcSize:'post',anim:true,sponsor:'',show:{sold:true,door:true,pct:true},
   gross:3227.40,fees:291.10,costs:[{l:'Venue hire',v:900},{l:'DJs',v:650},{l:'Security',v:320},{l:'Reps commission',v:286},{l:'Ads + flyers',v:140}],
-  parts:[{l:'Dami',v:50},{l:'Reece',v:50}]};
+  parts:[{l:'Dami',v:50},{l:'Reece',v:50}],role:'promoter',rm:[],badge:'',badgeOn:false};
 const BLANK={name:'',venue:'',city:'',date:'',cap:'',sold:'',door:'',hl:'',soldIn:'',adv:'',doorSales:'',tiers:[],spotWho:'rep',reps:[],crew:[],sponsor:'',gross:'',fees:'',costs:[],parts:[]};
-const LISTS=['tiers','reps','crew','costs','parts'];
+const LISTS=['tiers','reps','crew','costs','parts','rm'];
 const norm=x=>{const s=Object.assign(structuredClone(SAMPLE),x||{});s.show=Object.assign({},SAMPLE.show,s.show);LISTS.forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});return s};
 const SAMPLE_RUN=[['Subframe: Freshers','2026-09-26',318,290],['Subframe: Halloween','2026-10-31',402,371],['Subframe: Reading Week','2026-11-07',356,322],['Subframe: Winter Session','2026-11-28',450,412],['Subframe: Last Dance','2026-12-05',450,430]]
   .map(([name,date,sold,door],i)=>Object.assign(structuredClone(SAMPLE),{id:'sample-'+i,name,date,sold,door,cap:450,soldIn:sold>=450?'4 days':'',hl:''}));
@@ -710,7 +780,10 @@ function storyCard(cv,s,tt,hd,build,opt){opt=opt||{};
   let t=look(s);ctx.clearRect(0,0,W,H);
   if(img){photoBg(ctx,img,W,H);t=Object.assign({},t,{ink:'#FFFFFF',sub:'rgba(255,255,255,.82)',acc:t.acc==='#111111'||t.acc==='#0078BF'?'#C6F432':t.acc});s=Object.assign({},s,{theme:'photo'})}else ctx.drawImage(deco(s,W,H),0,0);
   ctx.textBaseline='alphabetic';
-  const riso=s.theme==='riso',hh=hdH(hd,u);fade(0,()=>header(ctx,...hd,t,u,P,riso?W*.5-P:0));
+  const riso=s.theme==='riso',hh=hdH(hd,u),bdTxt=opt.badge?badgeLabel(s):'';let bdW=0;if(bdTxt){ctx.font=F(900,38*u,BODY);bdW=ctx.measureText(bdTxt).width+64*u}
+  fade(0,()=>{header(ctx,...hd,t,u,P,riso?W*.5-P:(bdTxt?W-2*P-bdW-30*u:0));
+    if(bdTxt){const bh=74*u,bx=W-P-bdW,by=P-8*u,dk=lum(t.ink)>.5;ctx.save();ctx.translate(bx+bdW/2,by+bh/2);ctx.rotate(-.07);ctx.fillStyle=dk?'#C6F432':'#141414';ctx.globalCompositeOperation='source-over';rr(ctx,-bdW/2,-bh/2,bdW,bh,16*u);
+      ctx.fillStyle=dk?'#141414':'#C6F432';ctx.font=F(900,38*u,BODY);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(bdTxt,0,2*u);ctx.restore();ctx.textBaseline='alphabetic';ctx.textAlign='left'}});
   const top=P+hh+(hh?70*u:30*u),gap=(story?(opt.gap||70):44)*u;let bottom=H-P-80*u;
   /* Riso safe zones: stay above the yellow curve bottom-left, and narrow anything that would run into the halftone circle top-right */
   if(riso){const r2=W*.26,dx=P-W*.02;bottom=Math.min(bottom,H-Math.sqrt(r2*r2-dx*dx)-28*u)}
@@ -727,6 +800,58 @@ const bStats=(e,st,k)=>{const{ctx,P,cw,u,t,fo,story,W}=e,tw=cw/st.length,vsz=(st
   st.forEach(([v,l],i)=>{const x=P+i*tw,vs=fit(ctx,v,tw-24*u,vsz,fo.w,fo.f,28);ctx.fillStyle=t.ink;ctx.font=F(fo.w,vs,fo.f);ctx.fillText(v,x,y+30*u+vsz*.85);ctx.fillStyle=t.sub;ctx.font=F(700,30*u,BODY);ctx.fillText(clip(ctx,l,tw-16*u),x,y+30*u+vsz*.85+46*u)})}}};
 const bPara=(e,txt,k)=>{const{ctx,P,cw,u,t}=e,b=block(ctx,txt,cw,3,48*u*Math.max(k,.75),700,BODY);return{f:'hl',drop:1,h:b.lines.length*b.sz*1.25,draw:y=>{ctx.fillStyle=t.ink;ctx.font=F(700,b.sz,BODY);b.lines.forEach((l,i)=>ctx.fillText(l,P,y+b.sz*.95+i*b.sz*1.25))}}};
 
+/* ---------- roles: promoter, artist / DJ, photographer ---------- */
+let CU=1;
+const cuN=(v,sfx)=>fmtN(n(v)*CU)+(sfx||'');
+const isRM=s=>!!s&&(s.role==='dj'||s.role==='photo');
+const MS={soldout:['SOLD OUT','Every ticket gone'],club100:['100+ CLUB','Three figures and up'],cap80:['80%+ CAPACITY','The room was packed'],record:['RECORD NIGHT','Your biggest yet'],
+  fast:['FAST TURNAROUND','Gallery out within 24 hrs'],shots400:['400+ SHOTS','A proper gallery drop'],headline:['HEADLINE SET','Top of the bill'],peak:['PEAK-TIME SLOT','Prime hours'],b2b:['B2B SESSION','Two decks, one room'],gallery:['FULL GALLERY LIVE','Every frame delivered'],aftermovie:['AFTERMOVIE + STILLS','Video and photos, both out']};
+const ROLES={
+  promoter:{name:'Promoter',cards:['1 · Turnout','2 · How it sold','3 · Big up'],c1:'Card 1 · The turnout',pick:'What is the story?',
+    angles:[{l:'Sold Out',hl:'Sold out. See you next time.',badge:'soldout',head:'soldout'},{l:'Record Night',hl:'Biggest one yet.',badge:'record',head:'door'},{l:'Packed Out',hl:'Door was crazy all night.',badge:'cap80',head:'pct'},{l:'Full Room Energy',hl:'Full room energy.',badge:'club100',head:'door'}]},
+  dj:{name:'Artist / DJ',cards:['1 · The night','2 · The set','3 · Big up'],c1:'Card 1 · The night',t2:'The set',pick:'What was the set?',
+    rm:[['Crowd size','650'],['Set slot','01:00 – 02:00'],['Reloads / IDs','14'],['Shows this month','6']],
+    hl:'Back-to-back till close.',crew:[['Promoter','@nightshift.lds'],['Photos','@shotbyrae'],['Visuals','@lumen.vj']],
+    angles:[{l:'Headline Set',hl:'Headlined. Thank you for packing the room.',badge:'headline'},{l:'Peak-Time Slot',hl:'Peak-time slot. You were loud.',badge:'peak'},{l:'B2B Session',hl:'Back-to-back all night.',badge:'b2b'}]},
+  photo:{name:'Photographer',cards:['1 · The shoot','2 · The drop','3 · Big up'],c1:'Card 1 · The shoot',t2:'The drop',pick:'What was the drop?',
+    rm:[['Photos delivered','412'],['Turnaround (hrs)','18'],['Events shot','5'],['Selects rate','38%']],
+    hl:'Gallery is live. Go find yourself.',crew:[['Promoter','@nightshift.lds'],['DJ','@kwesi.wav'],['Venue','@thevault.lds']],
+    angles:[{l:'24hr Turnaround',hl:'Gallery live within 24 hours.',badge:'fast'},{l:'Full Gallery Live',hl:'Full gallery is live. Go find yourself.',badge:'gallery'},{l:'Aftermovie + Stills',hl:'Aftermovie and stills, out now.',badge:'aftermovie'}]}};
+const numOf=v=>parseFloat(String(v??'').replace(/,/g,''))||0,isNumStr=v=>/^\d[\d,]*(\.\d+)?$/.test(String(v??'').trim());
+const rmShown=s=>(s.rm||[]).filter(m=>m&&String(m.v??'').trim()!=='');
+const mTxt=(v,suffix)=>{v=String(v).trim();return isNumStr(v)?fmtN(numOf(v)*CU)+(suffix||''):/^\d[\d,]*(\.\d+)?%$/.test(v)?Math.round(numOf(v)*CU)+'%':v};
+function earned(s){const L=[],add=k=>{if(MS[k]&&!L.includes(k))L.push(k)};add(s.badge);
+  if(isRM(s)){const a=numOf((s.rm[0]||{}).v),b=numOf((s.rm[1]||{}).v);if(s.role==='dj'){if(a>=100)add('club100')}else{if(b>0&&b<=24&&String((s.rm[1]||{}).v).trim()!=='')add('fast');if(a>=400)add('shots400')}}
+  else{const sold=n(s.sold),cap=n(s.cap),pct=capPct(s);if(s.head==='soldout'||(cap>0&&sold>=cap))add('soldout');if(Math.max(n(s.door),sold)>=100)add('club100');if(pct!=null&&pct>=80)add('cap80')}
+  return L}
+const badgeLabel=s=>{if(!s.badgeOn)return'';const k=earned(s)[0];return k?MS[k][0]:''};
+/* card 1 for artists and photographers: one big number, three supporting ones */
+function drawMHero(cv,s,tt){storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>{const{ctx,P,cw,u,t,fo,story}=e,bl=[],sh=rmShown(s),h=sh[0],rest=sh.slice(1,4);
+  if(s.name)bl.push(tag(bTitle(e,s.name,3,(story?190:150)*u*k),'name'));
+  const vn=[s.venue,s.city].filter(Boolean).join(', ');if(vn)bl.push(tag(bLine(e,vn,40,700,t.sub,bl.length?18*u:0),'venue'));
+  const hb=bl.length;
+  if(h){const fin=mTxt(String(h.v),''),final=isNumStr(h.v)?fmtN(numOf(h.v)):String(h.v).trim(),hs=fit(ctx,final.toUpperCase(),cw,(story?460:320)*u*k,fo.w,fo.f,50),lab=String(h.l||'').trim();
+    bl.push({f:'m0',h:hs*.8+(lab?78*u:0),draw:(y,a)=>{ctx.font=F(fo.w,hs,fo.f);ctx.fillStyle=t.acc;if(s.theme==='riso'&&!e.img)ctx.globalCompositeOperation='multiply';
+      ctx.fillText(isNumStr(h.v)?fmtN(numOf(h.v)*a*CU):fin,P,y+hs*.8);ctx.globalCompositeOperation='source-over';
+      if(lab){ctx.fillStyle=t.ink;ctx.font=F(800,50*u,BODY);ctx.fillText(clip(ctx,lab,cw),P,y+hs*.8+66*u)}}})}
+  if(rest.length)bl.push(bStats(e,rest.map(m=>[mTxt(m.v),String(m.l||'')]),k));
+  if(s.hl)bl.push(bPara(e,s.hl,k));
+  if(!bl.length)bl.push(tag(bLine(e,'Add your numbers to build this card.',38,600,t.sub),'name'));
+  return bl},{photo:1,badge:1})}
+/* card 2 for artists and photographers: every number as a row */
+function drawMRows(cv,s,tt){storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>{const{ctx,P,cw,u,t,fo,story,W}=e,bl=[],sh=rmShown(s);
+  bl.push(tag(e.riso?bTitle(e,(ROLES[s.role]||{}).t2||'The numbers',2,(story?170:130)*u*k,null,e.clearW):bTitle(e,(ROLES[s.role]||{}).t2||'The numbers',1,(story?170:130)*u*k),'nums'));
+  if(s.name)bl.push(tag(bLine(e,s.name,40,700,t.sub,14*u),'name'));
+  if(sh.length){const rh=(story?150:120)*u*Math.max(k,.75);bl.push({f:'nums',h:sh.length*rh,draw:(y,a)=>{sh.forEach((m,i)=>{const ry=y+i*rh;ctx.strokeStyle=t.ink;ctx.lineWidth=4*u;ctx.beginPath();ctx.moveTo(P,ry);ctx.lineTo(P+cw,ry);ctx.stroke();
+      ctx.fillStyle=t.sub;ctx.font=F(800,32*u,BODY);ctx.fillText(clip(ctx,String(m.l||''),cw),P,ry+44*u);
+      const txt=mTxt(m.v),vs=fit(ctx,txt,cw,(story?96:76)*u*Math.max(k,.8),fo.w,fo.f,30);ctx.font=F(fo.w,vs,fo.f);ctx.fillStyle=t.acc;if(s.theme==='riso'&&!e.img)ctx.globalCompositeOperation='multiply';ctx.fillText(txt,P,ry+44*u+vs*.9+10*u);ctx.globalCompositeOperation='source-over'})}})}
+  else bl.push(tag(bLine(e,'Add your numbers to fill this card.',38,600,t.sub),'nums'));
+  return bl},{gap:50})}
+function roleUI(){const r=isRM(S)?S.role:'promoter',R=ROLES[r];document.body.dataset.role=r;
+  $$('#setnav [data-card]').forEach((b,i)=>b.textContent=R.cards[i]);const h=$('#c1H');if(h)h.textContent=R.c1;const rh=$('#rmH');if(rh)rh.textContent=r==='dj'?'Your set numbers':'Your shoot numbers';
+  const L=$('#rmList');if(L&&!L.contains(document.activeElement))L.innerHTML=(S.rm||[]).map((m,i)=>`<div class="li rm"><input class="ip" id="rm-l-${i}" data-rm="l" data-i="${i}" value="${esc(m.l)}" aria-label="Label ${i+1}" placeholder="Label"><input class="ip" id="rm-v-${i}" data-rm="v" data-i="${i}" value="${esc(m.v)}" aria-label="${esc(m.l||'Number')} value" placeholder="Number"></div>`).join('');
+  if(isRM(S)&&(tab==='gc'||tab==='run'))setTab('story')}
+
 /* ---------- card 1: the turnout ---------- */
 function headOf(s){const pct=capPct(s);if(s.head==='custom'&&String(s.headTxt||'').trim())return{key:'custom',txt:String(s.headTxt).trim().toUpperCase(),label:String(s.headLbl||'').trim()};const o={door:has(s.door)&&{num:n(s.door),label:'heads through the door'},sold:has(s.sold)&&{num:n(s.sold),label:'tickets sold'},pct:pct!=null&&{num:pct,suf:'%',label:'of capacity'},soldout:{txt:'SOLD OUT',label:has(s.door)?fmtN(s.door)+' heads through the door':has(s.sold)?fmtN(s.sold)+' tickets sold':''}};
   if(o[s.head])return Object.assign({key:s.head},o[s.head]);for(const k of['door','sold','pct'])if(o[k])return Object.assign({key:k},o[k]);return null}
@@ -738,13 +863,13 @@ function drawTurnout(cv,s,tt){storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>
     return{h:nm.sz*.92*nm.lines.length+(h.label?74*u:0),rebuild:mk,draw:y=>{ctx.font=F(fo.w,nm.sz,fo.f);ctx.fillStyle=t.acc;if(s.theme==='riso'&&!e.img)ctx.globalCompositeOperation='multiply';nm.lines.forEach((l,i)=>ctx.fillText(l,P,y+nm.sz*.8+i*nm.sz*.92));ctx.globalCompositeOperation='source-over';
       if(h.label){ctx.fillStyle=t.ink;ctx.font=F(800,50*u,BODY);ctx.fillText(clip(ctx,h.label,cw),P,y+nm.sz*.92*nm.lines.length+50*u)}}}};bl.push(mk())}
   else if(h){const fin=h.txt||fmtN(h.num)+(h.suf||''),hs=fit(ctx,fin,cw,(story?460:320)*u*k,fo.w,fo.f,50);
-    bl.push({h:hs*.8+(h.label?78*u:0),draw:(y,a)=>{ctx.font=F(fo.w,hs,fo.f);ctx.fillStyle=t.acc;if(s.theme==='riso'&&!e.img)ctx.globalCompositeOperation='multiply';ctx.fillText(h.txt||fmtN(h.num*a)+(h.suf||''),P,y+hs*.8);ctx.globalCompositeOperation='source-over';
+    bl.push({h:hs*.8+(h.label?78*u:0),draw:(y,a)=>{ctx.font=F(fo.w,hs,fo.f);ctx.fillStyle=t.acc;if(s.theme==='riso'&&!e.img)ctx.globalCompositeOperation='multiply';ctx.fillText(h.txt||fmtN(h.num*a*CU)+(h.suf||''),P,y+hs*.8);ctx.globalCompositeOperation='source-over';
       if(h.label){ctx.fillStyle=t.ink;ctx.font=F(800,50*u,BODY);ctx.fillText(clip(ctx,h.label,cw),P,y+hs*.8+66*u)}}})}
   if(bl[hb])bl[hb].f='head';
-  const pct=capPct(s),st=[['sold',has(s.sold)&&fmtN(s.sold),'tickets sold'],['door',has(s.door)&&fmtN(s.door),'through the door'],['pct',pct!=null&&pct+'%','of capacity']].filter(([kk,v])=>s.show[kk]&&v&&!(h&&kk===h.key)&&!(h&&h.key==='soldout'&&kk==='door')).map(x=>[x[1],x[2]]);
+  const pct=capPct(s),st=[['sold',has(s.sold)&&fmtN(n(s.sold)*CU),'tickets sold'],['door',has(s.door)&&fmtN(n(s.door)*CU),'through the door'],['pct',pct!=null&&Math.round(pct*CU)+'%','of capacity']].filter(([kk,v])=>s.show[kk]&&v&&!(h&&kk===h.key)&&!(h&&h.key==='soldout'&&kk==='door')).map(x=>[x[1],x[2]]);
   if(st.length)bl.push(bStats(e,st,k));
   if(s.hl)bl.push(bPara(e,s.hl,k));
-  return bl},{photo:1})}
+  return bl},{photo:1,badge:1})}
 
 /* ---------- card 2: how it sold (percentages only) ---------- */
 function velData(s){const adv=n(s.adv),dr=n(s.doorSales),tot=adv+dr,tiers=(s.tiers||[]).filter(x=>(x.l||has(x.v))&&n(x.v)>0),tt=tiers.reduce((a,x)=>a+n(x.v),0);
@@ -844,7 +969,7 @@ function drawRun(cv,s,tt){const R=runData();storyCard(cv,s,tt,[s.handle,R.range]
 
 const DRAW={turnout:drawTurnout,velocity:drawVelocity,bigup:drawBigUp,gc:drawGC,run:drawRun};
 const curWhich=()=>tab==='story'?CARDS[cardI]:tab;
-const draw=(cv,s,which,tt)=>DRAW[which](cv,s,tt);
+const draw=(cv,s,which,tt)=>(isRM(s)&&which==='turnout'?drawMHero:isRM(s)&&which==='velocity'?drawMRows:DRAW[which])(cv,s,tt);
 const sizeFor=(s,which)=>(which==='gc'?s.gcSize:s.size)==='post'?[1080,1350]:[1080,1920];
 
 /* ---------- preview loop ---------- */
@@ -864,7 +989,7 @@ function fill(){
   $('#fonts').innerHTML=Object.entries(FONTS).map(([k,v])=>`<button class="chip" type="button" data-font="${k}" aria-pressed="${S.font===k}" style="font-family:${v.f.replace(/"/g,"'")};font-weight:${v.w}">${v.name}</button>`).join('');
   $('#accents').innerHTML=ACCENTS.map(a=>a==='theme'?`<button class="chip" type="button" data-acc="theme" aria-pressed="${S.accent==='theme'}">Look's own</button>`:`<button class="sw" type="button" data-acc="${a}" aria-label="Accent ${a}" aria-pressed="${S.accent===a}" style="background:${a}"></button>`).join('')+`<label class="sw anyc" id="accChip" aria-pressed="${!ACCENTS.includes(S.accent)}" title="Any colour" style="${ACCENTS.includes(S.accent)?'':'background:'+esc(S.accent)}"><input type="color" id="accPick" data-accpick value="${esc(ACCENTS.includes(S.accent)?'#00E0FF':S.accent)}" aria-label="Pick any accent colour"></label>`;
   $('#headPicks').innerHTML=headChips();
-  sizes();lists();runUI();photoUI();$('#customHead').hidden=S.head!=='custom';$('#sampleNote').hidden=!isSample;
+  sizes();lists();runUI();photoUI();roleUI();$('#customHead').hidden=S.head!=='custom';$('#sampleNote').hidden=!isSample;
 }
 const HL_PICKS=['Sold out. See you next time.','Biggest one yet.','Door was crazy all night.','Advance moved fast.','Back again soon.','Full room energy.'];
 $('#hlPicks').innerHTML=HL_PICKS.map(x=>`<button type="button" data-hl="${esc(x)}">${esc(x)}</button>`).join('');
@@ -881,7 +1006,7 @@ function summary(){const c=calc(S);$('#sum').innerHTML=`<div><span>Costs</span><
 function setTab(tb){if(tb==='run'&&!USER)return openAccount(()=>setTab('run'),'Your run tracks every night you save, so it needs a free account. Making cards never does.');
   tab=tb;$$('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===tb));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==tb);
   $('#setnav').hidden=tb!=='story';$('#prev').hidden=$('#next').hidden=tb!=='story';$('#dlAll').hidden=tb!=='story';$('#dlVid').hidden=tb==='gc'||!canRec();$('#shareCard').textContent=tb==='gc'?'Send to the GC':'Share to story';
-  $('#dlPng').textContent=tb==='story'?'Download this card':'Download image';$('#cap').textContent=tb==='gc'?'Copy GC summary':'Copy caption';sizes();if(tb==='run')runUI();render(true)}
+  $('#genWrap').hidden=tb!=='story';$('#dlPng').textContent=tb==='story'?'Download this card':'Download image';$('#cap').textContent=tb==='gc'?'Copy GC summary':'Copy caption';sizes();if(tb==='run')runUI();render(true)}
 function setCard(i){cardI=(i+3)%3;$$('#setnav [data-card]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.card===cardI));$$('details.acc[data-acc]').forEach(d=>{if(/^\d$/.test(d.dataset.acc))d.open=+d.dataset.acc===cardI});render(true)}
 $$('details.acc').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&/^\d$/.test(d.dataset.acc)&&+d.dataset.acc!==cardI&&tab==='story'){cardI=+d.dataset.acc;$$('#setnav [data-card]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.card===cardI));render(true)}}));
 $('#styleBtn').onclick=()=>{const st=$('#style'),open=st.hidden;st.hidden=!open;$('#styleBtn').setAttribute('aria-expanded',open);if(open&&MOB())st.scrollIntoView({behavior:'smooth',block:'start'})};
@@ -893,6 +1018,7 @@ const val=el=>el.type==='checkbox'?el.checked:(el.type==='number'?(el.value===''
 document.addEventListener('input',e=>{const el=e.target;
   if(el.dataset.bgpick!==undefined){S.theme='solid';S.bgColor=el.value;save();$$('#themes [data-theme-k]').forEach(b=>b.setAttribute('aria-pressed','false'));$('#bgChip').setAttribute('aria-pressed','true');redraw();return}
   if(el.dataset.accpick!==undefined){S.accent=el.value;save();$$('#accents [data-acc]').forEach(b=>b.setAttribute('aria-pressed','false'));const c=$('#accChip');c.setAttribute('aria-pressed','true');c.style.background=el.value;redraw();return}
+  if(el.dataset.rm!==undefined){const r=(S.rm||[])[+el.dataset.i];if(!r)return;r[el.dataset.rm]=el.value;save();redraw();return}
   if(el.dataset.k){const k=el.dataset.k;S[k]=val(el);save();if(k==='headTxt'&&S.head!=='custom'){S.head='custom';$('#f-head').value='custom';$$('[data-headpick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.headpick==='custom'))}if(k==='head'){$('#customHead').hidden=S.head!=='custom';if(S.head==='custom')$('#f-headTxt').focus()}['anim','head','spotWho'].includes(k)?render(true):redraw();if(['gross','fees'].includes(k))summary();return}
   if(el.dataset.show){S.show[el.dataset.show]=el.checked;save();redraw();return}
   if(el.dataset.list){const L=el.dataset.list,r=S[L][+el.dataset.i];if(!r)return;r[el.dataset.f]=val(el);save();
@@ -976,6 +1102,7 @@ document.addEventListener('focusin',e=>{const el=e.target;if(!el.closest||el.clo
   const d=el.closest('details.acc');if(d&&/^\d$/.test(d.dataset.acc)&&tab==='story'&&+d.dataset.acc!==cardI)setCard(+d.dataset.acc)});
 function srcFor(f){if(f==='spot'){if(/^c\d+$/.test(S.spotWho||''))return $('#crew-v-'+S.spotWho.slice(1));const top=(S.reps||[]).map((r,i)=>({r,i})).filter(o=>o.r.l).sort((a,b)=>n(b.r.v)-n(a.r.v))[0];return top?$('#reps3-l-'+top.i):$('#f-spot')}
   if(f==='head')return S.head==='custom'?$('#f-headTxt'):$('#f-head');
+  if(isRM(S)){if(f==='m0')return $('#rm-v-0');if(f==='nums')return $('#rm-v-'+(cardI===1?0:1));if(f==='head')return $('#rm-v-0')}
   return $({name:'#f-name',venue:'#f-venue',handle:'#f-handle',nums:'#f-door',hl:'#f-hl',soldIn:'#f-soin',split:'#f-adv',tiers:'#tiers-v-0',crew:'#crew-v-0'}[f]||'#f-name')}
 function zoneAt(c,cy){const r=c.getBoundingClientRect(),y=(cy-r.top)/r.height*pv.height,z=pv._zones||[];return z.find(q=>y>=q.y-14&&y<=q.y+q.h+14)}
 [pv,qC].forEach(c=>c.addEventListener('click',e=>{if(!MOB()||tab!=='story')return;const z=zoneAt(c,e.clientY);if(z){const el=srcFor(z.f);if(el)openQ(el)}}));
@@ -999,7 +1126,9 @@ function doSave(){track('save_night');ph('event_created',{source:'save'});const 
   persist();S.runSeries=serOf(S);save();runUI();toast(`Saved to My events${S.series?' in '+S.series:''}`)}
 $('#saveN').onclick=()=>USER?doSave():openAccount(doSave,'Create a free account to save this night, keep your history and track your run. Making cards stays free without one.');
 function openNight(id){const{list,sample}=nightsAll(),x=list.find(z=>z.id===id);if(!x)return;S=norm(structuredClone(x));if(sample)S.id=null;save();fill();location.hash='#build';setTab('story');setCard(0);toast('Opened '+(x.name||'night'))}
-function newNight(){const keep={id:null,theme:S.theme,font:S.font,accent:S.accent,size:S.size,gcSize:S.gcSize,anim:S.anim,show:S.show};if(USER&&USER.handle)keep.handle=USER.handle;S=norm(keep);lsSet(K.draft,S);isSample=true;fill();setTab('story');setCard(0)}
+function newNight(role){const keep={id:null,theme:S.theme,font:S.font,accent:S.accent,size:S.size,gcSize:S.gcSize,anim:S.anim,show:S.show};if(USER&&USER.handle)keep.handle=USER.handle;
+  const R=ROLES[role];if(R&&R.rm)Object.assign(keep,{role,rm:R.rm.map(([l,v])=>({l,v})),hl:R.hl,crew:R.crew.map(([l,v])=>({l,v})),spotWho:'c0',cap:'',sold:'',door:'',soldIn:'',adv:'',doorSales:'',tiers:[],reps:[],badge:'',badgeOn:false});
+  S=norm(keep);lsSet(K.draft,S);isSample=true;fill();setTab('story');setCard(0)}
 function renderEvents(){$('#evChips').hidden=!USER;if(!USER){$('#evStats').innerHTML='';$('#evNote').textContent='Every night you run and every run recap, in one place. Free, and it takes 20 seconds.';$('#evList').innerHTML='<div class="grp"><h2>Sign in to see your events</h2><p class="note" style="margin:8px 0 16px">Making cards never needs an account. Saving and tracking your run does.</p><button class="btn" type="button" id="evSignIn">Sign in or create an account</button></div>';$('#evSignIn').onclick=()=>openAccount(()=>renderEvents());return}
   const{list,sample}=nightsAll();
   const tot=list.reduce((a,x)=>a+n(x.sold),0),so=list.filter(x=>has(x.cap)&&n(x.cap)>0&&n(x.sold)>=n(x.cap)).length,sers=[...new Set(list.map(serOf))];
@@ -1009,7 +1138,7 @@ function renderEvents(){$('#evChips').hidden=!USER;if(!USER){$('#evStats').inner
   if(!list.length){$('#evList').innerHTML='<div class="grp"><h2>No events yet</h2><p class="note" style="margin:8px 0 16px">Make your cards, then tap Save to My events. Every night you save shows up here, ready for your run recap.</p><a class="btn" href="#make">Make your first cards</a></div>';return}
   $('#evList').innerHTML=groups.map(g=>`<div class="grp"><div class="gh"><h2>${esc(g.sr)}</h2><p>${g.items.length} night${g.items.length===1?'':'s'} · ${fmtN(g.items.reduce((a,x)=>a+n(x.sold),0))} tickets</p><button class="btn" type="button" data-recap="${esc(g.sr)}">Run recap card</button></div>
     <div class="tiles">${g.items.map(x=>`<div class="tile"><canvas data-mini="${esc(x.id)}" width="360" height="640" aria-label="Card for ${esc(x.name)}"></canvas><b>${esc(x.name||'Untitled night')}</b><span>${esc(fdate(x.date)||'No date')}${has(x.sold)?' · '+fmtN(x.sold)+' sold':''}</span><div class="row"><button type="button" data-open="${esc(x.id)}">Open</button>${sample?'':`<button type="button" data-ev-del="${esc(x.id)}">Delete</button>`}</div></div>`).join('')}</div></div>`).join('');
-  $$('[data-mini]').forEach(cv=>{const x=list.find(z=>z.id===cv.dataset.mini);if(x)drawTurnout(cv,norm(x),1)})}
+  $$('[data-mini]').forEach(cv=>{const x=list.find(z=>z.id===cv.dataset.mini);if(x)draw(cv,norm(x),'turnout',1)})}
 $('#backup').onclick=()=>{if(!NIGHTS.length)return toast('Nothing saved yet');deliver(new Blob([JSON.stringify({nights:NIGHTS,runs:RUNX},null,1)],{type:'application/json'}),'splitsheet-events.json','file')};
 $('#restore').onchange=e=>{const f=e.target.files[0];if(!f||!USER)return;f.text().then(tx=>{const d=JSON.parse(tx),arr=Array.isArray(d)?d:d&&d.nights;if(!Array.isArray(arr))throw 0;
   const have=new Set(NIGHTS.map(x=>x.id));let c=0;arr.filter(x=>x&&typeof x==='object').forEach(x=>{NIGHTS.push(Object.assign({},x,{name:String(x.name||''),series:String(x.series||''),date:String(x.date||''),id:x.id&&!have.has(x.id)&&/^[0-9a-f-]{36}$/i.test(x.id)?x.id:uid()}));c++});
@@ -1109,6 +1238,7 @@ $('#dlVid').onclick=async()=>{const b=$('#dlVid'),m=mime();if(!m)return;b.disabl
   await new Promise(r=>{const step=()=>{const el=(performance.now()-st)/1000;draw(c,S,which,cl(el/1.7));if(el<5)requestAnimationFrame(step);else r()};step()});
   rec.stop();await done;b.disabled=false;b.textContent='Export video';track('video',lookProps(which));ph('card_exported',{format:'video',card_index:tab==='story'?cardI+1:which});deliver(new Blob(parts,{type:m.split(';')[0]}),fname(which)+'.'+(m.includes('mp4')?'mp4':'webm'),'video')};
 function captionText(){const w=curWhich();
+  if(isRM(S)&&(w==='turnout'||w==='velocity')){const sh=rmShown(S),L=[S.name?S.name+(S.venue?' at '+S.venue:'')+'.':''].concat(sh.map(m=>`${m.l}: ${String(m.v).trim()}`));if(S.hl)L.push(S.hl);const b=badgeLabel(S);if(b)L.push(b);return L.filter(Boolean).join(' · ').replace(/\. ·/g,'.')}
   if(w==='run'){const R=runData();return `${R.title||'The run'}, the run so far: ${has(R.sold)?fmtN(R.sold)+' tickets':''}${has(R.nights)?' across '+fmtN(R.nights)+' nights':''}${has(R.so)&&n(R.so)?', '+fmtN(R.so)+' sold out':''}. Thank you to everyone who came.`}
   if(w==='gc'){const c=calc(S),L=[`${S.name||'The night'}${S.date?' ('+fdate(S.date)+')':''}`];if(has(S.gross))L.push(`Gross ${money(S.gross)}`);if(has(S.fees))L.push(`Fees −${money(S.fees)}`);(S.costs||[]).filter(x=>has(x.v)).forEach(x=>L.push(`${x.l||'Cost'} −${money(x.v)}`));if(has(S.gross))L.push(`Net ${money(c.net)}`);
     c.cuts.forEach(p=>L.push(`${p.l||'Partner'} (${p.pct}%): ${has(S.gross)?money(p.v):''}`));const r=(S.reps||[]).filter(x=>x.l).sort((a,b)=>n(b.v)-n(a.v));if(r.length)L.push('Reps: '+r.map(x=>`${x.l} ${n(x.v)}`).join(', '));if(has(S.sold))L.push(`Sold ${fmtN(S.sold)}${has(S.door)?', scanned '+fmtN(S.door):''}`);return L.join('\n')}
@@ -1247,7 +1377,9 @@ function route(){const h=location.hash;let view='main';
   $('#main').hidden=view!=='main';$('#app').hidden=view!=='app';$('#ev').hidden=view!=='ev';$('#legal').hidden=view!=='legal';
   trackOnce('view_'+view);
   if(view==='ev'){renderEvents();scrollTo(0,0);return}if(view==='legal'){scrollTo(0,0);return}
-  if(view==='app'){scrollTo(0,0);if(h==='#make'){newNight();if(!MOB())$('#f-name').focus({preventScroll:true})}render(true);return}
+  if(view==='app'){scrollTo(0,0);if(h==='#make'){newNight();GATE_SEEN=false;showGate(true);render(true);return}
+    if(h==='#build'&&isSample&&!GATE_SEEN){showGate(true);render(true);return}
+    showGate(false);render(true);return}
   const el=h&&document.getElementById(h.slice(1));if(el)requestAnimationFrame(()=>el.scrollIntoView())}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)setTimeout(route,0)});
@@ -1258,6 +1390,38 @@ function hero(){
   drawVelocity($('#h2c'),SAMPLE,1);
   drawBigUp($('#h3c'),norm({theme:'chrome'}),1);
 }
+
+/* ---------- guided start: role, angle, then the builder ---------- */
+let GATE_SEEN=false,gRole=null;
+function showGate(on){$('#gate').hidden=!on;$('#btabs').hidden=on;$('#bbw').hidden=on;$('#bhd').hidden=on;
+  if(on){gRole=null;$('#g1').hidden=false;$('#g2').hidden=true;closeQ()}else GATE_SEEN=true}
+function enterBuilder(focusFirst){showGate(false);fill();setTab('story');setCard(0);render(true);scrollTo(0,0);if(focusFirst&&!MOB()){const f=$('#f-name');f&&f.focus({preventScroll:true})}}
+function pickRole(r){gRole=r;ph('role_selected',{role:r});track('role_selected',{role:r});newNight(r==='promoter'?null:r);
+  const R=ROLES[r];$('#g2h').textContent=R.pick;$('#gAngles').innerHTML=R.angles.map((a,i)=>`<button class="angle" type="button" data-angle="${i}">${esc(a.l)}<small>${esc(MS[a.badge][0])} badge</small></button>`).join('');
+  $('#g1').hidden=true;$('#g2').hidden=false;scrollTo(0,0);const b=$('#gAngles button');b&&b.focus({preventScroll:true})}
+function pickAngle(i){const a=ROLES[gRole].angles[i];if(a){S.hl=a.hl;S.badge=a.badge;S.badgeOn=true;if(a.head&&!isRM(S))S.head=a.head;save();ph('story_angle_selected',{role:gRole,angle:a.l})}enterBuilder(false)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rolePick)pickRole(b.dataset.rolePick);
+  else if(b.dataset.angle!=null)pickAngle(+b.dataset.angle);
+  else if(b.id==='gBack'){$('#g2').hidden=true;$('#g1').hidden=false}
+  else if(b.id==='gNoAngle')enterBuilder(true);
+  else if(b.id==='gSkip'){ph('gate_skipped');newNight();enterBuilder(true)}});
+
+/* ---------- Generate: count-up, confetti, milestone toasts, jump to the export bar ---------- */
+function confetti(){if(reduce)return;const c=$('#cfx'),d=Math.min(2,devicePixelRatio||1);c.hidden=false;c.width=innerWidth*d;c.height=innerHeight*d;const x=c.getContext('2d');x.scale(d,d);
+  const cols=['#C6F432','#0078BF','#FFFFFF','#6cc4ff','#C6F432'],P=Array.from({length:150},()=>({x:innerWidth/2+(Math.random()-.5)*innerWidth*.35,y:innerHeight*.62,vx:(Math.random()-.5)*15,vy:-(8+Math.random()*13),w:6+Math.random()*8,h:4+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.random()*cols.length|0]})),st=performance.now();
+  (function f(now){const t=(now-st)/1000;x.clearRect(0,0,innerWidth,innerHeight);P.forEach(p=>{p.vy+=.42;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,Math.min(1,2.2-t));x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+    if(t<2.2)requestAnimationFrame(f);else{x.clearRect(0,0,innerWidth,innerHeight);c.hidden=true}})(st)}
+function msToasts(keys){const box=$('#msStack');keys.slice(0,4).forEach((k,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='msi';d.innerHTML=`<i>★</i><div><b>${esc(MS[k][0])}</b><span>${esc(MS[k][1])}</span></div>`;box.prepend(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));
+    setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)},3600)},350+i*260))}
+let genBusy=false;
+function generate(){if(genBusy)return;genBusy=true;closeQ();const keys=earned(S);if(keys.length)S.badgeOn=true;save();fill();
+  ph('card_generated',{role:isRM(S)?S.role:'promoter',milestones:keys.length});
+  if(tab!=='story')setTab('story');setCard(0);
+  const st=performance.now(),dur=reduce?1:1000;CU=0;(function f(now){const p=cl((now-st)/dur);CU=ease(p);redraw();if(p<1)requestAnimationFrame(f);else{CU=1;redraw();genBusy=false}})(st);
+  confetti();msToasts(keys);
+  setTimeout(()=>{const xb=$('#exportBox');xb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});xb.classList.remove('pulse');void xb.offsetWidth;xb.classList.add('pulse');setTimeout(()=>{const b=$('#dlPng');b&&b.focus({preventScroll:true})},500)},1150)}
+$('#genBtn').onclick=generate;
 
 fill();setTab('story');acctUI();hero();route();arrange();
 const fl=['900 100px "Big Shoulders Display"','400 100px "Archivo Black"','400 100px "Instrument Serif"','800 40px Manrope','700 40px Manrope','600 40px Manrope'];
