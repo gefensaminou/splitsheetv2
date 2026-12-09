@@ -296,6 +296,13 @@ body[data-role=dj] .role-only,body[data-role=photo] .role-only{display:block}
 body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
 .li.rm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .gen{display:grid;width:100%;max-width:420px}
+.flexrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 0}
+.flexrow[hidden],.flexnote[hidden]{display:none}
+.fpill{appearance:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:transparent;color:#fff;font:800 14px Manrope,sans-serif;cursor:pointer;transition:transform .12s,background .15s}
+.fpill:hover{border-color:var(--site)}.fpill:active{transform:scale(.97)}
+.fpill[aria-pressed=true]{background:var(--site);color:#141414;border-color:var(--site)}
+.flexnote{text-align:center;margin:8px auto 0;max-width:420px;font-size:13px;opacity:.72}
+body[data-role=dj] #flexRow,body[data-role=photo] #flexRow,body[data-role=dj] #flexNote,body[data-role=photo] #flexNote{display:none!important}
 .wopt{display:flex;gap:10px;align-items:flex-start;margin:14px auto 0;max-width:420px;text-align:left;cursor:pointer;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}
 .wopt:hover{border-color:var(--site)}
 .wopt[hidden]{display:none}
@@ -430,6 +437,12 @@ body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
           </div>
         </div>
         <div class="gen" id="genWrap"><button class="btn" id="genBtn" type="button">✨ Generate Card</button></div>
+        <div class="flexrow" id="flexRow" role="group" aria-label="What the cards show">
+          <button class="fpill" type="button" data-flex="vibe" aria-pressed="false">Vibe / Lineup</button>
+          <button class="fpill" type="button" data-flex="capacity" aria-pressed="false">Capacity / Velocity</button>
+          <button class="fpill" type="button" data-flex="full" aria-pressed="false">Full numbers</button>
+        </div>
+        <p class="flexnote" id="flexNote"></p>
         <div class="frame">
           <button class="arrow" id="prev" type="button" aria-label="Previous card">‹</button>
           <canvas class="pv" id="pv" width="1080" height="1920" aria-label="Card preview"></canvas>
@@ -538,6 +551,7 @@ details.acc>.sec{gap:12px}
               <label class="f">Through the door<input class="ip" id="f-door" type="number" min="0" inputmode="numeric" data-k="door"></label>
               <label class="f">Tickets sold<input class="ip" id="f-sold" type="number" min="0" inputmode="numeric" data-k="sold"></label>
               <label class="f">Capacity<input class="ip" id="f-cap" type="number" min="0" inputmode="numeric" data-k="cap"></label>
+              <label class="f">Peak sales hour<input class="ip" id="f-peak" data-k="peakHr" placeholder="e.g. 9pm Thu"></label>
               <label class="f">Biggest thing on the card
                 <select class="ip" id="f-head" data-k="head"><option value="door">Heads through the door</option><option value="soldout">Sold out</option><option value="sold">Tickets sold</option><option value="pct">% of capacity</option><option value="custom">Custom…</option></select></label>
             </div>
@@ -645,9 +659,13 @@ details.acc>.sec{gap:12px}
 #wall .wc .m{padding:12px 14px 14px;display:grid;gap:4px}
 #wall .wc b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
 #wall .wc small{opacity:.65;font-size:12.5px}
-#wall .wc .cr{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-#wall .wc .cr a,#wall .wc .cr span{font-size:12px;font-weight:700;color:var(--site);text-decoration:none}
-#wall .wc .cr span{color:rgba(255,255,255,.45)}
+#wall .wc .cr{display:grid;gap:2px;margin-top:6px}
+#wall .cl{display:flex;align-items:center;gap:8px;min-height:36px}
+#wall .cl .r{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);min-width:52px}
+#wall .cl .h{font-size:13px;font-weight:800;color:#fff;overflow-wrap:anywhere;flex:1;min-width:0}
+#wall .cl .ci{appearance:none;flex:none;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--site);background:transparent;color:var(--site);font:800 12px Manrope,sans-serif;cursor:pointer}
+#wall .cl .ci:hover{background:var(--site);color:#141414}
+#wall .cl .ci:active{transform:scale(.97)}
 #wall .vt{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.1em;border:1px solid var(--site);color:var(--site);border-radius:4px;padding:1px 5px;vertical-align:1px}
 #wall .empty{border:2px dashed rgba(255,255,255,.2);border-radius:18px;padding:44px 24px;text-align:center;opacity:.8;margin:22px 0 60px}
 </style>
@@ -804,7 +822,7 @@ const SAMPLE={id:null,name:'Subframe: Winter Session',venue:'The Vault',city:'Le
   crew:[{l:'DJ',v:'@kwesi.wav'},{l:'DJ',v:'@nadiaxo'},{l:'Host',v:'@big.tunde'},{l:'Photos',v:'@shotbyrae'}],
   theme:'riso',font:'shoulders',accent:'theme',size:'story',gcSize:'post',anim:true,sponsor:'',show:{sold:true,door:true,pct:true},
   gross:3227.40,fees:291.10,costs:[{l:'Venue hire',v:900},{l:'DJs',v:650},{l:'Security',v:320},{l:'Reps commission',v:286},{l:'Ads + flyers',v:140}],
-  parts:[{l:'Dami',v:50},{l:'Reece',v:50}],role:'promoter',rm:[],badge:'',badgeOn:false};
+  parts:[{l:'Dami',v:50},{l:'Reece',v:50}],role:'promoter',rm:[],badge:'',badgeOn:false,flex:'',peakHr:'9pm Thu'};
 const BLANK={name:'',venue:'',city:'',date:'',cap:'',sold:'',door:'',hl:'',soldIn:'',adv:'',doorSales:'',tiers:[],spotWho:'rep',reps:[],crew:[],sponsor:'',gross:'',fees:'',costs:[],parts:[]};
 const LISTS=['tiers','reps','crew','costs','parts','rm'];
 const norm=x=>{const s=Object.assign(structuredClone(SAMPLE),x||{});s.show=Object.assign({},SAMPLE.show,s.show);LISTS.forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});return s};
@@ -906,10 +924,10 @@ let CU=1;
 const cuN=(v,sfx)=>fmtN(n(v)*CU)+(sfx||'');
 const isRM=s=>!!s&&(s.role==='dj'||s.role==='photo');
 const MS={soldout:['SOLD OUT','Every ticket gone','🎉'],club100:['100+ CLUB','Three figures and up','📈'],cap80:['80%+ CAPACITY','The room was packed','🔥'],record:['RECORD NIGHT','Your biggest yet','🏆'],
-  fast:['FAST TURNAROUND','Gallery out within 24 hrs','🚀'],shots400:['400+ SHOTS','A proper gallery drop','📸'],headline:['HEADLINE SET','Top of the bill','🎤'],peak:['PEAK-TIME SLOT','Prime hours','🔥'],b2b:['PEAK-TIME B2B','Two decks, one room','🔥'],reloads:['RECORD RELOADS','The room demanded more','⚡'],gallery:['FULL GALLERY LIVE','Every frame delivered','📸'],aftermovie:['AFTERMOVIE + STILLS','Video and photos, both out','🎬']};
+  fast:['FAST TURNAROUND','Gallery out within 24 hrs','🚀'],shots400:['400+ SHOTS','A proper gallery drop','📸'],headline:['HEADLINE SET','Top of the bill','🎤'],peak:['PEAK-TIME SLOT','Prime hours','🔥'],b2b:['PEAK-TIME B2B','Two decks, one room','🔥'],club250:['250+ CLUB','250 or more through the door','🎟'],club500:['500+ CLUB','500 or more through the door','🎟'],club1000:['1,000+ CLUB','Four figures through the door','🎟'],reloads:['RECORD RELOADS','The room demanded more','⚡'],gallery:['FULL GALLERY LIVE','Every frame delivered','📸'],aftermovie:['AFTERMOVIE + STILLS','Video and photos, both out','🎬']};
 const ROLES={
   promoter:{name:'Promoter',cards:['1 · Turnout','2 · How it sold','3 · Big up'],c1:'Card 1 · The turnout',pick:'What is the story?',
-    angles:[{l:'Sold Out',hl:'Sold out. See you next time.',badge:'soldout',head:'soldout'},{l:'Record Night',hl:'Biggest one yet.',badge:'record',head:'door'},{l:'Packed Out',hl:'Door was crazy all night.',badge:'cap80',head:'pct'},{l:'Full Room Energy',hl:'Full room energy.',badge:'club100',head:'door'}]},
+    angles:[{l:'Sold Out',hl:'Sold out. See you next time.',badge:'soldout',head:'soldout'},{l:'Record Night',hl:'Biggest one yet.',badge:'record',head:'door'},{l:'Packed Out',hl:'Door was crazy all night.',badge:'cap80',head:'pct'}]},
   dj:{name:'Artist / DJ',cards:['1 · The night','2 · The set','3 · Big up'],c1:'Card 1 · The night',t2:'The set',pick:'What was the set?',
     rm:[['Crowd size','650'],['Set slot','01:00 – 02:00'],['Reloads / IDs','14'],['Shows this month','6']],
     hl:'Back-to-back till close.',crew:[['Promoter','@nightshift.lds'],['Photos','@shotbyrae'],['Visuals','@lumen.vj']],
@@ -924,9 +942,15 @@ const mTxt=(v,suffix,a,cu)=>{v=String(v??'').trim();a=a==null?1:a;cu=cu==null?CU
   if(t){const m=Math.round((+t[1]*60+ +t[2])*k);return String(Math.floor(m/60)%100).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
   const g=/^(\d[\d,]*(?:\.\d+)?)(\s?[A-Za-z%]{1,6})?$/.exec(v);if(g){const x=numOf(g[1])*k,dp=(g[1].split('.')[1]||'').length;return(dp?x.toLocaleString('en-GB',{minimumFractionDigits:dp,maximumFractionDigits:dp}):fmtN(x))+(g[2]||'')+(suffix||'')}
   return v}
-function earned(s){const L=[],add=k=>{if(MS[k]&&!L.includes(k))L.push(k)};add(s.badge);
-  if(isRM(s)){const a=numOf((s.rm[0]||{}).v),b=numOf((s.rm[1]||{}).v);if(s.role==='dj'){if(a>=100)add('club100');if(numOf((s.rm[2]||{}).v)>=10)add('reloads')}else{if(b>0&&b<=24&&String((s.rm[1]||{}).v).trim()!=='')add('fast');if(a>=400)add('shots400')}}
-  else{const sold=n(s.sold),cap=n(s.cap),pct=capPct(s);if(s.head==='soldout'||(cap>0&&sold>=cap))add('soldout');if(Math.max(n(s.door),sold)>=100)add('club100');if(pct!=null&&pct>=80)add('cap80')}
+const NUMK=new Set(['club100','club250','club500','club1000','shots400']);
+function earned(s){const L=[],add=k=>{if(MS[k]&&!L.includes(k))L.push(k)};
+  if(isRM(s)){add(s.badge);const a=numOf((s.rm[0]||{}).v),b=numOf((s.rm[1]||{}).v);if(s.role==='dj'){if(a>=100)add('club100');if(numOf((s.rm[2]||{}).v)>=10)add('reloads')}else{if(b>0&&b<=24&&String((s.rm[1]||{}).v).trim()!=='')add('fast');if(a>=400)add('shots400')}return L}
+  const fm=flexOf(s);if(fm==='vibe')return L;                       /* no numbers, so no number badges */
+  const sold=n(s.sold),cap=n(s.cap),pct=capPct(s),hd=headsOf(s),out=soldOutOf(s),
+    num=hd>=1000?'club1000':hd>=500?'club500':hd>=250?'club250':'';
+  const ok=k=>!NUMK.has(k)||(fm==='full'&&k===num);                  /* number badges only in Full numbers, and only if earned */
+  if(ok(s.badge))add(s.badge);
+  if(out)add('soldout');if(fm==='full'&&num)add(num);if(pct!=null&&pct>=80)add('cap80');
   return L}
 const badgeLabel=s=>{if(!s.badgeOn)return'';const k=earned(s)[0];return k?MS[k][0]:''};
 /* card 1 for artists and photographers: one big number, three supporting ones */
@@ -956,10 +980,35 @@ function roleUI(){const r=isRM(S)?S.role:'promoter',R=ROLES[r];document.body.dat
   const L=$('#rmList');if(L&&!L.contains(document.activeElement))L.innerHTML=(S.rm||[]).map((m,i)=>`<div class="li rm"><input class="ip" id="rm-l-${i}" data-rm="l" data-i="${i}" value="${esc(m.l)}" aria-label="Label ${i+1}" placeholder="Label"><input class="ip" id="rm-v-${i}" data-rm="v" data-i="${i}" value="${esc(m.v)}" aria-label="${esc(m.l||'Number')} value" placeholder="Number"></div>`).join('');
   if(isRM(S)&&(tab==='gc'||tab==='run'))setTab('story')}
 
+/* ---------- flex mode: what the cards are allowed to show ---------- */
+function headsOf(s){return Math.max(has(s.door)?n(s.door):0,has(s.sold)?n(s.sold):0)}
+function soldOutOf(s){return s.head==='soldout'||(n(s.cap)>0&&n(s.sold)>=n(s.cap))||!!String(s.soldIn||'').trim()}
+function flexOf(s){return ['vibe','capacity','full'].includes(s.flex)?s.flex:(headsOf(s)>=250?'full':'capacity')}   /* small rooms start on Capacity / Velocity so they read as packed */
+const roleOf=l=>{l=String(l||'').toLowerCase();return /photo|shot|lens|video|film/.test(l)?'photographer':/\bdj\b|^dj|b2b|decks|selector/.test(l)?'dj':/promo/.test(l)?'promoter':'crew'};
+const credsOf=s=>(s.crew||[]).filter(c=>c&&String(c.v||'').trim()).map(c=>({role:roleOf(c.l),label:String(c.l||'').trim(),h:String(c.v).trim()}));
+function capHead(s){const pct=capPct(s),soin=String(s.soldIn||'').trim(),out=soldOutOf(s),fin=(s.tiers||[]).some(x=>/final/i.test(x.l||'')&&n(x.v)>0);
+  if(out)return{key:'soldout',txt:soin?'SOLD OUT IN '+soin.toUpperCase():'SOLD OUT',label:pct!=null?pct+'% of capacity':''};
+  if(pct!=null)return{key:'pct',num:pct,suf:'%',label:'of capacity'};
+  if(fin)return{key:'final',txt:'FINAL RELEASE',label:'last tickets on sale'};
+  return null}
+const hasFinal=s=>(s.tiers||[]).some(x=>/final/i.test(x.l||'')&&n(x.v)>0);
+function vibeBlocks(e,s,bl,k){const{ctx,P,cw,u,t,fo,story}=e,cr=credsOf(s),djs=cr.filter(c=>c.role==='dj').map(c=>c.h),ph=cr.filter(c=>c.role==='photographer').map(c=>c.h);
+  if(djs.length){const L=djs.slice(0,4),ls=(story?112:84)*u*Math.max(k,.7);
+    bl.push({f:'crew',h:56*u+L.length*ls,draw:y=>{ctx.fillStyle=t.sub;ctx.font=F(800,34*u,BODY);ctx.fillText(djs.length>1?'Lineup':'On the decks',P,y+34*u);
+      ctx.fillStyle=t.acc;if(s.theme==='riso'&&!e.img)ctx.globalCompositeOperation='multiply';
+      L.forEach((w,i)=>{const fs=fit(ctx,w,cw,ls*.86,fo.w,fo.f,34);ctx.font=F(fo.w,fs,fo.f);ctx.fillText(w,P,y+56*u+i*ls+ls*.74)});ctx.globalCompositeOperation='source-over'}})}
+  if(ph.length)bl.push(tag(bLine(e,'Photos '+ph.join('  '),40,800,t.ink,12*u),'crew'));
+  if(!djs.length&&!ph.length)bl.push(tag(bLine(e,'Add DJs and a photographer under Credits.',36,600,t.sub),'crew'))}
+function flexUI(){const r=$('#flexRow');if(!r)return;const on=tab==='story'&&!isRM(S);r.hidden=!on;$('#flexNote').hidden=!on;if(!on)return;
+  const cur=flexOf(S),auto=!['vibe','capacity','full'].includes(S.flex);
+  $$('#flexRow [data-flex]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.flex===cur)));
+  $('#flexNote').textContent={vibe:'Photos, lineup, photographer credit and venue. No ticket numbers.',capacity:'Percentage and status only. No headcount.',full:'Exact heads, peak sales hour and milestone badges.'}[cur]+(auto&&cur==='capacity'?' Small room, so we start you here.':'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-flex]');if(!b)return;S.flex=b.dataset.flex;save();flexUI();redraw();ph('flex_mode',{mode:S.flex});track('flex_mode',{mode:S.flex})});
+
 /* ---------- card 1: the turnout ---------- */
 function headOf(s){const pct=capPct(s);if(s.head==='custom'&&String(s.headTxt||'').trim())return{key:'custom',txt:String(s.headTxt).trim().toUpperCase(),label:String(s.headLbl||'').trim()};const o={door:has(s.door)&&{num:n(s.door),label:'heads through the door'},sold:has(s.sold)&&{num:n(s.sold),label:'tickets sold'},pct:pct!=null&&{num:pct,suf:'%',label:'of capacity'},soldout:{txt:'SOLD OUT',label:has(s.door)?fmtN(s.door)+' heads through the door':has(s.sold)?fmtN(s.sold)+' tickets sold':''}};
   if(o[s.head])return Object.assign({key:s.head},o[s.head]);for(const k of['door','sold','pct'])if(o[k])return Object.assign({key:k},o[k]);return null}
-function drawTurnout(cv,s,tt){storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>{const{ctx,P,cw,u,t,fo,story}=e,bl=[],h=headOf(s);
+function drawTurnout(cv,s,tt){storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>{const{ctx,P,cw,u,t,fo,story}=e,bl=[],fm=flexOf(s),cust=s.head==='custom'&&String(s.headTxt||'').trim(),h=fm==='vibe'?null:(fm==='capacity'&&!cust?capHead(s):headOf(s));
   if(s.name)bl.push(tag(bTitle(e,s.name,3,(story?190:150)*u*k),'name'));
   const vn=[s.venue,s.city].filter(Boolean).join(', ');if(vn)bl.push(tag(bLine(e,vn,40,700,t.sub,bl.length?18*u:0),'venue'));
   const hb=bl.length;
@@ -970,7 +1019,12 @@ function drawTurnout(cv,s,tt){storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>
     bl.push({h:hs*.8+(h.label?78*u:0),draw:(y,a)=>{ctx.font=F(fo.w,hs,fo.f);ctx.fillStyle=t.acc;if(s.theme==='riso'&&!e.img)ctx.globalCompositeOperation='multiply';ctx.fillText(h.txt||fmtN(h.num*a*CU)+(h.suf||''),P,y+hs*.8);ctx.globalCompositeOperation='source-over';
       if(h.label){ctx.fillStyle=t.ink;ctx.font=F(800,50*u,BODY);ctx.fillText(clip(ctx,h.label,cw),P,y+hs*.8+66*u)}}})}
   if(bl[hb])bl[hb].f='head';
-  const pct=capPct(s),st=[['sold',has(s.sold)&&fmtN(n(s.sold)*CU),'tickets sold'],['door',has(s.door)&&fmtN(n(s.door)*CU),'through the door'],['pct',pct!=null&&Math.round(pct*CU)+'%','of capacity']].filter(([kk,v])=>s.show[kk]&&v&&!(h&&kk===h.key)&&!(h&&h.key==='soldout'&&kk==='door')).map(x=>[x[1],x[2]]);
+  let st=[];
+  if(fm==='full'){const pct=capPct(s);st=[['sold',has(s.sold)&&fmtN(n(s.sold)*CU),'tickets sold'],['door',has(s.door)&&fmtN(n(s.door)*CU),'through the door'],['pct',pct!=null&&Math.round(pct*CU)+'%','of capacity']].filter(([kk,v])=>s.show[kk]&&v&&!(h&&kk===h.key)&&!(h&&h.key==='soldout'&&kk==='door')).map(x=>[x[1],x[2]]);
+    if(String(s.peakHr||'').trim())st.push([String(s.peakHr).trim(),'peak sales hour'])}
+  else if(fm==='capacity'){if(h&&h.key!=='final'&&hasFinal(s)&&h.key!=='soldout')st.push(['FINAL RELEASE','on sale now']);
+    if(!h)bl.push(tag(bLine(e,'Add capacity or a sell-out time to show status.',36,600,t.sub),'nums'))}
+  else vibeBlocks(e,s,bl,k);
   if(st.length)bl.push(bStats(e,st,k));
   if(s.hl)bl.push(bPara(e,s.hl,k));
   return bl},{photo:1,badge:1})}
@@ -991,6 +1045,17 @@ function drawVelocity(cv,s,tt){const V=velData(s);storyCard(cv,s,tt,[s.handle,fd
       ctx.globalAlpha*=.18;ctx.fillStyle=t.ink;rr(ctx,P,ry+48*u,cw,14*u,7*u);ctx.globalAlpha/=.18;ctx.fillStyle=t.acc;rr(ctx,P,ry+48*u,Math.max(14*u,cw*x.p/mx*a),14*u,7*u)})}})}
   if(bl.length<3)bl.push(tag(bLine(e,'Add sell-out time, advance vs door or tiers.',34,600,t.sub),'soldIn'));
   return bl},{gap:64})}
+
+/* card 2 when Vibe / Lineup is on: no sales info at all, just who played */
+function drawLineup(cv,s,tt){storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>{const{ctx,P,cw,u,t,fo,story}=e,bl=[],rows=crewLines((s.crew||[]).filter(c=>c&&String(c.v||'').trim()).map(c=>[c.l,c.v])).slice(0,5);
+  bl.push(tag(e.riso?bTitle(e,'The lineup',2,(story?170:130)*u*k,null,e.clearW):bTitle(e,'The lineup',1,(story?170:130)*u*k),'crew'));
+  if(s.name)bl.push(tag(bLine(e,s.name,40,700,t.sub,14*u),'name'));
+  const vn=[s.venue,s.city].filter(Boolean).join(', ');if(vn)bl.push(tag(bLine(e,vn,38,700,t.sub,8*u),'venue'));
+  if(rows.length){const rh=(story?150:120)*u*Math.max(k,.75);bl.push({f:'crew',h:rows.length*rh,draw:y=>{rows.forEach(([r,w],i)=>{const ry=y+i*rh;ctx.strokeStyle=t.ink;ctx.lineWidth=4*u;ctx.beginPath();ctx.moveTo(P,ry);ctx.lineTo(P+cw,ry);ctx.stroke();
+    ctx.fillStyle=t.sub;ctx.font=F(800,32*u,BODY);ctx.fillText(clip(ctx,r,cw),P,ry+44*u);
+    const vs=fit(ctx,w,cw,(story?84:66)*u*Math.max(k,.8),fo.w,fo.f,28);ctx.font=F(fo.w,vs,fo.f);ctx.fillStyle=t.acc;if(s.theme==='riso'&&!e.img)ctx.globalCompositeOperation='multiply';ctx.fillText(w,P,ry+44*u+vs*.9+10*u);ctx.globalCompositeOperation='source-over'})}})}
+  else bl.push(tag(bLine(e,'Add DJs and a photographer under Credits.',38,600,t.sub),'crew'));
+  return bl},{gap:50})}
 
 /* ---------- card 3: big up ---------- */
 function spotSubject(s){const reps=(s.reps||[]).filter(r=>r.l).sort((a,b)=>n(b.v)-n(a.v)),crew=(s.crew||[]).filter(c=>c.v);
@@ -1073,7 +1138,7 @@ function drawRun(cv,s,tt){const R=runData();storyCard(cv,s,tt,[s.handle,R.range]
 
 const DRAW={turnout:drawTurnout,velocity:drawVelocity,bigup:drawBigUp,gc:drawGC,run:drawRun};
 const curWhich=()=>tab==='story'?CARDS[cardI]:tab;
-const draw=(cv,s,which,tt)=>(isRM(s)&&which==='turnout'?drawMHero:isRM(s)&&which==='velocity'?drawMRows:DRAW[which])(cv,s,tt);
+const draw=(cv,s,which,tt)=>(isRM(s)&&which==='turnout'?drawMHero:isRM(s)&&which==='velocity'?drawMRows:!isRM(s)&&which==='velocity'&&flexOf(s)==='vibe'?drawLineup:(DRAW[which]||drawTurnout))(cv,s,tt);
 const sizeFor=(s,which)=>(which==='gc'?s.gcSize:s.size)==='post'?[1080,1350]:[1080,1920];
 
 /* ---------- preview loop ---------- */
@@ -1093,7 +1158,7 @@ function fill(){
   $('#fonts').innerHTML=Object.entries(FONTS).map(([k,v])=>`<button class="chip" type="button" data-font="${k}" aria-pressed="${S.font===k}" style="font-family:${v.f.replace(/"/g,"'")};font-weight:${v.w}">${v.name}</button>`).join('');
   $('#accents').innerHTML=ACCENTS.map(a=>a==='theme'?`<button class="chip" type="button" data-acc="theme" aria-pressed="${S.accent==='theme'}">Look's own</button>`:`<button class="sw" type="button" data-acc="${a}" aria-label="Accent ${a}" aria-pressed="${S.accent===a}" style="background:${a}"></button>`).join('')+`<label class="sw anyc" id="accChip" aria-pressed="${!ACCENTS.includes(S.accent)}" title="Any colour" style="${ACCENTS.includes(S.accent)?'':'background:'+esc(S.accent)}"><input type="color" id="accPick" data-accpick value="${esc(ACCENTS.includes(S.accent)?'#00E0FF':S.accent)}" aria-label="Pick any accent colour"></label>`;
   $('#headPicks').innerHTML=headChips();
-  sizes();lists();runUI();photoUI();roleUI();wallUI();$('#customHead').hidden=S.head!=='custom';$('#sampleNote').hidden=!isSample;
+  sizes();lists();runUI();photoUI();roleUI();wallUI();flexUI();$('#customHead').hidden=S.head!=='custom';$('#sampleNote').hidden=!isSample;
 }
 const HL_PICKS=['Sold out. See you next time.','Biggest one yet.','Door was crazy all night.','Advance moved fast.','Back again soon.','Full room energy.'];
 $('#hlPicks').innerHTML=HL_PICKS.map(x=>`<button type="button" data-hl="${esc(x)}">${esc(x)}</button>`).join('');
@@ -1110,7 +1175,7 @@ function summary(){const c=calc(S);$('#sum').innerHTML=`<div><span>Costs</span><
 function setTab(tb){if(tb==='run'&&!USER)return openAccount(()=>setTab('run'),'Your run tracks every night you save, so it needs a free account. Making cards never does.');
   tab=tb;$$('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===tb));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==tb);
   $('#setnav').hidden=tb!=='story';$('#prev').hidden=$('#next').hidden=tb!=='story';$('#dlAll').hidden=tb!=='story';$('#dlVid').hidden=tb==='gc'||!canRec();$('#shareCard').textContent=tb==='gc'?'Send to the GC':'Share to story';
-  $('#genWrap').hidden=tb!=='story';wallUI();$('#dlPng').textContent=tb==='story'?'Download this card':'Download image';$('#cap').textContent=tb==='gc'?'Copy GC summary':'Copy caption';sizes();if(tb==='run')runUI();render(true)}
+  $('#genWrap').hidden=tb!=='story';wallUI();flexUI();$('#dlPng').textContent=tb==='story'?'Download this card':'Download image';$('#cap').textContent=tb==='gc'?'Copy GC summary':'Copy caption';sizes();if(tb==='run')runUI();render(true)}
 function setCard(i){cardI=(i+3)%3;$$('#setnav [data-card]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.card===cardI));$$('details.acc[data-acc]').forEach(d=>{if(/^\d$/.test(d.dataset.acc))d.open=+d.dataset.acc===cardI});render(true)}
 $$('details.acc').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&/^\d$/.test(d.dataset.acc)&&+d.dataset.acc!==cardI&&tab==='story'){cardI=+d.dataset.acc;$$('#setnav [data-card]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.card===cardI));render(true)}}));
 $('#styleBtn').onclick=()=>{const st=$('#style'),open=st.hidden;st.hidden=!open;$('#styleBtn').setAttribute('aria-expanded',open);if(open&&MOB())st.scrollIntoView({behavior:'smooth',block:'start'})};
@@ -1123,7 +1188,7 @@ document.addEventListener('input',e=>{const el=e.target;
   if(el.dataset.bgpick!==undefined){S.theme='solid';S.bgColor=el.value;save();$$('#themes [data-theme-k]').forEach(b=>b.setAttribute('aria-pressed','false'));$('#bgChip').setAttribute('aria-pressed','true');redraw();return}
   if(el.dataset.accpick!==undefined){S.accent=el.value;save();$$('#accents [data-acc]').forEach(b=>b.setAttribute('aria-pressed','false'));const c=$('#accChip');c.setAttribute('aria-pressed','true');c.style.background=el.value;redraw();return}
   if(el.dataset.rm!==undefined){const r=(S.rm||[])[+el.dataset.i];if(!r)return;r[el.dataset.rm]=el.value;save();redraw();return}
-  if(el.dataset.k){const k=el.dataset.k;S[k]=val(el);save();if(k==='headTxt'&&S.head!=='custom'){S.head='custom';$('#f-head').value='custom';$$('[data-headpick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.headpick==='custom'))}if(k==='head'){$('#customHead').hidden=S.head!=='custom';if(S.head==='custom')$('#f-headTxt').focus()}['anim','head','spotWho'].includes(k)?render(true):redraw();if(['gross','fees'].includes(k))summary();return}
+  if(el.dataset.k){const k=el.dataset.k;S[k]=val(el);save();flexUI();if(k==='headTxt'&&S.head!=='custom'){S.head='custom';$('#f-head').value='custom';$$('[data-headpick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.headpick==='custom'))}if(k==='head'){$('#customHead').hidden=S.head!=='custom';if(S.head==='custom')$('#f-headTxt').focus()}['anim','head','spotWho'].includes(k)?render(true):redraw();if(['gross','fees'].includes(k))summary();return}
   if(el.dataset.show){S.show[el.dataset.show]=el.checked;save();redraw();return}
   if(el.dataset.list){const L=el.dataset.list,r=S[L][+el.dataset.i];if(!r)return;r[el.dataset.f]=val(el);save();
     if(L==='reps'){const other=$$(`[data-list="reps"][data-i="${el.dataset.i}"][data-f="${el.dataset.f}"]`).filter(x=>x!==el);other.forEach(x=>x.value=el.value)}
@@ -1366,12 +1431,17 @@ $('#dlVid').onclick=async()=>{const b=$('#dlVid'),m=mime();if(!m)return;b.disabl
   rec.stop();await done;b.disabled=false;b.textContent='Export video';track('video',lookProps(which));ph('card_exported',{format:'video',card_index:tab==='story'?cardI+1:which});deliver(new Blob(parts,{type:m.split(';')[0]}),fname(which)+'.'+(m.includes('mp4')?'mp4':'webm'),'video')};
 function captionText(){const w=curWhich();
   if(isRM(S)&&(w==='turnout'||w==='velocity')){const sh=rmShown(S),L=[S.name?S.name+(S.venue?' at '+S.venue:'')+'.':''].concat(sh.map(m=>`${m.l}: ${String(m.v).trim()}`));if(S.hl)L.push(S.hl);const b=badgeLabel(S);if(b)L.push(b);return L.filter(Boolean).join(' · ').replace(/\. ·/g,'.')}
+  if(!isRM(S)&&(w==='turnout'||w==='velocity')){const fm=flexOf(S),at=S.name?S.name+(S.venue?' at '+S.venue:'')+'.':'';
+    if(fm==='vibe'){const cr=credsOf(S),djs=cr.filter(c=>c.role==='dj').map(c=>c.h),ph=cr.filter(c=>c.role==='photographer').map(c=>c.h);
+      return [at,djs.length?'Lineup: '+djs.join(' ')+'.':'',ph.length?'Photos by '+ph.join(' ')+'.':'',S.hl||'Thank you to everyone who came.',S.sponsor?'Presented by '+S.sponsor+'.':''].filter(Boolean).join(' ')}
+    if(fm==='capacity'&&w==='turnout'){const h=capHead(S);return [at,h?(h.txt||(h.num+(h.suf||'')+' '+h.label))+'.':'',S.hl||'Thank you to everyone who came.',S.sponsor?'Presented by '+S.sponsor+'.':''].filter(Boolean).join(' ')}}
   if(w==='run'){const R=runData();return `${R.title||'The run'}, the run so far: ${has(R.sold)?fmtN(R.sold)+' tickets':''}${has(R.nights)?' across '+fmtN(R.nights)+' nights':''}${has(R.so)&&n(R.so)?', '+fmtN(R.so)+' sold out':''}. Thank you to everyone who came.`}
   if(w==='gc'){const c=calc(S),L=[`${S.name||'The night'}${S.date?' ('+fdate(S.date)+')':''}`];if(has(S.gross))L.push(`Gross ${money(S.gross)}`);if(has(S.fees))L.push(`Fees −${money(S.fees)}`);(S.costs||[]).filter(x=>has(x.v)).forEach(x=>L.push(`${x.l||'Cost'} −${money(x.v)}`));if(has(S.gross))L.push(`Net ${money(c.net)}`);
     c.cuts.forEach(p=>L.push(`${p.l||'Partner'} (${p.pct}%): ${has(S.gross)?money(p.v):''}`));const r=(S.reps||[]).filter(x=>x.l).sort((a,b)=>n(b.v)-n(a.v));if(r.length)L.push('Reps: '+r.map(x=>`${x.l} ${n(x.v)}`).join(', '));if(has(S.sold))L.push(`Sold ${fmtN(S.sold)}${has(S.door)?', scanned '+fmtN(S.door):''}`);return L.join('\n')}
   if(w==='bigup'){const sp=spotSubject(S),tags=[sp.name,...sp.others.map(o=>o[1])].filter(Boolean);return `Big up ${tags.join(' ')||'the crew'}${S.name?' for '+S.name:''}. ${sp.role==='Top seller'?sp.name+' shifted the most tickets. ':''}${S.hl||'Couldn’t do it without you.'}`}
   if(w==='velocity'){const V=velData(S);return [`${S.name||'This one'}${V.soldIn?' sold out in '+V.soldIn:' flew'}.`,V.split!=null?`${V.split}% went in advance.`:'','Get your tickets early next time.'].filter(Boolean).join(' ')}
   const bits=[];if(S.name)bits.push(S.name+(S.venue?' at '+S.venue:'')+'.');if(has(S.door))bits.push(fmtN(S.door)+' through the door'+(S.head==='soldout'?', sold out':'')+'.');else if(has(S.sold))bits.push(fmtN(S.sold)+' tickets'+(S.head==='soldout'?', sold out':'')+'.');
+  if(String(S.peakHr||'').trim())bits.push('Peak sales: '+String(S.peakHr).trim()+'.');
   bits.push(S.hl||'Thank you to everyone who came.');if(S.sponsor)bits.push('Presented by '+S.sponsor+'.');return bits.join(' ')}
 $('#cap').onclick=async()=>{const txt=captionText()+(tab==='gc'?'':'\n\nCards made on splitsheet.co.uk');try{await navigator.clipboard.writeText(txt);toast(tab==='gc'?'Summary copied':'Caption copied');ph('card_shared',{method:tab==='gc'?'gc_summary':'caption'});track('caption',lookProps(curWhich()))}catch(e){openModal('Copy this',`<textarea class="ip" rows="7" readonly>${esc(txt)}</textarea>`)}};
 
@@ -1545,10 +1615,14 @@ const citySlug=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace
   okH=t=>/^[a-z0-9._]{2,30}$/.test(t||''),
   imgUrl=path=>SB?SB.storage.from('cards').getPublicUrl(path).data.publicUrl:'';
 const LENS=[['The wall','/wall'],['Leeds','/leeds'],['Manchester','/manchester'],['London','/london']];
-function wallCard(c){
+const ROLE_LABEL={promoter:'Promoter',dj:'DJ',photographer:'Photos',crew:'With'},WALLROWS=new Map();
+function introText(c){return `Yo, saw your SplitSheet recap from ${c.title}${c.venue?' at '+c.venue:''} — cold work. Are you free for dates next month?`}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(_){return false}}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-intro]');if(!b)return;const c=WALLROWS.get(b.dataset.card);if(!c)return;
+  const ok=await copyText(introText(c));toast(ok?'Intro copied. Paste it in their DMs.':'Could not copy');if(ok){b.textContent='Copied';setTimeout(()=>b.textContent='Copy intro',1600);track('intro_copied',{role:b.dataset.role||null});ph('intro_copied',{role:b.dataset.role||null})}});
+function wallCard(c){WALLROWS.set(c.id,c);
   const when=c.event_date?fdate(c.event_date):'',where=[c.venue,c.city].filter(Boolean).join(', '),
-    cr=(c.credits||[]).filter(x=>x&&x.handle).slice(0,5).map(x=>x.claimed
-      ?`<a href="/@${esc(x.handle)}">@${esc(x.handle)}</a>`:`<span>@${esc(x.handle)}</span>`).join('');
+    cr=(c.credits||[]).filter(x=>x&&x.handle).slice(0,6).map(x=>`<div class="cl"><span class="r">${esc(ROLE_LABEL[x.role]||'With')}</span><span class="h">@${esc(x.handle)}</span><button type="button" class="ci" data-intro="1" data-card="${esc(c.id)}" data-role="${esc(x.role||'')}" aria-label="Copy intro message for @${esc(x.handle)}">Copy intro</button></div>`).join('');
   return `<article class="wc"><img loading="lazy" src="${esc(imgUrl(c.image_path))}" alt="${esc(c.title)}" width="${c.w||810}" height="${c.h||1440}">
     <div class="m"><b>${esc(c.title)}${c.tier==='verified'?' <i class="vt">VERIFIED</i>':''}</b>
       ${where?`<small>${esc(where)}</small>`:''}${when?`<small>${esc(when)}</small>`:''}
@@ -1558,7 +1632,7 @@ async function showWall(wp){
   const T=$('#wTitle'),Sb=$('#wSub'),G=$('#wGrid'),E=$('#wEmpty'),P=$('#wProf');
   P.hidden=true;G.hidden=true;E.hidden=false;E.textContent='Loading the wall…';
   $('#wLens').innerHTML=LENS.map(([l,u])=>`<a href="${u}" class="${CURP===u?'on':''}">${l}</a>`).join('');
-  if(wp.kind==='person'){T.textContent='@'+wp.handle;Sb.textContent='Every night this handle has on the record.'}
+  if(wp.kind==='person'){T.textContent='@'+wp.handle;Sb.textContent='Every card this handle has posted.'}
   else if(wp.kind==='city'){T.textContent=wp.city.replace(/-/g,' ').replace(/\b\w/g,m=>m.toUpperCase());Sb.textContent='Every card dropped in this city, newest first.'}
   else{T.textContent='The wall';Sb.textContent='Every card posted to SplitSheet, newest first.'}
   document.title=(wp.kind==='global'?'The wall':T.textContent+' · the wall')+' · SplitSheet';
@@ -1567,19 +1641,7 @@ async function showWall(wp){
   try{
     const sel='id,created_at,handle,kind,title,venue,city,city_slug,event_date,stats,credits,badge,image_path,w,h,tier';
     if(wp.kind==='person'){
-      const own=await SB.from('cards').select(sel).eq('handle',wp.handle).order('created_at',{ascending:false}).limit(60);
-      const tg=await SB.from('card_tags').select('card_id').eq('handle',wp.handle).eq('approved',true).limit(60);
-      rows=(own.data||[]);
-      const ids=(tg.data||[]).map(t=>t.card_id).filter(id=>!rows.some(r=>r.id===id));
-      if(ids.length){const ex=await SB.from('cards').select(sel).in('id',ids);rows=rows.concat(ex.data||[])}
-      rows.sort((a,b)=>b.created_at<a.created_at?-1:1);
-      const pr=await SB.from('profiles').select('handle,display_name,city,status').eq('handle',wp.handle).maybeSingle();
-      const pf=pr.data;
-      if(pf){const ST={bookings:'Open for bookings',shooters:'Seeking shooters',sets:'Available for sets'};
-        P.hidden=false;P.innerHTML=`${pf.status?`<span class="pill">${esc(ST[pf.status])}</span>`:''}
-          <a class="btn ghost" href="https://instagram.com/${esc(pf.handle)}" target="_blank" rel="noopener">Message on Instagram</a>
-          <button class="btn ghost" type="button" id="wCopy">Copy intro</button>`;
-        $('#wCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`Saw your SplitSheet wall (splitsheet.co.uk/@${pf.handle}) — ${rows.length} night${rows.length===1?'':'s'} on the record. Wanted to talk about working together.`);toast('Intro copied')}catch(e){toast('Could not copy')}}}
+      const own=await SB.from('cards').select(sel).eq('handle',wp.handle).order('created_at',{ascending:false}).limit(60);rows=own.data||[]
     }else if(wp.kind==='city'){
       const r=await SB.from('cards').select(sel).eq('city_slug',wp.city).order('created_at',{ascending:false}).limit(60);rows=r.data||[]
     }else{const r=await SB.from('cards').select(sel).order('created_at',{ascending:false}).limit(60);rows=r.data||[]}
@@ -1588,9 +1650,6 @@ async function showWall(wp){
     E.innerHTML=wp.kind==='person'?`Nothing on this wall yet. <a href="/create" style="color:var(--site)">Make the first card</a>.`
       :wp.kind==='city'?`No cards from here yet. <a href="/create" style="color:var(--site)">Be the first</a>.`
       :`The wall is empty. <a href="/create" style="color:var(--site)">Post the first card</a>.`;return}
-  const hs=[...new Set(rows.flatMap(c=>(c.credits||[]).map(x=>x&&x.handle).filter(Boolean)))].slice(0,80);
-  if(hs.length){const cl=await SB.from('profiles').select('handle').in('handle',hs);const set=new Set((cl.data||[]).map(x=>x.handle));
-    rows.forEach(c=>(c.credits||[]).forEach(x=>{if(x)x.claimed=set.has(x.handle)}))}
   E.hidden=true;G.hidden=false;G.innerHTML=rows.map(wallCard).join('')}
 
 /* ---------- posting a card to the wall (opt-in, never the GC card) ---------- */
@@ -1604,15 +1663,16 @@ function wallUI(){const on=tab==='story',o=$('#wallOpt');o.hidden=!on;if(!on)ret
   $('#woNote').textContent=okH(cleanH(S.handle||(USER&&USER.handle)))?'Public. Your numbers and credits, never your money.':'Add your handle above first.'}
 function wallStats(){const out=[];
   if(isRM(S))rmShown(S).forEach(m=>out.push([String(m.l||''),String(m.v||'')]));
-  else{const pct=capPct(S);
-    if(has(S.door))out.push(['Through the door',fmtN(S.door)]);
-    if(has(S.sold))out.push(['Tickets sold',fmtN(S.sold)]);
-    if(pct!=null)out.push(['Of capacity',pct+'%'])}
+  else{const fm=flexOf(S),pct=capPct(S);
+    if(fm==='full'){if(has(S.door))out.push(['Through the door',fmtN(S.door)]);
+      if(has(S.sold))out.push(['Tickets sold',fmtN(S.sold)]);
+      if(pct!=null)out.push(['Of capacity',pct+'%']);
+      if(String(S.peakHr||'').trim())out.push(['Peak sales hour',String(S.peakHr).trim()])}
+    else if(fm==='capacity'){const h=capHead(S);if(h)out.push([h.key==='pct'?'Of capacity':'Status',h.txt||(h.num+(h.suf||''))])}}   /* vibe posts no numbers at all */
   return out.slice(0,6)}
 function wallCredits(){const out=[],add=(role,h)=>{h=cleanH(h);if(okH(h)&&!out.some(x=>x.handle===h))out.push({role,handle:h})};
   add(isRM(S)?(S.role==='dj'?'dj':'photographer'):'promoter',S.handle||(USER&&USER.handle));
-  (S.crew||[]).forEach(c=>{const l=String(c.l||'').toLowerCase(),
-    role=/photo|shot|lens/.test(l)?'photographer':/dj|set|b2b/.test(l)?'dj':/promo/.test(l)?'promoter':'crew';add(role,c.v)});
+  credsOf(S).forEach(c=>add(c.role,c.h));
   return out.slice(0,8)}
 async function postToWall(w){
   if(posting||!SB||!$('#postWall').checked||w==='gc'||w==='run')return;
@@ -1634,8 +1694,6 @@ async function postToWall(w){
         image_path:path,w:r.w,h:r.h,tier:USER?'verified':'community'};
     const ins=await SB.from('cards').insert(row).select('id').single();
     if(ins.error)throw ins.error;
-    const tags=credits.filter(c=>c.handle!==h).map(c=>({card_id:ins.data.id,handle:c.handle,role:c.role}));
-    if(tags.length)await SB.from('card_tags').insert(tags);
     postedSig=sig;lsSet(K_WALL,true);
     const city=wallCity();
     toast(city?'Posted to the '+(S.city||'').trim()+' wall':'Posted to the wall');
