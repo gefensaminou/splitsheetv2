@@ -76,7 +76,7 @@ button,input,select{font:inherit;color:inherit}
 <header class="nav">
   <a class="logo" href="#top" aria-label="SplitSheet home" style="--mkb:#0078BF"><svg width="40" height="40" aria-hidden="true"><use href="#mark"/></svg><span>splitsheet</span></a>
   <nav>
-    <a class="t" href="#how">How it works</a><a class="t" href="#events">My events</a>
+    <a class="t" href="#how">How it works</a><a class="t" href="/wall">The wall</a><a class="t" href="#events">My events</a>
     <button class="btn ghost hs" id="shareBtn" type="button">Share</button>
     <span class="acwrap"><button class="btn ghost" id="signIn" type="button" aria-haspopup="menu" aria-expanded="false">Sign in</button>
       <span class="acmenu" id="acMenu" role="menu" hidden><a role="menuitem" href="#events">Show my cards</a><button role="menuitem" type="button" id="menuAcct">Account</button><button role="menuitem" type="button" id="menuOut">Sign out</button></span></span>
@@ -292,6 +292,11 @@ body[data-role=dj] .role-only,body[data-role=photo] .role-only{display:block}
 body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
 .li.rm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .gen{display:grid;width:100%;max-width:420px}
+.wopt{display:flex;gap:10px;align-items:flex-start;margin:14px auto 0;max-width:420px;text-align:left;cursor:pointer;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}
+.wopt:hover{border-color:var(--site)}
+.wopt[hidden]{display:none}
+.wopt input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--site)}
+.wopt em{display:block;font-style:normal;font-weight:600;font-size:12.5px;opacity:.65;margin-top:3px}
 .gen .btn{min-height:58px;width:100%;font-size:20px;background:var(--site);border-color:#141414;color:#141414;box-shadow:5px 5px 0 #0078BF}
 .gen .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #0078BF}
 .gen .note{text-align:center;margin:0}
@@ -438,6 +443,7 @@ body[data-role=dj] #btabs,body[data-role=photo] #btabs{display:none}
           <button class="btn ghost" id="cap" type="button">Copy caption</button>
         </div>
         <div class="acts2"><button id="saveN" type="button">Save to My events</button></div>
+        <label class="wopt" id="wallOpt" hidden><input type="checkbox" id="postWall"><span>Post to the <b id="woCity">wall</b> when I export<em id="woNote">Public. Your numbers and credits, never your money.</em></span></label>
         <div id="msStack" aria-live="polite"></div>
         <div class="after" id="after" hidden><span>Cards saved. Know another promoter?</span><button type="button" id="afterShare">Send them SplitSheet</button></div>
         <p class="sample" id="sampleNote">These are made-up sample numbers. Swap in your own.</p>
@@ -619,6 +625,36 @@ details.acc>.sec{gap:12px}
 .legal .blank{background:var(--yel);color:#141414;padding:0 4px;border-radius:4px}
 </style>
 <div id="dropov" aria-hidden="true"><div class="fr"><i>↓</i><b>Drop your CSV to build cards</b><span>RA · Skiddle · Fatsoma</span></div></div>
+<main id="wall" hidden>
+<style>
+#wall .wh{padding:clamp(28px,5vw,60px) 0 18px}
+#wall h1{font-size:clamp(44px,7vw,86px);line-height:.92;margin:0 0 10px}
+#wall .wsub{opacity:.78;max-width:60ch;margin:0}
+#wall .lens{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+#wall .lens a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:800;font-size:14px}
+#wall .lens a.on{background:var(--site);color:#141414;border-color:var(--site)}
+#wall .prof{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
+#wall .pill{display:inline-flex;align-items:center;gap:8px;background:var(--site);color:#141414;border-radius:999px;padding:8px 16px;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+#wall .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding:22px 0 60px}
+#wall .wc{display:grid;gap:0;border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;background:#1d1d23}
+#wall .wc img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#101014}
+#wall .wc .m{padding:12px 14px 14px;display:grid;gap:4px}
+#wall .wc b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+#wall .wc small{opacity:.65;font-size:12.5px}
+#wall .wc .cr{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#wall .wc .cr a,#wall .wc .cr span{font-size:12px;font-weight:700;color:var(--site);text-decoration:none}
+#wall .wc .cr span{color:rgba(255,255,255,.45)}
+#wall .vt{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.1em;border:1px solid var(--site);color:var(--site);border-radius:4px;padding:1px 5px;vertical-align:1px}
+#wall .empty{border:2px dashed rgba(255,255,255,.2);border-radius:18px;padding:44px 24px;text-align:center;opacity:.8;margin:22px 0 60px}
+</style>
+<section class="band"><div class="in">
+  <div class="wh"><h1 id="wTitle">The wall</h1><p class="wsub" id="wSub"></p>
+    <div class="prof" id="wProf" hidden></div>
+    <div class="lens" id="wLens"></div></div>
+  <div class="grid" id="wGrid" hidden></div>
+  <div class="empty" id="wEmpty" hidden></div>
+</div></section>
+</main>
 <main id="legal" class="legal" hidden><section class="band"><div class="in" id="legalBody"></div></section></main>
 
 <style>
@@ -692,6 +728,7 @@ details.acc>.sec{gap:12px}
 <footer class="foot">
   <span class="logo" style="--mka:#fff;--mkb:#0078BF"><svg width="34" height="34" aria-hidden="true"><use href="#mark"/></svg>splitsheet</span>
   <span>splitsheet.co.uk</span>
+  <a href="/wall">The wall</a>
   <button class="lk fb" id="fbOpen" type="button">Report a bug or request a look</button><span id="dmLine" hidden></span><a href="#privacy">Privacy</a><a href="#terms">Terms</a><span>No tracking cookies</span><button class="lk" id="footShare" type="button">Share SplitSheet</button>
   <span>© 2026</span>
 </footer>
@@ -1052,7 +1089,7 @@ function fill(){
   $('#fonts').innerHTML=Object.entries(FONTS).map(([k,v])=>`<button class="chip" type="button" data-font="${k}" aria-pressed="${S.font===k}" style="font-family:${v.f.replace(/"/g,"'")};font-weight:${v.w}">${v.name}</button>`).join('');
   $('#accents').innerHTML=ACCENTS.map(a=>a==='theme'?`<button class="chip" type="button" data-acc="theme" aria-pressed="${S.accent==='theme'}">Look's own</button>`:`<button class="sw" type="button" data-acc="${a}" aria-label="Accent ${a}" aria-pressed="${S.accent===a}" style="background:${a}"></button>`).join('')+`<label class="sw anyc" id="accChip" aria-pressed="${!ACCENTS.includes(S.accent)}" title="Any colour" style="${ACCENTS.includes(S.accent)?'':'background:'+esc(S.accent)}"><input type="color" id="accPick" data-accpick value="${esc(ACCENTS.includes(S.accent)?'#00E0FF':S.accent)}" aria-label="Pick any accent colour"></label>`;
   $('#headPicks').innerHTML=headChips();
-  sizes();lists();runUI();photoUI();roleUI();$('#customHead').hidden=S.head!=='custom';$('#sampleNote').hidden=!isSample;
+  sizes();lists();runUI();photoUI();roleUI();wallUI();$('#customHead').hidden=S.head!=='custom';$('#sampleNote').hidden=!isSample;
 }
 const HL_PICKS=['Sold out. See you next time.','Biggest one yet.','Door was crazy all night.','Advance moved fast.','Back again soon.','Full room energy.'];
 $('#hlPicks').innerHTML=HL_PICKS.map(x=>`<button type="button" data-hl="${esc(x)}">${esc(x)}</button>`).join('');
@@ -1069,7 +1106,7 @@ function summary(){const c=calc(S);$('#sum').innerHTML=`<div><span>Costs</span><
 function setTab(tb){if(tb==='run'&&!USER)return openAccount(()=>setTab('run'),'Your run tracks every night you save, so it needs a free account. Making cards never does.');
   tab=tb;$$('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===tb));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==tb);
   $('#setnav').hidden=tb!=='story';$('#prev').hidden=$('#next').hidden=tb!=='story';$('#dlAll').hidden=tb!=='story';$('#dlVid').hidden=tb==='gc'||!canRec();$('#shareCard').textContent=tb==='gc'?'Send to the GC':'Share to story';
-  $('#genWrap').hidden=tb!=='story';$('#dlPng').textContent=tb==='story'?'Download this card':'Download image';$('#cap').textContent=tb==='gc'?'Copy GC summary':'Copy caption';sizes();if(tb==='run')runUI();render(true)}
+  $('#genWrap').hidden=tb!=='story';wallUI();$('#dlPng').textContent=tb==='story'?'Download this card':'Download image';$('#cap').textContent=tb==='gc'?'Copy GC summary':'Copy caption';sizes();if(tb==='run')runUI();render(true)}
 function setCard(i){cardI=(i+3)%3;$$('#setnav [data-card]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.card===cardI));$$('details.acc[data-acc]').forEach(d=>{if(/^\d$/.test(d.dataset.acc))d.open=+d.dataset.acc===cardI});render(true)}
 $$('details.acc').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&/^\d$/.test(d.dataset.acc)&&+d.dataset.acc!==cardI&&tab==='story'){cardI=+d.dataset.acc;$$('#setnav [data-card]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.card===cardI));render(true)}}));
 $('#styleBtn').onclick=()=>{const st=$('#style'),open=st.hidden;st.hidden=!open;$('#styleBtn').setAttribute('aria-expanded',open);if(open&&MOB())st.scrollIntoView({behavior:'smooth',block:'start'})};
@@ -1313,8 +1350,8 @@ if(CAN_SHARE_FILES&&(TOUCH||IN_APP)){$('#shareCard').hidden=false}
 $('#shareCard').onclick=async()=>{const w=curWhich();
   if(shareReady&&shareReady.v===VER){try{await navigator.share({files:[shareReady.file]});track('share_card',lookProps(w));ph('card_shared',{method:'native_share'});$('#after').hidden=false}catch(e){if(e&&e.name!=='AbortError'){const b=await pngOf(w);saveSheet([{blob:b,name:fname(w)+'.png',kind:'image'}])}}return}
   const b=await pngOf(w);if(b)saveSheet([{blob:b,name:fname(w)+'.png',kind:'image'}])};
-$('#dlPng').onclick=async()=>{const w=curWhich(),b=await pngOf(w);if(b){deliver(b,fname(w)+'.png','image');track('download',lookProps(w));ph('card_exported',{format:'png',card_index:tab==='story'?cardI+1:w})}};
-$('#dlAll').onclick=async()=>{const items=[];for(const w of CARDS){const b=await pngOf(w);if(b)items.push({blob:b,name:fname(w)+'.png',kind:'image'})}deliverMany(items);ph('card_exported',{format:'png_set',card_index:'all'});track('download_all',lookProps('set'))};
+$('#dlPng').onclick=async()=>{const w=curWhich(),b=await pngOf(w);postToWall(w);if(b){deliver(b,fname(w)+'.png','image');track('download',lookProps(w));ph('card_exported',{format:'png',card_index:tab==='story'?cardI+1:w})}};
+$('#dlAll').onclick=async()=>{postToWall(curWhich());const items=[];for(const w of CARDS){const b=await pngOf(w);if(b)items.push({blob:b,name:fname(w)+'.png',kind:'image'})}deliverMany(items);ph('card_exported',{format:'png_set',card_index:'all'});track('download_all',lookProps('set'))};
 const mime=()=>window.MediaRecorder?['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)):null;
 const canRec=()=>!!(mime()&&HTMLCanvasElement.prototype.captureStream);
 $('#dlVid').onclick=async()=>{const b=$('#dlVid'),m=mime();if(!m)return;b.disabled=true;b.textContent='Recording…';
@@ -1456,12 +1493,25 @@ terms:`<h1>Terms of use</h1><p class="upd">Last updated ${esc(L.updated||'')}</p
 <h2>Law</h2><p>These terms are governed by the law of England and Wales.</p>`};
 
 /* ---------- routing ---------- */
-function route(){let h=location.hash;if(h==='#make'){history.replaceState(null,'','#make/role');h='#make/role';FRESH=true}
+const WPATH=()=>{const q=decodeURIComponent((location.pathname||'/').replace(/\/+$/,''))||'/';
+  if(q==='/wall')return{kind:'global'};
+  let m=/^\/@([A-Za-z0-9._]{2,30})$/.exec(q);if(m)return{kind:'person',handle:m[1].toLowerCase()};
+  m=/^\/([A-Za-z][A-Za-z0-9-]{1,40})$/.exec(q);if(m)return{kind:'city',city:m[1].toLowerCase()};
+  return null};
+function go(path){history.pushState(null,'',path);route()}
+addEventListener('popstate',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');
+  if(!a||a.target||e.metaKey||e.ctrlKey||e.shiftKey||a.hasAttribute('download'))return;
+  e.preventDefault();go(a.getAttribute('href'))});
+function route(){const wp=WPATH();
+  if(wp){['main','app','ev','legal'].forEach(v=>$('#'+v).hidden=true);$('#wall').hidden=false;trackOnce('view_wall');scrollTo(0,0);showWall(wp);return}
+  $('#wall').hidden=true;
+  let h=location.hash;if(h==='#make'){history.replaceState(null,'','#make/role');h='#make/role';FRESH=true}
   const mk=/^#make\/(role|story|build)$/.test(h);if(!mk)MKIN=false;let view='main';
   if(h==='#events')view='ev';
   if(h==='#privacy'||h==='#terms'){view='legal';$('#legalBody').innerHTML=LEGAL[h.slice(1)]}
   if(h==='#build'||mk)view='app';
-  $('#main').hidden=view!=='main';$('#app').hidden=view!=='app';$('#ev').hidden=view!=='ev';$('#legal').hidden=view!=='legal';
+  $('#wall').hidden=true;$('#main').hidden=view!=='main';$('#app').hidden=view!=='app';$('#ev').hidden=view!=='ev';$('#legal').hidden=view!=='legal';
   trackOnce('view_'+view);
   if(view==='ev'){renderEvents();scrollTo(0,0);return}if(view==='legal'){scrollTo(0,0);return}
   if(view==='app'){scrollTo(0,0);if(mk){makeRoute(h);return}
@@ -1470,6 +1520,110 @@ function route(){let h=location.hash;if(h==='#make'){history.replaceState(null,'
   const el=h&&document.getElementById(h.slice(1));if(el)requestAnimationFrame(()=>el.scrollIntoView())}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)setTimeout(route,0)});
+
+/* ---------- The wall: one feed, three lenses ---------- */
+const citySlug=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),
+  cleanH=t=>String(t||'').replace(/^@/,'').toLowerCase().replace(/[^a-z0-9._]/g,'').slice(0,30),
+  okH=t=>/^[a-z0-9._]{2,30}$/.test(t||''),
+  imgUrl=path=>SB?SB.storage.from('cards').getPublicUrl(path).data.publicUrl:'';
+const LENS=[['The wall','/wall'],['Leeds','/leeds'],['Manchester','/manchester'],['London','/london']];
+function wallCard(c){
+  const when=c.event_date?fdate(c.event_date):'',where=[c.venue,c.city].filter(Boolean).join(', '),
+    cr=(c.credits||[]).filter(x=>x&&x.handle).slice(0,5).map(x=>x.claimed
+      ?`<a href="/@${esc(x.handle)}">@${esc(x.handle)}</a>`:`<span>@${esc(x.handle)}</span>`).join('');
+  return `<article class="wc"><img loading="lazy" src="${esc(imgUrl(c.image_path))}" alt="${esc(c.title)}" width="${c.w||810}" height="${c.h||1440}">
+    <div class="m"><b>${esc(c.title)}${c.tier==='verified'?' <i class="vt">VERIFIED</i>':''}</b>
+      ${where?`<small>${esc(where)}</small>`:''}${when?`<small>${esc(when)}</small>`:''}
+      ${c.badge?`<small style="color:var(--site);font-weight:800">${esc(c.badge)}</small>`:''}
+      ${cr?`<div class="cr">${cr}</div>`:''}</div></article>`}
+async function showWall(wp){
+  const T=$('#wTitle'),Sb=$('#wSub'),G=$('#wGrid'),E=$('#wEmpty'),P=$('#wProf');
+  P.hidden=true;G.hidden=true;E.hidden=false;E.textContent='Loading the wall…';
+  $('#wLens').innerHTML=LENS.map(([l,u])=>`<a href="${u}" class="${location.pathname===u?'on':''}">${l}</a>`).join('');
+  if(wp.kind==='person'){T.textContent='@'+wp.handle;Sb.textContent='Every night this handle has on the record.'}
+  else if(wp.kind==='city'){T.textContent=wp.city.replace(/-/g,' ').replace(/\b\w/g,m=>m.toUpperCase());Sb.textContent='Every card dropped in this city, newest first.'}
+  else{T.textContent='The wall';Sb.textContent='Every card posted to SplitSheet, newest first.'}
+  document.title=(wp.kind==='global'?'The wall':T.textContent+' · the wall')+' · SplitSheet';
+  if(!SB){E.textContent='The wall needs the database switched on in config.js.';return}
+  let rows=[];
+  try{
+    const sel='id,created_at,handle,kind,title,venue,city,city_slug,event_date,stats,credits,badge,image_path,w,h,tier';
+    if(wp.kind==='person'){
+      const own=await SB.from('cards').select(sel).eq('handle',wp.handle).order('created_at',{ascending:false}).limit(60);
+      const tg=await SB.from('card_tags').select('card_id').eq('handle',wp.handle).eq('approved',true).limit(60);
+      rows=(own.data||[]);
+      const ids=(tg.data||[]).map(t=>t.card_id).filter(id=>!rows.some(r=>r.id===id));
+      if(ids.length){const ex=await SB.from('cards').select(sel).in('id',ids);rows=rows.concat(ex.data||[])}
+      rows.sort((a,b)=>b.created_at<a.created_at?-1:1);
+      const pr=await SB.from('profiles').select('handle,display_name,city,status').eq('handle',wp.handle).maybeSingle();
+      const pf=pr.data;
+      if(pf){const ST={bookings:'Open for bookings',shooters:'Seeking shooters',sets:'Available for sets'};
+        P.hidden=false;P.innerHTML=`${pf.status?`<span class="pill">${esc(ST[pf.status])}</span>`:''}
+          <a class="btn ghost" href="https://instagram.com/${esc(pf.handle)}" target="_blank" rel="noopener">Message on Instagram</a>
+          <button class="btn ghost" type="button" id="wCopy">Copy intro</button>`;
+        $('#wCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`Saw your SplitSheet wall (splitsheet.co.uk/@${pf.handle}) — ${rows.length} night${rows.length===1?'':'s'} on the record. Wanted to talk about working together.`);toast('Intro copied')}catch(e){toast('Could not copy')}}}
+    }else if(wp.kind==='city'){
+      const r=await SB.from('cards').select(sel).eq('city_slug',wp.city).order('created_at',{ascending:false}).limit(60);rows=r.data||[]
+    }else{const r=await SB.from('cards').select(sel).order('created_at',{ascending:false}).limit(60);rows=r.data||[]}
+  }catch(e){E.textContent='Could not load the wall. Try again in a moment.';return}
+  if(!rows.length){E.hidden=false;G.hidden=true;
+    E.innerHTML=wp.kind==='person'?`Nothing on this wall yet. <a href="#make" style="color:var(--site)">Make the first card</a>.`
+      :wp.kind==='city'?`No cards from here yet. <a href="#make" style="color:var(--site)">Be the first</a>.`
+      :`The wall is empty. <a href="#make" style="color:var(--site)">Post the first card</a>.`;return}
+  const hs=[...new Set(rows.flatMap(c=>(c.credits||[]).map(x=>x&&x.handle).filter(Boolean)))].slice(0,80);
+  if(hs.length){const cl=await SB.from('profiles').select('handle').in('handle',hs);const set=new Set((cl.data||[]).map(x=>x.handle));
+    rows.forEach(c=>(c.credits||[]).forEach(x=>{if(x)x.claimed=set.has(x.handle)}))}
+  E.hidden=true;G.hidden=false;G.innerHTML=rows.map(wallCard).join('')}
+
+/* ---------- posting a card to the wall (opt-in, never the GC card) ---------- */
+const K_WALL='splitsheet.wall.optin';
+let posting=false,postedSig='';
+const wallCity=()=>citySlug(S.city)||'';
+let wallInit=false;
+function wallUI(){const on=tab==='story',o=$('#wallOpt');o.hidden=!on;if(!on)return;
+  if(!wallInit){wallInit=true;$('#postWall').checked=!!lsGet(K_WALL,false);$('#postWall').onchange=e=>lsSet(K_WALL,e.target.checked)}
+  const c=S.city&&S.city.trim();$('#woCity').textContent=c?c.trim():'SplitSheet';
+  $('#woNote').textContent=okH(cleanH(S.handle||(USER&&USER.handle)))?'Public. Your numbers and credits, never your money.':'Add your handle above first.'}
+function wallStats(){const out=[];
+  if(isRM(S))rmShown(S).forEach(m=>out.push([String(m.l||''),String(m.v||'')]));
+  else{const pct=capPct(S);
+    if(has(S.door))out.push(['Through the door',fmtN(S.door)]);
+    if(has(S.sold))out.push(['Tickets sold',fmtN(S.sold)]);
+    if(pct!=null)out.push(['Of capacity',pct+'%'])}
+  return out.slice(0,6)}
+function wallCredits(){const out=[],add=(role,h)=>{h=cleanH(h);if(okH(h)&&!out.some(x=>x.handle===h))out.push({role,handle:h})};
+  add(isRM(S)?(S.role==='dj'?'dj':'photographer'):'promoter',S.handle||(USER&&USER.handle));
+  (S.crew||[]).forEach(c=>{const l=String(c.l||'').toLowerCase(),
+    role=/photo|shot|lens/.test(l)?'photographer':/dj|set|b2b/.test(l)?'dj':/promo/.test(l)?'promoter':'crew';add(role,c.v)});
+  return out.slice(0,8)}
+async function postToWall(w){
+  if(posting||!SB||!$('#postWall').checked||w==='gc'||w==='run')return;
+  const h=cleanH(S.handle||(USER&&USER.handle));
+  if(!okH(h)){toast('Add your handle to post to the wall');return}
+  const title=(S.name||'').trim();if(!title){toast('Add an event name to post to the wall');return}
+  const sig=h+'|'+w+'|'+title+'|'+VER;if(sig===postedSig)return;
+  posting=true;
+  try{
+    const r=await wallBlob(w);if(!r)throw new Error('encode');
+    const ext=r.type==='image/webp'?'webp':'jpg',
+      path=`${h}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+    const up=await SB.storage.from('cards').upload(path,r.blob,{contentType:r.type,cacheControl:'31536000'});
+    if(up.error)throw up.error;
+    const credits=wallCredits(),
+      row={user_id:(USER&&USER.id)||null,handle:h,kind:'recap',title:title.slice(0,120),
+        venue:(S.venue||'').slice(0,80)||null,city:(S.city||'').slice(0,60)||null,
+        event_date:S.date||null,stats:wallStats(),credits,badge:badgeLabel(S)||null,
+        image_path:path,w:r.w,h:r.h,tier:USER?'verified':'community'};
+    const ins=await SB.from('cards').insert(row).select('id').single();
+    if(ins.error)throw ins.error;
+    const tags=credits.filter(c=>c.handle!==h).map(c=>({card_id:ins.data.id,handle:c.handle,role:c.role}));
+    if(tags.length)await SB.from('card_tags').insert(tags);
+    postedSig=sig;lsSet(K_WALL,true);
+    const city=wallCity();
+    toast(city?'Posted to the '+(S.city||'').trim()+' wall':'Posted to the wall');
+    track('wall_post',{city:city||null});ph('wall_post',{city:city||null,tier:row.tier});
+  }catch(e){toast('Could not post to the wall. The card still downloaded.')}
+  posting=false}
 
 /* ---------- hero (made-up examples) ---------- */
 function hero(){
