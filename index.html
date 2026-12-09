@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="Three SplitSheet story cards: the turnout, how it sold, and big up">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://splitsheet.co.uk/og-image.png">
-<meta name="theme-color" content="#C6F432">
+<meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cmask id='m'%3E%3Crect width='40' height='40' fill='%23fff'/%3E%3Ccircle cx='18.5' cy='10' r='3' fill='%23000'/%3E%3Ccircle cx='18.5' cy='32' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='7' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='29' r='3' fill='%23000'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Crect x='2' y='10' width='16.5' height='22' rx='4' fill='%23141414'/%3E%3Crect x='21.5' y='7' width='16.5' height='22' rx='4' fill='%230078BF'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script>
@@ -188,7 +188,7 @@ button,input,select{font:inherit;color:inherit}
 .grp .gh .btn{margin-left:auto;min-height:42px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
 .tile{display:grid;gap:8px;align-content:start}
-.tile canvas{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 14px 30px -18px rgba(0,0,0,.5);background:#fff}
+.tile canvas{cursor:pointer;width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 14px 30px -18px rgba(0,0,0,.5);background:#fff}
 .tile b{font-size:15px;line-height:1.3}.tile span{font-size:13px;color:var(--mu)}
 .tile .row{display:flex;gap:6px}
 .tile .row button{flex:1;min-height:40px;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);font-weight:800;cursor:pointer;font-size:14px}
@@ -744,6 +744,9 @@ details.acc>.sec{gap:12px}
 
 </main>
 
+<main id="acct" hidden>
+  <section class="band"><div class="in acin" id="acBody"></div></section>
+</main>
 <main id="ev" hidden>
   <section class="band evh">
     <div class="in">
@@ -776,17 +779,18 @@ details.acc>.sec{gap:12px}
 #wall .lens a.on{background:var(--site);color:#141414;border-color:var(--site)}
 #wall .prof{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
 #wall .pill{display:inline-flex;align-items:center;gap:8px;background:var(--site);color:#141414;border-radius:999px;padding:8px 16px;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-#wall .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding:22px 0 60px}
-#wall .wc{display:grid;gap:0;border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;background:#1d1d23}
+#wall .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px;padding:22px 0 60px;align-items:start}
+#wall .wc{display:flex;flex-direction:column;border:1px solid #2A2A30;border-radius:18px;overflow:hidden;background:#17171B;cursor:pointer;transition:transform .15s,border-color .15s;max-width:420px;width:100%;justify-self:center}
+#wall .wc:hover,#wall .wc:focus-visible{transform:translateY(-3px);border-color:#4DA3FF}
 #wall .wc img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#101014}
-#wall .wc .m{padding:12px 14px 14px;display:grid;gap:4px}
-#wall .wc b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
-#wall .wc small{opacity:.65;font-size:12.5px}
-#wall .wc .cr{display:grid;gap:2px;margin-top:6px}
+#wall .wc .m{padding:16px 18px 18px;display:grid;gap:6px}
+#wall .wc b{font-size:19px;line-height:1.2;overflow-wrap:anywhere;letter-spacing:-.005em}
+#wall .wc small{opacity:.72;font-size:14px;line-height:1.35}
+#wall .wc .cr{display:grid;gap:2px;margin-top:8px;border-top:1px solid #2A2A30;padding-top:8px}
 #wall .cl{display:flex;align-items:center;gap:8px;min-height:36px}
-#wall .cl .r{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);min-width:52px}
-#wall .cl .h{font-size:13px;font-weight:800;color:#fff;overflow-wrap:anywhere;flex:1;min-width:0}
-#wall .cl .ci{appearance:none;flex:none;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--site);background:transparent;color:var(--site);font:800 12px Manrope,sans-serif;cursor:pointer}
+#wall .cl .r{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);min-width:52px}
+#wall .cl .h{font-size:15px;font-weight:800;color:#fff;overflow-wrap:anywhere;flex:1;min-width:0}
+#wall .cl .ci{appearance:none;flex:none;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid #4DA3FF;background:transparent;color:#4DA3FF;font:800 13px Manrope,sans-serif;cursor:pointer}
 #wall .cl .ci:hover{background:var(--site);color:#141414}
 #wall .cl .ci:active{transform:scale(.97)}
 #wall .vt{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.1em;border:1px solid var(--site);color:var(--site);border-radius:4px;padding:1px 5px;vertical-align:1px}
@@ -877,6 +881,7 @@ details.acc>.sec{gap:12px}
   <button class="lk fb" id="fbOpen" type="button">Report a bug or request a look</button><span id="dmLine" hidden></span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><span>No tracking cookies</span><button class="lk" id="footShare" type="button">Share SplitSheet</button>
   <span>© 2026</span>
 </footer>
+<div class="cv" id="cv" hidden role="dialog" aria-modal="true" aria-label="Card"><div class="cvbg" data-cv-close></div><button class="cvx" type="button" data-cv-close aria-label="Close">✕</button><div class="cvbox"><div class="cvimg" id="cvImg"></div><div class="cvside" id="cvSide"></div></div></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="mbox"><button class="mx" id="mX" type="button" aria-label="Close">×</button><strong id="mTitle" class="d" style="font-size:30px"></strong><div id="mBody"></div><div class="chips macts" style="justify-content:flex-end"><button class="btn ghost" id="mAlt" type="button" hidden>No</button><button class="btn" id="mClose" type="button">Done</button></div></div>
 </div>
@@ -885,6 +890,66 @@ details.acc>.sec{gap:12px}
 <div class="qe" id="qe" hidden role="group" aria-label="Edit one field"><div class="ql" id="qLab"></div><div class="qc" id="qChips" hidden></div>
   <div class="qr"><input id="qIn" autocomplete="off" aria-labelledby="qLab"><button type="button" id="qPrev">‹ Prev</button><button type="button" id="qNext">Next ›</button><button type="button" class="qd" id="qDone">Done</button></div></div>
 
+<style id="mono">
+.cv{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px}
+.cv .cvbg{position:absolute;inset:0;background:rgba(6,6,8,.9)}
+.cv .cvbox{position:relative;display:grid;grid-template-columns:auto minmax(0,340px);gap:clamp(18px,3vw,40px);align-items:center;max-height:100svh;overflow:auto;padding:8px;animation:wfi .15s ease-out both}
+.cv .cvimg img,.cv .cvimg canvas{display:block;height:min(86svh,840px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:16px;background:#101014;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.cv .cvside{display:grid;gap:10px;color:#ECECE8}
+.cv h2{font-size:clamp(28px,3.4vw,40px);line-height:.98;margin:0}
+.cv .cvm{opacity:.75;font-size:15px}.cv .cvb{color:#4DA3FF;font-weight:800}
+.cv .cvcr{display:grid;gap:2px;border-top:1px solid #2A2A30;padding-top:8px;margin-top:4px}
+.cv .cvcr .cl{display:flex;align-items:center;gap:10px;min-height:40px}
+.cv .cvcr .r{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.55;min-width:60px}
+.cv .cvcr .h{font-weight:800;flex:1;min-width:0;overflow-wrap:anywhere}
+.cv .cvcr .ci{appearance:none;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid #4DA3FF;background:transparent;color:#4DA3FF;font:800 13px Manrope,sans-serif;cursor:pointer}
+.cv .cvcr .ci:hover{background:#4DA3FF;color:#0E0E10}
+.cv .cva{display:grid;gap:10px;margin-top:8px}
+.cv .cva .btn{width:100%}
+.cv .cvx{position:fixed;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,20,24,.8);color:#ECECE8;font-size:20px;cursor:pointer}
+.cv .cvx:hover{border-color:#ECECE8}
+@media(max-width:820px){.cv{place-items:start center;padding:0}.cv .cvbox{grid-template-columns:1fr;padding:60px 16px 24px;width:100%;max-height:100svh}.cv .cvimg{display:grid;place-items:center}.cv .cvimg img,.cv .cvimg canvas{height:auto;width:min(100%,380px)}}
+.acin{max-width:640px}.acin h1{font-size:clamp(40px,6vw,64px);margin:0 0 8px}.acs{color:var(--mu);margin-bottom:22px}
+.accard{border:1px solid #2A2A30;border-radius:18px;padding:22px;margin-bottom:18px;background:#17171B;display:grid;gap:14px}
+.accard h2{font-size:26px}.acrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.accard .f{display:grid;gap:6px;font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase}
+.accard .ip{width:100%;min-height:50px;padding:0 14px;background:#0F0F12;color:#ECECE8;border:1px solid #3A3A42;border-radius:12px;font:600 16px Manrope,sans-serif;text-transform:none;letter-spacing:0}
+.accard .ip:focus{outline:2px solid #4DA3FF;outline-offset:1px}
+.err{color:#ff9b9b;font-size:14px}
+
+:root,:root[data-theme]{color-scheme:dark;--bg:#0E0E10;--ink:#ECECE8;--mu:#9A9AA3;--ln:#2A2A30;--pn:#17171B;--soft:#1E1E23;--site:#ECECE8;--blue:#4DA3FF;--yel:#2A2A30}
+html body{background:#0E0E10;color:#ECECE8}
+.nav{background:#0E0E10;color:#ECECE8;border-bottom:1px solid #26262C}
+.logo{--mka:#ECECE8;--mkb:#4DA3FF!important}
+.nav .btn{border-color:rgba(255,255,255,.3)}
+.nav .btn.ghost{color:#ECECE8}.nav .btn.ghost:hover{border-color:#ECECE8}
+.nav .btn.dark,.btn.dark{background:#ECECE8;color:#141414;border-color:#ECECE8}
+.acmenu{background:#1B1B20;border:1px solid #2A2A30}
+.hero,.evh{background:#0E0E10;color:#ECECE8}
+.setbox{background:#17171B;border:1px solid #2A2A30}
+.setbox li::before{background:#4DA3FF;color:#0E0E10}
+.tri .c1,.tri .c2{background:#17171B;color:#ECECE8;border:1px solid #2A2A30}.tri .c3{background:#12263F;color:#ECECE8}
+svg [fill="#C6F432"]{fill:#1E1E23}svg [fill="#FFE800"]{fill:#26262C}svg [fill="#FF48B0"]{fill:#4DA3FF}svg [fill="#0078BF"]{fill:#17304F}
+.grp .gh{border-bottom-color:#2A2A30}
+.tile canvas{background:#17171B;box-shadow:0 14px 30px -18px rgba(0,0,0,.8)}
+.wiz .wdots i.on{background:#4DA3FF}
+.wiz .ip:focus{outline-color:#4DA3FF;border-color:#4DA3FF}
+.wiz .wlink2,.wiz .wback:hover{color:#4DA3FF}
+.wsw input:focus-visible,.fpill:hover{outline-color:#4DA3FF;border-color:#4DA3FF}
+.wmode button:hover,.wmode button:focus-visible{background:#ECECE8;border-color:#ECECE8}
+.msi{border-color:#2A2A30;background:#17171B;box-shadow:0 12px 30px -10px rgba(0,0,0,.7)}.msi i{background:#4DA3FF;color:#0E0E10}
+#wall .cl .ci{border-color:#4DA3FF;color:#4DA3FF}#wall .cl .ci:hover{background:#4DA3FF;color:#0E0E10}
+#wall .vt{border-color:#4DA3FF;color:#4DA3FF}
+.foot button.fb{color:#4DA3FF}
+.hero .btn,.hero .btn.ghost{border-color:rgba(255,255,255,.4);color:#ECECE8}.hero .btn.dark{background:#ECECE8;color:#141414;border-color:#ECECE8}
+.hero .btn.ghost:hover{border-color:#ECECE8}
+.evs div{background:#17171B;border:1px solid #2A2A30;color:#ECECE8}
+.evs b{color:#ECECE8}
+.evh .chip{background:#17171B;color:#ECECE8;border-color:#2A2A30}.evh .chip:hover{border-color:#4DA3FF}
+.tile .row button{background:#17171B;color:#ECECE8;border-color:#2A2A30}.tile .row button:hover{border-color:#4DA3FF}
+.chip{color:#ECECE8}
+::selection{background:#4DA3FF;color:#0E0E10}
+</style>
 <script src="/config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -925,15 +990,16 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 
 /* ---------- looks ---------- */
 const THEMES={
+  mono:{name:'Charcoal',bg:'#141416',ink:'#ECECE8',sub:'#A5A5AE',acc:'#4DA3FF',acc2:'#ECECE8',sw:'#141416'},
   riso:{name:'Riso',bg:'#F4F2EE',ink:'#0078BF',sub:'#3B3B44',acc:'#FF48B0',acc2:'#FFE800',sw:'#FF48B0'},
-  night:{name:'Afters',bg:'#0E0E13',ink:'#FFFFFF',sub:'#B4B4C0',acc:'#FF48B0',acc2:'#7A5CFF',sw:'#0E0E13'},
+  night:{name:'Afters',bg:'#0E0E13',ink:'#FFFFFF',sub:'#B4B4C0',acc:'#4DA3FF',acc2:'#7A5CFF',sw:'#0E0E13'},
   acid:{name:'Acid',bg:'#DFFF1F',ink:'#111111',sub:'#2B2B2B',acc:'#111111',acc2:'#FF48B0',sw:'#DFFF1F'},
   chrome:{name:'Chrome',bg:'#1F3BFF',ink:'#FFFFFF',sub:'#C9D2FF',acc:'#9FE7FF',acc2:'#FF48B0',sw:'#1F3BFF'},
   solid:{name:'Your colour',bg:'#7A2BFF',ink:'#FFFFFF',sub:'rgba(255,255,255,.8)',acc:'#C6F432',acc2:'#000000',sw:'#7A2BFF'}
 };
 const lum=hex=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(hex||''));if(!m)return 0;const v=parseInt(m[1],16),c=[v>>16&255,v>>8&255,v&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const FONTS={shoulders:{name:'Shoulders',f:'"Big Shoulders Display", Impact, sans-serif',w:900},archivo:{name:'Archivo',f:'"Archivo Black", Impact, sans-serif',w:400},serif:{name:'Serif',f:'"Instrument Serif", Georgia, serif',w:400}};
-const ACCENTS=['theme','#FF48B0','#FFE800','#C6F432','#FF6A2B','#9FE7FF'];
+const ACCENTS=['theme','#4DA3FF','#ECECE8','#8EC5FF','#9A9AA3','#0078BF'];
 const BODY='Manrope, system-ui, sans-serif';
 const CARDS=['turnout','velocity','bigup'];
 
@@ -943,7 +1009,7 @@ const SAMPLE={id:null,name:'Subframe: Winter Session',venue:'The Vault',city:'Le
   soldIn:'4 days',adv:410,doorSales:40,tiers:[{l:'Early Bird',v:90},{l:'Tier 1',v:160},{l:'Tier 2',v:140},{l:'Final Release',v:60}],
   spotWho:'rep',reps:[{l:'@jordan.wav',v:96},{l:'@amira.k',v:74},{l:'@kofi.ldn',v:58},{l:'@liv.out',v:31},{l:'@cal.jpg',v:16}],
   crew:[{l:'DJ',v:'@kwesi.wav'},{l:'DJ',v:'@nadiaxo'},{l:'Host',v:'@big.tunde'},{l:'Photos',v:'@shotbyrae'}],
-  theme:'riso',font:'shoulders',accent:'theme',size:'story',gcSize:'post',anim:true,sponsor:'',show:{sold:true,door:true,pct:true},
+  theme:'mono',font:'shoulders',accent:'theme',size:'story',gcSize:'post',anim:true,sponsor:'',show:{sold:true,door:true,pct:true},
   gross:3227.40,fees:291.10,costs:[{l:'Venue hire',v:900},{l:'DJs',v:650},{l:'Security',v:320},{l:'Reps commission',v:286},{l:'Ads + flyers',v:140}],
   parts:[{l:'Dami',v:50},{l:'Reece',v:50}],role:'promoter',rm:[],badge:'',badgeOn:false,flex:'',peakHr:'9pm Thu',mode:'post'};
 const BLANK={name:'',venue:'',city:'',date:'',cap:'',sold:'',door:'',hl:'',soldIn:'',adv:'',doorSales:'',tiers:[],spotWho:'rep',reps:[],crew:[],sponsor:'',gross:'',fees:'',costs:[],parts:[]};
@@ -1020,12 +1086,12 @@ function photoBg(ctx,img,W,H){const r=Math.max(W/img.width,H/img.height),w=img.w
 function storyCard(cv,s,tt,hd,build,opt){opt=opt||{};
   const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,u=W/1080,fo=FONTS[s.font]||FONTS.shoulders,story=H/W>1.5,P=84*u,[A,fade]=fader(ctx,tt,u),img=opt.photo?photoImg(s):null;
   let t=look(s);ctx.clearRect(0,0,W,H);
-  if(img){photoBg(ctx,img,W,H);t=Object.assign({},t,{ink:'#FFFFFF',sub:'rgba(255,255,255,.82)',acc:t.acc==='#111111'||t.acc==='#0078BF'?'#C6F432':t.acc});s=Object.assign({},s,{theme:'photo'})}else ctx.drawImage(deco(s,W,H),0,0);
+  if(img){photoBg(ctx,img,W,H);t=Object.assign({},t,{ink:'#FFFFFF',sub:'rgba(255,255,255,.82)',acc:t.acc==='#111111'||t.acc==='#0078BF'?'#8EC5FF':t.acc});s=Object.assign({},s,{theme:'photo'})}else ctx.drawImage(deco(s,W,H),0,0);
   ctx.textBaseline='alphabetic';
   const riso=s.theme==='riso',hh=hdH(hd,u),bdTxt=opt.badge?badgeLabel(s):'';let bdW=0;if(bdTxt){ctx.font=F(900,38*u,BODY);bdW=ctx.measureText(bdTxt).width+64*u}
   fade(0,()=>{header(ctx,...hd,t,u,P,riso?W*.5-P:(bdTxt?W-2*P-bdW-30*u:0));
-    if(bdTxt){const bh=74*u,bx=W-P-bdW,by=P-8*u,dk=lum(t.ink)>.5;ctx.save();ctx.translate(bx+bdW/2,by+bh/2);ctx.rotate(-.07);ctx.fillStyle=dk?'#C6F432':'#141414';ctx.globalCompositeOperation='source-over';rr(ctx,-bdW/2,-bh/2,bdW,bh,16*u);
-      ctx.fillStyle=dk?'#141414':'#C6F432';ctx.font=F(900,38*u,BODY);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(bdTxt,0,2*u);ctx.restore();ctx.textBaseline='alphabetic';ctx.textAlign='left'}});
+    if(bdTxt){const bh=74*u,bx=W-P-bdW,by=P-8*u,dk=lum(t.ink)>.5;ctx.save();ctx.translate(bx+bdW/2,by+bh/2);ctx.rotate(-.07);ctx.fillStyle=dk?'#ECECE8':'#141414';ctx.globalCompositeOperation='source-over';rr(ctx,-bdW/2,-bh/2,bdW,bh,16*u);
+      ctx.fillStyle=dk?'#141414':'#ECECE8';ctx.font=F(900,38*u,BODY);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(bdTxt,0,2*u);ctx.restore();ctx.textBaseline='alphabetic';ctx.textAlign='left'}});
   const top=P+hh+(hh?70*u:30*u),gap=(story?(opt.gap||70):44)*u;let bottom=H-P-80*u;
   /* Riso safe zones: stay above the yellow curve bottom-left, and narrow anything that would run into the halftone circle top-right */
   if(riso){const r2=W*.26,dx=P-W*.02;bottom=Math.min(bottom,H-Math.sqrt(r2*r2-dx*dx)-28*u)}
@@ -1216,7 +1282,7 @@ function drawBigUp(cv,s,tt){const sp=spotSubject(s);storyCard(cv,s,tt,[s.handle,
 function drawGC(cv,s,tt){
   const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,u=W/1080,fo=FONTS[s.font]||FONTS.shoulders,c=calc(s),P=70*u,tall=H/W>1.5,dark=['night','chrome'].includes(s.theme),A=i=>ease(cl((tt-i*.07)/.35));
   const bg=dark?'#121218':'#FFFFFF',ink=dark?'#FFFFFF':'#141414',mu=dark?'#9C9CA8':'#6A6A73',ln=dark?'#2E2E38':'#E6E6EA',hi=s.accent&&s.accent!=='theme'?s.accent:s.theme==='solid'?(s.bgColor||'#7A2BFF'):(THEMES[s.theme]||THEMES.riso).sw;
-  const hink=lum(hi)>.4?'#141414':'#FFFFFF',bar=hi==='#0E0E13'?'#FF48B0':hi;
+  const hink=lum(hi)>.4?'#141414':'#FFFFFF',bar=hi==='#0E0E13'?'#4DA3FF':hi;
   ctx.clearRect(0,0,W,H);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);ctx.textBaseline='alphabetic';ctx.textAlign='left';
   const sub=[s.venue,fdate(s.date)].filter(Boolean).join(' · '),nmTxt=(s.name||'').toUpperCase();
   const ns=nmTxt?fit(ctx,nmTxt,W-2*P,(tall?110:84)*u,fo.w,fo.f,34):0;
@@ -1589,13 +1655,14 @@ $('#cap').onclick=async()=>{const txt=captionText()+(tab==='gc'?'':'\n\nCards ma
 
 /* ---------- accounts ---------- */
 let pending=null;
-function acctUI(){const hd=USER&&USER.handle&&USER.handle!==SAMPLE.handle?USER.handle:'';$('#signIn').textContent=USER?(hd||USER.name||USER.email.split('@')[0]||'Account')+' ▾':'Sign in';if(!USER)menu(false);$('#runLock').hidden=!!USER;if(!USER&&tab==='run')setTab('story');if(CURP==='/events')renderEvents()}
+function acctUI(){const hd=USER&&USER.handle&&USER.handle!==SAMPLE.handle?USER.handle:'';$('#signIn').textContent=USER?(hd||USER.name||USER.email.split('@')[0]||'Account')+' ▾':'Sign in';if(!USER)menu(false);$('#runLock').hidden=!!USER;if(!USER&&tab==='run')setTab('story');if(CURP==='/events')renderEvents();if(CURP==='/account')renderAcct()}
 function runPending(){if(pending){const f=pending;pending=null;setTimeout(f,0)}}
 const EMAIL_RE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const previewNote=SB?'':'<p class="note">You are on the preview copy, which can only save to this device. On splitsheet.co.uk your account and events sync to every device.</p>';
 let acWhy='',acEmail='';
 const emailInput=v=>`<label class="f">Email<input class="ip" id="ac-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(v)}"></label>`;
 function openAccount(then,why,mode){
+  if(USER){go('/account');return}
   if(USER)return openModal('Your account',`<p>Signed in as <b>${esc(USER.email)}</b>.</p>
     <div class="st"><label class="f">Social handle<input class="ip" id="ac-handle" autocapitalize="off" spellcheck="false" placeholder="@yournight" value="${esc(USER.handle&&USER.handle!==SAMPLE.handle?USER.handle:'')}"></label>
     <label class="f">Promoter or brand name <span class="note">(optional)</span><input class="ip" id="ac-name" autocomplete="organization" value="${esc(USER.name||'')}"></label><p class="err" id="ac-err" hidden></p></div>
@@ -1629,11 +1696,35 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-acmode]');
 function codeStep(em){openModal('Check your email',`<p>We sent a sign-in code to <b>${esc(em)}</b>. Type it below, or tap the link in the email.</p><label class="f">Code<input class="ip" id="ac-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*"></label><p class="err" id="ac-err" hidden></p>`,
   {ok:'Sign in',alt:'Use a different email',focus:'#ac-code',onAlt:()=>openAccount(),onOk:async()=>{const code=$('#ac-code').value.trim(),err=$('#ac-err');if(!code){err.textContent='Type the code from the email.';err.hidden=false;return false}
     $('#mClose').disabled=true;const r=await SB.auth.verifyOtp({email:em,token:code,type:'email'});$('#mClose').disabled=false;if(r.error){err.textContent='That code did not work. Check it, or ask for a new one.';err.hidden=false;return false}}})}
-function afterSignIn(){track('signed_in');try{window.posthog&&posthog.identify(USER.id||USER.email,{email:USER.email})}catch(e){}if(SIGNING_UP&&REF)ph('shared_link_signup',{ref:REF});SIGNING_UP=false;acEmail='';if(USER.handle&&(!S.handle||S.handle===SAMPLE.handle)){S.handle=USER.handle;save();fill();redraw()}acctUI();toast('Signed in as '+(USER.handle||USER.email));runPending()}
-async function signOut(){try{window.posthog&&posthog.reset()}catch(e){}if(SB)await SB.auth.signOut();else lsDel(K.acct);USER=null;NIGHTS=[];RUNX={};synced=new Map();acctUI();if(CURP==='/events')go('/');toast('Signed out')}
+function afterSignIn(){track('signed_in');try{window.posthog&&posthog.identify(USER.id||USER.email,{email:USER.email})}catch(e){}if(SIGNING_UP&&REF)ph('shared_link_signup',{ref:REF});SIGNING_UP=false;acEmail='';if(USER.handle&&(!S.handle||S.handle===SAMPLE.handle)){S.handle=USER.handle;save();fill();redraw()}acctUI();toast('Signed in as '+(USER.handle||USER.email));runPending();if(CURP==='/account')renderAcct()}
+/* ---------- the account page: /account ---------- */
+function renderAcct(){const B=$('#acBody');if(!B)return;
+  if(!USER){B.innerHTML=`<h1>Account</h1><p class="acs">Sign in to keep your nights, your handle and your run in one place. Making cards never needs an account.</p>
+    <div class="acrow"><button class="btn" type="button" id="acIn">Sign in</button><button class="btn ghost" type="button" id="acReg">Create an account</button></div>`;
+    $('#acIn').onclick=()=>openAccount(()=>go('/account'));$('#acReg').onclick=()=>openAccount(()=>go('/account'),'',  'register');return}
+  const hd=USER.handle&&USER.handle!==SAMPLE.handle?USER.handle:'';
+  B.innerHTML=`<h1>Account</h1><p class="acs">Signed in as <b>${esc(USER.email)}</b></p>
+    <div class="accard"><h2>Handle and name</h2>
+      <label class="f">Social handle<input class="ip" id="ac-handle" autocapitalize="off" spellcheck="false" placeholder="@yournight" value="${esc(hd)}"></label>
+      <label class="f">Display name <span class="note">(promoter or brand, optional)</span><input class="ip" id="ac-name" autocomplete="organization" value="${esc(USER.name||'')}"></label>
+      <p class="err" id="ac-err" hidden></p>
+      <div class="acrow"><button class="btn" type="button" id="acSave">Save changes</button><span class="note" id="acOk" aria-live="polite"></span></div></div>
+    <div class="accard"><h2>Session</h2><div class="acrow"><button class="btn ghost" type="button" id="acOut">Sign out</button><a class="btn ghost" href="/events">My events</a></div></div>
+    ${previewNote}
+    <div class="accard"><h2>Delete account</h2><p class="note">Removes your account and every saved event. <button class="add" type="button" id="delAcct">delete my account</button></p></div>`;
+  $('#acOut').onclick=signOut;$('#acSave').onclick=saveAcct}
+async function saveAcct(){const err=$('#ac-err'),ok=$('#acOk');err.hidden=true;ok.textContent='';let h=$('#ac-handle').value.trim().replace(/\s+/g,'');
+  if(!h||h==='@'){err.textContent='Add your social handle.';err.hidden=false;return}if(!h.startsWith('@'))h='@'+h;
+  if(!okH(cleanH(h))){err.textContent='Handles use letters, numbers, dots and underscores.';err.hidden=false;return}
+  const nm=$('#ac-name').value.trim(),b=$('#acSave');b.disabled=true;
+  if(SB){const r=await SB.auth.updateUser({data:{handle:h,name:nm}});if(r.error){b.disabled=false;err.textContent='Could not save. Try again.';err.hidden=false;return}}
+  const old=USER.handle;USER.handle=h;USER.name=nm;if(!SB){lsSet(K.acct,USER);lsSet(K.last,USER)}
+  if(!S.handle||S.handle===old||S.handle===SAMPLE.handle){S.handle=h;save();fill();redraw()}
+  acctUI();const o2=$('#acOk');if(o2)o2.textContent='Saved.';toast('Saved')}
+async function signOut(){try{window.posthog&&posthog.reset()}catch(e){}if(SB)await SB.auth.signOut();else lsDel(K.acct);USER=null;NIGHTS=[];RUNX={};synced=new Map();acctUI();if(CURP==='/events'||CURP==='/account')go('/');toast('Signed out')}
 document.addEventListener('click',async e=>{if(e.target.id!=='delAcct')return;const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='tap again to delete everything';return}
   if(SB){const r=await SB.rpc('delete_my_account');if(r.error){toast('Could not delete. Email us instead.');return}await SB.auth.signOut()}else{lsDel(K.acct);lsDel(K.nights);lsDel(K.runx)}
-  USER=null;NIGHTS=[];RUNX={};synced=new Map();closeModal();acctUI();toast('Account and events deleted')});
+  USER=null;NIGHTS=[];RUNX={};synced=new Map();closeModal();acctUI();toast('Account and events deleted');if(CURP==='/account')go('/')});
 if(SB)SB.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user;
   if(u){try{window.posthog&&posthog.identify(u.id,{email:u.email})}catch(e){}const was=USER&&USER.id===u.id;const md=u.user_metadata||{};USER={id:u.id,email:u.email,name:md.name||'',handle:md.handle||''};
     if(!was)loadRemote().then(()=>{if(!$('#modal').hidden&&$('#ac-code'))closeModal();afterSignIn();if(CURP==='/events')renderEvents()})}
@@ -1642,7 +1733,7 @@ const acMenu=$('#acMenu');
 function menu(open){acMenu.hidden=!open;$('#signIn').setAttribute('aria-expanded',open)}
 $('#signIn').onclick=e=>{if(!USER)return openAccount(null);e.stopPropagation();menu(acMenu.hidden)};
 $('#menuOut').onclick=()=>{menu(false);signOut()};
-$('#menuAcct').onclick=()=>{menu(false);openAccount(null)};
+$('#menuAcct').onclick=()=>{menu(false);go('/account')};
 $('#menuAcct').textContent='Account and handle';
 acMenu.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 document.addEventListener('click',e=>{if(!acMenu.hidden&&!e.target.closest('.acwrap'))menu(false)});
@@ -1651,7 +1742,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!acMenu.hidden){menu(false);
 /* ---------- share kit with QR ---------- */
 function drawMark(ctx,x,y,s,a,b){ctx.save();ctx.translate(x,y);ctx.scale(s/40,s/40);ctx.fillStyle=a;rr(ctx,2,10,16.5,22,4);ctx.fillStyle=b;rr(ctx,21.5,7,16.5,22,4);
   ctx.globalCompositeOperation='destination-out';[[18.5,10],[18.5,32],[21.5,7],[21.5,29]].forEach(([cx,cy])=>{ctx.beginPath();ctx.arc(cx,cy,3,0,7);ctx.fill()});ctx.restore()}
-function drawQR(cv,text){const ctx=cv.getContext('2d'),W=cv.width;ctx.fillStyle='#C6F432';ctx.fillRect(0,0,W,W);
+function drawQR(cv,text){const ctx=cv.getContext('2d'),W=cv.width;ctx.fillStyle='#ECECE8';ctx.fillRect(0,0,W,W);
   if(!window.qrcode){ctx.fillStyle='#141414';ctx.font=F(800,W*.06,BODY);ctx.textAlign='center';ctx.fillText('QR did not load',W/2,W/2);ctx.textAlign='left';return false}
   const q=qrcode(0,'H');q.addData(text);q.make();const N=q.getModuleCount(),box=W*.84,o=(W-box)/2,cs=box/(N+4);
   ctx.fillStyle='#fff';rr(ctx,o,o,box,box,W*.05);ctx.fillStyle='#141414';
@@ -1711,12 +1802,13 @@ terms:`<h1>Terms of use</h1><p class="upd">Last updated ${esc(L.updated||'')}</p
 /* ---------- routing ---------- */
 /* ---------- router: every page has a real path ---------- */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-const RESERVED=new Set(['create','how','events','privacy','terms','wall']);
+const RESERVED=new Set(['create','how','events','privacy','terms','wall','account']);
 const LEGACY={'#make':'/create','#make/role':'/create','#make/story':'/create/story','#make/build':'/create/build','#build':'/create/build','#events':'/events','#privacy':'/privacy','#terms':'/terms','#how':'/how','#top':'/','#look':'/'};
 function parsePath(p){p=(decodeURIComponent(p||'/').replace(/\/+$/,'')||'/');if(p==='/index.html')p='/';
   if(p==='/')return{v:'main'};
   if(p==='/how')return{v:'how'};
   if(p==='/events')return{v:'ev'};
+  if(p==='/account')return{v:'acct'};
   if(p==='/privacy'||p==='/terms')return{v:'legal',doc:p.slice(1)};
   let m=/^\/create(?:\/(story|build|event|studio|export))?$/.exec(p);if(m)return{v:'app',step:m[1]||'role'};
   if(p==='/wall')return{v:'wall',kind:'global'};
@@ -1734,22 +1826,48 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="/"]');if(!a||a.target||a.hasAttribute('download'))return;
   const href=a.getAttribute('href');if(href.startsWith('//'))return;
   e.preventDefault();if(href==='/create')FRESH=true;go(href)});
-const TITLES={main:'',how:'How it works',app:'Make your cards',ev:'My events',legal:''},TITLE0=document.title;
+const TITLES={main:'',how:'How it works',app:'Make your cards',ev:'My events',acct:'Account',legal:''},TITLE0=document.title;
 function route(){
   if(CURP==='/'&&LEGACY[location.hash]){const lg=LEGACY[location.hash];if(location.hash==='#make')FRESH=true;try{history.replaceState(null,'',lg)}catch(e){}CURP=lg}
   let r=parsePath(CURP);if(!r){try{history.replaceState(null,'','/')}catch(e){}CURP='/';r={v:'main'}}
-  const IDS={main:'main',how:'howv',app:'app',ev:'ev',legal:'legal',wall:'wall'};
+  const IDS={main:'main',how:'howv',app:'app',ev:'ev',legal:'legal',wall:'wall',acct:'acct'};
   Object.keys(IDS).forEach(k=>$('#'+IDS[k]).hidden=k!==r.v);fade($('#'+IDS[r.v]));
-  CURV={main:'home',how:'how',app:'create',ev:'events',legal:r.doc||'legal',wall:r.kind?'wall-'+r.kind:'wall'}[r.v];
+  CURV={main:'home',how:'how',app:'create',ev:'events',acct:'account',legal:r.doc||'legal',wall:r.kind?'wall-'+r.kind:'wall'}[r.v];
   $$('nav a.t').forEach(a=>a.getAttribute('href')===CURP?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(r.v!=='wall')document.title=TITLES[r.v]?TITLES[r.v]+' · SplitSheet':(r.v==='legal'?(r.doc==='terms'?'Terms':'Privacy')+' · SplitSheet':TITLE0);
   if(r.v!=='app')MKIN=false;
   trackOnce('view_'+(r.v==='ev'?'ev':r.v));
   if(r.v==='legal')$('#legalBody').innerHTML=LEGAL[r.doc];
   if(r.v==='ev')renderEvents();
+  if(r.v==='acct')renderAcct();
   if(r.v==='wall')showWall(r);
   if(r.v==='app')makeRoute(r.step);
   scrollTo({top:0,left:0,behavior:'instant'})}
+
+/* ---------- full-size card viewer (wall + My events) ---------- */
+let cvBack=null;
+function cvOpen(img,side){cvBack=document.activeElement;$('#cvImg').replaceChildren(img);$('#cvSide').innerHTML=side;const v=$('#cv');v.hidden=false;document.body.style.overflow='hidden';const f=v.querySelector('.cvx');f&&f.focus({preventScroll:true})}
+function cvClose(){const v=$('#cv');if(v.hidden)return;v.hidden=true;$('#cvImg').replaceChildren();document.body.style.overflow='';cvBack&&cvBack.focus&&cvBack.focus({preventScroll:true})}
+function cvWall(id){const c=WALLROWS.get(id);if(!c)return;const im=new Image();im.src=imgUrl(c.image_path);im.alt=c.title;
+  const where=[c.venue,c.city].filter(Boolean).join(', '),when=c.event_date?fdate(c.event_date):'',
+    cr=(c.credits||[]).filter(x=>x&&x.handle).slice(0,8).map(x=>`<div class="cl"><span class="r">${esc(ROLE_LABEL[x.role]||'With')}</span><span class="h">@${esc(x.handle)}</span><button type="button" class="ci" data-intro="1" data-card="${esc(c.id)}" data-role="${esc(x.role||'')}">Copy intro</button></div>`).join('');
+  cvOpen(im,`<h2>${esc(c.title)}</h2>${where?`<div class="cvm">${esc(where)}</div>`:''}${when?`<div class="cvm">${esc(when)}</div>`:''}${c.badge?`<div class="cvb">${esc(c.badge)}</div>`:''}${cr?`<div class="cvcr">${cr}</div>`:''}
+    <div class="cva"><button class="btn" type="button" data-cv-save="${esc(c.id)}">Save image</button></div>`);track('card_viewed',{src:'wall'});ph('card_viewed',{src:'wall'})}
+function cvNight(id){const{list}=nightsAll(),x=list.find(z=>z.id===id);if(!x)return;const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;draw(cv,norm(x),'turnout',1);cv.setAttribute('aria-label','Card for '+(x.name||'night'));
+  cvOpen(cv,`<h2>${esc(x.name||'Untitled night')}</h2><div class="cvm">${esc([x.venue,x.city].filter(Boolean).join(', '))}</div><div class="cvm">${esc(fdate(x.date)||'No date')}${has(x.sold)?' · '+fmtN(x.sold)+' sold':''}</div>
+    <div class="cva"><button class="btn" type="button" data-cv-png="${esc(id)}">Download PNG</button><button class="btn ghost" type="button" data-open="${esc(id)}">Open and edit</button></div>`);track('card_viewed',{src:'events'});ph('card_viewed',{src:'events'})}
+document.addEventListener('click',async e=>{
+  if(e.target.closest('[data-cv-close]'))return cvClose();
+  const sv=e.target.closest('[data-cv-save]');if(sv){const c=WALLROWS.get(sv.dataset.cvSave);if(!c)return;
+    try{const r=await fetch(imgUrl(c.image_path));if(!r.ok)throw 0;const bl=await r.blob();deliver(bl,(slug(c.title)||'card')+'.'+(bl.type==='image/webp'?'webp':'jpg'),'image')}catch(_){window.open(imgUrl(c.image_path),'_blank','noopener')}return}
+  const pg=e.target.closest('[data-cv-png]');if(pg){const cv=$('#cvImg canvas');if(!cv)return;cv.toBlob(b=>{if(b)deliver(b,(slug((nightsAll().list.find(z=>z.id===pg.dataset.cvPng)||{}).name)||'card')+'.png','image')},'image/png');return}
+  if(e.target.closest('#cv [data-open]')){cvClose();return}
+  if(e.target.closest('button,a,input'))return;
+  const w=e.target.closest('#wall [data-view]');if(w)return cvWall(w.dataset.view);
+  const t=e.target.closest('#ev .tile');if(t){const m=t.querySelector('[data-mini]');m&&cvNight(m.dataset.mini)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cvClose();
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#wall [data-view]')){e.preventDefault();cvWall(e.target.dataset.view)}});
+addEventListener('popstate',cvClose);
 
 /* ---------- The wall: one feed, three lenses ---------- */
 const citySlug=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),
@@ -1765,10 +1883,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-intr
 function wallCard(c){WALLROWS.set(c.id,c);
   const when=c.event_date?fdate(c.event_date):'',where=[c.venue,c.city].filter(Boolean).join(', '),
     cr=(c.credits||[]).filter(x=>x&&x.handle).slice(0,6).map(x=>`<div class="cl"><span class="r">${esc(ROLE_LABEL[x.role]||'With')}</span><span class="h">@${esc(x.handle)}</span><button type="button" class="ci" data-intro="1" data-card="${esc(c.id)}" data-role="${esc(x.role||'')}" aria-label="Copy intro message for @${esc(x.handle)}">Copy intro</button></div>`).join('');
-  return `<article class="wc"><img loading="lazy" src="${esc(imgUrl(c.image_path))}" alt="${esc(c.title)}" width="${c.w||810}" height="${c.h||1440}">
+  return `<article class="wc" tabindex="0" role="button" data-view="${esc(c.id)}" aria-label="Open ${esc(c.title)}"><img loading="lazy" src="${esc(imgUrl(c.image_path))}" alt="${esc(c.title)}" width="${c.w||810}" height="${c.h||1440}">
     <div class="m"><b>${esc(c.title)}${c.tier==='verified'?' <i class="vt">VERIFIED</i>':''}</b>
       ${where?`<small>${esc(where)}</small>`:''}${when?`<small>${esc(when)}</small>`:''}
-      ${c.badge?`<small style="color:var(--site);font-weight:800">${esc(c.badge)}</small>`:''}
+      ${c.badge?`<small style="color:#4DA3FF;font-weight:800">${esc(c.badge)}</small>`:''}
       ${cr?`<div class="cr">${cr}</div>`:''}</div></article>`}
 async function showWall(wp){
   const T=$('#wTitle'),Sb=$('#wSub'),G=$('#wGrid'),E=$('#wEmpty'),P=$('#wProf');
@@ -1789,9 +1907,9 @@ async function showWall(wp){
     }else{const r=await SB.from('cards').select(sel).order('created_at',{ascending:false}).limit(60);rows=r.data||[]}
   }catch(e){E.textContent='Could not load the wall. Try again in a moment.';return}
   if(!rows.length){E.hidden=false;G.hidden=true;
-    E.innerHTML=wp.kind==='person'?`Nothing on this wall yet. <a href="/create" style="color:var(--site)">Make the first card</a>.`
-      :wp.kind==='city'?`No cards from here yet. <a href="/create" style="color:var(--site)">Be the first</a>.`
-      :`The wall is empty. <a href="/create" style="color:var(--site)">Post the first card</a>.`;return}
+    E.innerHTML=wp.kind==='person'?`Nothing on this wall yet. <a href="/create" style="color:#4DA3FF">Make the first card</a>.`
+      :wp.kind==='city'?`No cards from here yet. <a href="/create" style="color:#4DA3FF">Be the first</a>.`
+      :`The wall is empty. <a href="/create" style="color:#4DA3FF">Post the first card</a>.`;return}
   E.hidden=true;G.hidden=false;G.innerHTML=rows.map(wallCard).join('')}
 
 /* ---------- posting a card to the wall (opt-in, never the GC card) ---------- */
@@ -1873,7 +1991,7 @@ let WZ=false,GEN_NEXT=false;
 const WSTEPS=['role','event','studio','export'],WPATH={role:'/create',event:'/create/event',studio:'/create/studio',export:'/create/export'};
 const fade=el=>{if(!el)return;el.classList.remove('wfade');void el.offsetWidth;el.classList.add('wfade')};
 const isPre=()=>S.mode==='pre';
-function wzClear(){Object.assign(S,{name:'',venue:'',city:'',date:'',door:'',sold:'',cap:'',soldIn:'',adv:'',doorSales:'',tiers:[],reps:[],crew:[],hl:'',peakHr:'',badge:'',badgeOn:false,head:'door',flex:'',handle:(USER&&USER.handle)||''});delete S.photo}
+function wzClear(){Object.assign(S,{theme:'mono',accent:'theme',name:'',venue:'',city:'',date:'',door:'',sold:'',cap:'',soldIn:'',adv:'',doorSales:'',tiers:[],reps:[],crew:[],hl:'',peakHr:'',badge:'',badgeOn:false,head:'door',flex:'',handle:(USER&&USER.handle)||''});delete S.photo}
 function pickMode(m){const fresh=isSample||!WZ;if(fresh)wzClear();WZ=true;S.mode=m;if(fresh||!S.flex)S.flex=m==='pre'?'vibe':'capacity';save();
   ph('mode_selected',{mode:m});track('mode_selected',{mode:m});go(WPATH.event)}
 function wzCred(){const tok=t=>String(t||'').split(/[\s,]+/).map(x=>x.replace(/^@+/,'')).filter(Boolean).map(x=>'@'+x).slice(0,4),
@@ -1946,11 +2064,11 @@ document.body.appendChild($('#msStack'));
 
 /* ---------- Generate: count-up, confetti, milestone toasts, jump to the export bar ---------- */
 function confetti(){if(reduce)return;const c=document.createElement('canvas'),d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;c.id='cfx';c.width=W*d;c.height=H*d;c.setAttribute('aria-hidden','true');document.body.appendChild(c);const x=c.getContext('2d');x.scale(d,d);
-  const cols=['#C6F432','#FF48B0','#00E0FF','#141414','#C6F432','#FF48B0','#00E0FF'],N=Math.round(Math.min(260,Math.max(130,W/5))),
+  const cols=['#ECECE8','#4DA3FF','#8EC5FF','#9A9AA3','#ECECE8','#4DA3FF','#5C5C66'],N=Math.round(Math.min(260,Math.max(130,W/5))),
     P=Array.from({length:N},()=>({x:Math.random()*W,y:-20-Math.random()*H*.12,delay:Math.random()*.35,vx:(Math.random()-.5)*5,vy:2+Math.random()*5,w:6+Math.random()*8,h:4+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.35,ph:Math.random()*6,sw:.6+Math.random()*1.6,c:cols[Math.random()*cols.length|0]})),st=performance.now();
   (function f(now){const t=(now-st)/1000;x.clearRect(0,0,W,H);
     P.forEach(p=>{if(t<p.delay)return;p.vy=Math.min(p.vy+.07,5.2);p.vx*=.985;p.x+=p.vx+Math.sin(t*p.sw*3+p.ph)*.9;p.y+=p.vy;p.r+=p.vr;
-      x.save();x.globalAlpha=Math.max(0,Math.min(1,(3-t)/.7));x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,Math.cos(t*4+p.ph));x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);if(p.c==='#141414'){x.strokeStyle='#C6F432';x.lineWidth=1;x.strokeRect(-p.w/2,-p.h/2,p.w,p.h)}x.restore()});
+      x.save();x.globalAlpha=Math.max(0,Math.min(1,(3-t)/.7));x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,Math.cos(t*4+p.ph));x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);if(p.c==='#141414'){x.strokeStyle='#ECECE8';x.lineWidth=1;x.strokeRect(-p.w/2,-p.h/2,p.w,p.h)}x.restore()});
     if(t<3)requestAnimationFrame(f);else c.remove()})(st)}
 function msToasts(keys){const box=$('#msStack');keys.slice(0,4).forEach((k,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='msi';d.innerHTML=`<i>${MS[k][2]||'★'}</i><div><b>${esc(MS[k][0])}</b><span>Milestone unlocked · ${esc(MS[k][1])}</span></div>`;box.append(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));
     setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)},4200)},reduce?0:i*110))}
