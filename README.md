@@ -67,3 +67,20 @@ What gets logged: event names such as `view_main`, `view_app`, `csv_import`, `do
 - CSV files are read in the browser and never uploaded. Name, email and phone columns are ignored.
 - Photos added to cards are resized in the browser and are not saved to accounts.
 - On phones and in-app browsers (Instagram, WhatsApp), downloads open a save sheet. People press and hold a card to save it, or tap "Save or share", which opens the native share sheet.
+
+## Pages and URLs
+
+Every page has its own path. They are all served by the one `index.html` through the `_redirects` rule, and the page picks the right view from the URL.
+
+| URL | Page |
+|---|---|
+| `/` | Home |
+| `/how` | How it works |
+| `/create`, `/create/story`, `/create/build` | The card studio: role, story angle, then the editor |
+| `/events` | My events (signed in) |
+| `/wall` | Global wall |
+| `/leeds`, `/manchester`, any city | City wall |
+| `/@handle` | Personal wall |
+| `/privacy`, `/terms` | Legal |
+
+Old `/#make`, `/#build`, `/#events` and `/#how` links still work: they are rewritten to the new paths on load. Page names that are reserved and can never be a city: `create`, `how`, `events`, `privacy`, `terms`, `wall`.

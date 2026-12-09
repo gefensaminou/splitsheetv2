@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://splitsheet.co.uk/og-image.png">
 <meta name="theme-color" content="#C6F432">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cmask id='m'%3E%3Crect width='40' height='40' fill='%23fff'/%3E%3Ccircle cx='18.5' cy='10' r='3' fill='%23000'/%3E%3Ccircle cx='18.5' cy='32' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='7' r='3' fill='%23000'/%3E%3Ccircle cx='21.5' cy='29' r='3' fill='%23000'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Crect x='2' y='10' width='16.5' height='22' rx='4' fill='%23141414'/%3E%3Crect x='21.5' y='7' width='16.5' height='22' rx='4' fill='%230078BF'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script>
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   posthog.init('phc_mz4TfM97jkoPNjo3kN5q4h6mVBCUaszwsnSCq7URHBKQ',{api_host:'https://eu.i.posthog.com',defaults:'2026-08-30',person_profiles:'identified_only',persistence:'memory'});
@@ -61,7 +61,7 @@ button,input,select{font:inherit;color:inherit}
 .nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);background:var(--site);color:#141414}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 32px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:-.02em}
 .nav nav{display:flex;gap:16px;margin-left:auto;align-items:center}
-.nav nav a.t{text-decoration:none;font-weight:700;font-size:15px}.nav nav a.t:hover{text-decoration:underline}
+.nav nav a.t{text-decoration:none;font-weight:700;font-size:15px}.nav nav a.t:hover,.nav nav a.t[aria-current]{text-decoration:underline}
 .nav .btn{min-height:42px;padding:0 18px;border-color:#141414}
 .nav .btn.dark{background:#141414;color:#fff}.nav .btn.ghost{color:#141414}
 .acwrap{position:relative;display:inline-flex}
@@ -74,13 +74,13 @@ button,input,select{font:inherit;color:inherit}
 @media(max-width:400px){.logo span{display:none}}
 </style>
 <header class="nav">
-  <a class="logo" href="#top" aria-label="SplitSheet home" style="--mkb:#0078BF"><svg width="40" height="40" aria-hidden="true"><use href="#mark"/></svg><span>splitsheet</span></a>
+  <a class="logo" href="/" aria-label="SplitSheet home" style="--mkb:#0078BF"><svg width="40" height="40" aria-hidden="true"><use href="#mark"/></svg><span>splitsheet</span></a>
   <nav>
-    <a class="t" href="#how">How it works</a><a class="t" href="/wall">The wall</a><a class="t" href="#events">My events</a>
+    <a class="t" href="/how">How it works</a><a class="t" href="/wall">The wall</a><a class="t" href="/events">My events</a>
     <button class="btn ghost hs" id="shareBtn" type="button">Share</button>
     <span class="acwrap"><button class="btn ghost" id="signIn" type="button" aria-haspopup="menu" aria-expanded="false">Sign in</button>
-      <span class="acmenu" id="acMenu" role="menu" hidden><a role="menuitem" href="#events">Show my cards</a><button role="menuitem" type="button" id="menuAcct">Account</button><button role="menuitem" type="button" id="menuOut">Sign out</button></span></span>
-    <a class="btn dark" href="#make">Make a card</a>
+      <span class="acmenu" id="acMenu" role="menu" hidden><a role="menuitem" href="/events">Show my cards</a><button role="menuitem" type="button" id="menuAcct">Account</button><button role="menuitem" type="button" id="menuOut">Sign out</button></span></span>
+    <a class="btn dark" href="/create">Make a card</a>
   </nav>
 </header>
 
@@ -128,7 +128,7 @@ button,input,select{font:inherit;color:inherit}
         </div>
         <div>
           <p class="lede">Type your stats or drop a ticket CSV from Skiddle, Fatsoma, Fixr or Eventbrite. Free, and no login to make cards.</p>
-          <div class="cta"><a class="btn dark" href="#make">Make your cards</a><button class="btn ghost" id="heroSample" type="button">Try a sample CSV</button></div>
+          <div class="cta"><a class="btn dark" href="/create">Make your cards</a><button class="btn ghost" id="heroSample" type="button">Try a sample CSV</button></div>
         </div>
       </div>
     </div>
@@ -140,34 +140,7 @@ button,input,select{font:inherit;color:inherit}
   </div>
 </section>
 
-<style>
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:28px}
-.step svg{width:100%;height:auto;display:block;margin-bottom:16px;border-radius:14px}
-.step h3{margin-bottom:6px}.step p{color:var(--mu)}
-@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start}.step svg{margin:0}}
-</style>
-<section class="band" id="how">
-  <div class="in">
-    <h2>Numbers in, cards out. Under a minute.</h2>
-    <div class="steps">
-      <div class="step">
-        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#0078BF"/><rect x="70" y="26" width="160" height="98" rx="10" fill="#fff"/><g fill="#0078BF" opacity=".25"><rect x="86" y="44" width="128" height="8" rx="4"/><rect x="86" y="62" width="100" height="8" rx="4"/><rect x="86" y="80" width="116" height="8" rx="4"/><rect x="86" y="98" width="80" height="8" rx="4"/></g><circle cx="222" cy="112" r="24" fill="#C6F432"/><path d="M222 100v24M210 112h24" stroke="#141414" stroke-width="4"/></svg>
-        <h3>Drop a CSV or type it in</h3>
-        <p>We count sales, door scans, ticket tiers and rep codes, and skip names, emails and phone numbers. The file never leaves your browser.</p>
-      </div>
-      <div class="step">
-        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#C6F432"/><g transform="rotate(-6 80 75)"><rect x="52" y="22" width="58" height="104" rx="8" fill="#F4F2EE" stroke="#141414" stroke-width="2"/><rect x="62" y="70" width="38" height="16" fill="#FF48B0"/></g><rect x="121" y="18" width="58" height="104" rx="8" fill="#0E0E13"/><rect x="131" y="74" width="38" height="8" fill="#FF48B0"/><rect x="131" y="88" width="26" height="8" fill="#fff" opacity=".5"/><g transform="rotate(6 220 75)"><rect x="190" y="22" width="58" height="104" rx="8" fill="#1F3BFF"/><circle cx="219" cy="60" r="14" fill="#9FE7FF"/></g></svg>
-        <h3>Get a set of three</h3>
-        <p>The turnout, how it sold, and a big up for your top rep or crew. Four looks, three typefaces, your colour.</p>
-      </div>
-      <div class="step">
-        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#FFE800"/><rect x="104" y="12" width="92" height="126" rx="14" fill="#141414"/><rect x="111" y="22" width="78" height="106" rx="8" fill="#0078BF"/><circle cx="168" cy="44" r="22" fill="#C6F432"/><path d="M60 75h30M210 75h30" stroke="#141414" stroke-width="4" stroke-linecap="round"/><path d="M80 66l10 9-10 9M230 66l10 9-10 9" stroke="#141414" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
-        <h3>Post it, settle up, track it</h3>
-        <p>Download stills or animated stories. Settle up in the group chat. With a free account, every night goes in My events for the end-of-run recap.</p>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <style>
 .look{padding-top:0}
@@ -221,6 +194,37 @@ button,input,select{font:inherit;color:inherit}
 .tile .row button{flex:1;min-height:40px;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);font-weight:800;cursor:pointer;font-size:14px}
 .tile .row button.arm{background:#E5484D;color:#fff;border-color:#E5484D}
 </style>
+<main id="howv" hidden>
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:28px}
+.step svg{width:100%;height:auto;display:block;margin-bottom:16px;border-radius:14px}
+.step h3{margin-bottom:6px}.step p{color:var(--mu)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start}.step svg{margin:0}}
+</style>
+<section class="band" id="how">
+  <div class="in">
+    <h2>Numbers in, cards out. Under a minute.</h2>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#0078BF"/><rect x="70" y="26" width="160" height="98" rx="10" fill="#fff"/><g fill="#0078BF" opacity=".25"><rect x="86" y="44" width="128" height="8" rx="4"/><rect x="86" y="62" width="100" height="8" rx="4"/><rect x="86" y="80" width="116" height="8" rx="4"/><rect x="86" y="98" width="80" height="8" rx="4"/></g><circle cx="222" cy="112" r="24" fill="#C6F432"/><path d="M222 100v24M210 112h24" stroke="#141414" stroke-width="4"/></svg>
+        <h3>Drop a CSV or type it in</h3>
+        <p>We count sales, door scans, ticket tiers and rep codes, and skip names, emails and phone numbers. The file never leaves your browser.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#C6F432"/><g transform="rotate(-6 80 75)"><rect x="52" y="22" width="58" height="104" rx="8" fill="#F4F2EE" stroke="#141414" stroke-width="2"/><rect x="62" y="70" width="38" height="16" fill="#FF48B0"/></g><rect x="121" y="18" width="58" height="104" rx="8" fill="#0E0E13"/><rect x="131" y="74" width="38" height="8" fill="#FF48B0"/><rect x="131" y="88" width="26" height="8" fill="#fff" opacity=".5"/><g transform="rotate(6 220 75)"><rect x="190" y="22" width="58" height="104" rx="8" fill="#1F3BFF"/><circle cx="219" cy="60" r="14" fill="#9FE7FF"/></g></svg>
+        <h3>Get a set of three</h3>
+        <p>The turnout, how it sold, and a big up for your top rep or crew. Four looks, three typefaces, your colour.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#FFE800"/><rect x="104" y="12" width="92" height="126" rx="14" fill="#141414"/><rect x="111" y="22" width="78" height="106" rx="8" fill="#0078BF"/><circle cx="168" cy="44" r="22" fill="#C6F432"/><path d="M60 75h30M210 75h30" stroke="#141414" stroke-width="4" stroke-linecap="round"/><path d="M80 66l10 9-10 9M230 66l10 9-10 9" stroke="#141414" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+        <h3>Post it, settle up, track it</h3>
+        <p>Download stills or animated stories. Settle up in the group chat. With a free account, every night goes in My events for the end-of-run recap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
 <main id="app" hidden>
 <style>
 .build{background:#16161A;color:#fff;min-height:calc(100svh - 66px)}
@@ -609,7 +613,7 @@ details.acc>.sec{gap:12px}
       <h1>My events</h1>
       <p id="evNote"></p>
       <div class="evs" id="evStats"></div>
-      <div class="chips" id="evChips"><a class="chip" href="#make">Make new cards</a><button class="chip" id="backup" type="button">Download a backup</button><label class="chip" for="restore">Restore a backup</label><input id="restore" type="file" accept=".json,application/json" hidden></div>
+      <div class="chips" id="evChips"><a class="chip" href="/create">Make new cards</a><button class="chip" id="backup" type="button">Download a backup</button><label class="chip" for="restore">Restore a backup</label><input id="restore" type="file" accept=".json,application/json" hidden></div>
     </div>
   </section>
   <section class="band"><div class="in" id="evList"></div></section>
@@ -729,7 +733,7 @@ details.acc>.sec{gap:12px}
   <span class="logo" style="--mka:#fff;--mkb:#0078BF"><svg width="34" height="34" aria-hidden="true"><use href="#mark"/></svg>splitsheet</span>
   <span>splitsheet.co.uk</span>
   <a href="/wall">The wall</a>
-  <button class="lk fb" id="fbOpen" type="button">Report a bug or request a look</button><span id="dmLine" hidden></span><a href="#privacy">Privacy</a><a href="#terms">Terms</a><span>No tracking cookies</span><button class="lk" id="footShare" type="button">Share SplitSheet</button>
+  <button class="lk fb" id="fbOpen" type="button">Report a bug or request a look</button><span id="dmLine" hidden></span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><span>No tracking cookies</span><button class="lk" id="footShare" type="button">Share SplitSheet</button>
   <span>© 2026</span>
 </footer>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -740,15 +744,15 @@ details.acc>.sec{gap:12px}
 <div class="qe" id="qe" hidden role="group" aria-label="Edit one field"><div class="ql" id="qLab"></div><div class="qc" id="qChips" hidden></div>
   <div class="qr"><input id="qIn" autocomplete="off" aria-labelledby="qLab"><button type="button" id="qPrev">‹ Prev</button><button type="button" id="qNext">Next ›</button><button type="button" class="qd" id="qDone">Done</button></div></div>
 
-<script src="config.js"></script>
+<script src="/config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
 /* ---------- config (see config.js) ---------- */
-const CFG=Object.assign({supabaseUrl:'',supabaseAnonKey:'',quickLink:'https://splitsheet.co.uk/#make',cloudflareBeaconToken:'',supportEmail:'',supportHandle:'',legal:{operator:'',email:'',updated:'6 December 2026'}},window.SPLITSHEET_CONFIG||{});
-const QUICK_LINK_BASE=CFG.quickLink;let QUICK_LINK=QUICK_LINK_BASE;
+const CFG=Object.assign({supabaseUrl:'',supabaseAnonKey:'',quickLink:'https://splitsheet.co.uk/create',cloudflareBeaconToken:'',supportEmail:'',supportHandle:'',legal:{operator:'',email:'',updated:'6 December 2026'}},window.SPLITSHEET_CONFIG||{});
+const QUICK_LINK_BASE=CFG.quickLink;let QUICK_LINK=QUICK_LINK_BASE;let CURV='main',CURP=location.pathname;
 const refLink=()=>{const tag=(USER&&USER.handle&&USER.handle!=='@subframe.lds'?USER.handle.replace(/^@/,''):'share').replace(/[^a-z0-9._-]/gi,'');const[u,h]=QUICK_LINK_BASE.split('#');return u+(u.includes('?')?'&':'?')+'ref='+encodeURIComponent(tag)+(h?'#'+h:'')};
 const SB=CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:true}}):null;
 
@@ -756,7 +760,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* privacy-friendly analytics: Cloudflare page views (no cookies) plus anonymous funnel events (no IDs kept between visits) */
 if(CFG.cloudflareBeaconToken){const sc=document.createElement('script');sc.defer=true;sc.src='https://static.cloudflareinsights.com/beacon.min.js';sc.setAttribute('data-cf-beacon',JSON.stringify({token:CFG.cloudflareBeaconToken,spa:true}));document.head.appendChild(sc)}
 const VISIT=Math.random().toString(36).slice(2,12),SEEN=new Set();
-function track(event,props){if(!SB)return;try{SB.from('analytics_events').insert({event,visit:VISIT,view:(location.hash||'#top').slice(0,30),props:props||{},ref:document.referrer?new URL(document.referrer).hostname.slice(0,80):null,mobile:matchMedia('(pointer:coarse)').matches,in_app:/Instagram|FBAN|FBAV|WhatsApp/i.test(navigator.userAgent)}).then(()=>{},()=>{})}catch(e){}}
+function track(event,props){if(!SB)return;try{SB.from('analytics_events').insert({event,visit:VISIT,view:CURV,props:props||{},ref:document.referrer?new URL(document.referrer).hostname.slice(0,80):null,mobile:matchMedia('(pointer:coarse)').matches,in_app:/Instagram|FBAN|FBAV|WhatsApp/i.test(navigator.userAgent)}).then(()=>{},()=>{})}catch(e){}}
 const lookProps=w=>({card:w,theme:S.theme,font:S.font,accent:S.accent,size:w==='gc'?S.gcSize:S.size,photo:!!S.photo&&(w==='turnout'||w==='bigup')});
 const ph=(ev,props)=>{try{window.posthog&&window.posthog.capture(ev,props||{})}catch(e){}};
 const REF=(()=>{try{const q=new URLSearchParams(location.search),r=(q.get('ref')||q.get('share')||q.get('event')||'').slice(0,80);if(r){sessionStorage.setItem('splitsheet.ref',r);ph('shared_link_visited',{ref:r})}return r||sessionStorage.getItem('splitsheet.ref')||''}catch(e){return ''}})();
@@ -1146,7 +1150,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.dataset.open){openNight(b.dataset.open)}
   else if(b.dataset.evDel){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Sure?';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='Delete'}},3000);return}
     const i=NIGHTS.findIndex(x=>x.id===b.dataset.evDel);if(i>=0)NIGHTS.splice(i,1);persist();renderEvents();toast('Event deleted')}
-  else if(b.dataset.recap){S.runSeries=b.dataset.recap;save();location.hash='#build';setTab('run');fill()}
+  else if(b.dataset.recap){S.runSeries=b.dataset.recap;save();go('/create/build');setTab('run');fill()}
 });
 
 /* ---------- photo ---------- */
@@ -1225,7 +1229,7 @@ function snapshot(){const x=structuredClone(S);delete x.runSeries;delete x.photo
 function doSave(){track('save_night');ph('event_created',{source:'save'});const x=snapshot();let i=x.id?NIGHTS.findIndex(z=>z.id===x.id):-1;if(i<0){x.id=uid();S.id=x.id;NIGHTS.unshift(x)}else NIGHTS[i]=x;
   persist();S.runSeries=serOf(S);save();runUI();toast(`Saved to My events${S.series?' in '+S.series:''}`)}
 $('#saveN').onclick=()=>USER?doSave():openAccount(doSave,'Create a free account to save this night, keep your history and track your run. Making cards stays free without one.');
-function openNight(id){const{list,sample}=nightsAll(),x=list.find(z=>z.id===id);if(!x)return;S=norm(structuredClone(x));if(sample)S.id=null;save();fill();location.hash='#build';setTab('story');setCard(0);toast('Opened '+(x.name||'night'))}
+function openNight(id){const{list,sample}=nightsAll(),x=list.find(z=>z.id===id);if(!x)return;S=norm(structuredClone(x));if(sample)S.id=null;save();fill();go('/create/build');setTab('story');setCard(0);toast('Opened '+(x.name||'night'))}
 function newNight(role){const keep={id:null,theme:S.theme,font:S.font,accent:S.accent,size:S.size,gcSize:S.gcSize,anim:S.anim,show:S.show};if(USER&&USER.handle)keep.handle=USER.handle;
   const R=ROLES[role];if(R&&R.rm)Object.assign(keep,{role,rm:R.rm.map(([l,v])=>({l,v})),hl:R.hl,crew:R.crew.map(([l,v])=>({l,v})),spotWho:'c0',cap:'',sold:'',door:'',soldIn:'',adv:'',doorSales:'',tiers:[],reps:[],badge:'',badgeOn:false});
   S=norm(keep);lsSet(K.draft,S);isSample=true;fill();setTab('story');setCard(0)}
@@ -1235,7 +1239,7 @@ function renderEvents(){$('#evChips').hidden=!USER;if(!USER){$('#evStats').inner
   $('#evStats').innerHTML=[[list.length,'events'],[fmtN(tot),'tickets sold'],[so,'sold out'],[sers.length,sers.length===1?'run':'runs']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   $('#evNote').textContent=sample?'These are made-up sample events. Save cards from the builder and your own history starts here.':`Every night you have saved${SB?'':' on this device'}. Open one to edit it or make new cards from it.`;
   const groups=sers.map(sr=>({sr,items:list.filter(x=>serOf(x)===sr).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}));
-  if(!list.length){$('#evList').innerHTML='<div class="grp"><h2>No events yet</h2><p class="note" style="margin:8px 0 16px">Make your cards, then tap Save to My events. Every night you save shows up here, ready for your run recap.</p><a class="btn" href="#make">Make your first cards</a></div>';return}
+  if(!list.length){$('#evList').innerHTML='<div class="grp"><h2>No events yet</h2><p class="note" style="margin:8px 0 16px">Make your cards, then tap Save to My events. Every night you save shows up here, ready for your run recap.</p><a class="btn" href="/create">Make your first cards</a></div>';return}
   $('#evList').innerHTML=groups.map(g=>`<div class="grp"><div class="gh"><h2>${esc(g.sr)}</h2><p>${g.items.length} night${g.items.length===1?'':'s'} · ${fmtN(g.items.reduce((a,x)=>a+n(x.sold),0))} tickets</p><button class="btn" type="button" data-recap="${esc(g.sr)}">Run recap card</button></div>
     <div class="tiles">${g.items.map(x=>`<div class="tile"><canvas data-mini="${esc(x.id)}" width="360" height="640" aria-label="Card for ${esc(x.name)}"></canvas><b>${esc(x.name||'Untitled night')}</b><span>${esc(fdate(x.date)||'No date')}${has(x.sold)?' · '+fmtN(x.sold)+' sold':''}</span><div class="row"><button type="button" data-open="${esc(x.id)}">Open</button>${sample?'':`<button type="button" data-ev-del="${esc(x.id)}">Delete</button>`}</div></div>`).join('')}</div></div>`).join('');
   $$('[data-mini]').forEach(cv=>{const x=list.find(z=>z.id===cv.dataset.mini);if(x)draw(cv,norm(x),'turnout',1)})}
@@ -1280,12 +1284,12 @@ function sampleCsv(){const tiers=[['Early Bird',5.5,90],['Tier 1',6.75,160],['Ti
   if(!has(S.cap))S.cap=450;importRows(rows,Object.keys(rows[0]),'the sample CSV')}
 $('#file').onchange=e=>{readFile(e.target.files[0]);e.target.value=''};
 $('#sampleCsv').onclick=sampleCsv;
-$('#heroSample').onclick=()=>{location.hash='#build';setTab('story');setCard(0);sampleCsv()};
+$('#heroSample').onclick=()=>{go('/create/build');setTab('story');setCard(0);sampleCsv()};
 const dz=$('#drop');let dd=0;
 addEventListener('dragenter',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){dd++;dz.classList.add('on')}});
 addEventListener('dragleave',()=>{if(--dd<=0){dd=0;dz.classList.remove('on')}});
 addEventListener('dragover',e=>e.preventDefault());
-addEventListener('drop',e=>{e.preventDefault();dd=0;dz.classList.remove('on');const f=e.dataTransfer&&e.dataTransfer.files[0];if(f){if(location.hash!=='#build')location.hash='#build';readFile(f)}});
+addEventListener('drop',e=>{e.preventDefault();dd=0;dz.classList.remove('on');const f=e.dataTransfer&&e.dataTransfer.files[0];if(f){if(CURP!=='/create/build')go('/create/build');readFile(f)}});
 
 /* ---------- modal ---------- */
 let mOk=null,mAltFn=null,lastFocus=null;
@@ -1373,7 +1377,7 @@ $('#cap').onclick=async()=>{const txt=captionText()+(tab==='gc'?'':'\n\nCards ma
 
 /* ---------- accounts ---------- */
 let pending=null;
-function acctUI(){const hd=USER&&USER.handle&&USER.handle!==SAMPLE.handle?USER.handle:'';$('#signIn').textContent=USER?(hd||USER.name||USER.email.split('@')[0]||'Account')+' ▾':'Sign in';if(!USER)menu(false);$('#runLock').hidden=!!USER;if(!USER&&tab==='run')setTab('story');if(location.hash==='#events')renderEvents()}
+function acctUI(){const hd=USER&&USER.handle&&USER.handle!==SAMPLE.handle?USER.handle:'';$('#signIn').textContent=USER?(hd||USER.name||USER.email.split('@')[0]||'Account')+' ▾':'Sign in';if(!USER)menu(false);$('#runLock').hidden=!!USER;if(!USER&&tab==='run')setTab('story');if(CURP==='/events')renderEvents()}
 function runPending(){if(pending){const f=pending;pending=null;setTimeout(f,0)}}
 const EMAIL_RE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const previewNote=SB?'':'<p class="note">You are on the preview copy, which can only save to this device. On splitsheet.co.uk your account and events sync to every device.</p>';
@@ -1393,7 +1397,7 @@ function openAccount(then,why,mode){
       <label class="f">Promoter or brand name <span class="note">(optional)</span><input class="ip" id="ac-name" autocomplete="organization" value="${esc(last.name||'')}"></label>
       <label class="f">Social handle<input class="ip" id="ac-handle" autocapitalize="off" spellcheck="false" placeholder="@yournight" value="${esc((S.handle&&S.handle!==SAMPLE.handle?S.handle:'')||last.handle||'')}"></label>
       <p class="err" id="ac-err" hidden></p>${SB?'<p class="note">We email you a code to confirm. No password to remember.</p>':previewNote}
-      <p class="note">By creating an account you agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</p>
+      <p class="note">By creating an account you agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>.</p>
       <p><button class="add" type="button" data-acmode="signin">Back to Sign in</button></p></div>`
     :`<div class="st">${acWhy?`<p>${esc(acWhy)}</p>`:''}${emailInput(em)}<p class="err" id="ac-err" hidden></p>${SB?'<p class="note">We email you a sign-in code. No password.</p>':previewNote}
       <p class="note">New to SplitSheet? <button class="add" type="button" data-acmode="register">Create an account</button></p></div>`;
@@ -1414,13 +1418,13 @@ function codeStep(em){openModal('Check your email',`<p>We sent a sign-in code to
   {ok:'Sign in',alt:'Use a different email',focus:'#ac-code',onAlt:()=>openAccount(),onOk:async()=>{const code=$('#ac-code').value.trim(),err=$('#ac-err');if(!code){err.textContent='Type the code from the email.';err.hidden=false;return false}
     $('#mClose').disabled=true;const r=await SB.auth.verifyOtp({email:em,token:code,type:'email'});$('#mClose').disabled=false;if(r.error){err.textContent='That code did not work. Check it, or ask for a new one.';err.hidden=false;return false}}})}
 function afterSignIn(){track('signed_in');try{window.posthog&&posthog.identify(USER.id||USER.email,{email:USER.email})}catch(e){}if(SIGNING_UP&&REF)ph('shared_link_signup',{ref:REF});SIGNING_UP=false;acEmail='';if(USER.handle&&(!S.handle||S.handle===SAMPLE.handle)){S.handle=USER.handle;save();fill();redraw()}acctUI();toast('Signed in as '+(USER.handle||USER.email));runPending()}
-async function signOut(){try{window.posthog&&posthog.reset()}catch(e){}if(SB)await SB.auth.signOut();else lsDel(K.acct);USER=null;NIGHTS=[];RUNX={};synced=new Map();acctUI();if(location.hash==='#events')location.hash='#top';toast('Signed out')}
+async function signOut(){try{window.posthog&&posthog.reset()}catch(e){}if(SB)await SB.auth.signOut();else lsDel(K.acct);USER=null;NIGHTS=[];RUNX={};synced=new Map();acctUI();if(CURP==='/events')go('/');toast('Signed out')}
 document.addEventListener('click',async e=>{if(e.target.id!=='delAcct')return;const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='tap again to delete everything';return}
   if(SB){const r=await SB.rpc('delete_my_account');if(r.error){toast('Could not delete. Email us instead.');return}await SB.auth.signOut()}else{lsDel(K.acct);lsDel(K.nights);lsDel(K.runx)}
   USER=null;NIGHTS=[];RUNX={};synced=new Map();closeModal();acctUI();toast('Account and events deleted')});
 if(SB)SB.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user;
   if(u){try{window.posthog&&posthog.identify(u.id,{email:u.email})}catch(e){}const was=USER&&USER.id===u.id;const md=u.user_metadata||{};USER={id:u.id,email:u.email,name:md.name||'',handle:md.handle||''};
-    if(!was)loadRemote().then(()=>{if(!$('#modal').hidden&&$('#ac-code'))closeModal();afterSignIn();if(location.hash==='#events')renderEvents()})}
+    if(!was)loadRemote().then(()=>{if(!$('#modal').hidden&&$('#ac-code'))closeModal();afterSignIn();if(CURP==='/events')renderEvents()})}
   else if(USER){USER=null;NIGHTS=[];RUNX={};acctUI()}});
 const acMenu=$('#acMenu');
 function menu(open){acMenu.hidden=!open;$('#signIn').setAttribute('aria-expanded',open)}
@@ -1459,7 +1463,7 @@ function openFeedback(kind){const types=[['bug','Something broke'],['csv','My CS
     <label class="f">How can we reply? (optional)<input class="ip" id="fb-who" placeholder="Email or @handle" value="${esc(USER?USER.email:'')}"></label>
     ${LAST_CSV?`<label class="tg"><input type="checkbox" id="fb-csv" checked>Include the column names from my last CSV (no ticket data)</label>`:''}
     <p class="err" id="fb-err" hidden></p></div>`,{ok:'Send',focus:'#fb-msg',onOk:async()=>{const msg=$('#fb-msg').value.trim(),err=$('#fb-err');if(!msg){err.textContent='Add a few words first.';err.hidden=false;return false}
-      const body={kind:pick,message:msg.slice(0,4000),contact:$('#fb-who').value.trim().slice(0,200),csv_columns:$('#fb-csv')&&$('#fb-csv').checked?LAST_CSV:null,page:(location.hash||'#top').slice(0,30),ua:navigator.userAgent.slice(0,300)};
+      const body={kind:pick,message:msg.slice(0,4000),contact:$('#fb-who').value.trim().slice(0,200),csv_columns:$('#fb-csv')&&$('#fb-csv').checked?LAST_CSV:null,page:CURV,ua:navigator.userAgent.slice(0,300)};
       if(SB){const r=await SB.from('feedback').insert(body);if(!r.error){toast('Sent. Thank you.');track('feedback',{kind:pick});return}}
       if(CFG.supportEmail){location.href=`mailto:${CFG.supportEmail}?subject=${encodeURIComponent('SplitSheet: '+pick)}&body=${encodeURIComponent(msg+(body.csv_columns?'\n\nCSV columns: '+body.csv_columns.join(', '):'')+'\n\n'+body.ua)}`;toast('Opening your email app. The address is '+CFG.supportEmail);return}
       err.textContent=CFG.supportHandle?'Could not send from here. DM '+CFG.supportHandle+' instead.':'Sending is not set up yet.';err.hidden=false;return false}});
@@ -1493,33 +1497,47 @@ terms:`<h1>Terms of use</h1><p class="upd">Last updated ${esc(L.updated||'')}</p
 <h2>Law</h2><p>These terms are governed by the law of England and Wales.</p>`};
 
 /* ---------- routing ---------- */
-const WPATH=()=>{const q=decodeURIComponent((location.pathname||'/').replace(/\/+$/,''))||'/';
-  if(q==='/wall')return{kind:'global'};
-  let m=/^\/@([A-Za-z0-9._]{2,30})$/.exec(q);if(m)return{kind:'person',handle:m[1].toLowerCase()};
-  m=/^\/([A-Za-z][A-Za-z0-9-]{1,40})$/.exec(q);if(m)return{kind:'city',city:m[1].toLowerCase()};
-  return null};
-function go(path){history.pushState(null,'',path);route()}
-addEventListener('popstate',route);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');
-  if(!a||a.target||e.metaKey||e.ctrlKey||e.shiftKey||a.hasAttribute('download'))return;
-  e.preventDefault();go(a.getAttribute('href'))});
-function route(){const wp=WPATH();
-  if(wp){['main','app','ev','legal'].forEach(v=>$('#'+v).hidden=true);$('#wall').hidden=false;trackOnce('view_wall');scrollTo(0,0);showWall(wp);return}
-  $('#wall').hidden=true;
-  let h=location.hash;if(h==='#make'){history.replaceState(null,'','#make/role');h='#make/role';FRESH=true}
-  const mk=/^#make\/(role|story|build)$/.test(h);if(!mk)MKIN=false;let view='main';
-  if(h==='#events')view='ev';
-  if(h==='#privacy'||h==='#terms'){view='legal';$('#legalBody').innerHTML=LEGAL[h.slice(1)]}
-  if(h==='#build'||mk)view='app';
-  $('#wall').hidden=true;$('#main').hidden=view!=='main';$('#app').hidden=view!=='app';$('#ev').hidden=view!=='ev';$('#legal').hidden=view!=='legal';
-  trackOnce('view_'+view);
-  if(view==='ev'){renderEvents();scrollTo(0,0);return}if(view==='legal'){scrollTo(0,0);return}
-  if(view==='app'){scrollTo(0,0);if(mk){makeRoute(h);return}
-    if(h==='#build'&&isSample&&!GATE_SEEN){MKIN=true;showGate(true,'role');render(true);return}
-    showGate(false);render(true);return}
-  const el=h&&document.getElementById(h.slice(1));if(el)requestAnimationFrame(()=>el.scrollIntoView())}
-addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)setTimeout(route,0)});
+/* ---------- router: every page has a real path ---------- */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const RESERVED=new Set(['create','how','events','privacy','terms','wall']);
+const LEGACY={'#make':'/create','#make/role':'/create','#make/story':'/create/story','#make/build':'/create/build','#build':'/create/build','#events':'/events','#privacy':'/privacy','#terms':'/terms','#how':'/how','#top':'/','#look':'/'};
+function parsePath(p){p=(decodeURIComponent(p||'/').replace(/\/+$/,'')||'/');if(p==='/index.html')p='/';
+  if(p==='/')return{v:'main'};
+  if(p==='/how')return{v:'how'};
+  if(p==='/events')return{v:'ev'};
+  if(p==='/privacy'||p==='/terms')return{v:'legal',doc:p.slice(1)};
+  let m=/^\/create(?:\/(story|build))?$/.exec(p);if(m)return{v:'app',step:m[1]||'role'};
+  if(p==='/wall')return{v:'wall',kind:'global'};
+  m=/^\/@([A-Za-z0-9._]{2,30})$/.exec(p);if(m)return{v:'wall',kind:'person',handle:m[1].toLowerCase()};
+  m=/^\/([A-Za-z][A-Za-z0-9-]{1,40})$/.exec(p);if(m&&!RESERVED.has(m[1].toLowerCase()))return{v:'wall',kind:'city',city:m[1].toLowerCase()};
+  return null}
+function go(path,replace){
+  if(path===CURP&&!replace){queueMicrotask(route);return}
+  try{history[replace?'replaceState':'pushState'](null,'',path)}catch(e){}
+  CURP=path;if(!$('#modal').hidden)closeModal();queueMicrotask(route)}
+addEventListener('popstate',()=>{CURP=location.pathname;route()});
+addEventListener('hashchange',()=>{CURP=location.pathname;route()});
+document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const a=e.target.closest('a[href^="/"]');if(!a||a.target||a.hasAttribute('download'))return;
+  const href=a.getAttribute('href');if(href.startsWith('//'))return;
+  e.preventDefault();if(href==='/create')FRESH=true;go(href)});
+const TITLES={main:'',how:'How it works',app:'Make your cards',ev:'My events',legal:''},TITLE0=document.title;
+function route(){
+  if(CURP==='/'&&LEGACY[location.hash]){const lg=LEGACY[location.hash];if(location.hash==='#make')FRESH=true;try{history.replaceState(null,'',lg)}catch(e){}CURP=lg}
+  let r=parsePath(CURP);if(!r){try{history.replaceState(null,'','/')}catch(e){}CURP='/';r={v:'main'}}
+  const IDS={main:'main',how:'howv',app:'app',ev:'ev',legal:'legal',wall:'wall'};
+  Object.keys(IDS).forEach(k=>$('#'+IDS[k]).hidden=k!==r.v);
+  CURV={main:'home',how:'how',app:'create',ev:'events',legal:r.doc||'legal',wall:r.kind?'wall-'+r.kind:'wall'}[r.v];
+  $$('nav a.t').forEach(a=>a.getAttribute('href')===CURP?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(r.v!=='wall')document.title=TITLES[r.v]?TITLES[r.v]+' · SplitSheet':(r.v==='legal'?(r.doc==='terms'?'Terms':'Privacy')+' · SplitSheet':TITLE0);
+  if(r.v!=='app')MKIN=false;
+  trackOnce('view_'+(r.v==='ev'?'ev':r.v));
+  if(r.v==='legal')$('#legalBody').innerHTML=LEGAL[r.doc];
+  if(r.v==='ev')renderEvents();
+  if(r.v==='wall')showWall(r);
+  if(r.v==='app')makeRoute(r.step);
+  scrollTo({top:0,left:0,behavior:'instant'})}
 
 /* ---------- The wall: one feed, three lenses ---------- */
 const citySlug=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),
@@ -1539,7 +1557,7 @@ function wallCard(c){
 async function showWall(wp){
   const T=$('#wTitle'),Sb=$('#wSub'),G=$('#wGrid'),E=$('#wEmpty'),P=$('#wProf');
   P.hidden=true;G.hidden=true;E.hidden=false;E.textContent='Loading the wall…';
-  $('#wLens').innerHTML=LENS.map(([l,u])=>`<a href="${u}" class="${location.pathname===u?'on':''}">${l}</a>`).join('');
+  $('#wLens').innerHTML=LENS.map(([l,u])=>`<a href="${u}" class="${CURP===u?'on':''}">${l}</a>`).join('');
   if(wp.kind==='person'){T.textContent='@'+wp.handle;Sb.textContent='Every night this handle has on the record.'}
   else if(wp.kind==='city'){T.textContent=wp.city.replace(/-/g,' ').replace(/\b\w/g,m=>m.toUpperCase());Sb.textContent='Every card dropped in this city, newest first.'}
   else{T.textContent='The wall';Sb.textContent='Every card posted to SplitSheet, newest first.'}
@@ -1567,9 +1585,9 @@ async function showWall(wp){
     }else{const r=await SB.from('cards').select(sel).order('created_at',{ascending:false}).limit(60);rows=r.data||[]}
   }catch(e){E.textContent='Could not load the wall. Try again in a moment.';return}
   if(!rows.length){E.hidden=false;G.hidden=true;
-    E.innerHTML=wp.kind==='person'?`Nothing on this wall yet. <a href="#make" style="color:var(--site)">Make the first card</a>.`
-      :wp.kind==='city'?`No cards from here yet. <a href="#make" style="color:var(--site)">Be the first</a>.`
-      :`The wall is empty. <a href="#make" style="color:var(--site)">Post the first card</a>.`;return}
+    E.innerHTML=wp.kind==='person'?`Nothing on this wall yet. <a href="/create" style="color:var(--site)">Make the first card</a>.`
+      :wp.kind==='city'?`No cards from here yet. <a href="/create" style="color:var(--site)">Be the first</a>.`
+      :`The wall is empty. <a href="/create" style="color:var(--site)">Post the first card</a>.`;return}
   const hs=[...new Set(rows.flatMap(c=>(c.credits||[]).map(x=>x&&x.handle).filter(Boolean)))].slice(0,80);
   if(hs.length){const cl=await SB.from('profiles').select('handle').in('handle',hs);const set=new Set((cl.data||[]).map(x=>x.handle));
     rows.forEach(c=>(c.credits||[]).forEach(x=>{if(x)x.claimed=set.has(x.handle)}))}
@@ -1641,22 +1659,22 @@ function renderAngles(){const R=ROLES[gRole];$('#g2h').textContent=R.pick;
   $$('#gAngles .role').forEach((b,i)=>{attachTilt(b);b.addEventListener('mouseenter',()=>pvAngle(R.angles[i]));b.addEventListener('focus',()=>pvAngle(R.angles[i]));
     const back=()=>pvAngle(gAngle!=null?R.angles[gAngle]:null);b.addEventListener('mouseleave',back);b.addEventListener('blur',back)});
   $('#gGo').disabled=gAngle==null;pvAngle(gAngle!=null?R.angles[gAngle]:null)}
-function pickRole(r){gRole=r;gAngle=null;ph('role_selected',{role:r});track('role_selected',{role:r});newNight(r==='promoter'?null:r);location.hash='#make/story'}
+function pickRole(r){gRole=r;gAngle=null;ph('role_selected',{role:r});track('role_selected',{role:r});newNight(r==='promoter'?null:r);go('/create/story')}
 function applyAngle(){const a=gAngle!=null&&ROLES[gRole].angles[gAngle];if(a){S.hl=a.hl;S.badge=a.badge;S.badgeOn=true;if(a.head&&!isRM(S))S.head=a.head;save();ph('story_angle_selected',{role:gRole,angle:a.l})}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.rolePick)pickRole(b.dataset.rolePick);
   else if(b.dataset.angle!=null){gAngle=+b.dataset.angle;renderAngles();const nb=$(`#gAngles [data-angle="${gAngle}"]`);nb&&nb.focus({preventScroll:true})}
-  else if(b.id==='gGo'){applyAngle();location.hash='#make/build'}
-  else if(b.id==='gBack'){if(history.length>1)history.back();else location.hash='#make/role'}
-  else if(b.id==='gNoAngle'){FOCUS_NEXT=true;location.hash='#make/build'}
-  else if(b.id==='gSkip'){ph('gate_skipped');newNight();FOCUS_NEXT=true;location.hash='#make/build'}});
-function makeRoute(h){const m=/^#make(?:\/(role|story|build))?$/.exec(h)||[],step=m[1]||'role';
+  else if(b.id==='gGo'){applyAngle();go('/create/build')}
+  else if(b.id==='gBack'){if(history.length>1)history.back();else go('/create')}
+  else if(b.id==='gNoAngle'){FOCUS_NEXT=true;go('/create/build')}
+  else if(b.id==='gSkip'){ph('gate_skipped');newNight();FOCUS_NEXT=true;go('/create/build')}});
+function makeRoute(step){
   if(FRESH||(!MKIN&&step==='role')){newNight();gRole=null;gAngle=null;GATE_SEEN=false}FRESH=false;MKIN=true;
-  let st=step;if(st==='story'&&!gRole){history.replaceState(null,'','#make/role');st='role'}
+  let st=step;if(st==='story'&&!gRole){try{history.replaceState(null,'','/create')}catch(e){}CURP='/create';st='role'}
   if(st==='role'){showGate(true,'role')}
   else if(st==='story'){showGate(true,'story');renderAngles()}
   else{showGate(false);fill();setTab('story');setCard(0);render(true);if(FOCUS_NEXT&&!MOB()){const f=$('#f-name');f&&f.focus({preventScroll:true})}FOCUS_NEXT=false}
-  scrollTo(0,0);render(true)}
+  scrollTo({top:0,left:0,behavior:'instant'});render(true)}
 
 /* ---------- Generate: count-up, confetti, milestone toasts, jump to the export bar ---------- */
 function confetti(){if(reduce)return;const c=document.createElement('canvas'),d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;c.id='cfx';c.width=W*d;c.height=H*d;c.setAttribute('aria-hidden','true');document.body.appendChild(c);const x=c.getContext('2d');x.scale(d,d);
@@ -1709,7 +1727,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')ovOff()});
 
 fill();setTab('story');acctUI();hero();route();arrange();
 const fl=['900 100px "Big Shoulders Display"','400 100px "Archivo Black"','400 100px "Instrument Serif"','800 40px Manrope','700 40px Manrope','600 40px Manrope'];
-if(document.fonts)Promise.all(fl.map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{decoCache.clear();hero();render(true);if(location.hash==='#events'&&USER)renderEvents()});
+if(document.fonts)Promise.all(fl.map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{decoCache.clear();hero();render(true);if(CURP==='/events'&&USER)renderEvents()});
 }
 </script>
 </body>

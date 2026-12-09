@@ -10,7 +10,7 @@ window.SPLITSHEET_CONFIG = {
   cloudflareBeaconToken: '',
 
   // The link people share. Opens straight into a blank card.
-  quickLink: 'https://splitsheet.co.uk/#make',
+  quickLink: 'https://splitsheet.co.uk/create',
 
   // Where bug reports go if the database is not set up, and the handle shown in the footer.
   supportEmail: '',
