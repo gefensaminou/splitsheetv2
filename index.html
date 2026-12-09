@@ -356,7 +356,14 @@ button,input,select{font:inherit;color:inherit}
   <div class="ws" id="ws-studio" hidden>
     <h2>Photo &amp; credits</h2>
     <p class="wsub">Everything here is optional except your handle. No photo? We build a bold type layout instead.</p>
-    <div class="wphoto"><button class="wbtn ghost" id="wPhotoBtn" type="button">Upload photo (optional)</button><button class="wlink2" id="wPhotoOff" type="button" hidden>Remove</button></div>
+    <div class="wslot" id="wSlot">
+      <button class="wthumb" id="wThumbBtn" type="button" aria-label="Upload photo"><img id="wThumb" alt="" hidden><span id="wThumbPlus">+</span></button>
+      <div class="wslotTx">
+        <span class="wbadge" id="wBadge" hidden>Pulled from event link</span>
+        <span class="wslotLb" id="wSlotLb">Upload photo (optional)</span>
+        <div class="wslotBtns"><button class="wbtn ghost wsm" id="wPhotoBtn" type="button">Change photo</button><button class="wlink2" id="wPhotoOff" type="button" hidden>Remove</button></div>
+      </div>
+    </div>
     <div class="wcred">
       <label class="f">Your @handle<input class="ip" id="w-handle" data-k="handle" autocomplete="off" autocapitalize="off" placeholder="@yournight"></label>
       <p class="wnote" id="wFromLink" style="margin:0;text-align:left" hidden></p>
@@ -976,9 +983,17 @@ svg [fill="#C6F432"]{fill:#1E1E23}svg [fill="#FFE800"]{fill:#26262C}svg [fill="#
 #ws-role,#ws-event,#ws-studio{max-width:680px;margin:0 auto;text-align:center}
 #ws-event .wlink,#ws-event .w4,#ws-event .wor,#ws-event .wnote{margin-left:auto;margin-right:auto}
 #ws-event label.f,#ws-studio label.f{text-align:left}
-#ws-studio .wphoto{justify-content:center;margin:6px 0 24px}
 #ws-studio .wcred{max-width:480px;margin:0 auto 26px;text-align:left}
 #ws-studio .wcredmore{display:grid;gap:12px}#ws-studio .wcredmore[hidden]{display:none}
+.wslot{display:flex;align-items:center;gap:16px;justify-content:center;margin:6px 0 24px;text-align:left}
+.wthumb{appearance:none;flex:none;width:64px;height:64px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.4);background:#0F0F12;color:#fff;font:700 28px/1 Manrope,sans-serif;cursor:pointer;overflow:hidden;padding:0;display:grid;place-items:center}
+.wthumb:hover{border-color:var(--site)}.wthumb.has{border-style:solid;border-color:rgba(255,255,255,.25)}
+.wthumb img{width:64px;height:64px;object-fit:cover;display:block}
+.wslotTx{display:grid;gap:6px;justify-items:start}
+.wbadge{font:800 11px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0E0E10;background:#4DA3FF;border-radius:999px;padding:4px 10px}
+.wslotLb{font:700 15px Manrope,sans-serif}
+.wslotBtns{display:flex;gap:12px;align-items:center}
+.wiz .wbtn.wsm{min-height:38px;padding:0 16px;font-size:14px}
 .wiz .wtog{text-align:left;justify-self:start}
 .wh3{font:800 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin:26px 0 12px}.wh3 em{font-style:normal;opacity:.6;text-transform:none;letter-spacing:0}
 #wStatus{justify-content:center;margin:0}
@@ -2301,7 +2316,11 @@ function pickMode(m){const fresh=isSample||!WZ;if(fresh)wzClear();WZ=true;S.mode
 function wzCred(){const tok=t=>String(t||'').split(/[\s,]+/).map(x=>x.replace(/^@+/,'')).filter(Boolean).map(x=>'@'+x).slice(0,4),
   keep=(S.crew||[]).filter(c=>!/^(dj|photos?)$/i.test(String(c.l||'').trim()));
   S.crew=keep.concat(tok($('#w-dj').value).map(v=>({l:'DJ',v})),tok($('#w-ph').value).slice(0,1).map(v=>({l:'Photos',v})));save();redraw()}
-function wzPhoto(){const b=$('#wPhotoBtn');if(!b)return;b.textContent=S.photo?'Change photo':'Upload photo (optional)';$('#wPhotoOff').hidden=!S.photo;const fl=$('#wFromLink'),bits=[];if(S.photoAuto)bits.push('Using the cover image from your link.');if(S.organizer)bits.push('Host: '+S.organizer+'.');if(S.performers&&S.performers.length)bits.push('Lineup: '+S.performers.slice(0,4).join(', ')+'.');if(fl){fl.hidden=!bits.length;fl.textContent=bits.join(' ')+(bits.length&&(S.organizer||(S.performers||[]).length)?' Add handles below to replace them.':'')}}
+function wzPhoto(){const b=$('#wPhotoBtn');if(!b)return;const has_=!!S.photo,im=$('#wThumb');
+  if(has_){if(im.getAttribute('src')!==S.photo)im.src=S.photo}else im.removeAttribute('src');im.hidden=!has_;$('#wThumbPlus').hidden=has_;$('#wThumb').parentNode.classList.toggle('has',has_);
+  $('#wBadge').hidden=!(has_&&S.photoAuto);$('#wSlotLb').hidden=has_;b.hidden=!has_;$('#wPhotoOff').hidden=!has_;
+  const fl=$('#wFromLink'),bits=[];if(S.organizer)bits.push('Host: '+S.organizer+'.');if(S.performers&&S.performers.length)bits.push('Lineup: '+S.performers.slice(0,4).join(', ')+'.');
+  if(fl){fl.hidden=!bits.length;fl.textContent=bits.join(' ')+(bits.length?' Add handles below to replace them.':'')}}
 function wzSync(){ /* keep the headline stat honest for whatever numbers they typed */
   if(S.head!=='custom'&&S.head!=='soldout')S.head=has(S.door)?'door':has(S.sold)?'sold':'door'}
 function wzUI(){const act=document.activeElement;
@@ -2347,7 +2366,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#wiz button');if
   if(b.id==='wBack')return go(b.dataset.to||'/create');
   if(b.id==='wLinkBtn')return wzLink();
   if(b.id==='wNext2'){if(!String(S.name||'').trim()){$('#wNameNote').textContent='Add the event name to continue.';$('#w-name').focus();return}$('#wNameNote').textContent='';return go(WPATH.studio)}
-  if(b.id==='wPhotoBtn')return $('#photoIn').click();
+  if(b.id==='wPhotoBtn'||b.id==='wThumbBtn')return $('#photoIn').click();
   if(b.id==='wPhotoOff'){$('#photoOff').click();return}
   if(b.dataset.status){S.status=S.status===b.dataset.status?'':b.dataset.status;S.statusSrc=S.status?'user':'';save();wzUI();ph('status_picked',{status:S.status||null});return}
   if(b.id==='wCsvBtn'){$('#wCsv').click();return}
@@ -2376,8 +2395,10 @@ document.addEventListener('change',e=>{if(e.target.id!=='wCsv')return;const f=e.
   f.text().then(t=>{const r=parseCurve(t);if(!r){$('#wStatusNote').textContent='Could not find a column of numbers in that CSV.';return}S.curve=r.curve;S.curveLab=r.lab;save();wzUI();$('#wStatusNote').textContent='Real sales curve added to your slides.';track('csv_added',{points:r.curve.length})})});
 document.addEventListener('paste',e=>{if(e.target.id==='wLink')setTimeout(wzLink,50)});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const el=e.target;if(el.id==='wLink'){e.preventDefault();wzLink()}else if(el.closest&&el.closest('#ws-event')&&el.tagName==='INPUT'){e.preventDefault();$('#wNext2').click()}});
-function wzCover(u){const i=new Image();i.onload=()=>{const r=Math.min(1,1440/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
-  if(S.photo&&!S.photoAuto)return;S.photo=c.toDataURL('image/jpeg',.82);S.photoAuto=true;save();wzPhoto();redraw()};i.src=u}
+function wzCover(srcs){return new Promise(res=>{const list=srcs.filter(Boolean);const tryNext=()=>{const u=list.shift();if(!u)return res(false);const i=new Image();
+  i.onload=()=>{try{const r=Math.min(1,1440/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+    if(S.photo&&!S.photoAuto)return res(false);S.photo=c.toDataURL('image/jpeg',.82);S.photoAuto=true;save();wzPhoto();redraw();res(true)}catch(e){tryNext()}};
+  i.onerror=tryNext;i.src=u};tryNext()})}
 const LINKOK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co)$/i;
 async function wzLink(){const raw=$('#wLink').value.trim(),note=$('#wLinkNote'),btn=$('#wLinkBtn');if(!raw)return;let u;
   try{u=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)}catch(e){note.textContent='That does not look like a link.';return}
@@ -2389,8 +2410,9 @@ async function wzLink(){const raw=$('#wLink').value.trim(),note=$('#wLinkNote'),
     ['name','venue','city','date'].forEach(k=>{if(d[k])S[k]=String(d[k]).slice(0,k==='name'?120:80)});S.organizer=String(d.organizer||'').slice(0,60);S.performers=Array.isArray(d.performers)?d.performers.map(x=>String(x).slice(0,40)).slice(0,4):[];S.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';
       S.ltiers=Array.isArray(d.tiers)?d.tiers.slice(0,5).map(t=>({n:String(t.n||'').slice(0,28),p:String(t.p||'').slice(0,10),a:['soldout','limited','in'].includes(t.a)?t.a:'in'})):[];
       if(STATUS[d.status]){S.status=d.status;S.statusSrc='link'}else if(S.statusSrc==='link'){S.status='';S.statusSrc=''}
-      if(d.image&&(!S.photo||S.photoAuto))wzCover(d.image);save();wzUI();redraw();
-    note.textContent='Filled in'+(d.image?', with the cover image':'')+'. Check the boxes below.';ph('link_pasted',{host:u.hostname,ok:true});track('link_pasted',{host:u.hostname,ok:true})}
+      const want=!S.photo||S.photoAuto;if(!want)S.photoAuto=false;
+      const cov=want&&(d.image||d.imageUrl)?wzCover([d.image,d.imageUrl?'/api/img?u='+encodeURIComponent(d.imageUrl)+'&r='+encodeURIComponent(u.href):'']):Promise.resolve(false);save();wzUI();redraw();
+    note.textContent='Filled in. Check the boxes below.';cov.then(ok=>{if(ok)note.textContent='Filled in, with the flyer. Check the boxes below.';else if(want&&(d.image||d.imageUrl))note.textContent='Filled in. We could not pull the flyer, add a photo on the next step.'});ph('link_pasted',{host:u.hostname,ok:true});track('link_pasted',{host:u.hostname,ok:true})}
   catch(e){note.textContent='Could not read that page. Fill in the four boxes instead.';ph('link_pasted',{host:u.hostname,ok:false});track('link_pasted',{host:u.hostname,ok:false})}
   finally{btn.disabled=false}}
 document.body.appendChild($('#msStack'));
