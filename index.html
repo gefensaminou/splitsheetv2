@@ -183,6 +183,11 @@ button,input,select{font:inherit;color:inherit}
 .evs span{font-size:14px;font-weight:700}
 .evh .chip{background:#fff;color:#141414;border-color:#141414}
 .grp{margin-bottom:44px}
+.evrows{display:grid;gap:10px;max-width:760px}
+.evrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;border:1px solid #2A2A30;background:#17171B;border-radius:16px;cursor:pointer;color:#ECECE8;transition:border-color .15s,transform .12s}
+.evrow:hover,.evrow:focus-visible{border-color:#4DA3FF;outline:none}.evrow:active{transform:scale(.99)}
+.evrow b{font:900 clamp(20px,2.6vw,26px)/1.1 'Big Shoulders Display',Manrope,sans-serif;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.evrow span{flex:none;opacity:.7;font:700 14px Manrope,sans-serif}
 .grp .gh{display:flex;flex-wrap:wrap;align-items:end;gap:10px 20px;margin-bottom:16px;border-bottom:3px solid var(--ink);padding-bottom:12px}
 .grp .gh p{color:var(--mu);font-weight:600}
 .grp .gh .btn{margin-left:auto;min-height:42px}
@@ -218,7 +223,7 @@ button,input,select{font:inherit;color:inherit}
       <div class="step">
         <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#FFE800"/><rect x="104" y="12" width="92" height="126" rx="14" fill="#141414"/><rect x="111" y="22" width="78" height="106" rx="8" fill="#0078BF"/><circle cx="168" cy="44" r="22" fill="#C6F432"/><path d="M60 75h30M210 75h30" stroke="#141414" stroke-width="4" stroke-linecap="round"/><path d="M80 66l10 9-10 9M230 66l10 9-10 9" stroke="#141414" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
         <h3>Post it, settle up, track it</h3>
-        <p>Download stills or animated stories. Settle up in the group chat. With a free account, every night goes in My events for the end-of-run recap.</p>
+        <p>Download stills or animated stories. Settle up in the group chat. With a free account, every card you make is saved in My events.</p>
       </div>
     </div>
   </div>
@@ -923,6 +928,13 @@ details.acc>.sec{gap:12px}
 .cv .cvcr .ci{appearance:none;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid #4DA3FF;background:transparent;color:#4DA3FF;font:800 13px Manrope,sans-serif;cursor:pointer}
 .cv .cvcr .ci:hover{background:#4DA3FF;color:#0E0E10}
 .cv .cva{display:grid;gap:10px;margin-top:8px}
+.evsn{display:flex;align-items:center;justify-content:space-between;gap:10px;font:800 13px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:6px 0}
+.evsn button{appearance:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:22px;cursor:pointer}.evsn button:hover{border-color:#4DA3FF}
+.evdel{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.evdelb{appearance:none;background:none;border:0;color:#ECECE8;opacity:.65;font:700 14px Manrope,sans-serif;cursor:pointer;min-height:40px;padding:0;text-decoration:underline}.evdelb:hover{opacity:1}
+.evconf{display:grid;gap:10px;font:700 14px Manrope,sans-serif}.evconf[hidden]{display:none}
+.evconf span{display:flex;gap:10px}.evconf button{appearance:none;flex:1;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:800 14px Manrope,sans-serif;cursor:pointer}
+.evconf button[data-ev-del2]{background:#E5484D;border-color:#E5484D;color:#fff}
 .cv .cva .btn{width:100%}
 .cv .cvx{position:fixed;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,20,24,.8);color:#ECECE8;font-size:20px;cursor:pointer}
 .cv .cvx:hover{border-color:#ECECE8}
@@ -1600,20 +1612,22 @@ function snapshot(){const x=structuredClone(S);delete x.runSeries;delete x.photo
 function doSave(){track('save_night');ph('event_created',{source:'save'});const x=snapshot();let i=x.id?NIGHTS.findIndex(z=>z.id===x.id):-1;if(i<0){x.id=uid();S.id=x.id;NIGHTS.unshift(x)}else NIGHTS[i]=x;
   persist();S.runSeries=serOf(S);save();runUI();toast(`Saved to My events${S.series?' in '+S.series:''}`)}
 $('#saveN').onclick=()=>USER?doSave():openAccount(doSave,'Create a free account to save this night, keep your history and track your run. Making cards stays free without one.');
-function openNight(id){const{list,sample}=nightsAll(),x=list.find(z=>z.id===id);if(!x)return;S=norm(structuredClone(x));if(sample)S.id=null;save();fill();go('/create/build');setTab('story');setCard(0);toast('Opened '+(x.name||'night'))}
+function openNight(id){const{list}=nightsAll(),x=list.find(z=>z.id===id);if(!x)return;S=norm(structuredClone(x));if(x.photoSm){S.photo=x.photoSm;delete S.photoSm}S.photoSig='';save();fill();WZ=true;GEN_NEXT=false;go(WPATH.export);toast('Opened '+(x.name||'event'))}
+const SMALLP={sig:'',url:''};
+function smallPhoto(){return new Promise(res=>{if(!S.photo)return res('');const sig=S.photo.length+':'+S.photo.slice(-32);if(SMALLP.sig===sig)return res(SMALLP.url);const i=new Image();
+  i.onload=()=>{const r=Math.min(1,560/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);SMALLP.sig=sig;SMALLP.url=c.toDataURL('image/jpeg',.72);res(SMALLP.url)};i.onerror=()=>res('');i.src=S.photo})}
+async function autoSave(){if(!USER||!String(S.name||'').trim())return;const x=snapshot();delete x.photoSig;const sm=await smallPhoto();if(sm)x.photoSm=sm;
+  let i=x.id?NIGHTS.findIndex(z=>z.id===x.id):-1;if(i<0){x.id=uid();S.id=x.id;NIGHTS.unshift(x)}else NIGHTS[i]=x;persist();save()}
 function newNight(role){const keep={id:null,theme:S.theme,font:S.font,accent:S.accent,size:S.size,gcSize:S.gcSize,anim:S.anim,show:S.show};if(USER&&USER.handle)keep.handle=USER.handle;
   const R=ROLES[role];if(R&&R.rm)Object.assign(keep,{role,rm:R.rm.map(([l,v])=>({l,v})),hl:R.hl,crew:R.crew.map(([l,v])=>({l,v})),spotWho:'c0',cap:'',sold:'',door:'',soldIn:'',adv:'',doorSales:'',tiers:[],reps:[],badge:'',badgeOn:false});
   S=norm(keep);lsSet(K.draft,S);isSample=true;fill();setTab('story');setCard(0)}
-function renderEvents(){$('#evChips').hidden=!USER;if(!USER){$('#evStats').innerHTML='';$('#evNote').textContent='Every night you run and every run recap, in one place. Free, and it takes 20 seconds.';$('#evList').innerHTML='<div class="grp"><h2>Sign in to see your events</h2><p class="note" style="margin:8px 0 16px">Making cards never needs an account. Saving and tracking your run does.</p><button class="btn" type="button" id="evSignIn">Sign in or create an account</button></div>';$('#evSignIn').onclick=()=>openAccount(()=>renderEvents());return}
-  const{list,sample}=nightsAll();
-  const tot=list.reduce((a,x)=>a+n(x.sold),0),so=list.filter(x=>has(x.cap)&&n(x.cap)>0&&n(x.sold)>=n(x.cap)).length,sers=[...new Set(list.map(serOf))];
-  $('#evStats').innerHTML=[[list.length,'events'],[fmtN(tot),'tickets sold'],[so,'sold out'],[sers.length,sers.length===1?'run':'runs']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-  $('#evNote').textContent=sample?'These are made-up sample events. Save cards from the builder and your own history starts here.':`Every night you have saved${SB?'':' on this device'}. Open one to edit it or make new cards from it.`;
-  const groups=sers.map(sr=>({sr,items:list.filter(x=>serOf(x)===sr).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}));
-  if(!list.length){$('#evList').innerHTML='<div class="grp"><h2>No events yet</h2><p class="note" style="margin:8px 0 16px">Make your cards, then tap Save to My events. Every night you save shows up here, ready for your run recap.</p><a class="btn" href="/create">Make your first cards</a></div>';return}
-  $('#evList').innerHTML=groups.map(g=>`<div class="grp"><div class="gh"><h2>${esc(g.sr)}</h2><p>${g.items.length} night${g.items.length===1?'':'s'} · ${fmtN(g.items.reduce((a,x)=>a+n(x.sold),0))} tickets</p><button class="btn" type="button" data-recap="${esc(g.sr)}">Run recap card</button></div>
-    <div class="tiles">${g.items.map(x=>`<div class="tile"><canvas data-mini="${esc(x.id)}" width="360" height="640" aria-label="Card for ${esc(x.name)}"></canvas><b>${esc(x.name||'Untitled night')}</b><span>${esc(fdate(x.date)||'No date')}${has(x.sold)?' · '+fmtN(x.sold)+' sold':''}</span><div class="row"><button type="button" data-open="${esc(x.id)}">Open</button>${sample?'':`<button type="button" data-ev-del="${esc(x.id)}">Delete</button>`}</div></div>`).join('')}</div></div>`).join('');
-  $$('[data-mini]').forEach(cv=>{const x=list.find(z=>z.id===cv.dataset.mini);if(x)draw(cv,norm(x),'turnout',1)})}
+function renderEvents(){$('#evChips').hidden=!USER;$('#evStats').innerHTML='';
+  if(!USER){$('#evNote').textContent='Every card you save, in one place. Free, and it takes 20 seconds.';$('#evList').innerHTML='<div class="grp"><h2>Sign in to see your events</h2><p class="note" style="margin:8px 0 16px">Making cards never needs an account. Saving does.</p><button class="btn" type="button" id="evSignIn">Sign in or create an account</button></div>';$('#evSignIn').onclick=()=>openAccount(()=>renderEvents());return}
+  const{list}=nightsAll();
+  $('#evNote').textContent='Tap an event to see its cards.';
+  if(!list.length){$('#evList').innerHTML='<div class="grp"><h2>No events yet</h2><p class="note" style="margin:8px 0 16px">Make a card and it is saved here automatically while you are signed in.</p><a class="btn" href="/create">Make your first card</a></div>';return}
+  const rows=list.slice().sort((x,y)=>String(y.date||'').localeCompare(String(x.date||'')));
+  $('#evList').innerHTML='<div class="evrows">'+rows.map(x=>`<div class="evrow" role="button" tabindex="0" data-ev="${esc(x.id)}"><b>${esc(x.name||'Untitled event')}</b><span>${esc(fdate(x.date)||'No date')}</span></div>`).join('')+'</div>'}
 $('#backup').onclick=()=>{if(!NIGHTS.length)return toast('Nothing saved yet');deliver(new Blob([JSON.stringify({nights:NIGHTS,runs:RUNX},null,1)],{type:'application/json'}),'splitsheet-events.json','file')};
 $('#restore').onchange=e=>{const f=e.target.files[0];if(!f||!USER)return;f.text().then(tx=>{const d=JSON.parse(tx),arr=Array.isArray(d)?d:d&&d.nights;if(!Array.isArray(arr))throw 0;
   const have=new Set(NIGHTS.map(x=>x.id));let c=0;arr.filter(x=>x&&typeof x==='object').forEach(x=>{NIGHTS.push(Object.assign({},x,{name:String(x.name||''),series:String(x.series||''),date:String(x.date||''),id:x.id&&!have.has(x.id)&&/^[0-9a-f-]{36}$/i.test(x.id)?x.id:uid()}));c++});
@@ -1747,7 +1761,7 @@ function wrapFit(c,text,maxW,maxLines,sz,minSz,w,f){text=String(text||'').trim()
   const z=fit(c,text,maxW,minSz,w,f,8);return{sz:z,lines:[text]}}
 const DIMG={src:null,img:null,ok:false};
 function dPhoto(s){if(!s.photo){DIMG.src=null;DIMG.img=null;return null}
-  if(DIMG.src!==s.photo){DIMG.src=s.photo;DIMG.ok=false;const im=new Image();im.onload=()=>{DIMG.ok=true;if(typeof redraw==='function')redraw()};im.src=s.photo;DIMG.img=im}
+  if(DIMG.src!==s.photo){DIMG.src=s.photo;DIMG.ok=false;const im=new Image();im.onload=()=>{DIMG.ok=true;if(typeof redraw==='function')redraw();DIMG.cb&&DIMG.cb()};im.src=s.photo;DIMG.img=im}
   return DIMG.ok?DIMG.img:null}
 function cover(c,im,x,y,w,h){const r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h)}
 /* photo framing: 'wide' crops to fill; 'square' keeps the whole core square visible over a soft backdrop of the same image */
@@ -2200,19 +2214,33 @@ function cvWall(id){const c=WALLROWS.get(id);if(!c)return;const im=new Image();i
     cr=(c.credits||[]).filter(x=>x&&x.handle).slice(0,8).map(x=>`<div class="cl"><span class="r">${esc(ROLE_LABEL[x.role]||'With')}</span><span class="h">@${esc(x.handle)}</span><button type="button" class="ci" data-intro="1" data-card="${esc(c.id)}" data-role="${esc(x.role||'')}">Copy intro</button></div>`).join('');
   cvOpen(im,`<h2>${esc(c.title)}</h2>${where?`<div class="cvm">${esc(where)}</div>`:''}${when?`<div class="cvm">${esc(when)}</div>`:''}${c.badge?`<div class="cvb">${esc(c.badge)}</div>`:''}${cr?`<div class="cvcr">${cr}</div>`:''}
     <div class="cva"><button class="btn" type="button" data-cv-save="${esc(c.id)}">Save image</button></div>`);track('card_viewed',{src:'wall'});ph('card_viewed',{src:'wall'})}
-function cvNight(id){const{list}=nightsAll(),x=list.find(z=>z.id===id);if(!x)return;const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;draw(cv,norm(x),'turnout',1);cv.setAttribute('aria-label','Card for '+(x.name||'night'));
-  cvOpen(cv,`<h2>${esc(x.name||'Untitled night')}</h2><div class="cvm">${esc([x.venue,x.city].filter(Boolean).join(', '))}</div><div class="cvm">${esc(fdate(x.date)||'No date')}${has(x.sold)?' · '+fmtN(x.sold)+' sold':''}</div>
-    <div class="cva"><button class="btn" type="button" data-cv-png="${esc(id)}">Download PNG</button><button class="btn ghost" type="button" data-open="${esc(id)}">Open and edit</button></div>`);track('card_viewed',{src:'events'});ph('card_viewed',{src:'events'})}
+let EVV=null;
+function evDraw(){const cv=$('#cvImg canvas');if(!cv||!EVV)return;drawSlide(cv,EVV.s,EVV.i,1,2.4);const l=$('#evsLab');if(l)l.textContent='Slide '+(EVV.i+1)+' of 5'}
+function cvEvent(id){const{list}=nightsAll(),x=list.find(z=>z.id===id);if(!x)return;const sd=norm(structuredClone(x));if(x.photoSm)sd.photo=x.photoSm;else delete sd.photo;EVV={id,i:0,s:sd};
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;cv.setAttribute('aria-label','Cards for '+(x.name||'event'));
+  cvOpen(cv,`<h2>${esc(x.name||'Untitled event')}</h2><div class="cvm">${esc([x.venue,x.city].filter(Boolean).join(', '))}</div><div class="cvm">${esc(fdate(x.date)||'No date')}</div>
+    <div class="evsn"><button type="button" data-evs="-1" aria-label="Previous slide">‹</button><span id="evsLab">Slide 1 of 5</span><button type="button" data-evs="1" aria-label="Next slide">›</button></div>
+    <div class="cva"><button class="btn" type="button" data-ev-edit="${esc(id)}">Open &amp; Edit</button><button class="btn ghost" type="button" data-ev-png="${esc(id)}">Download PNG</button>
+      <div class="evdel" id="evDel"><button class="evdelb" type="button" data-ev-ask="1">Delete Event</button><div class="evconf" hidden>Delete this event for good?<span><button type="button" data-ev-del2="${esc(id)}">Yes, delete</button><button type="button" data-ev-no="1">Cancel</button></span></div></div></div>`);
+  DIMG.cb=evDraw;evDraw();(document.fonts&&document.fonts.ready||Promise.resolve()).then(evDraw);track('card_viewed',{src:'events'});ph('card_viewed',{src:'events'})}
 document.addEventListener('click',async e=>{
   if(e.target.closest('[data-cv-close]'))return cvClose();
   const sv=e.target.closest('[data-cv-save]');if(sv){const c=WALLROWS.get(sv.dataset.cvSave);if(!c)return;
     try{const r=await fetch(imgUrl(c.image_path));if(!r.ok)throw 0;const bl=await r.blob();deliver(bl,(slug(c.title)||'card')+'.'+(bl.type==='image/webp'?'webp':'jpg'),'image')}catch(_){window.open(imgUrl(c.image_path),'_blank','noopener')}return}
+  const evs=e.target.closest('[data-evs]');if(evs&&EVV){EVV.i=(EVV.i+ +evs.dataset.evs+5)%5;evDraw();return}
+  const evp=e.target.closest('[data-ev-png]');if(evp&&EVV){const c=document.createElement('canvas');c.width=1080;c.height=1920;drawSlide(c,EVV.s,EVV.i,1,2.4);c.toBlob(b=>{if(b)deliver(b,(slug(EVV.s.name)||'event')+'-0'+(EVV.i+1)+'.png','image')},'image/png');ph('card_exported',{format:'png',src:'events'});return}
+  if(e.target.closest('[data-ev-ask]')){const d=$('#evDel');d.querySelector('.evdelb').hidden=true;d.querySelector('.evconf').hidden=false;return}
+  if(e.target.closest('[data-ev-no]')){const d=$('#evDel');d.querySelector('.evdelb').hidden=false;d.querySelector('.evconf').hidden=true;return}
+  const evd=e.target.closest('[data-ev-del2]');if(evd){const i=NIGHTS.findIndex(x=>x.id===evd.dataset.evDel2);if(i>=0)NIGHTS.splice(i,1);persist();cvClose();renderEvents();toast('Event deleted');return}
+  const eve=e.target.closest('[data-ev-edit]');if(eve){const id=eve.dataset.evEdit;cvClose();openNight(id);return}
   const pg=e.target.closest('[data-cv-png]');if(pg){const cv=$('#cvImg canvas');if(!cv)return;cv.toBlob(b=>{if(b)deliver(b,(slug((nightsAll().list.find(z=>z.id===pg.dataset.cvPng)||{}).name)||'card')+'.png','image')},'image/png');return}
   if(e.target.closest('#cv [data-open]')){cvClose();return}
   if(e.target.closest('button,a,input'))return;
   const w=e.target.closest('#wall [data-view]');if(w)return cvWall(w.dataset.view);
-  const t=e.target.closest('#ev .tile');if(t){const m=t.querySelector('[data-mini]');m&&cvNight(m.dataset.mini)}});
+  const t=e.target.closest('#ev [data-ev]');if(t)cvEvent(t.dataset.ev)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cvClose();
+  if(!$('#cv').hidden&&EVV){if(e.key==='ArrowRight'){EVV.i=(EVV.i+1)%5;evDraw()}else if(e.key==='ArrowLeft'){EVV.i=(EVV.i+4)%5;evDraw()}}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#ev [data-ev]')){e.preventDefault();cvEvent(e.target.dataset.ev)}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#wall [data-view]')){e.preventDefault();cvWall(e.target.dataset.view)}});
 addEventListener('popstate',cvClose);
 
@@ -2400,9 +2428,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('#wiz button');if
   if(b.id==='wCsvBtn'){$('#wCsv').click();return}
   if(b.id==='wCsvOff'){S.curve=null;S.curveLab='';save();wzUI();return}
   if(b.id==='wCredTog'){credTog($('#wCredMore').hidden);return}
-  if(b.id==='wGen'){S.vibe=pickVibe(S.vibe);save();GEN_NEXT=true;return go(WPATH.export)}
-  if(b.id==='dShuffle'){S.vibe=pickVibe(S.vibe);save();vibeLab();deckGo(DK.phase==='reveal'?0:DK.i);return}
-  if(b.dataset.frame){S.frame=b.dataset.frame;save();frameUI();return}
+  if(b.id==='wGen'){S.vibe=pickVibe(S.vibe);save();autoSave();ph('event_created',{source:'generate'});GEN_NEXT=true;return go(WPATH.export)}
+  if(b.id==='dShuffle'){S.vibe=pickVibe(S.vibe);save();autoSave();vibeLab();deckGo(DK.phase==='reveal'?0:DK.i);return}
+  if(b.dataset.frame){S.frame=b.dataset.frame;save();autoSave();frameUI();return}
   if(b.id==='wEdit'||b.id==='dClose')return go(WPATH.studio);
   if(b.id==='dMore'){const sd=$('#dSide');sd.classList.toggle('more');b.setAttribute('aria-expanded',String(sd.classList.contains('more')));return}
   if(b.id==='dNextB')return deckNext();
