@@ -76,6 +76,7 @@ Every page has its own path. They are all served by the one `index.html` through
 |---|---|
 | `/` | Home |
 | `/how` | How it works |
+| `/create/event`, `/create/studio`, `/create/export` | Wizard steps 2 to 4 |
 | `/create`, `/create/story`, `/create/build` | The card studio: role, story angle, then the editor |
 | `/events` | My events (signed in) |
 | `/wall` | Global wall |

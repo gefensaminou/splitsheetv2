@@ -266,6 +266,129 @@ button,input,select{font:inherit;color:inherit}
 @media(max-width:900px){.bw{grid-template-columns:minmax(0,1fr)}.stage{position:static}.pv{max-height:min(60vh,600px)}}
 @media(max-width:480px){.arrow{display:none}.pv{max-width:100%}}
 </style>
+<style>
+@keyframes wfi{from{opacity:0}to{opacity:1}}
+.wfade{animation:wfi .15s ease-out both}
+@media(prefers-reduced-motion:reduce){.wfade{animation:none}}
+#build{display:none!important}
+.wiz{background:#16161A;color:#fff;min-height:calc(100svh - 66px);padding:clamp(18px,3vw,40px) clamp(16px,4vw,48px) 56px}
+.wiz .ws[hidden],.wiz [hidden]{display:none!important}
+.wiz .wbar{display:flex;align-items:center;gap:16px;max-width:1100px;margin:0 auto 18px;min-height:44px}
+.wiz .wback{appearance:none;background:none;border:0;color:#fff;font:800 15px Manrope,sans-serif;min-height:44px;padding:0 12px 0 0;cursor:pointer;opacity:.85}
+.wiz .wback:hover{opacity:1;color:var(--site)}
+.wiz .wdots{display:flex;gap:6px;margin-left:auto}
+.wiz .wdots i{width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.2);transition:background .2s}
+.wiz .wdots i.on{background:var(--site)}
+.wiz .ws{max-width:1100px;margin:0 auto}
+.wiz h1,.wiz h2{font:900 clamp(34px,5.5vw,60px)/.95 "Big Shoulders Display",Manrope,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 10px}
+.wiz .wsub{opacity:.75;margin:0 0 22px;font-size:16px;max-width:52ch}
+.wmode{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.wmode button{appearance:none;text-align:left;cursor:pointer;color:#fff;background:#1F1F25;border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:clamp(22px,3.4vw,40px);min-height:clamp(220px,42vh,380px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;transition:transform .15s,background .15s,border-color .15s,color .15s}
+.wmode button b{overflow-wrap:anywhere;font:900 clamp(32px,5vw,68px)/.92 "Big Shoulders Display",Manrope,sans-serif;text-transform:uppercase}
+.wmode button span{font-size:17px;opacity:.78;font-weight:600}
+.wmode button:hover,.wmode button:focus-visible{background:var(--site);color:#141414;border-color:var(--site);transform:translateY(-3px)}
+.wmode button:active{transform:scale(.985)}
+.wiz label.f{display:grid;gap:6px;font:800 13px Manrope,sans-serif;letter-spacing:.03em;text-transform:uppercase;opacity:1}
+.wiz .ip{appearance:none;width:100%;min-height:50px;padding:0 14px;background:#0F0F12;color:#fff;border:1px solid rgba(255,255,255,.24);border-radius:12px;font:600 16px Manrope,sans-serif;text-transform:none;letter-spacing:0}
+.wiz .ip:focus{outline:2px solid var(--site);outline-offset:1px;border-color:var(--site)}
+.wiz .ip::placeholder{color:rgba(255,255,255,.4)}
+.wlink{display:flex;gap:10px;margin:0 0 6px;max-width:720px}.wlink .ip{flex:1}
+.wnote{min-height:22px;margin:4px 0 18px;font-size:14px;opacity:.75;max-width:720px}
+.wor{display:flex;align-items:center;gap:12px;margin:6px 0 16px;font:800 12px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.55;max-width:720px}.wor::before,.wor::after{content:"";height:1px;background:rgba(255,255,255,.25);flex:1}
+.w4{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px}.w4 .wide{grid-column:1/-1}
+.wbtn{appearance:none;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--site);color:#141414;font:900 16px Manrope,sans-serif;cursor:pointer;transition:transform .12s}
+.wbtn:active{transform:scale(.97)}.wbtn:disabled{opacity:.5;cursor:default}
+.wbtn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}.wbtn.ghost:hover{border-color:var(--site);color:var(--site)}
+.wgrid{display:grid;grid-template-columns:minmax(240px,380px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.wpvbox{position:sticky;top:78px}
+.wpvbox canvas{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#0F0F12;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.wctl{display:grid;gap:26px;max-width:560px}
+.wctl h3{font:800 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:0 0 10px}
+.wphoto{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wiz .fpill{min-height:46px}
+.wnums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.wcred{display:grid;gap:12px}
+.wfoot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.wfin{display:grid;grid-template-columns:minmax(240px,380px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.wacts{display:grid;gap:12px;max-width:420px}
+.wsw{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid rgba(255,255,255,.22);border-radius:16px;cursor:pointer;margin-top:6px}
+.wsw input{appearance:none;flex:none;width:52px;height:30px;border-radius:999px;background:rgba(255,255,255,.22);position:relative;cursor:pointer;transition:background .15s;margin:2px 0 0}
+.wsw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.wsw input:checked{background:var(--site)}.wsw input:checked::after{transform:translateX(22px);background:#141414}
+.wsw input:focus-visible{outline:2px solid var(--site);outline-offset:2px}
+.wsw span{display:grid;gap:3px;font-weight:800}.wsw em{font:600 13px Manrope,sans-serif;opacity:.7}
+.wiz .wlink2{appearance:none;color:var(--site);font-weight:800;font-size:14px;background:none;border:0;cursor:pointer;min-height:44px;padding:0;text-align:left}
+@media(max-width:820px){.wmode{grid-template-columns:1fr}.wmode button{min-height:0;padding:26px 22px}.wgrid,.wfin{grid-template-columns:1fr}.wpvbox{position:static;width:min(62vw,260px);margin:0 auto}.w4{grid-template-columns:1fr}.wlink{flex-direction:column}.wnums{grid-template-columns:1fr 1fr}.wacts{max-width:none}}
+</style>
+<section id="wiz" class="wiz" aria-label="Make a card">
+  <div class="wbar"><button class="wback" id="wBack" type="button" hidden>← Back</button><div class="wdots" id="wDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <div class="ws" id="ws-role" hidden>
+    <h1>What are you making?</h1>
+    <p class="wsub">Pick one. You can change your mind on the next screen.</p>
+    <div class="wmode" role="group" aria-label="Card type">
+      <button type="button" data-mode="pre"><b>Pre-Event Countdown</b><span>Hype up a night before it happens</span></button>
+      <button type="button" data-mode="post"><b>Post-Event Recap</b><span>Flex how the night went</span></button>
+    </div>
+  </div>
+  <div class="ws" id="ws-event" hidden>
+    <h2>The event</h2>
+    <p class="wsub">Paste a ticket link and we fill it in, or type the four boxes.</p>
+    <div class="wlink"><input class="ip" id="wLink" inputmode="url" autocomplete="off" aria-label="Ticket link" placeholder="Paste a Fatsoma, Skiddle, Eventbrite or DICE link"><button class="wbtn ghost" id="wLinkBtn" type="button">Fill it in</button></div>
+    <p class="wnote" id="wLinkNote" aria-live="polite"></p>
+    <div class="wor">or type it</div>
+    <div class="w4">
+      <label class="f wide">Event name<input class="ip" id="w-name" data-k="name" autocomplete="off" placeholder="e.g. Subframe: Winter Session"></label>
+      <label class="f">Venue<input class="ip" id="w-venue" data-k="venue" autocomplete="off" placeholder="The Vault"></label>
+      <label class="f">City<input class="ip" id="w-city" data-k="city" autocomplete="off" placeholder="Leeds"></label>
+      <label class="f wide">Date<input class="ip" id="w-date" data-k="date" type="date"></label>
+    </div>
+    <div class="wfoot" style="margin-top:22px"><button class="wbtn" id="wNext2" type="button">Next →</button><span class="wnote" id="wNameNote" style="margin:0"></span></div>
+  </div>
+  <div class="ws" id="ws-studio" hidden>
+    <div class="wgrid">
+      <div class="wpvbox"><canvas id="wpv3" width="1080" height="1920" aria-label="Live card preview"></canvas></div>
+      <div class="wctl">
+        <div><h3>Photo</h3><div class="wphoto"><button class="wbtn ghost" id="wPhotoBtn" type="button">Upload photo</button><button class="wlink2" id="wPhotoOff" type="button" hidden>Remove</button></div></div>
+        <div><h3>Flex mode</h3>
+          <div class="flexrow" id="wFlex" role="group" aria-label="What the card shows" style="justify-content:flex-start;margin:0">
+            <button class="fpill" type="button" data-flex="vibe" aria-pressed="false">Vibe / Lineup</button>
+            <button class="fpill" type="button" data-flex="capacity" aria-pressed="false">Capacity %</button>
+            <button class="fpill" type="button" data-flex="full" aria-pressed="false">Full Numbers</button>
+          </div>
+          <p class="flexnote" id="wFlexNote" style="text-align:left;margin:10px 0 0"></p>
+          <div class="wnums" id="wNums">
+            <label class="f" data-for="capacity full">Tickets sold<input class="ip" data-k="sold" type="number" min="0" inputmode="numeric"></label>
+            <label class="f" data-for="capacity full">Capacity<input class="ip" data-k="cap" type="number" min="0" inputmode="numeric"></label>
+            <label class="f" data-for="capacity" data-post="1">Sold out in<input class="ip" data-k="soldIn" placeholder="e.g. 4 days"></label>
+            <label class="f" data-for="full" data-post="1">Through the door<input class="ip" data-k="door" type="number" min="0" inputmode="numeric"></label>
+            <label class="f" data-for="full" data-post="1">Peak sales hour<input class="ip" data-k="peakHr" placeholder="e.g. 9pm Thu"></label>
+          </div>
+        </div>
+        <div><h3>Credits</h3><div class="wcred">
+          <label class="f">Your @handle<input class="ip" id="w-handle" data-k="handle" autocomplete="off" autocapitalize="off" placeholder="@yournight"></label>
+          <label class="f">DJs (optional)<input class="ip" id="w-dj" autocomplete="off" autocapitalize="off" placeholder="@kwesi.wav @nadiaxo"></label>
+          <label class="f">Photographer (optional)<input class="ip" id="w-ph" autocomplete="off" autocapitalize="off" placeholder="@shotbyrae"></label>
+        </div></div>
+        <div class="wfoot"><button class="wbtn" id="wGen" type="button">Generate Card →</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="ws" id="ws-export" hidden>
+    <div class="wfin">
+      <div class="wpvbox"><canvas id="wpv4" width="1080" height="1920" aria-label="Your finished card"></canvas></div>
+      <div>
+        <h2 id="wDoneH">Your card</h2>
+        <p class="wsub" id="wDoneS">Saves straight to your phone at full quality.</p>
+        <div class="wacts">
+          <button class="wbtn" id="wDl" type="button">Download PNG</button>
+          <button class="wbtn ghost" id="wCap" type="button">Copy Caption</button>
+          <label class="wsw" id="wWallRow"><input type="checkbox" id="wWall"><span>Post to SplitSheet Wall<em id="wWallNote">Public. Your numbers and credits, never your money.</em></span></label>
+          <button class="wlink2" id="wAgain" type="button">Make another card</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="band build" id="build">
   <div class="in">
     <style>
@@ -822,7 +945,7 @@ const SAMPLE={id:null,name:'Subframe: Winter Session',venue:'The Vault',city:'Le
   crew:[{l:'DJ',v:'@kwesi.wav'},{l:'DJ',v:'@nadiaxo'},{l:'Host',v:'@big.tunde'},{l:'Photos',v:'@shotbyrae'}],
   theme:'riso',font:'shoulders',accent:'theme',size:'story',gcSize:'post',anim:true,sponsor:'',show:{sold:true,door:true,pct:true},
   gross:3227.40,fees:291.10,costs:[{l:'Venue hire',v:900},{l:'DJs',v:650},{l:'Security',v:320},{l:'Reps commission',v:286},{l:'Ads + flyers',v:140}],
-  parts:[{l:'Dami',v:50},{l:'Reece',v:50}],role:'promoter',rm:[],badge:'',badgeOn:false,flex:'',peakHr:'9pm Thu'};
+  parts:[{l:'Dami',v:50},{l:'Reece',v:50}],role:'promoter',rm:[],badge:'',badgeOn:false,flex:'',peakHr:'9pm Thu',mode:'post'};
 const BLANK={name:'',venue:'',city:'',date:'',cap:'',sold:'',door:'',hl:'',soldIn:'',adv:'',doorSales:'',tiers:[],spotWho:'rep',reps:[],crew:[],sponsor:'',gross:'',fees:'',costs:[],parts:[]};
 const LISTS=['tiers','reps','crew','costs','parts','rm'];
 const norm=x=>{const s=Object.assign(structuredClone(SAMPLE),x||{});s.show=Object.assign({},SAMPLE.show,s.show);LISTS.forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});return s};
@@ -945,6 +1068,7 @@ const mTxt=(v,suffix,a,cu)=>{v=String(v??'').trim();a=a==null?1:a;cu=cu==null?CU
 const NUMK=new Set(['club100','club250','club500','club1000','shots400']);
 function earned(s){const L=[],add=k=>{if(MS[k]&&!L.includes(k))L.push(k)};
   if(isRM(s)){add(s.badge);const a=numOf((s.rm[0]||{}).v),b=numOf((s.rm[1]||{}).v);if(s.role==='dj'){if(a>=100)add('club100');if(numOf((s.rm[2]||{}).v)>=10)add('reloads')}else{if(b>0&&b<=24&&String((s.rm[1]||{}).v).trim()!=='')add('fast');if(a>=400)add('shots400')}return L}
+  if(s.mode==='pre')return L;
   const fm=flexOf(s);if(fm==='vibe')return L;                       /* no numbers, so no number badges */
   const sold=n(s.sold),cap=n(s.cap),pct=capPct(s),hd=headsOf(s),out=soldOutOf(s),
     num=hd>=1000?'club1000':hd>=500?'club500':hd>=250?'club250':'';
@@ -992,13 +1116,13 @@ function capHead(s){const pct=capPct(s),soin=String(s.soldIn||'').trim(),out=sol
   if(fin)return{key:'final',txt:'FINAL RELEASE',label:'last tickets on sale'};
   return null}
 const hasFinal=s=>(s.tiers||[]).some(x=>/final/i.test(x.l||'')&&n(x.v)>0);
-function vibeBlocks(e,s,bl,k){const{ctx,P,cw,u,t,fo,story}=e,cr=credsOf(s),djs=cr.filter(c=>c.role==='dj').map(c=>c.h),ph=cr.filter(c=>c.role==='photographer').map(c=>c.h);
+function vibeBlocks(e,s,bl,k,pre){const{ctx,P,cw,u,t,fo,story}=e,cr=credsOf(s),djs=cr.filter(c=>c.role==='dj').map(c=>c.h),ph=cr.filter(c=>c.role==='photographer').map(c=>c.h);
   if(djs.length){const L=djs.slice(0,4),ls=(story?112:84)*u*Math.max(k,.7);
     bl.push({f:'crew',h:56*u+L.length*ls,draw:y=>{ctx.fillStyle=t.sub;ctx.font=F(800,34*u,BODY);ctx.fillText(djs.length>1?'Lineup':'On the decks',P,y+34*u);
       ctx.fillStyle=t.acc;if(s.theme==='riso'&&!e.img)ctx.globalCompositeOperation='multiply';
       L.forEach((w,i)=>{const fs=fit(ctx,w,cw,ls*.86,fo.w,fo.f,34);ctx.font=F(fo.w,fs,fo.f);ctx.fillText(w,P,y+56*u+i*ls+ls*.74)});ctx.globalCompositeOperation='source-over'}})}
-  if(ph.length)bl.push(tag(bLine(e,'Photos '+ph.join('  '),40,800,t.ink,12*u),'crew'));
-  if(!djs.length&&!ph.length)bl.push(tag(bLine(e,'Add DJs and a photographer under Credits.',36,600,t.sub),'crew'))}
+  if(ph.length&&!pre)bl.push(tag(bLine(e,'Photos '+ph.join('  '),40,800,t.ink,12*u),'crew'));
+  if(!djs.length&&!ph.length&&!pre)bl.push(tag(bLine(e,'Add DJs and a photographer under Credits.',36,600,t.sub),'crew'))}
 function flexUI(){const r=$('#flexRow');if(!r)return;const on=tab==='story'&&!isRM(S);r.hidden=!on;$('#flexNote').hidden=!on;if(!on)return;
   const cur=flexOf(S),auto=!['vibe','capacity','full'].includes(S.flex);
   $$('#flexRow [data-flex]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.flex===cur)));
@@ -1045,6 +1169,20 @@ function drawVelocity(cv,s,tt){const V=velData(s);storyCard(cv,s,tt,[s.handle,fd
       ctx.globalAlpha*=.18;ctx.fillStyle=t.ink;rr(ctx,P,ry+48*u,cw,14*u,7*u);ctx.globalAlpha/=.18;ctx.fillStyle=t.acc;rr(ctx,P,ry+48*u,Math.max(14*u,cw*x.p/mx*a),14*u,7*u)})}})}
   if(bl.length<3)bl.push(tag(bLine(e,'Add sell-out time, advance vs door or tiers.',34,600,t.sub),'soldIn'));
   return bl},{gap:64})}
+
+/* pre-event countdown card */
+const daysTo=d=>{const x=pd(d);if(!x)return null;const t=new Date();t.setHours(0,0,0,0);x.setHours(0,0,0,0);return Math.round((x-t)/864e5)};
+function drawCountdown(cv,s,tt){storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>{const{ctx,P,cw,u,t,fo,story}=e,bl=[],fm=flexOf(s),d=daysTo(s.date),pct=capPct(s),
+    big=d==null?'COMING UP':d<=0?(d===0?'TONIGHT':'LIVE NOW'):d===1?'TOMORROW':d+' DAYS';
+  bl.push(tag(bTitle(e,big,1,(story?200:150)*u*k),'date'));
+  if(d!=null&&d>1)bl.push(tag(bLine(e,'to go',44,800,t.sub,6*u),'date'));
+  if(s.name)bl.push(tag(bLine(e,s.name,50,800,t.ink,18*u),'name'));
+  const vn=[s.venue,s.city].filter(Boolean).join(', ');if(vn)bl.push(tag(bLine(e,vn,40,700,t.sub,6*u),'venue'));
+  if(fm==='capacity'&&pct!=null)bl.push(tag(bLine(e,pct>=100?'SOLD OUT':pct+'% SOLD',story?96:76,900,t.acc,10*u),'nums'));
+  if(fm==='capacity'&&pct!=null&&pct>=85&&pct<100)bl.push(tag(bLine(e,'Final tickets',40,800,t.sub,4*u),'nums'));
+  if(fm==='full'&&has(s.sold)){const st=[[fmtN(n(s.sold)),'tickets sold']];if(has(s.cap)&&n(s.cap)>n(s.sold))st.push([fmtN(n(s.cap)-n(s.sold)),'left']);bl.push(bStats(e,st,k))}
+  if(fm==='vibe'||fm==='capacity'||fm==='full')vibeBlocks(e,s,bl,k,true);
+  return bl},{photo:1,gap:44})}
 
 /* card 2 when Vibe / Lineup is on: no sales info at all, just who played */
 function drawLineup(cv,s,tt){storyCard(cv,s,tt,[s.handle,fdate(s.date)],(e,k)=>{const{ctx,P,cw,u,t,fo,story}=e,bl=[],rows=crewLines((s.crew||[]).filter(c=>c&&String(c.v||'').trim()).map(c=>[c.l,c.v])).slice(0,5);
@@ -1138,14 +1276,14 @@ function drawRun(cv,s,tt){const R=runData();storyCard(cv,s,tt,[s.handle,R.range]
 
 const DRAW={turnout:drawTurnout,velocity:drawVelocity,bigup:drawBigUp,gc:drawGC,run:drawRun};
 const curWhich=()=>tab==='story'?CARDS[cardI]:tab;
-const draw=(cv,s,which,tt)=>(isRM(s)&&which==='turnout'?drawMHero:isRM(s)&&which==='velocity'?drawMRows:!isRM(s)&&which==='velocity'&&flexOf(s)==='vibe'?drawLineup:(DRAW[which]||drawTurnout))(cv,s,tt);
+const draw=(cv,s,which,tt)=>(!isRM(s)&&s.mode==='pre'?drawCountdown:isRM(s)&&which==='turnout'?drawMHero:isRM(s)&&which==='velocity'?drawMRows:!isRM(s)&&which==='velocity'&&flexOf(s)==='vibe'?drawLineup:(DRAW[which]||drawTurnout))(cv,s,tt);
 const sizeFor=(s,which)=>(which==='gc'?s.gcSize:s.size)==='post'?[1080,1350]:[1080,1920];
 
 /* ---------- preview loop ---------- */
 const pv=$('#pv');let t0=performance.now(),raf=0;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function frame(now){const w=curWhich(),[cw,ch]=sizeFor(S,w);if(pv.width!==cw||pv.height!==ch){pv.width=cw;pv.height=ch}
-  const el=(now-t0)/1000,anim=S.anim&&!reduce,tt=anim?cl(el/1.7):1;draw(pv,S,w,tt);if(typeof mirror==='function')mirror();if(anim&&el<1.8)raf=requestAnimationFrame(frame);else raf=0}
+  const el=(now-t0)/1000,anim=S.anim&&!reduce,tt=anim?cl(el/1.7):1;draw(pv,S,w,tt);if(typeof mirror==='function')mirror();if(typeof wzMirror==='function')wzMirror();if(anim&&el<1.8)raf=requestAnimationFrame(frame);else raf=0}
 const render=restart=>{if(restart)t0=performance.now();if(!raf)raf=requestAnimationFrame(frame);if(typeof bump==='function')bump()};
 const redraw=()=>{t0=performance.now()-5000;render()};
 
@@ -1224,7 +1362,7 @@ $('#photoIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
     S.photo=c.toDataURL('image/jpeg',.82);save();photoUI();if(tab==='story'&&cardI===1)setCard(0);else render(true);track('photo_added')};
   i.onerror=()=>{URL.revokeObjectURL(url);toast('That photo could not be read. Try a JPG or PNG.')};i.src=url};
 $('#photoOff').onclick=()=>{delete S.photo;save();photoUI();render(true)};
-function photoUI(){$('#photoOff').hidden=!S.photo}
+function photoUI(){$('#photoOff').hidden=!S.photo;if(typeof wzPhoto==='function')wzPhoto()}
 
 /* ---------- headline picks (form and edit sheet) ---------- */
 const HEADS=[['door','Heads'],['soldout','Sold out'],['sold','Tickets sold'],['pct','% capacity'],['custom','Custom']];
@@ -1431,6 +1569,10 @@ $('#dlVid').onclick=async()=>{const b=$('#dlVid'),m=mime();if(!m)return;b.disabl
   rec.stop();await done;b.disabled=false;b.textContent='Export video';track('video',lookProps(which));ph('card_exported',{format:'video',card_index:tab==='story'?cardI+1:which});deliver(new Blob(parts,{type:m.split(';')[0]}),fname(which)+'.'+(m.includes('mp4')?'mp4':'webm'),'video')};
 function captionText(){const w=curWhich();
   if(isRM(S)&&(w==='turnout'||w==='velocity')){const sh=rmShown(S),L=[S.name?S.name+(S.venue?' at '+S.venue:'')+'.':''].concat(sh.map(m=>`${m.l}: ${String(m.v).trim()}`));if(S.hl)L.push(S.hl);const b=badgeLabel(S);if(b)L.push(b);return L.filter(Boolean).join(' · ').replace(/\. ·/g,'.')}
+  if(!isRM(S)&&S.mode==='pre'){const fm=flexOf(S),cr=credsOf(S),djs=cr.filter(c=>c.role==='dj').map(c=>c.h),pct=capPct(S),d=daysTo(S.date),
+      when=d==null?'':d===0?'Tonight.':d===1?'Tomorrow.':d>1?d+' days to go.':'';
+    return [S.name?S.name+(S.venue?' at '+S.venue:'')+(S.city?', '+S.city:'')+'.':'',when,S.date?fdate(S.date)+'.':'',djs.length?'Lineup: '+djs.join(' ')+'.':'',
+      fm!=='vibe'&&pct!=null?(pct>=100?'Sold out.':pct+'% sold.'):'',fm==='full'&&has(S.sold)&&has(S.cap)&&n(S.cap)>n(S.sold)?fmtN(n(S.cap)-n(S.sold))+' tickets left.':'',S.sponsor?'Presented by '+S.sponsor+'.':''].filter(Boolean).join(' ')}
   if(!isRM(S)&&(w==='turnout'||w==='velocity')){const fm=flexOf(S),at=S.name?S.name+(S.venue?' at '+S.venue:'')+'.':'';
     if(fm==='vibe'){const cr=credsOf(S),djs=cr.filter(c=>c.role==='dj').map(c=>c.h),ph=cr.filter(c=>c.role==='photographer').map(c=>c.h);
       return [at,djs.length?'Lineup: '+djs.join(' ')+'.':'',ph.length?'Photos by '+ph.join(' ')+'.':'',S.hl||'Thank you to everyone who came.',S.sponsor?'Presented by '+S.sponsor+'.':''].filter(Boolean).join(' ')}
@@ -1576,7 +1718,7 @@ function parsePath(p){p=(decodeURIComponent(p||'/').replace(/\/+$/,'')||'/');if(
   if(p==='/how')return{v:'how'};
   if(p==='/events')return{v:'ev'};
   if(p==='/privacy'||p==='/terms')return{v:'legal',doc:p.slice(1)};
-  let m=/^\/create(?:\/(story|build))?$/.exec(p);if(m)return{v:'app',step:m[1]||'role'};
+  let m=/^\/create(?:\/(story|build|event|studio|export))?$/.exec(p);if(m)return{v:'app',step:m[1]||'role'};
   if(p==='/wall')return{v:'wall',kind:'global'};
   m=/^\/@([A-Za-z0-9._]{2,30})$/.exec(p);if(m)return{v:'wall',kind:'person',handle:m[1].toLowerCase()};
   m=/^\/([A-Za-z][A-Za-z0-9-]{1,40})$/.exec(p);if(m&&!RESERVED.has(m[1].toLowerCase()))return{v:'wall',kind:'city',city:m[1].toLowerCase()};
@@ -1597,7 +1739,7 @@ function route(){
   if(CURP==='/'&&LEGACY[location.hash]){const lg=LEGACY[location.hash];if(location.hash==='#make')FRESH=true;try{history.replaceState(null,'',lg)}catch(e){}CURP=lg}
   let r=parsePath(CURP);if(!r){try{history.replaceState(null,'','/')}catch(e){}CURP='/';r={v:'main'}}
   const IDS={main:'main',how:'howv',app:'app',ev:'ev',legal:'legal',wall:'wall'};
-  Object.keys(IDS).forEach(k=>$('#'+IDS[k]).hidden=k!==r.v);
+  Object.keys(IDS).forEach(k=>$('#'+IDS[k]).hidden=k!==r.v);fade($('#'+IDS[r.v]));
   CURV={main:'home',how:'how',app:'create',ev:'events',legal:r.doc||'legal',wall:r.kind?'wall-'+r.kind:'wall'}[r.v];
   $$('nav a.t').forEach(a=>a.getAttribute('href')===CURP?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(r.v!=='wall')document.title=TITLES[r.v]?TITLES[r.v]+' · SplitSheet':(r.v==='legal'?(r.doc==='terms'?'Terms':'Privacy')+' · SplitSheet':TITLE0);
@@ -1675,7 +1817,7 @@ function wallCredits(){const out=[],add=(role,h)=>{h=cleanH(h);if(okH(h)&&!out.s
   credsOf(S).forEach(c=>add(c.role,c.h));
   return out.slice(0,8)}
 async function postToWall(w){
-  if(posting||!SB||!$('#postWall').checked||w==='gc'||w==='run')return;
+  if(posting||!SB||!$('#postWall').checked||w==='gc'||w==='run'||S.mode==='pre')return;
   const h=cleanH(S.handle||(USER&&USER.handle));
   if(!okH(h)){toast('Add your handle to post to the wall');return}
   const title=(S.name||'').trim();if(!title){toast('Add an event name to post to the wall');return}
@@ -1726,13 +1868,81 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='gBack'){if(history.length>1)history.back();else go('/create')}
   else if(b.id==='gNoAngle'){FOCUS_NEXT=true;go('/create/build')}
   else if(b.id==='gSkip'){ph('gate_skipped');newNight();FOCUS_NEXT=true;go('/create/build')}});
+/* ---------- the 4-screen wizard: mode, event, studio, export ---------- */
+let WZ=false,GEN_NEXT=false;
+const WSTEPS=['role','event','studio','export'],WPATH={role:'/create',event:'/create/event',studio:'/create/studio',export:'/create/export'};
+const fade=el=>{if(!el)return;el.classList.remove('wfade');void el.offsetWidth;el.classList.add('wfade')};
+const isPre=()=>S.mode==='pre';
+function wzClear(){Object.assign(S,{name:'',venue:'',city:'',date:'',door:'',sold:'',cap:'',soldIn:'',adv:'',doorSales:'',tiers:[],reps:[],crew:[],hl:'',peakHr:'',badge:'',badgeOn:false,head:'door',flex:'',handle:(USER&&USER.handle)||''});delete S.photo}
+function pickMode(m){const fresh=isSample||!WZ;if(fresh)wzClear();WZ=true;S.mode=m;if(fresh||!S.flex)S.flex=m==='pre'?'vibe':'capacity';save();
+  ph('mode_selected',{mode:m});track('mode_selected',{mode:m});go(WPATH.event)}
+function wzCred(){const tok=t=>String(t||'').split(/[\s,]+/).map(x=>x.replace(/^@+/,'')).filter(Boolean).map(x=>'@'+x).slice(0,4),
+  keep=(S.crew||[]).filter(c=>!/^(dj|photos?)$/i.test(String(c.l||'').trim()));
+  S.crew=keep.concat(tok($('#w-dj').value).map(v=>({l:'DJ',v})),tok($('#w-ph').value).slice(0,1).map(v=>({l:'Photos',v})));save();redraw()}
+function wzPhoto(){const b=$('#wPhotoBtn');if(!b)return;b.textContent=S.photo?'Change photo':'Upload photo';$('#wPhotoOff').hidden=!S.photo}
+function wzSync(){ /* keep the headline stat honest for whatever numbers they typed */
+  if(S.head!=='custom'&&S.head!=='soldout')S.head=has(S.door)?'door':has(S.sold)?'sold':'door'}
+function wzUI(){const act=document.activeElement;
+  $$('#wiz [data-k]').forEach(el=>{if(el!==act)el.value=S[el.dataset.k]==null?'':S[el.dataset.k]});
+  const cr=(S.crew||[]),dj=cr.filter(c=>/^dj$/i.test(String(c.l||'').trim())).map(c=>c.v).join(' '),ph_=cr.filter(c=>/^photos?$/i.test(String(c.l||'').trim())).map(c=>c.v).join(' ');
+  if($('#w-dj')!==act)$('#w-dj').value=dj;if($('#w-ph')!==act)$('#w-ph').value=ph_;
+  const cur=flexOf(S),pre=isPre();
+  $$('#wFlex [data-flex]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.flex===cur)));
+  $$('#wNums [data-for]').forEach(l=>l.hidden=!(l.dataset.for.split(' ').includes(cur)&&(!l.dataset.post||!pre)));
+  $('#wNums').hidden=cur==='vibe';
+  $('#wFlexNote').textContent=(pre?{vibe:'Date, venue and lineup. No numbers.',capacity:'Shows how much of the room is sold, like 85% SOLD.',full:'Tickets sold and tickets left.'}
+    :{vibe:'Photos, lineup and venue. No ticket numbers.',capacity:'Percentage and status only. No headcount.',full:'Exact heads, peak sales hour and milestone badges.'})[cur]+(!pre&&cur==='capacity'?' Big night? Switch to Full Numbers.':'');
+  wzPhoto()}
+function wzMirror(){['wpv3','wpv4'].forEach(id=>{const c=$('#'+id);if(!c||!c.offsetParent||!pv.width)return;if(c.width!==pv.width||c.height!==pv.height){c.width=pv.width;c.height=pv.height}c.getContext('2d').drawImage(pv,0,0)})}
+function wzShow(step){WSTEPS.forEach(k=>{$('#ws-'+k).hidden=k!==step});const i=WSTEPS.indexOf(step);
+  $$('#wDots i').forEach((d,j)=>d.classList.toggle('on',j<=i));$('#wBack').hidden=i===0;$('#wBack').dataset.to=WPATH[WSTEPS[Math.max(0,i-1)]];
+  fade($('#ws-'+step));wzUI();
+  if(step==='export'){const pre=isPre();$('#wDoneH').textContent=pre?'Your countdown':'Your recap';$('#wWallRow').hidden=pre;
+    if(!pre){wallUI();$('#wWall').checked=$('#postWall').checked;$('#wWallNote').textContent=$('#woNote').textContent}}
+  ph('wizard_step',{step,mode:S.mode||null});
+  setTimeout(()=>{if(MOB())return;const f={event:'#w-name',studio:'#wPhotoBtn',export:'#wDl'}[step];const el=f&&$(f);el&&el.focus({preventScroll:true})},60)}
 function makeRoute(step){
-  if(FRESH||(!MKIN&&step==='role')){newNight();gRole=null;gAngle=null;GATE_SEEN=false}FRESH=false;MKIN=true;
-  let st=step;if(st==='story'&&!gRole){try{history.replaceState(null,'','/create')}catch(e){}CURP='/create';st='role'}
-  if(st==='role'){showGate(true,'role')}
-  else if(st==='story'){showGate(true,'story');renderAngles()}
-  else{showGate(false);fill();setTab('story');setCard(0);render(true);if(FOCUS_NEXT&&!MOB()){const f=$('#f-name');f&&f.focus({preventScroll:true})}FOCUS_NEXT=false}
-  scrollTo({top:0,left:0,behavior:'instant'});render(true)}
+  const legacy=step==='build';if(step==='story')step='event';if(step==='build')step='studio';
+  if(FRESH||(!MKIN&&step==='role')){newNight();WZ=false;gRole=null;gAngle=null;GATE_SEEN=false}FRESH=false;MKIN=true;
+  if(legacy){WZ=true;if(!S.mode)S.mode='post'}
+  const redir=to=>{try{history.replaceState(null,'',to)}catch(e){}CURP=to};
+  if(step!=='role'&&!(WZ||(S.name&&!isSample))){redir('/create');step='role'}
+  if((step==='studio'||step==='export')&&!String(S.name||'').trim()){redir('/create/event');step='event'}
+  showGate(false);fill();setTab('story');setCard(0);wzSync();wzShow(step);
+  scrollTo({top:0,left:0,behavior:'instant'});render(true);
+  if(step==='export'&&GEN_NEXT){GEN_NEXT=false;generate()}else if(step==='export'){CU=1;redraw()}}
+document.addEventListener('click',e=>{const b=e.target.closest('#wiz button');if(!b)return;
+  if(b.dataset.mode)return pickMode(b.dataset.mode);
+  if(b.id==='wBack')return go(b.dataset.to||'/create');
+  if(b.id==='wLinkBtn')return wzLink();
+  if(b.id==='wNext2'){if(!String(S.name||'').trim()){$('#wNameNote').textContent='Add the event name to continue.';$('#w-name').focus();return}$('#wNameNote').textContent='';return go(WPATH.studio)}
+  if(b.id==='wPhotoBtn')return $('#photoIn').click();
+  if(b.id==='wPhotoOff'){$('#photoOff').click();return}
+  if(b.dataset.flex!==undefined){setTimeout(()=>{wzSync();wzUI()},0);return}
+  if(b.id==='wGen'){GEN_NEXT=true;return go(WPATH.export)}
+  if(b.id==='wDl'){$('#postWall').checked=!isPre()&&$('#wWall').checked;lsSet(K_WALL,$('#postWall').checked);return $('#dlPng').click()}
+  if(b.id==='wCap')return $('#cap').click();
+  if(b.id==='wAgain'){FRESH=true;return go('/create')}});
+document.addEventListener('input',e=>{const el=e.target;if(!el.closest||!el.closest('#wiz'))return;
+  if(el.id==='w-dj'||el.id==='w-ph')return wzCred();
+  if(el.dataset.k){wzSync();redraw();if(el.dataset.k==='sold'||el.dataset.k==='cap'||el.dataset.k==='door')wzUI()}
+  if(el.id==='wLink')$('#wLinkNote').textContent=''});
+document.addEventListener('change',e=>{if(e.target.id==='wWall'){$('#postWall').checked=e.target.checked;lsSet(K_WALL,e.target.checked)}});
+document.addEventListener('paste',e=>{if(e.target.id==='wLink')setTimeout(wzLink,50)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const el=e.target;if(el.id==='wLink'){e.preventDefault();wzLink()}else if(el.closest&&el.closest('#ws-event')&&el.tagName==='INPUT'){e.preventDefault();$('#wNext2').click()}});
+const LINKOK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co)$/i;
+async function wzLink(){const raw=$('#wLink').value.trim(),note=$('#wLinkNote'),btn=$('#wLinkBtn');if(!raw)return;let u;
+  try{u=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)}catch(e){note.textContent='That does not look like a link.';return}
+  if(!LINKOK.test(u.hostname)){note.textContent='We read Fatsoma, Skiddle, Eventbrite, DICE, RA and Fixr links. Use the boxes for anything else.';return}
+  if(!CFG.supabaseUrl){note.textContent='Link reading is not switched on yet. Use the boxes below.';return}
+  note.textContent='Reading the page…';btn.disabled=true;
+  try{const r=await fetch(CFG.supabaseUrl+'/functions/v1/event-from-link',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.supabaseAnonKey,authorization:'Bearer '+CFG.supabaseAnonKey},body:JSON.stringify({url:u.href})}),
+      d=await r.json();if(!r.ok||!d||!(d.name||d.date))throw new Error('empty');
+    ['name','venue','city','date'].forEach(k=>{if(d[k])S[k]=String(d[k]).slice(0,k==='name'?120:80)});save();wzUI();redraw();
+    note.textContent='Filled in. Check the boxes below.';ph('link_pasted',{host:u.hostname,ok:true});track('link_pasted',{host:u.hostname,ok:true})}
+  catch(e){note.textContent='Could not read that page. Fill in the four boxes instead.';ph('link_pasted',{host:u.hostname,ok:false});track('link_pasted',{host:u.hostname,ok:false})}
+  finally{btn.disabled=false}}
+document.body.appendChild($('#msStack'));
 
 /* ---------- Generate: count-up, confetti, milestone toasts, jump to the export bar ---------- */
 function confetti(){if(reduce)return;const c=document.createElement('canvas'),d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;c.id='cfx';c.width=W*d;c.height=H*d;c.setAttribute('aria-hidden','true');document.body.appendChild(c);const x=c.getContext('2d');x.scale(d,d);
