@@ -359,16 +359,19 @@ button,input,select{font:inherit;color:inherit}
     <div class="wphoto"><button class="wbtn ghost" id="wPhotoBtn" type="button">Upload photo (optional)</button><button class="wlink2" id="wPhotoOff" type="button" hidden>Remove</button></div>
     <div class="wcred">
       <label class="f">Your @handle<input class="ip" id="w-handle" data-k="handle" autocomplete="off" autocapitalize="off" placeholder="@yournight"></label>
+      <p class="wnote" id="wFromLink" style="margin:0;text-align:left" hidden></p>
       <button class="wlink2 wtog" id="wCredTog" type="button" aria-expanded="false">+ Add credits (optional)</button>
       <div class="wcredmore" id="wCredMore" hidden>
         <label class="f">DJs<input class="ip" id="w-dj" autocomplete="off" autocapitalize="off" placeholder="@kwesi.wav @nadiaxo"></label>
         <label class="f">Photographer<input class="ip" id="w-ph" autocomplete="off" autocapitalize="off" placeholder="@shotbyrae"></label>
+        <p class="wnote" style="margin:0;text-align:left">Put a space between each name. Up to 4 DJs.</p>
       </div>
     </div>
     <div class="wfoot" style="justify-content:center"><button class="wbtn" id="wGen" type="button">Generate Drop →</button></div>
   </div>
-  <div class="ws" id="ws-export" hidden>
+  <div class="ws cin" id="ws-export" hidden>
     <div class="wdeck">
+      <button class="darr" id="dPrevB" type="button" aria-label="Previous slide">‹</button>
       <div class="dstage" id="dStage">
         <canvas id="dCv" width="720" height="1280" aria-label="Your story deck"></canvas>
         <div class="dbars" id="dBars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
@@ -376,18 +379,21 @@ button,input,select{font:inherit;color:inherit}
         <button class="dskip" id="dSkip" type="button" hidden>Skip →</button>
         <div class="dpause" id="dPause" hidden>❚❚ Paused</div>
       </div>
-      <div class="dside">
+      <button class="darr" id="dNextB" type="button" aria-label="Next slide">›</button>
+      <div class="dside" id="dSide">
         <h2 id="wDoneH">Your story</h2>
         <p class="wsub" id="wDoneS">Tap right for next, left for back, hold to pause.</p>
         <div class="wacts">
-          <button class="wbtn" id="dSave" type="button">Save Current Slide (PNG)</button>
-          <button class="wbtn ghost" id="dReel" type="button">Export 6s Reel</button>
-          <button class="wbtn ghost" id="dAll" type="button">Download All 5</button>
-          <button class="wbtn ghost" id="dShuffle" type="button">Shuffle Vibe ↻ <span id="dVibe"></span></button>
-          <button class="wbtn ghost" id="dReplay" type="button">Replay Reveal</button>
-          <button class="wbtn ghost" id="wCap" type="button">Copy Caption</button>
-          <label class="wsw" id="wWallRow"><input type="checkbox" id="wWall"><span>Post to Wall<em id="wWallNote">Public. Your numbers and credits, never your money.</em></span></label>
-          <div class="wtwo"><button class="wlink2" id="wEdit" type="button">← Edit details</button><button class="wlink2" id="wAgain" type="button">Make another</button></div>
+          <button class="wbtn pri" id="dSave" type="button"><span class="lg">Save Current Slide (PNG)</span><span class="sm">Save</span></button>
+          <button class="wbtn ghost pri" id="dReel" type="button"><span class="lg">Export 6s Reel</span><span class="sm">Reel</span></button>
+          <button class="wbtn ghost sec" id="dAll" type="button"><span class="lg">Download All 5</span><span class="sm">Download All 5</span></button>
+          <button class="wbtn ghost pri" id="dShuffle" type="button"><span class="lg">Shuffle Vibe ↻ <b id="dVibe"></b></span><span class="sm">Shuffle ↻</span></button>
+          <button class="wbtn ghost sec" id="dReplay" type="button"><span class="lg">Replay Reveal</span><span class="sm">Replay Reveal</span></button>
+          <button class="wbtn ghost sec" id="wCap" type="button"><span class="lg">Copy Caption</span><span class="sm">Copy Caption</span></button>
+          <label class="wsw sec" id="wWallRow"><input type="checkbox" id="wWall"><span>Post to Wall<em id="wWallNote">Public. Your numbers and credits, never your money.</em></span></label>
+          <div class="wtwo sec"><button class="wlink2" id="wEdit" type="button">← Edit details</button><button class="wlink2" id="wAgain" type="button">Make another</button></div>
+          <button class="wbtn ghost pri mob" id="dClose" type="button" aria-label="Close and edit"><span class="sm">✕</span></button>
+          <button class="wbtn ghost pri mob" id="dMore" type="button" aria-label="More options" aria-expanded="false"><span class="sm">⋯</span></button>
         </div>
       </div>
     </div>
@@ -875,7 +881,7 @@ details.acc>.sec{gap:12px}
 .qe .qr button:disabled{opacity:.35}
 .qe .qr .qd{background:var(--site);border-color:var(--site);color:#141414;padding:0 14px}
 @media(min-width:769px){.qe,.qstage{display:none!important}}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#141414;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#141414;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 </style>
 <footer class="foot">
@@ -980,15 +986,48 @@ svg [fill="#C6F432"]{fill:#1E1E23}svg [fill="#FFE800"]{fill:#26262C}svg [fill="#
 .wiz .wcsv .wlink2{text-align:center}
 .wiz .wfoot{justify-content:center}
 #ws-event .wfoot{justify-content:center}
-body.theater{background:#040406}
-body.theater .nav,body.theater .foot,body.theater .wbar,body.theater #sampleNote{display:none!important}
-body.theater #wiz,body.theater main,body.theater #app{background:#040406}
-body.theater .wdeck{max-width:1000px;margin:0 auto;align-items:center;min-height:calc(100vh - 40px);grid-template-columns:min(400px,calc((100vh - 48px)*9/16)) minmax(260px,360px);justify-content:center}
-body.theater .dstage{width:100%;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 90px rgba(0,0,0,.8)}
-body.theater .dside h2{font-size:30px}
+body.theater{overflow:hidden;background:#040406}
+body.theater .nav,body.theater .foot{visibility:hidden}
 .wtwo{display:flex;gap:22px;justify-content:space-between}
 #dVibe{opacity:.6;font-weight:700;font-size:13px;margin-left:6px}
-@media(max-width:820px){body.theater .wdeck{grid-template-columns:1fr;min-height:0;padding-top:8px}body.theater .dstage{width:min(100%,360px,calc((100vh - 24px)*9/16))}}
+
+/* cinema premiere overlay */
+#ws-export{position:fixed;inset:0;z-index:100;background:#040406;max-width:none;margin:0;padding:0;opacity:0;transition:opacity .4s ease;overflow:hidden;text-align:left}
+#ws-export[hidden]{display:none}
+#ws-export.on{opacity:1}
+#ws-export .wdeck{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px);width:100%;height:100dvh;max-width:none;margin:0;transform:scale(.965);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#ws-export.on .wdeck{transform:none}
+#ws-export .dstage{flex:none;height:88dvh;width:auto;aspect-ratio:9/16;max-width:calc(100vw - 480px);background:var(--vbg,#050507);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 100px rgba(0,0,0,.85);transition:background .35s}
+#ws-export .dstage canvas{object-fit:contain}
+#ws-export .dstage.fx canvas{animation:dfx .38s ease both}
+@keyframes dfx{from{opacity:.15;transform:scale(1.02)}to{opacity:1;transform:none}}
+#ws-export .darr{flex:none;appearance:none;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04);color:#fff;font-size:30px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s}
+#ws-export .darr:hover{background:rgba(255,255,255,.12);border-color:#4DA3FF}
+#ws-export .dside{flex:none;width:min(320px,26vw);min-width:250px}
+#ws-export .dside h2{font-size:clamp(28px,3vw,40px)}
+#ws-export .dside .wacts{max-width:none}
+#ws-export .wbtn span.sm,#ws-export .mob{display:none}
+#ws-export .dside button[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#ws-export,#ws-export .wdeck{transition:none}#ws-export .dstage.fx canvas{animation:none}}
+@media(max-width:767px){
+  #ws-export .wdeck{display:block;transform:none}
+  #ws-export .dstage{position:absolute;inset:0;width:100dvw;height:100dvh;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  #ws-export .dbars{top:max(10px,env(safe-area-inset-top));left:12px;right:12px}
+  #ws-export .dskip{top:max(24px,calc(env(safe-area-inset-top) + 14px))}
+  #ws-export .dpause{bottom:120px}
+  #ws-export .darr,#ws-export .dside h2,#ws-export .dside .wsub{display:none}
+  #ws-export .dside{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;min-width:0;z-index:6;background:rgba(12,12,16,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:8px}
+  #ws-export .dside .wacts{display:flex;flex-wrap:wrap;gap:8px}
+  #ws-export .wbtn{min-height:46px;padding:0 10px;font-size:14px;white-space:nowrap}
+  #ws-export .pri{order:1;flex:1 1 0;min-width:0}
+  #ws-export .sec{order:0;flex:1 1 100%;display:none}
+  #ws-export .dside.more .sec{display:flex}
+  #ws-export .dside.more .wbtn.sec{justify-content:center;align-items:center}
+  #ws-export .wbtn span.lg{display:none}#ws-export .wbtn span.sm,#ws-export .mob{display:inline}
+  #ws-export .wbtn.pri.mob{flex:0 0 46px;padding:0}
+  #ws-export .wbtn.sec .sm{display:inline}
+  #ws-export .wtwo.sec{justify-content:space-between}
+}
 ::selection{background:#4DA3FF;color:#0E0E10}
 </style>
 <script src="/config.js"></script>
@@ -1466,9 +1505,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 /* ---------- photo ---------- */
 $('#photoIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f),i=new Image();
   i.onload=()=>{const mx=1440,r=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(url);
-    S.photo=c.toDataURL('image/jpeg',.82);save();photoUI();if(tab==='story'&&cardI===1)setCard(0);else render(true);track('photo_added')};
+    S.photo=c.toDataURL('image/jpeg',.82);S.photoAuto=false;save();photoUI();if(tab==='story'&&cardI===1)setCard(0);else render(true);track('photo_added')};
   i.onerror=()=>{URL.revokeObjectURL(url);toast('That photo could not be read. Try a JPG or PNG.')};i.src=url};
-$('#photoOff').onclick=()=>{delete S.photo;save();photoUI();render(true)};
+$('#photoOff').onclick=()=>{delete S.photo;S.photoAuto=false;save();photoUI();render(true)};
 function photoUI(){$('#photoOff').hidden=!S.photo;if(typeof wzPhoto==='function')wzPhoto()}
 
 /* ---------- headline picks (form and edit sheet) ---------- */
@@ -1691,21 +1730,24 @@ function dPhoto(s){if(!s.photo){DIMG.src=null;DIMG.img=null;return null}
 function cover(c,im,x,y,w,h){const r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h)}
 const hashN=t=>{let h=7;for(const ch of String(t||'x'))h=(h*31+ch.charCodeAt(0))%100003;return h};
 /* ---- status states: no ticket counts or capacity needed ---- */
-const STATUS_PRETTY={fast:'Moving fast',almost:'Almost gone',soldout:'Sold out',steady:'Steady build'};
-const STATUS={fast:{big:'MOVING FAST',label:'TICKETS GOING QUICK',tag:'FAST'},almost:{big:'ALMOST GONE',label:'FINAL TICKETS',tag:'ALMOST GONE'},soldout:{big:'SOLD OUT',label:'NO TICKETS LEFT',post:'EVERY TICKET GONE',tag:'SOLD OUT'},steady:{big:'STEADY BUILD',label:'GROWING DAILY',tag:'STEADY'}};
+const STATUS_PRETTY={final:'Final release',fast:'Moving fast',almost:'Almost gone',soldout:'Sold out',steady:'Steady build'};
+const STATUS={final:{big:'FINAL RELEASE',label:'LAST TIER ON SALE',tag:'FINAL'},fast:{big:'MOVING FAST',label:'TICKETS GOING QUICK',tag:'FAST'},almost:{big:'ALMOST GONE',label:'FINAL TICKETS',tag:'ALMOST GONE'},soldout:{big:'SOLD OUT',label:'NO TICKETS LEFT',post:'EVERY TICKET GONE',tag:'SOLD OUT'},steady:{big:'STEADY BUILD',label:'GROWING DAILY',tag:'STEADY'}};
 function statData(s,pre){const st=STATUS[s.status],o={big:'',mid:'',label:'',small:''},cnt=has(s.sold)&&n(s.sold)>=250?fmtN(n(s.sold))+' TICKETS':'',pk=String(s.peakHr||'').trim();
   if(pre){const dd=daysTo(s.date);o.big=dd==null?'COMING UP':dd<=0?(dd===0?'TONIGHT':'LIVE NOW'):dd===1?'TOMORROW':dd+' DAYS OUT';if(st){o.mid=st.big;o.label=st.label}}
   else if(st){o.big=st.big;o.label=(s.status==='soldout'&&st.post)||st.label}else{o.big='THANK YOU';o.label='FOR COMING'}
   o.small=[cnt,pk?'PEAK SALES '+pk.toUpperCase():''].filter(Boolean).join('  ·  ');return o}
+function tierState(s){const T=(s.ltiers||[]).slice(0,5);if(T.length<2||s.statusSrc==='user')return null;let live=false;
+  return{tiers:T.map((t,i)=>{let st;if(s.status==='soldout'||t.a==='soldout')st='sold';else if(t.a==='limited')st='limited';else if(!live){live=true;st=(i===T.length-1||/final|last/i.test(t.n))?'final':'live'}else st='next';return{name:String(t.n||'Tier '+(i+1)),price:t.p||'',st}}),lab:'TICKET RELEASES'}}
 function momentum(s){let bars,lab='SALES MOMENTUM',cap=1;
+  if(!(Array.isArray(s.curve)&&s.curve.length>=3)){const tr=tierState(s);if(tr)return tr}
   if(Array.isArray(s.curve)&&s.curve.length>=3){const mx=Math.max(...s.curve)||1;bars=s.curve.map(x=>x/mx);lab=s.curveLab||'SALES CURVE'}
   else if(s.status){const N=16,sd=hashN(s.name),R=i=>{const x=Math.sin(sd*12.9898+i*78.233)*43758.5453;return x-Math.floor(x)};cap={almost:.92,steady:.8}[s.status]||1;
     bars=Array.from({length:N},(_,i)=>{const t=i/(N-1),nz=.84+.32*R(i),b={fast:Math.pow(1-t,1.8)*.9+.1,almost:.3+.6*Math.sin(Math.PI*Math.min(1,t*1.1))+.1*t,soldout:.5*Math.pow(1-t,1.2)+.2+(t>.8?(t-.8)*3.4:0),steady:.45+.12*Math.sin(t*5)}[s.status];return cl(b*nz)})}
   else return null;
   const tot=bars.reduce((a,b)=>a+b,0);let a=0;return{bars,cum:bars.map(x=>(a+=x)/tot*cap),lab}}
 function dkData(s){const pre=s.mode==='pre',cr=credsOf(s),city=String(s.city||'').trim(),up=t=>String(t||'').trim().toUpperCase();
-  return{pre,name:up(s.name)||'YOUR NIGHT',venue:up(s.venue),city:up(city),date:s.date?fdate(s.date):'',host:String(s.handle||'').trim(),
-    djs:cr.filter(x=>x.role==='dj').map(x=>x.h),ph:cr.filter(x=>x.role==='photographer').map(x=>x.h),
+  return{pre,name:up(s.name)||'YOUR NIGHT',venue:up(s.venue),city:up(city),date:s.date?fdate(s.date):'',host:String(s.handle||'').trim()||String(s.organizer||'').trim(),doors:/^\d{2}:\d{2}$/.test(s.doors||'')?s.doors:'',
+    djs:(()=>{const q=cr.filter(x=>x.role==='dj').map(x=>x.h);return q.length?q:(Array.isArray(s.performers)?s.performers.slice(0,4):[])})(),ph:cr.filter(x=>x.role==='photographer').map(x=>x.h),
     serial:'SPLITSHEET // #SS-'+(up(city).replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'NIGHT'),stat:statData(s,pre),chart:momentum(s)}}
 function ledgerCells(d){return[['HOSTED BY',d.host],['SOUNDS BY',d.djs.join('   ')],['SHOT BY',d.ph.join('   ')],['VENUE & DATE',[d.venue,d.date].filter(Boolean).join('   ')]].filter(x=>String(x[1]||'').trim())}
 const gridOf=n=>({cols:n===4?2:1,rows:n===4?2:Math.max(1,n)});
@@ -1751,7 +1793,17 @@ function typeWall(c,v,d,x,y,w,h,T,solidBg){c.save();c.beginPath();c.rect(x,y,w,h
     c.fillStyle=r%3===1?v.acc:'transparent';c.strokeStyle=r%3===1?v.acc:v.fg;c.lineWidth=4;c.textAlign='left';c.textBaseline='alphabetic';
     for(let q=-1;q*uw<w+uw;q++){const tx=x+q*uw-off;if(r%3===1)c.fillText(unit,tx,y+rh*r+rh*.86);else c.strokeText(unit,tx,y+rh*r+rh*.86)}}
   c.restore()}
-function chartPanel(c,v,m,x,y,w,h,tt,compact){if(!m)return;const pad=compact?20:34,top=y+(compact?18:78),bh=h-(top-y)-pad,N=m.bars.length,bw=(w-pad*2)/N;
+const TIER_TAG={sold:'SOLD OUT',live:'ON SALE',limited:'LAST FEW',final:'FINAL RELEASE',next:'UP NEXT'},TIER_FILL={sold:1,limited:.92,final:.7,live:.55,next:0};
+function tierPanel(c,v,m,x,y,w,h,tt,compact){const T=m.tiers,n=T.length,pad=compact?20:34;c.save();c.fillStyle=v.panel;c.fillRect(x,y,w,h);c.strokeStyle=v.fg;c.lineWidth=compact?3:4;c.strokeRect(x,y,w,h);
+  if(compact){const g=8,bw=(w-pad*2-(n-1)*g)/n;T.forEach((t,i)=>{const bx=x+pad+i*(bw+g),by=y+26,bh=44,k=eo(pcs(i*.1,.5+i*.1,tt));c.strokeStyle=v.fg;c.lineWidth=3;c.strokeRect(bx,by,bw,bh);c.fillStyle=t.st==='sold'?v.acc:v.fg;c.fillRect(bx,by,bw*TIER_FILL[t.st]*k,bh);
+      c.font=F(800,22,BODY);c.fillStyle=v.mut;c.textAlign='left';c.fillText(fitTxt(c,t.name.toUpperCase(),bw),bx,y+112)});c.restore();return}
+  dtx(c,m.lab,x+pad,y+50,28,v.mut,'left',800,BODY);const top=y+78,rh=Math.min(84,(h-78-18)/n);
+  T.forEach((t,i)=>{const ry=top+i*rh,k=eo(pcs(i*.08,.5+i*.08,tt)),ns=Math.min(30,rh*.4),bh=Math.max(10,rh*.22),by=ry+rh*.56;c.globalAlpha=eo(pcs(i*.06,.3+i*.06,tt));
+    const tag=TIER_TAG[t.st];dtx(c,tag,x+w-pad,ry+ns,Math.min(24,rh*.32),t.st==='sold'||t.st==='final'?v.acc:v.mut,'right',800,BODY);c.font=F(800,Math.min(24,rh*.32),BODY);const tw=c.measureText(tag).width;
+    const label=t.name.toUpperCase()+(t.price?'  '+t.price:'');dtx(c,fitTxt(c,label,w-pad*2-tw-24,ns,800,BODY),x+pad,ry+ns,ns,v.fg,'left',800,BODY);
+    c.strokeStyle=v.fg;c.lineWidth=3;c.strokeRect(x+pad,by,w-pad*2,bh);c.fillStyle=t.st==='sold'?v.acc:v.fg;c.fillRect(x+pad,by,(w-pad*2)*TIER_FILL[t.st]*k,bh);c.globalAlpha=1});c.restore()}
+function fitTxt(c,t,mw,sz,wt,f){if(sz!==undefined)c.font=F(wt,sz,f);let o=t;if(c.measureText(o).width<=mw)return o;while(o.length>3&&c.measureText(o+'…').width>mw)o=o.slice(0,-1);return o+'…'}
+function chartPanel(c,v,m,x,y,w,h,tt,compact){if(!m)return;if(m.tiers)return tierPanel(c,v,m,x,y,w,h,tt,compact);const pad=compact?20:34,top=y+(compact?18:78),bh=h-(top-y)-pad,N=m.bars.length,bw=(w-pad*2)/N;
   c.save();c.fillStyle=v.panel;c.fillRect(x,y,w,h);c.strokeStyle=v.fg;c.lineWidth=compact?3:4;c.strokeRect(x,y,w,h);
   if(!compact){dtx(c,m.lab,x+pad,y+50,28,v.mut,'left',800,BODY);dtx(c,'●',x+w-pad,y+50,26,v.acc,'right',800,BODY)}
   m.bars.forEach((b,i)=>{const k=eo(pcs(i*.03,i*.03+.4,tt)),hh=Math.max(6,b*bh*k);c.fillStyle=i>=N-3?v.fg:v.acc;c.fillRect(x+pad+i*bw+bw*.12,top+bh-hh,bw*.76,hh)});
@@ -1763,7 +1815,7 @@ function chartPanel(c,v,m,x,y,w,h,tt,compact){if(!m)return;const pad=compact?20:
 function slide1(c,d,s,tt,T,v){paint(v,c,0,tt,T);topTag(c,0,v.fg);
   const P=84,t=wrapFit(c,d.name,DW-P*2,3,250,110,900,DISP),y0=1010,bh=t.sz*.92*t.lines.length;
   withEnt(c,v,eo(pcs(.08,.62,tt)),P,y0+bh/2,()=>t.lines.forEach((l,i)=>dtx(c,l,P,y0+t.sz*.86+i*t.sz*.92,t.sz,v.fg,'left',900)));
-  const by=y0+bh+70,a2=eo(pcs(.45,.85,tt));c.globalAlpha=a2;dtx(c,vc(d)||' ',P,by,52,v.mut,'left',800,DISP);if(d.date)dtx(c,d.date,P,by+64,38,v.fg,'left',700,BODY);
+  const by=y0+bh+70,a2=eo(pcs(.45,.85,tt));c.globalAlpha=a2;dtx(c,vc(d)||' ',P,by,52,v.mut,'left',800,DISP);if(d.date)dtx(c,[d.date,d.doors?'DOORS '+d.doors:''].filter(Boolean).join('  ·  '),P,by+64,38,v.fg,'left',700,BODY);
   c.fillStyle=v.acc;c.fillRect(P,y0-52,170*eo(pcs(.5,.9,tt)),10);c.globalAlpha=1}
 function slide2(c,d,s,tt,T,v){paint(v,c,1,tt,T);const st=d.stat,P=70,mw=DW-P*2,ch=d.chart?400:0,bg=wrapFit(c,st.big,mw,2,380,90,900,DISP),lh=bg.sz*.9,
     mz=st.mid?fit(c,st.mid,mw,bg.sz*.45,900,DISP,60):0,blockH=lh*bg.lines.length+(st.mid?mz*.95+16:0)+(st.label?72:0)+(st.small?60:0),total=blockH+(ch?ch+50:0),top=Math.max(330,(DH-total)/2-30);
@@ -1846,10 +1898,12 @@ async function deckCopyCaption(){const ok=await copyText(deckCaption());toast(ok
 const DK={i:0,el:0,T:0,paused:false,phase:'idle',rev0:0,last:0,raf:0,pi:0},SLIDE_SEC=4.5,REV_SEC=3.5,auto=!reduce;
 window.__deck=DK;
 function vibeLab(){const e=$('#dVibe');if(e)e.textContent=vibeOf(S).name}
-function deckEnter(withReveal){const cv=$('#dCv');if(!cv)return;vibeLab();DK.i=0;DK.el=0;DK.paused=false;$('#dPause').hidden=true;
+function deckEnter(withReveal){const cv=$('#dCv');if(!cv)return;vibeLab();vibeBg();DK.i=0;DK.el=0;DK.paused=false;$('#dPause').hidden=true;
   if(withReveal&&!reduce){DK.phase='reveal';DK.rev0=performance.now();$('#dSkip').hidden=false}else{DK.phase='deck';$('#dSkip').hidden=true}
-  DK.last=performance.now();cancelAnimationFrame(DK.raf);DK.raf=requestAnimationFrame(deckFrame);ph('deck_started',{reveal:!!withReveal,mode:S.mode||null})}
-function deckGo(i){DK.i=Math.max(0,Math.min(4,i));DK.el=0;DK.phase='deck';DK.paused=false;$('#dSkip').hidden=true}
+  vibeBg();DK.last=performance.now();cancelAnimationFrame(DK.raf);DK.raf=requestAnimationFrame(deckFrame);ph('deck_started',{reveal:!!withReveal,mode:S.mode||null})}
+function stageFx(){const st=$('#dStage');if(!st||reduce)return;st.classList.remove('fx');void st.offsetWidth;st.classList.add('fx')}
+function deckGo(i,quiet){DK.i=Math.max(0,Math.min(4,i));DK.el=0;DK.phase='deck';DK.paused=false;$('#dSkip').hidden=true;vibeBg();if(!quiet)stageFx()}
+function vibeBg(){const st=$('#dStage');if(st)st.style.setProperty('--vbg',DK.phase==='reveal'?'#050507':vibeOf(S).bg)}
 const deckNext=()=>{if(DK.i<4)deckGo(DK.i+1)},deckPrev=()=>deckGo(DK.el>1.2||DK.i===0?DK.i:DK.i-1);
 function deckBars(){$$('#dBars b').forEach((b,j)=>{const f=DK.phase==='reveal'?0:j<DK.i?1:j===DK.i?Math.min(1,DK.el/SLIDE_SEC):0;b.style.transform=`scaleX(${f})`})}
 function deckFrame(now){const cv=$('#dCv');if(!cv||$('#ws-export').hidden||$('#app').hidden){DK.raf=0;return}
@@ -1863,17 +1917,17 @@ function deckFrame(now){const cv=$('#dCv');if(!cv||$('#ws-export').hidden||$('#a
   const stop=()=>{clearTimeout(ht);if(held){DK.paused=false;$('#dPause').hidden=true;held=false}};
   tp.addEventListener('pointerup',e=>{if(DK.phase==='reveal')return;if(held){stop();return}clearTimeout(ht);const r=tp.getBoundingClientRect();(e.clientX-r.left)<r.width*.35?deckPrev():deckNext()});
   tp.addEventListener('pointercancel',stop);tp.addEventListener('pointerleave',()=>{if(held)stop()});
-  addEventListener('keydown',e=>{if($('#ws-export').hidden||$('#app').hidden)return;if(e.target.matches&&e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')deckNext();else if(e.key==='ArrowLeft')deckPrev()})})();
+  addEventListener('keydown',e=>{if($('#ws-export').hidden||$('#app').hidden)return;if(e.target.matches&&e.target.matches('input,textarea'))return;if(e.key==='Escape'){go(WPATH.studio);return}if(e.key==='ArrowRight')deckNext();else if(e.key==='ArrowLeft')deckPrev()})})();
 /* ---- exports ---- */
 const slideSlug=()=>slug(S.name)||'night';
 function slideBlob(i){const c=document.createElement('canvas');c.width=DW;c.height=DH;drawSlide(c,S,i,1,2.4);return new Promise(r=>c.toBlob(r,'image/png'))}
 async function deckSaveOne(){const i=DK.i,b=await slideBlob(i);postToWall('deck');if(b){deliver(b,`${slideSlug()}-slide-0${i+1}.png`,'image');track('download',{card:'slide'+(i+1)});ph('card_exported',{format:'png',slide:i+1})}}
 async function deckSaveAll(){postToWall('deck');const items=[];for(let i=0;i<5;i++){const b=await slideBlob(i);if(b)items.push({blob:b,name:`${slideSlug()}-slide-0${i+1}.png`,kind:'image'})}deliverMany(items);track('download_all',{card:'deck'});ph('card_exported',{format:'png_set',slides:5})}
-async function deckReel(){const m=mime(),btn=$('#dReel');if(!m)return;btn.disabled=true;const old=btn.textContent;btn.textContent='Recording 6s…';
+async function deckReel(){const m=mime(),btn=$('#dReel');if(!m)return;btn.disabled=true;const lg=btn.querySelector('.lg'),sm=btn.querySelector('.sm'),o1=lg.textContent,o2=sm.textContent;lg.textContent='Recording 6s…';sm.textContent='…';
   const c=document.createElement('canvas');c.width=DW;c.height=DH;drawSlide(c,S,0,0,0);
   const rec=new MediaRecorder(c.captureStream(30),{mimeType:m,videoBitsPerSecond:8e6}),parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);const done=new Promise(r=>rec.onstop=r);rec.start();
   const st=performance.now(),per=1.2;await new Promise(r=>{const step=()=>{const el=(performance.now()-st)/1000;if(el>=6){r();return}const i=Math.min(4,Math.floor(el/per)),lt=el-i*per;drawSlide(c,S,i,eo(lt/.5),el);requestAnimationFrame(step)};step()});
-  rec.stop();await done;btn.disabled=false;btn.textContent=old;postToWall('deck');track('video',{card:'reel'});ph('card_exported',{format:'video',reel:true});
+  rec.stop();await done;btn.disabled=false;lg.textContent=o1;sm.textContent=o2;postToWall('deck');track('video',{card:'reel'});ph('card_exported',{format:'video',reel:true});
   deliver(new Blob(parts,{type:m.split(';')[0]}),`${slideSlug()}-reel.${m.includes('mp4')?'mp4':'webm'}`,'video')}
 
 $('#dlVid').onclick=async()=>{const b=$('#dlVid'),m=mime();if(!m)return;b.disabled=true;b.textContent='Recording…';
@@ -2237,17 +2291,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='gNoAngle'){FOCUS_NEXT=true;go('/create/build')}
   else if(b.id==='gSkip'){ph('gate_skipped');newNight();FOCUS_NEXT=true;go('/create/build')}});
 /* ---------- the 4-screen wizard: mode, event, studio, export ---------- */
-let WZ=false,GEN_NEXT=false;
+let WZ=false,GEN_NEXT=false,WCUR='';
 const WSTEPS=['role','event','studio','export'],WPATH={role:'/create',event:'/create/event',studio:'/create/studio',export:'/create/export'};
 const fade=el=>{if(!el)return;el.classList.remove('wfade');void el.offsetWidth;el.classList.add('wfade')};
 const isPre=()=>S.mode==='pre';
-function wzClear(){Object.assign(S,{theme:'mono',accent:'theme',status:'',curve:null,curveLab:'',name:'',venue:'',city:'',date:'',door:'',sold:'',cap:'',soldIn:'',adv:'',doorSales:'',tiers:[],reps:[],crew:[],hl:'',peakHr:'',badge:'',badgeOn:false,head:'door',flex:'',handle:(USER&&USER.handle)||''});delete S.photo}
+function wzClear(){Object.assign(S,{theme:'mono',accent:'theme',status:'',statusSrc:'',curve:null,curveLab:'',organizer:'',performers:[],doors:'',ltiers:[],photoAuto:false,name:'',venue:'',city:'',date:'',door:'',sold:'',cap:'',soldIn:'',adv:'',doorSales:'',tiers:[],reps:[],crew:[],hl:'',peakHr:'',badge:'',badgeOn:false,head:'door',flex:'',handle:(USER&&USER.handle)||''});delete S.photo}
 function pickMode(m){const fresh=isSample||!WZ;if(fresh)wzClear();WZ=true;S.mode=m;if(fresh||!S.flex)S.flex=m==='pre'?'vibe':'capacity';save();
   ph('mode_selected',{mode:m});track('mode_selected',{mode:m});go(WPATH.event)}
 function wzCred(){const tok=t=>String(t||'').split(/[\s,]+/).map(x=>x.replace(/^@+/,'')).filter(Boolean).map(x=>'@'+x).slice(0,4),
   keep=(S.crew||[]).filter(c=>!/^(dj|photos?)$/i.test(String(c.l||'').trim()));
   S.crew=keep.concat(tok($('#w-dj').value).map(v=>({l:'DJ',v})),tok($('#w-ph').value).slice(0,1).map(v=>({l:'Photos',v})));save();redraw()}
-function wzPhoto(){const b=$('#wPhotoBtn');if(!b)return;b.textContent=S.photo?'Change photo':'Upload photo (optional)';$('#wPhotoOff').hidden=!S.photo}
+function wzPhoto(){const b=$('#wPhotoBtn');if(!b)return;b.textContent=S.photo?'Change photo':'Upload photo (optional)';$('#wPhotoOff').hidden=!S.photo;const fl=$('#wFromLink'),bits=[];if(S.photoAuto)bits.push('Using the cover image from your link.');if(S.organizer)bits.push('Host: '+S.organizer+'.');if(S.performers&&S.performers.length)bits.push('Lineup: '+S.performers.slice(0,4).join(', ')+'.');if(fl){fl.hidden=!bits.length;fl.textContent=bits.join(' ')+(bits.length&&(S.organizer||(S.performers||[]).length)?' Add handles below to replace them.':'')}}
 function wzSync(){ /* keep the headline stat honest for whatever numbers they typed */
   if(S.head!=='custom'&&S.head!=='soldout')S.head=has(S.door)?'door':has(S.sold)?'sold':'door'}
 function wzUI(){const act=document.activeElement;
@@ -2268,7 +2322,10 @@ function parseCurve(txt){const rows=String(txt).split(/\r?\n/).map(r=>r.split(/[
   return{curve:v.map(x=>Math.max(0,x)),lab:hdr&&hdr[pick]?String(hdr[pick]).toUpperCase().slice(0,26):'SALES CURVE'}}
 const wzMirror=()=>{};
 const wallSync=()=>{$('#postWall').checked=!isPre()&&$('#wWall').checked;lsSet(K_WALL,$('#postWall').checked)};
-function wzShow(step){WSTEPS.forEach(k=>{$('#ws-'+k).hidden=k!==step});const i=WSTEPS.indexOf(step);
+function wzShow(step){const ov=$('#ws-export');WCUR=step;
+  WSTEPS.forEach(k=>{if(k==='export')return;const el=$('#ws-'+k);if(step==='export'){if(!el.hidden)setTimeout(()=>{if(WCUR==='export')el.hidden=true},430)}else el.hidden=k!==step});
+  if(step==='export'){ov.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')))}
+  else if(!ov.hidden){ov.classList.remove('on');setTimeout(()=>{if(WCUR!=='export')ov.hidden=true},reduce?0:420)}const i=WSTEPS.indexOf(step);
   $$('#wDots i').forEach((d,j)=>d.classList.toggle('on',j<=i));$('#wBack').hidden=i===0;$('#wBack').dataset.to=WPATH[WSTEPS[Math.max(0,i-1)]];
   fade($('#ws-'+step));wzUI();document.body.classList.toggle('theater',step==='export');if(step==='studio')credTog(!!($('#w-dj').value||$('#w-ph').value));
   if(step==='export'){const pre=isPre();$('#wDoneH').textContent=pre?'Your countdown':'Your recap';$('#dReel').hidden=!canRec();$('#wWallRow').hidden=pre;
@@ -2284,7 +2341,7 @@ function makeRoute(step){
   if((step==='studio'||step==='export')&&!String(S.name||'').trim()){redir('/create/event');step='event'}
   showGate(false);fill();setTab('story');setCard(0);wzSync();wzShow(step);
   scrollTo({top:0,left:0,behavior:'instant'});render(true);
-  if(step==='export'){const g=GEN_NEXT;GEN_NEXT=false;deckEnter(g)}}
+  if(step==='export'){const g=GEN_NEXT;GEN_NEXT=false;setTimeout(()=>{if(WCUR==='export')deckEnter(g)},g&&!reduce?380:0)}}
 document.addEventListener('click',e=>{const b=e.target.closest('#wiz button');if(!b)return;
   if(b.dataset.mode)return pickMode(b.dataset.mode);
   if(b.id==='wBack')return go(b.dataset.to||'/create');
@@ -2292,13 +2349,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('#wiz button');if
   if(b.id==='wNext2'){if(!String(S.name||'').trim()){$('#wNameNote').textContent='Add the event name to continue.';$('#w-name').focus();return}$('#wNameNote').textContent='';return go(WPATH.studio)}
   if(b.id==='wPhotoBtn')return $('#photoIn').click();
   if(b.id==='wPhotoOff'){$('#photoOff').click();return}
-  if(b.dataset.status){S.status=S.status===b.dataset.status?'':b.dataset.status;save();wzUI();ph('status_picked',{status:S.status||null});return}
+  if(b.dataset.status){S.status=S.status===b.dataset.status?'':b.dataset.status;S.statusSrc=S.status?'user':'';save();wzUI();ph('status_picked',{status:S.status||null});return}
   if(b.id==='wCsvBtn'){$('#wCsv').click();return}
   if(b.id==='wCsvOff'){S.curve=null;S.curveLab='';save();wzUI();return}
   if(b.id==='wCredTog'){credTog($('#wCredMore').hidden);return}
   if(b.id==='wGen'){S.vibe=pickVibe(S.vibe);save();GEN_NEXT=true;return go(WPATH.export)}
   if(b.id==='dShuffle'){S.vibe=pickVibe(S.vibe);save();vibeLab();deckGo(DK.phase==='reveal'?0:DK.i);return}
-  if(b.id==='wEdit')return go(WPATH.studio);
+  if(b.id==='wEdit'||b.id==='dClose')return go(WPATH.studio);
+  if(b.id==='dMore'){const sd=$('#dSide');sd.classList.toggle('more');b.setAttribute('aria-expanded',String(sd.classList.contains('more')));return}
+  if(b.id==='dNextB')return deckNext();
+  if(b.id==='dPrevB')return deckPrev();
   if(b.id==='dSave'){wallSync();return deckSaveOne()}
   if(b.id==='dAll'){wallSync();return deckSaveAll()}
   if(b.id==='dReel'){wallSync();return deckReel()}
@@ -2316,6 +2376,8 @@ document.addEventListener('change',e=>{if(e.target.id!=='wCsv')return;const f=e.
   f.text().then(t=>{const r=parseCurve(t);if(!r){$('#wStatusNote').textContent='Could not find a column of numbers in that CSV.';return}S.curve=r.curve;S.curveLab=r.lab;save();wzUI();$('#wStatusNote').textContent='Real sales curve added to your slides.';track('csv_added',{points:r.curve.length})})});
 document.addEventListener('paste',e=>{if(e.target.id==='wLink')setTimeout(wzLink,50)});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const el=e.target;if(el.id==='wLink'){e.preventDefault();wzLink()}else if(el.closest&&el.closest('#ws-event')&&el.tagName==='INPUT'){e.preventDefault();$('#wNext2').click()}});
+function wzCover(u){const i=new Image();i.onload=()=>{const r=Math.min(1,1440/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+  if(S.photo&&!S.photoAuto)return;S.photo=c.toDataURL('image/jpeg',.82);S.photoAuto=true;save();wzPhoto();redraw()};i.src=u}
 const LINKOK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co)$/i;
 async function wzLink(){const raw=$('#wLink').value.trim(),note=$('#wLinkNote'),btn=$('#wLinkBtn');if(!raw)return;let u;
   try{u=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)}catch(e){note.textContent='That does not look like a link.';return}
@@ -2324,8 +2386,11 @@ async function wzLink(){const raw=$('#wLink').value.trim(),note=$('#wLinkNote'),
   note.textContent='Reading the page…';btn.disabled=true;
   try{const r=await fetch(CFG.supabaseUrl+'/functions/v1/event-from-link',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.supabaseAnonKey,authorization:'Bearer '+CFG.supabaseAnonKey},body:JSON.stringify({url:u.href})}),
       d=await r.json();if(!r.ok||!d||!(d.name||d.date))throw new Error('empty');
-    ['name','venue','city','date'].forEach(k=>{if(d[k])S[k]=String(d[k]).slice(0,k==='name'?120:80)});if(STATUS[d.status])S.status=d.status;save();wzUI();redraw();
-    note.textContent='Filled in. Check the boxes below.';ph('link_pasted',{host:u.hostname,ok:true});track('link_pasted',{host:u.hostname,ok:true})}
+    ['name','venue','city','date'].forEach(k=>{if(d[k])S[k]=String(d[k]).slice(0,k==='name'?120:80)});S.organizer=String(d.organizer||'').slice(0,60);S.performers=Array.isArray(d.performers)?d.performers.map(x=>String(x).slice(0,40)).slice(0,4):[];S.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';
+      S.ltiers=Array.isArray(d.tiers)?d.tiers.slice(0,5).map(t=>({n:String(t.n||'').slice(0,28),p:String(t.p||'').slice(0,10),a:['soldout','limited','in'].includes(t.a)?t.a:'in'})):[];
+      if(STATUS[d.status]){S.status=d.status;S.statusSrc='link'}else if(S.statusSrc==='link'){S.status='';S.statusSrc=''}
+      if(d.image&&(!S.photo||S.photoAuto))wzCover(d.image);save();wzUI();redraw();
+    note.textContent='Filled in'+(d.image?', with the cover image':'')+'. Check the boxes below.';ph('link_pasted',{host:u.hostname,ok:true});track('link_pasted',{host:u.hostname,ok:true})}
   catch(e){note.textContent='Could not read that page. Fill in the four boxes instead.';ph('link_pasted',{host:u.hostname,ok:false});track('link_pasted',{host:u.hostname,ok:false})}
   finally{btn.disabled=false}}
 document.body.appendChild($('#msStack'));
