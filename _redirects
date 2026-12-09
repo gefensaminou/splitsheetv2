@@ -1,0 +1,4 @@
+# Direct links to wall pages (/wall, /leeds, /@handle) are resolved in the browser.
+# Cloudflare Pages serves real files first, so this only catches paths with no file
+# behind them. Without it those links return the Pages 404 page.
+/*    /index.html    200

@@ -1283,6 +1283,29 @@ async function deliverMany(items){if(dlMode===null){const d=await dlP;dlMode=d||
 const deliver=(blob,name,kind)=>deliverMany([{blob,name,kind}]);
 const fname=w=>slug(w==='run'?runData().title:S.name)+'-'+({turnout:'1-turnout',velocity:'2-how-it-sold',bigup:'3-big-up',gc:'for-the-gc',run:'run-recap'})[w];
 const pngOf=w=>new Promise(res=>{const[cw,ch]=sizeFor(S,w),c=document.createElement('canvas');c.width=cw;c.height=ch;draw(c,S,w,1);c.toBlob(res,'image/png')});
+/* The copy that goes to the wall database. The download stays a full-quality PNG;
+   this one is downscaled and compressed to stay under WALL_MAX (~200KB), so the
+   1GB free tier holds roughly 5,000 cards instead of about 600. */
+const WALL_MAX=200*1024,WALL_W=810,
+  encodeC=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
+async function wallBlob(w,st){
+  const s=st||S,[cw,ch]=sizeFor(s,w),full=document.createElement('canvas');
+  full.width=cw;full.height=ch;draw(full,s,w,1);
+  let scale=Math.min(1,WALL_W/cw),best=null,type='image/webp';
+  for(let pass=0;pass<2;pass++){
+    const c=document.createElement('canvas');c.width=Math.round(cw*scale);c.height=Math.round(ch*scale);
+    const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(full,0,0,c.width,c.height);
+    for(const q of [.82,.72,.62,.5]){
+      let b=await encodeC(c,type,q);
+      if(b&&type==='image/webp'&&b.type!=='image/webp'){type='image/jpeg';b=await encodeC(c,type,q)}
+      if(!b)break;
+      best={blob:b,type:b.type,w:c.width,h:c.height};
+      if(b.size<=WALL_MAX)return best;
+    }
+    scale*=.75; // still too heavy (usually a photo card): drop the pixels, not the quality
+  }
+  return best;
+}
 const CAN_SHARE_FILES=!!(navigator.canShare&&(()=>{try{return navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]})}catch(e){return false}})());
 let VER=0,shareReady=null,shareT=null;
 function bump(){VER++;shareReady=null;if(!CAN_SHARE_FILES||!(TOUCH||IN_APP))return;clearTimeout(shareT);shareT=setTimeout(async()=>{const v=VER,w=curWhich(),b=await pngOf(w);if(b&&v===VER)shareReady={v,file:new File([b],fname(w)+'.png',{type:'image/png'})}},450)}
