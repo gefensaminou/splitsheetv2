@@ -71,6 +71,7 @@ button{font:700 15px "Space Mono",monospace;cursor:pointer;border-radius:4px}
       <div class="fr"><label for="f-city">CITY</label><input id="f-city" data-k="city" placeholder="Leeds" maxlength="80" autocomplete="off"></div>
       <div class="fr"><label for="f-date">DATE</label><input id="f-date" data-k="date" type="date"></div>
       <button class="print" id="print" type="button" disabled>PRINT RECEIPT ↓</button>
+      <div class="note" id="hint" style="text-align:center" hidden>On a phone, tap Save Image to put it in Photos.</div>
     </div>
   </div>
   <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="Receipt preview"></canvas></div>
@@ -142,7 +143,15 @@ async function read(){
 $('#read').onclick=read;
 $('#link').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();read()}});
 $('#link').addEventListener('paste',()=>setTimeout(read,60));
-$('#print').onclick=()=>{draw();$('#cv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(E.name||'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-receipt.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')};
+$('#print').onclick=()=>{draw();$('#cv').toBlob(async b=>{
+  const fn=(E.name||'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-receipt.png';
+  const file=new File([b],fn,{type:'image/png'});
+  const touch=matchMedia('(pointer:coarse)').matches;
+  /* On phones the share sheet has Save Image, which goes to Photos. A plain download lands in Files. */
+  if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')};
+if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)$('#hint').hidden=false;
 draw();
 if(document.fonts&&document.fonts.load){Promise.all(["900 128px 'Big Shoulders Display'","700 32px 'Space Mono'","400 32px 'Space Mono'"].map(f=>document.fonts.load(f))).then(redraw).catch(()=>{});document.fonts.ready.then(redraw)}
 })();
