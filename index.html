@@ -28,7 +28,7 @@ html,body{margin:0}
 body{background:#E9E4D8;color:#1A1A1A;font-family:"Space Mono",ui-monospace,monospace;min-height:100dvh}
 .logo{position:absolute;left:clamp(16px,4vw,48px);top:22px;display:flex;align-items:center;gap:10px;font:800 21px Manrope,system-ui,sans-serif}
 .logo i{width:14px;height:14px;background:#2340FF;border-radius:3px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(28px,6vw,90px);align-items:center;max-width:1120px;margin:0 auto;min-height:100dvh;padding:90px clamp(16px,4vw,48px) 48px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(28px,6vw,90px);align-items:start;max-width:1120px;margin:0 auto;min-height:100dvh;padding:clamp(80px,12vh,130px) clamp(16px,4vw,48px) 64px}
 h1{margin:0;font:800 clamp(38px,5.4vw,66px)/1.02 Manrope,system-ui,sans-serif;letter-spacing:-.025em}
 .box{margin-top:30px;background:#FBF9F3;border:2px solid #1A1A1A;border-radius:4px;padding:18px 20px 20px;box-shadow:6px 6px 0 #1A1A1A}
 .lab{font-size:12px;letter-spacing:.16em;font-weight:700;color:#4A4A4A}
@@ -123,7 +123,7 @@ function wrap(x,t,max,font){x.font=font;const w=t.split(/\s+/),L=[];let c='';for
 const cleanName=n=>{let t=String(n||'').replace(/\s+/g,' ').trim();const c=t.replace(/\s*[-–—]\s*(tickets?|entry)\s*$/i,'').replace(/\btickets?\b/ig,'').replace(/\(\s*\)/g,'').replace(/\s{2,}/g,' ').trim();return c||t};
 const effStatus=()=>E.statusOv==='none'?'':E.statusOv?E.statusOv:E.status;
 function tierRows(){
-  const T=E.tiers.filter(t=>t.n||t.p),one=t=>({l:up(cleanName(t.n)),r:t.a==='soldout'?'SOLD OUT':t.a==='limited'?(t.p?t.p+' · LIMITED':'LIMITED'):(t.p||''),gone:t.a==='soldout'});
+  const T=E.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknown')),one=t=>({l:up(cleanName(t.n)),r:t.a==='soldout'?'SOLD OUT':t.a==='limited'?(t.p?t.p+' · LIMITED':'LIMITED'):(t.p||''),gone:t.a==='soldout'});
   if(E.showAll||T.length<=4)return T.map(one);
   const sold=T.filter(t=>t.a==='soldout'),rest=T.filter(t=>t.a!=='soldout'),out=[];
   if(sold.length>=2)out.push({l:sold.length+' RELEASES',r:'SOLD OUT',gone:false,group:true});else sold.forEach(t=>out.push(one(t)));
