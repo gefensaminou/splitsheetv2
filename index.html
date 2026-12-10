@@ -101,7 +101,7 @@ body.dark .read{border-color:#ECECE8}
     <h1>Paste the link.<br>Get the receipt.</h1>
     <div class="box">
       <div class="lab">TICKET LINK</div>
-      <div class="lrow"><input id="link" type="url" inputmode="url" placeholder="dice.fm / skiddle / fatsoma / eventbrite" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">READ IT</button></div>
+      <div class="lrow"><input id="link" type="url" inputmode="url" placeholder="dice.fm / fatsoma / fixr / luma / skiddle" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">READ IT</button></div>
       <div class="note" id="note" role="status"></div>
       <div class="or">OR TYPE IT</div>
       <div class="fr"><label for="f-name">EVENT</label><input id="f-name" data-k="name" placeholder="Subframe: Winter Session" maxlength="120" autocomplete="off"></div>
@@ -136,7 +136,7 @@ body.dark .read{border-color:#ECECE8}
 (()=>{
 const $=s=>document.querySelector(s),CFG=window.SPLITSHEET_CONFIG||{};
 const E={desc:'',name:'',venue:'',city:'',date:'',doors:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
-const OK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co)$/i;
+const OK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co|luma\.com|lu\.ma)$/i;
 const STAT={soldout:'SOLD OUT',final:'FINAL RELEASE',almost:'ALMOST GONE'};
 const TH={light:{bg:'#E9E4D8',paper:'#FBF9F3',ink:'#1A1A1A',soft:'#1A1A1A99',faint:'#1A1A1A55',shadow:'rgba(0,0,0,.18)'},
           dark:{bg:'#0A0A0C',paper:'#1B1B1F',ink:'#F3EFE6',soft:'#F3EFE699',faint:'#F3EFE55A',shadow:'rgba(0,0,0,.8)'}};
@@ -179,7 +179,7 @@ const evText=D=>[D.name,D.desc||'',D.venue,D.organizer,D.performers.join(' '),D.
 function specAuto(D){const T=D.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknown')),t=T[0],txt=evText(D);
   let entry='';if(t)entry=t.a==='soldout'?'SOLD OUT':(t.p==='FREE'?'FREE ENTRY':t.p?'FROM '+t.p:'');
   const g=GENRE_RULES.find(([re])=>re.test(txt));
-  return{entry,doors:D.doors||'TBC',age:D.age||'',genre:g?g[1]:'CLUB NIGHT'}}
+  return{entry,doors:D.doors||'TBC',age:D.age||'',genre:g?g[1]:''}}
 function specRows(D){const a=specAuto(D),o=D.sp||{},r=[['ENTRY',o.entry||a.entry],['DOORS',a.doors],['AGE',o.age||a.age],['GENRE',o.genre||a.genre]];return(tierCount(D)>=2?r.slice(1):r).filter(([,v])=>v).map(([l,v])=>[l,up(v)])}
 const tierCount=D=>D.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknown')).length;
 function pickEmoji(D){const txt=evText(D);
@@ -231,7 +231,7 @@ function draw(withBg){
   x.font='700 15px '+M;x.fillStyle=INK;x.globalAlpha=.18;x.textAlign='left';x.textBaseline='alphabetic';if('letterSpacing'in x)x.letterSpacing='3px';
   const unit='SPLITSHEET.CO.UK     ';let sp='';while(x.measureText(sp).width<phh+40&&sp.length<600)sp+=unit;x.fillText(sp,0,0);x.restore();x.globalAlpha=1;
 }
-let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre}$('#print').disabled=!E.name.trim()})};
+let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=!E.name.trim()})};
 /* ---------- the four boxes ---------- */
 function fromFields(){document.querySelectorAll('[data-k]').forEach(el=>{E[el.dataset.k]=el.value.trim()})}
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{fromFields();redraw()}));
@@ -264,7 +264,7 @@ document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{
 async function read(){
   const raw=$('#link').value.trim(),note=$('#note'),btn=$('#read');if(!raw)return;note.className='note';
   let u;try{u=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)}catch(e){note.className='note bad';note.textContent='That does not look like a link.';return}
-  if(!OK.test(u.hostname)){note.className='note bad';note.textContent='We read Fatsoma, Skiddle, Eventbrite, DICE, RA and Fixr. Type it below instead.';return}
+  if(!OK.test(u.hostname)){note.className='note bad';note.textContent='We read Fatsoma, Skiddle, Eventbrite, DICE, RA, Fixr and Luma. Type it below instead.';return}
   note.textContent='Reading the page…';btn.disabled=true;
   try{const r=await fetch(CFG.supabaseUrl+'/functions/v1/event-from-link',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.supabaseAnonKey,authorization:'Bearer '+CFG.supabaseAnonKey},body:JSON.stringify({url:u.href})}),d=await r.json();
     if(!r.ok||!d||!(d.name||d.date))throw 0;
