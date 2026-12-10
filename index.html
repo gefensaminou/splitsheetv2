@@ -113,7 +113,7 @@ body.dark .read{border-color:#ECECE8}
         <div class="fr"><label for="e-djs" style="width:80px">SOUNDS</label><input id="e-djs" placeholder="Name, Name, Name" maxlength="120" autocomplete="off"></div>
         <div class="fr"><label for="e-shot" style="width:80px">SHOT BY</label><input id="e-shot" placeholder="Photographer, Videographer" maxlength="120" autocomplete="off"></div>
         <div class="fr"><label for="e-doors" style="width:80px">DOORS</label><input id="e-doors" type="time"></div>
-        <div class="sub2">EVENT SPECS (SHOWN WHEN THERE ARE UNDER 2 TICKET RELEASES)</div>
+        <div class="sub2">EVENT SPECS (ENTRY SHOWS WHEN UNDER 2 RELEASES)</div>
         <div class="fr"><label for="e-entry" style="width:80px">ENTRY</label><input id="e-entry" maxlength="30" autocomplete="off"></div>
         <div class="fr"><label for="e-age" style="width:80px">AGE</label><input id="e-age" maxlength="30" autocomplete="off"></div>
         <div class="fr"><label for="e-genre" style="width:80px">GENRE</label><input id="e-genre" maxlength="40" autocomplete="off"></div>
@@ -180,7 +180,7 @@ function specAuto(D){const T=D.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknow
   let entry='ON THE DOOR';if(t)entry=t.a==='soldout'?'SOLD OUT':(t.p?(t.p==='FREE'?'FREE ENTRY':'FROM '+t.p).replace(/^FROM (FREE.*)$/,'$1'):'ON THE DOOR');
   const g=GENRE_RULES.find(([re])=>re.test(txt));
   return{entry,doors:D.doors||'TBC',age:'18+ ID REQ',genre:g?g[1]:'CLUB NIGHT'}}
-function specRows(D){const a=specAuto(D),o=D.sp||{};return[['ENTRY',o.entry||a.entry],['DOORS',a.doors],['AGE',o.age||a.age],['GENRE',o.genre||a.genre]].map(([l,r])=>[l,up(r)])}
+function specRows(D){const a=specAuto(D),o=D.sp||{},r=[['ENTRY',o.entry||a.entry],['DOORS',a.doors],['AGE',o.age||a.age],['GENRE',o.genre||a.genre]];return(tierCount(D)>=2?r.slice(1):r).map(([l,v])=>[l,up(v)])}
 const tierCount=D=>D.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknown')).length;
 function pickEmoji(D){const txt=evText(D);
   for(const [re,e] of EMOJI_RULES)if(re.test(txt))return e;return'🎟️'}
@@ -201,11 +201,11 @@ function draw(withBg){
   add(50,o=>dash(o+24));
   const LH=Math.round(FS*.92);
   add(nameLines.length*LH+24,o=>{x.font='900 '+FS+'px '+B;x.textAlign='left';x.fillStyle=D.name?INK:C.faint;nameLines.forEach((l,i)=>x.fillText(l,px+PAD,o+FS*.88+i*LH))});
-  const ln=[[cleanVenue(D.venue,D.city),D.city].filter(Boolean).map(up).join(', ')||'YOUR VENUE, YOUR CITY',[dateLabel(D.date)||(ph?'SAT, 20 DEC 2026':'DATE'),(D.doors&&tierCount(D)>=2)?'DOORS '+D.doors:''].filter(Boolean).join('  ·  ')];
+  const ln=[[cleanVenue(D.venue,D.city),D.city].filter(Boolean).map(up).join(', ')||'YOUR VENUE, YOUR CITY',[dateLabel(D.date)||(ph?'SAT, 20 DEC 2026':'DATE'),''].filter(Boolean).join('  ·  ')];
   add(110,o=>{x.font='400 36px '+M;x.fillStyle=has||ph?INK:C.soft;x.textAlign='left';ln.forEach((l,i)=>x.fillText(l,px+PAD,o+44+i*54))});
   const rows=[];const org=cleanVenue(D.organizer,D.city);if(org&&org.toLowerCase()!==cleanVenue(D.venue,D.city).toLowerCase())rows.push(['HOSTED BY',org]);if(D.performers.length)rows.push(['SOUNDS BY',D.performers.slice(0,4).join(', ')]);if((D.shot||[]).length)rows.push(['SHOT BY',D.shot.slice(0,3).join(', ')]);
   if(rows.length){add(50,o=>dash(o+24));rows.forEach(([l,r])=>{const lines=wrap(x,r,pw-PAD*2-230,'700 32px '+M).slice(0,2);add(Math.max(56,lines.length*44+12),o=>{x.font='400 32px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+38);x.font='700 32px '+M;x.textAlign='right';lines.forEach((t,i)=>x.fillText(t,px+pw-PAD,o+38+i*44))})})}
-  const TR=tierCount(D)>=2?tierRows(D):[],SPEC=tierCount(D)<2;
+  const TR=tierCount(D)>=2?tierRows(D):[],SPEC=true;
   if(SPEC){add(50,o=>dash(o+24));specRows(D).forEach(([l,r])=>{let fs=38;x.font='700 '+fs+'px '+M;const lw=x.measureText(l).width+40;while(fs>24&&x.measureText(r).width>pw-PAD*2-lw){fs-=2;x.font='700 '+fs+'px '+M}
     add(72,o=>{x.font='400 36px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+46);x.font='700 '+fs+'px '+M;x.textAlign='right';x.fillText(r,px+pw-PAD,o+46)})})}
   if(TR.length){add(50,o=>dash(o+24));TR.forEach(t=>{
@@ -216,7 +216,7 @@ function draw(withBg){
       if(right){x.font='700 32px '+M;x.textAlign='right';x.fillText(right,px+pw-PAD,o+38)}})})}
   const st=effStatus(D),allGone=TR.length===1&&TR[0].r==='SOLD OUT'&&st==='soldout';
   const prices=D.tiers.filter(t=>t.a!=='soldout').map(t=>({v:parseFloat(String(t.p).replace(/[^0-9.]/g,'')),p:t.p})).filter(t=>t.p&&t.p!=='FREE'&&!isNaN(t.v)).sort((m,n)=>m.v-n.v);
-  const last=(allGone||SPEC)?null:STAT[st]?['STATUS',STAT[st]]:prices.length?['FROM',prices[0].p]:null;
+  const last=(allGone||tierCount(D)<2)?null:STAT[st]?['STATUS',STAT[st]]:prices.length?['FROM',prices[0].p]:null;
   if(last){add(50,o=>dash(o+24));add(70,o=>{x.font='700 44px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(last[0],px+PAD,o+50);x.textAlign='right';x.fillText(last[1],px+pw-PAD,o+50)})}
   add(90,o=>{x.fillStyle=INK;for(let i=px+PAD;i<px+pw-PAD;i+=14)x.fillRect(i,o+26,6,36)});
   add(60,o=>{x.font='400 28px '+M;x.fillStyle=C.soft;x.textAlign='center';x.fillText('Printed free at splitsheet.co.uk',W/2,o+36)});
