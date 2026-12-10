@@ -162,10 +162,12 @@ const EMOJI_RULES=[
   [/\b(dnb|d\s?&\s?b|drum\s*(&|and|n)\s*bass|jungle|ukg|uk\s*garage|garage|bassline)\b/i,'🔊'],
   [/\b(house|techno|minimal|rave|warehouse|afters)\b/i,'🪩'],
   [/\b(hip[\s-]?hop|rap|trap|grime|drill)\b/i,'🎤']];
-function cleanVenue(v,c){v=String(v||'').trim();c=String(c||'').trim();if(!v||!c)return v;
-  const esc=c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=new RegExp('(^|[\\s,\\-–—|/(]+)'+esc+'[\\s,)\\-–—|/]*$','i');
-  let o=v.replace(re,'').replace(/[\s,\-–—|/(]+$/,'').trim();
-  return o||v}
+function cleanVenue(v,c){v=String(v||'').replace(/\s+/g,' ').trim();const SEP='[\\s,;:)\\-–—|/(.]';
+  const tidy=t=>t.replace(new RegExp('^'+SEP+'+'),'').replace(new RegExp(SEP+'+$'),'').trim();
+  let o=v.replace(new RegExp(SEP+'+(UK|U\\.K\\.|United Kingdom|England|Great Britain)'+SEP+'*$','i'),'').replace(new RegExp(SEP+'+[A-Z]{1,2}\\d[A-Z\\d]?\\s*\\d[A-Z]{2}'+SEP+'*$','i'),'');
+  c=String(c||'').trim();
+  if(c){const esc=c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),t=tidy(o.replace(new RegExp('(^|'+SEP+'+)'+esc+SEP+'*$','i'),''));if(t)o=t}
+  return tidy(o)||v}
 function pickEmoji(D){const txt=[D.name,D.desc||'',D.venue,D.organizer,D.performers.join(' '),D.tiers.map(t=>t.n).join(' ')].join(' ').replace(EMO,' ');
   for(const [re,e] of EMOJI_RULES)if(re.test(txt))return e;return'🎟️'}
 const splitEmoji=name=>{const m=String(name||'').match(EMO);return{clean:String(name||'').replace(EMO,'').replace(/\s{2,}/g,' ').trim(),emoji:m?m[0]:''}};
@@ -187,7 +189,7 @@ function draw(withBg){
   add(nameLines.length*LH+24,o=>{x.font='900 '+FS+'px '+B;x.textAlign='left';x.fillStyle=D.name?INK:C.faint;nameLines.forEach((l,i)=>x.fillText(l,px+PAD,o+FS*.88+i*LH))});
   const ln=[[cleanVenue(D.venue,D.city),D.city].filter(Boolean).map(up).join(', ')||'YOUR VENUE, YOUR CITY',[dateLabel(D.date)||(ph?'SAT, 20 DEC 2026':'DATE'),D.doors?'DOORS '+D.doors:''].filter(Boolean).join('  ·  ')];
   add(110,o=>{x.font='400 36px '+M;x.fillStyle=has||ph?INK:C.soft;x.textAlign='left';ln.forEach((l,i)=>x.fillText(l,px+PAD,o+44+i*54))});
-  const rows=[];if(D.organizer)rows.push(['HOSTED BY',D.organizer]);if(D.performers.length)rows.push(['SOUNDS BY',D.performers.slice(0,4).join(', ')]);
+  const rows=[];const org=cleanVenue(D.organizer,D.city);if(org&&org.toLowerCase()!==cleanVenue(D.venue,D.city).toLowerCase())rows.push(['HOSTED BY',org]);if(D.performers.length)rows.push(['SOUNDS BY',D.performers.slice(0,4).join(', ')]);
   if(rows.length){add(50,o=>dash(o+24));rows.forEach(([l,r])=>{const lines=wrap(x,r,pw-PAD*2-230,'700 32px '+M).slice(0,2);add(Math.max(56,lines.length*44+12),o=>{x.font='400 32px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+38);x.font='700 32px '+M;x.textAlign='right';lines.forEach((t,i)=>x.fillText(t,px+pw-PAD,o+38+i*44))})})}
   const TR=tierRows(D);
   if(TR.length){add(50,o=>dash(o+24));TR.forEach(t=>{
