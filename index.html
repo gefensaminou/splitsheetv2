@@ -135,7 +135,7 @@ body.dark .read{border-color:#ECECE8}
 <script>
 (()=>{
 const $=s=>document.querySelector(s),CFG=window.SPLITSHEET_CONFIG||{};
-const E={desc:'',name:'',venue:'',city:'',date:'',doors:'',organizer:'',performers:[],shot:[],sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
+const E={desc:'',name:'',venue:'',city:'',date:'',doors:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
 const OK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co)$/i;
 const STAT={soldout:'SOLD OUT',final:'FINAL RELEASE',almost:'ALMOST GONE'};
 const TH={light:{bg:'#E9E4D8',paper:'#FBF9F3',ink:'#1A1A1A',soft:'#1A1A1A99',faint:'#1A1A1A55',shadow:'rgba(0,0,0,.18)'},
@@ -148,7 +148,7 @@ function wrap(x,t,max,font){x.font=font;const w=t.split(/\s+/),L=[];let c='';for
 const cleanName=n=>{let t=String(n||'').replace(/\s+/g,' ').trim();const c=t.replace(/\s*[-–—]\s*(tickets?|entry)\s*$/i,'').replace(/\btickets?\b/ig,'').replace(/\(\s*\)/g,'').replace(/\s{2,}/g,' ').trim();return c||t};
 const effStatus=D=>D.statusOv==='none'?'':D.statusOv?D.statusOv:D.status;
 /* a full sample receipt shown (faded) until something is typed */
-const SAMPLE={desc:'',name:'Subframe: Winter Session',venue:'The Vault',city:'Leeds',date:'',doors:'22:00',organizer:'Subframe Events',performers:['Kwesi','Nori','Jay Dub'],shot:[],sp:{entry:'',age:'',genre:''},
+const SAMPLE={desc:'',name:'Subframe: Winter Session',venue:'The Vault',city:'Leeds',date:'',doors:'22:00',organizer:'Subframe Events',performers:['Kwesi','Nori','Jay Dub'],shot:[],age:'18+',sp:{entry:'',age:'',genre:''},
   tiers:[{n:'Early Bird',p:'£6',a:'soldout'},{n:'Release 2',p:'£8',a:'soldout'},{n:'Final Release',p:'£10',a:'in'}],status:'final',statusOv:'',theme:'light',showAll:false};
 const isEmpty=()=>!(E.name||E.venue||E.city||E.date||E.organizer||E.performers.length||E.shot.length||E.tiers.length);
 function tierRows(D){
@@ -177,10 +177,10 @@ const GENRE_RULES=[[/\b(amapiano|afrobeats?|afro\s*beats?|bashment|dancehall)\b/
   [/\b(dnb|d\s?&\s?b|drum\s*(&|and|n)\s*bass|jungle)\b/i,'DNB / JUNGLE'],[/\b(ukg|uk\s*garage|garage|bassline)\b/i,'UKG / GARAGE'],[/\b(house|techno|minimal|rave|warehouse|afters)\b/i,'HOUSE / TECHNO']];
 const evText=D=>[D.name,D.desc||'',D.venue,D.organizer,D.performers.join(' '),D.tiers.map(t=>t.n).join(' ')].join(' ').replace(EMO,' ');
 function specAuto(D){const T=D.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknown')),t=T[0],txt=evText(D);
-  let entry='ON THE DOOR';if(t)entry=t.a==='soldout'?'SOLD OUT':(t.p?(t.p==='FREE'?'FREE ENTRY':'FROM '+t.p).replace(/^FROM (FREE.*)$/,'$1'):'ON THE DOOR');
+  let entry='';if(t)entry=t.a==='soldout'?'SOLD OUT':(t.p==='FREE'?'FREE ENTRY':t.p?'FROM '+t.p:'');
   const g=GENRE_RULES.find(([re])=>re.test(txt));
-  return{entry,doors:D.doors||'TBC',age:'18+ ID REQ',genre:g?g[1]:'CLUB NIGHT'}}
-function specRows(D){const a=specAuto(D),o=D.sp||{},r=[['ENTRY',o.entry||a.entry],['DOORS',a.doors],['AGE',o.age||a.age],['GENRE',o.genre||a.genre]];return(tierCount(D)>=2?r.slice(1):r).map(([l,v])=>[l,up(v)])}
+  return{entry,doors:D.doors||'TBC',age:D.age||'',genre:g?g[1]:'CLUB NIGHT'}}
+function specRows(D){const a=specAuto(D),o=D.sp||{},r=[['ENTRY',o.entry||a.entry],['DOORS',a.doors],['AGE',o.age||a.age],['GENRE',o.genre||a.genre]];return(tierCount(D)>=2?r.slice(1):r).filter(([,v])=>v).map(([l,v])=>[l,up(v)])}
 const tierCount=D=>D.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknown')).length;
 function pickEmoji(D){const txt=evText(D);
   for(const [re,e] of EMOJI_RULES)if(re.test(txt))return e;return'🎟️'}
@@ -227,7 +227,7 @@ function draw(withBg){
   if(ph)x.globalAlpha=.42;
   items.forEach(it=>it.fn(top+PAD+it.y));x.globalAlpha=1;
 }
-let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);{const a=specAuto(E);$('#e-entry').placeholder=a.entry;$('#e-age').placeholder=a.age;$('#e-genre').placeholder=a.genre}$('#print').disabled=!E.name.trim()})};
+let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre}$('#print').disabled=!E.name.trim()})};
 /* ---------- the four boxes ---------- */
 function fromFields(){document.querySelectorAll('[data-k]').forEach(el=>{E[el.dataset.k]=el.value.trim()})}
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{fromFields();redraw()}));
@@ -265,7 +265,7 @@ async function read(){
   try{const r=await fetch(CFG.supabaseUrl+'/functions/v1/event-from-link',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.supabaseAnonKey,authorization:'Bearer '+CFG.supabaseAnonKey},body:JSON.stringify({url:u.href})}),d=await r.json();
     if(!r.ok||!d||!(d.name||d.date))throw 0;
     E.name=trim(d.name,120);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.venue=trim(d.venue,80);E.city=trim(d.city,80);E.date=trim(d.date,10);
-    E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
+    E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((1[68]|2[01])\+|ALL AGES)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
     E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,60),p:trim(t.p,10),a:['soldout','limited','in'].includes(t.a)?t.a:'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
     toFields();toEditor();
     const gaps=[];if(!E.tiers.length)gaps.push('ticket releases');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');
