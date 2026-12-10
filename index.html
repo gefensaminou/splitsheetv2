@@ -27,7 +27,7 @@
 html,body{margin:0}
 html{--z:1}
 @media(min-width:861px){html:not(.free){overflow:hidden;height:100dvh}}
-body{zoom:var(--z);background:#E9E4D8;color:#1A1A1A;font-family:"Space Mono",ui-monospace,monospace;min-height:calc(100dvh / var(--z));transition:background .7s ease,color .7s ease}
+body{zoom:var(--z);background:#E9E4D8;color:#1A1A1A;font-family:"Space Mono",ui-monospace,monospace;min-height:calc(100dvh / var(--z));transition:background .45s ease,color .45s ease}
 .logo{position:absolute;left:clamp(16px,4vw,48px);top:22px;display:flex;align-items:center;gap:10px;font:800 21px Manrope,system-ui,sans-serif}
 .logo i{width:14px;height:14px;background:#2340FF;border-radius:3px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:clamp(28px,6vw,80px);row-gap:22px;align-items:start;max-width:1240px;margin:0 auto;min-height:calc(100dvh / var(--z));align-content:center;padding:0 clamp(16px,4vw,48px)}
@@ -90,8 +90,8 @@ body.dark .seg button[aria-pressed=true]{background:#ECECE8;color:#0E0E10}
 body.dark .tr input,body.dark .tr select,body.dark .sel{background:#0E0E10;color:#ECECE8;border-color:#ECECE844}
 body.dark .add{color:#ECECE8;border-color:#ECECE866}
 body.dark .read{border-color:#ECECE8}
-.box,.box *,.stage canvas{transition:background-color .7s ease,border-color .7s ease,color .7s ease,box-shadow .7s ease}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.box,.box *{transition:background-color .45s ease,border-color .45s ease,color .45s ease,box-shadow .45s ease}
+.stage canvas{transition:opacity .22s ease}
 </style>
 </head>
 <body>
@@ -181,7 +181,7 @@ function draw(withBg){
   add(50,o=>dash(o+24));
   const LH=Math.round(FS*.92);
   add(nameLines.length*LH+24,o=>{x.font='900 '+FS+'px '+B;x.textAlign='left';x.fillStyle=D.name?INK:C.faint;nameLines.forEach((l,i)=>x.fillText(l,px+PAD,o+FS*.88+i*LH))});
-  const ln=[[D.venue,D.city].filter(Boolean).map(up).join(', ')||'YOUR VENUE, YOUR CITY',[dateLabel(D.date)||'SAT, 20 DEC 2026',D.doors?'DOORS '+D.doors:''].filter(Boolean).join('  ·  ')];
+  const ln=[[D.venue,D.city].filter(Boolean).map(up).join(', ')||'YOUR VENUE, YOUR CITY',[dateLabel(D.date)||(ph?'SAT, 20 DEC 2026':'DATE'),D.doors?'DOORS '+D.doors:''].filter(Boolean).join('  ·  ')];
   add(110,o=>{x.font='400 36px '+M;x.fillStyle=has||ph?INK:C.soft;x.textAlign='left';ln.forEach((l,i)=>x.fillText(l,px+PAD,o+44+i*54))});
   const rows=[];if(D.organizer)rows.push(['HOSTED BY',D.organizer]);if(D.performers.length)rows.push(['SOUNDS BY',D.performers.slice(0,4).join(', ')]);
   if(rows.length){add(50,o=>dash(o+24));rows.forEach(([l,r])=>{const lines=wrap(x,r,pw-PAD*2-230,'700 32px '+M).slice(0,2);add(Math.max(56,lines.length*44+12),o=>{x.font='400 32px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+38);x.font='700 32px '+M;x.textAlign='right';lines.forEach((t,i)=>x.fillText(t,px+pw-PAD,o+38+i*44))})})}
@@ -229,13 +229,9 @@ $('#e-status').onchange=e=>{E.statusOv=e.target.value;redraw()};
 $('#showAll').onchange=e=>{E.showAll=e.target.checked;redraw()};
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{
   if(E.theme===b.dataset.th)return;
-  const apply=()=>{E.theme=b.dataset.th;document.body.classList.toggle('dark',E.theme==='dark');document.querySelectorAll('[data-th]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));draw(false);$('#print').disabled=!E.name.trim()};
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(document.startViewTransition&&!reduce){
-    const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy));
-    const vt=document.startViewTransition(apply);
-    vt.ready.then(()=>document.documentElement.animate({clipPath:['circle(0px at '+cx+'px '+cy+'px)','circle('+R+'px at '+cx+'px '+cy+'px)']},{duration:900,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
-  }else apply()});
+  E.theme=b.dataset.th;document.body.classList.toggle('dark',E.theme==='dark');
+  document.querySelectorAll('[data-th]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
+  const cv=$('#cv');cv.style.opacity='0';setTimeout(()=>{draw(false);cv.style.opacity='1'},220)});
 /* ---------- reading a ticket link ---------- */
 async function read(){
   const raw=$('#link').value.trim(),note=$('#note'),btn=$('#read');if(!raw)return;note.className='note';
@@ -275,7 +271,7 @@ function fit(){
   root.style.setProperty('--z','1');
   const h1=$('h1').getBoundingClientRect(),bx=$('.box').getBoundingClientRect(),st=$('.stage').getBoundingClientRect();
   const need=Math.max(bx.bottom,st.bottom)-Math.min(h1.top,st.top);
-  const z=Math.max(.6,Math.min(1.6,(innerHeight-130)/need));
+  const z=Math.max(.6,Math.min(2,(innerHeight-108)/need));
   zNow=Math.round(z*100)/100;root.style.setProperty('--z',String(zNow))}
 addEventListener('resize',fit);
 $('#more').addEventListener('toggle',()=>{root.classList.toggle('free',$('#more').open&&innerWidth>860);if(!$('#more').open){scrollTo(0,0);fit()}});
