@@ -26,13 +26,11 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 html{--z:1}
-@media(min-width:1700px) and (min-height:950px){html{--z:1.1}}
-@media(min-width:2000px) and (min-height:1150px){html{--z:1.35}}
-@media(min-width:2400px) and (min-height:1350px){html{--z:1.6}}
+@media(min-width:861px){html:not(.free){overflow:hidden;height:100dvh}}
 body{zoom:var(--z);background:#E9E4D8;color:#1A1A1A;font-family:"Space Mono",ui-monospace,monospace;min-height:calc(100dvh / var(--z));transition:background .7s ease,color .7s ease}
 .logo{position:absolute;left:clamp(16px,4vw,48px);top:22px;display:flex;align-items:center;gap:10px;font:800 21px Manrope,system-ui,sans-serif}
 .logo i{width:14px;height:14px;background:#2340FF;border-radius:3px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:clamp(28px,6vw,80px);row-gap:22px;align-items:start;align-content:start;max-width:1240px;margin:0 auto;min-height:calc(100dvh / var(--z));padding:max(84px,calc((100dvh / var(--z) - 800px) / 2)) clamp(16px,4vw,48px) 56px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:clamp(28px,6vw,80px);row-gap:22px;align-items:start;max-width:1240px;margin:0 auto;min-height:calc(100dvh / var(--z));align-content:center;padding:0 clamp(16px,4vw,48px)}
 main>.lc{display:contents}
 h1{grid-column:1;grid-row:1;margin:0;font:800 clamp(34px,4.4vw,56px)/1.04 Manrope,system-ui,sans-serif;letter-spacing:-.025em}
 .box{grid-column:1;grid-row:2;margin-top:0;background:#FBF9F3;border:2px solid #1A1A1A;border-radius:4px;padding:18px 20px 20px;box-shadow:6px 6px 0 #1A1A1A}
@@ -58,7 +56,7 @@ button{font:700 15px "Space Mono",monospace;cursor:pointer;border-radius:4px}
 .print:disabled:hover{background:#1A1A1A}
 .stage{grid-column:2;grid-row:2;width:100%;justify-self:center;position:sticky;top:24px;align-self:center}
 .stage canvas{display:block;width:100%;height:auto;}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:80px}.stage{grid-column:1;grid-row:3;position:static;width:min(320px,100%)}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:80px;padding-bottom:40px;align-content:start}.stage{grid-column:1;grid-row:3;position:static;width:min(320px,100%)}}
 
 .seg{display:flex;align-items:center;gap:10px;margin-top:16px}
 .seg span{font-size:12px;letter-spacing:.16em;font-weight:700;color:#4A4A4A}
@@ -269,9 +267,22 @@ $('#print').onclick=()=>{draw(true);$('#cv').toBlob(async b=>{
     try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png');setTimeout(()=>draw(false),50)};
 if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)$('#hint').hidden=false;
-function fit(){const z=matchMedia('(max-width:860px)').matches?1:Math.max(1,Math.min(innerWidth/1440,innerHeight/820,1.6));document.documentElement.style.zoom=z;const pt=Math.max(72,(innerHeight/z-740)/2);document.querySelector('main').style.paddingTop=pt+'px'}
-fit();addEventListener('resize',fit);
-renderTiers();draw(false);
+/* ---------- fit the whole page to the screen on desktop, no scrolling ---------- */
+const root=document.documentElement;let zNow=1;
+function fit(){
+  if(innerWidth<=860){root.style.setProperty('--z','1');zNow=1;return}
+  if($('#more').open)return;               /* editing more: let the page grow and scroll */
+  root.style.setProperty('--z','1');
+  const h1=$('h1').getBoundingClientRect(),bx=$('.box').getBoundingClientRect(),st=$('.stage').getBoundingClientRect();
+  const need=Math.max(bx.bottom,st.bottom)-Math.min(h1.top,st.top);
+  const z=Math.max(.6,Math.min(1.6,(innerHeight-130)/need));
+  zNow=Math.round(z*100)/100;root.style.setProperty('--z',String(zNow))}
+addEventListener('resize',fit);
+$('#more').addEventListener('toggle',()=>{root.classList.toggle('free',$('#more').open&&innerWidth>860);if(!$('#more').open){scrollTo(0,0);fit()}});
+fit();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(fit,50));
+setTimeout(fit,400);
+renderTiers();draw(false);fit();
 if(document.fonts&&document.fonts.load){Promise.all(["900 128px 'Big Shoulders Display'","700 32px 'Space Mono'","400 32px 'Space Mono'"].map(f=>document.fonts.load(f))).then(redraw).catch(()=>{});document.fonts.ready.then(redraw)}
 })();
 </script>
