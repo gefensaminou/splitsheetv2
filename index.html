@@ -28,9 +28,9 @@ html,body{margin:0}
 body{background:#E9E4D8;color:#1A1A1A;font-family:"Space Mono",ui-monospace,monospace;min-height:100dvh}
 .logo{position:absolute;left:clamp(16px,4vw,48px);top:22px;display:flex;align-items:center;gap:10px;font:800 21px Manrope,system-ui,sans-serif}
 .logo i{width:14px;height:14px;background:#2340FF;border-radius:3px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:clamp(28px,6vw,90px);row-gap:30px;align-items:start;max-width:1120px;margin:0 auto;min-height:100dvh;padding:clamp(80px,12vh,130px) clamp(16px,4vw,48px) 64px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:clamp(28px,6vw,90px);row-gap:22px;align-items:start;align-content:start;max-width:1120px;margin:0 auto;min-height:100dvh;padding:84px clamp(16px,4vw,48px) 56px}
 main>.lc{display:contents}
-h1{grid-column:1;grid-row:1;margin:0;font:800 clamp(38px,5.4vw,66px)/1.02 Manrope,system-ui,sans-serif;letter-spacing:-.025em}
+h1{grid-column:1;grid-row:1;margin:0;font:800 clamp(34px,4.4vw,56px)/1.04 Manrope,system-ui,sans-serif;letter-spacing:-.025em}
 .box{grid-column:1;grid-row:2;margin-top:0;background:#FBF9F3;border:2px solid #1A1A1A;border-radius:4px;padding:18px 20px 20px;box-shadow:6px 6px 0 #1A1A1A}
 .lab{font-size:12px;letter-spacing:.16em;font-weight:700;color:#4A4A4A}
 .lrow{display:flex;gap:10px;margin-top:8px}
@@ -52,7 +52,7 @@ button{font:700 15px "Space Mono",monospace;cursor:pointer;border-radius:4px}
 .print{margin-top:18px;width:100%;height:58px;border:2px solid #1A1A1A;background:#1A1A1A;color:#FBF9F3;font-size:17px;letter-spacing:.06em}
 .print:disabled{opacity:.35;cursor:not-allowed}
 .print:disabled:hover{background:#1A1A1A}
-.stage{grid-column:2;grid-row:2;width:100%;justify-self:center;position:sticky;top:24px;align-self:start}
+.stage{grid-column:2;grid-row:2;width:100%;justify-self:center;position:sticky;top:24px;align-self:center}
 .stage canvas{display:block;width:100%;height:auto;}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:80px}.stage{grid-column:1;grid-row:3;position:static;width:min(320px,100%)}}
 
