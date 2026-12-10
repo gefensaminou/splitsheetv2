@@ -81,8 +81,8 @@ function draw(){
   const items=[];let y=0;const add=(h,fn)=>{items.push({y,h,fn});y+=h};
   const has=E.name||E.venue||E.city||E.date;
   let FS=128,nameLines;const nm=up(E.name||'Your event name');
-  for(;;){nameLines=wrap(x,nm,pw-PAD*2,'900 '+FS+'px '+B);x.font='900 '+FS+'px '+B;if(FS<=64||nameLines.every(l=>x.measureText(l).width<=pw-PAD*2))break;FS-=6}
-  nameLines=nameLines.slice(0,4);
+  for(;;){nameLines=wrap(x,nm,pw-PAD*2,'900 '+FS+'px '+B);x.font='900 '+FS+'px '+B;if(FS<=56||(nameLines.length<=4&&nameLines.every(l=>x.measureText(l).width<=pw-PAD*2)))break;FS-=6}
+  nameLines=nameLines.slice(0,6);
   add(40,(o)=>{x.font='700 28px '+M;x.fillStyle=INK;x.textAlign='center';x.fillText('SPLITSHEET // #SS-'+(up(E.city).replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'NIGHT'),W/2,o+28)});
   add(50,(o)=>dash(o+24));
   const LH=Math.round(FS*.92);add(nameLines.length*LH+24,(o)=>{x.font='900 '+FS+'px '+B;x.textAlign='left';x.fillStyle=E.name?INK:'#1A1A1A55';nameLines.forEach((l,i)=>x.fillText(l,px+PAD,o+FS*.88+i*LH))});
@@ -92,9 +92,16 @@ function draw(){
   if(E.performers.length)rows.push(['SOUNDS BY',E.performers.slice(0,4).join(', ')]);
   const rowH=(l,r)=>{const lines=wrap(x,r,pw-PAD*2-230,'700 32px '+M).slice(0,2);return Math.max(56,lines.length*44+12)};
   if(rows.length){add(50,(o)=>dash(o+24));rows.forEach(([l,r])=>{const lines=wrap(x,r,pw-PAD*2-230,'700 32px '+M).slice(0,2);add(rowH(l,r),(o)=>{x.font='400 32px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+38);x.font='700 32px '+M;x.textAlign='right';lines.forEach((t,i)=>x.fillText(t,px+pw-PAD,o+38+i*44))})})}
-  if(E.tiers.length){add(50,(o)=>dash(o+24));E.tiers.slice(0,5).forEach(t=>add(56,(o)=>{const gone=t.a==='soldout';x.font='400 32px '+M;x.fillStyle=INK;x.textAlign='left';let n=up(t.n).slice(0,20);x.fillText(n,px+PAD,o+38);x.textAlign='right';x.font='700 32px '+M;x.fillText(gone?'SOLD OUT':(t.p||(t.a==='limited'?'LIMITED':'ON SALE')),px+pw-PAD,o+38);if(gone){x.fillRect(px+PAD,o+28,Math.min(x.measureText(n).width,0)+ (()=>{x.font='400 32px '+M;return x.measureText(n).width})(),3)}}))}
-  add(50,(o)=>dash(o+24));
-  add(70,(o)=>{x.font='700 44px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(E.status&&STAT[E.status]?'STATUS':'TOTAL',px+PAD,o+50);x.textAlign='right';x.fillText(E.status&&STAT[E.status]?STAT[E.status]:'£0.00',px+pw-PAD,o+50)});
+  if(E.tiers.length){add(50,(o)=>dash(o+24));E.tiers.slice(0,6).forEach(t=>{
+    const right=t.a==='soldout'?'SOLD OUT':t.a==='limited'?(t.p?t.p+' · LIMITED':'LIMITED'):(t.p||'');const avail=pw-PAD*2;
+    x.font='700 32px '+M;const rw=right?x.measureText(right).width+28:0;let fs=32;const nm=up(t.n);
+    for(;fs>22;fs-=2){x.font='400 '+fs+'px '+M;if(x.measureText(nm).width<=avail-rw)break}
+    const lines=(x.font='400 '+fs+'px '+M,x.measureText(nm).width<=avail-rw)?[nm]:wrap(x,nm,avail-rw,'400 '+fs+'px '+M).slice(0,2);
+    add(lines.length>1?96:56,(o)=>{x.font='400 '+fs+'px '+M;x.fillStyle=INK;x.textAlign='left';lines.forEach((l,i)=>{x.fillText(l,px+PAD,o+38+i*38);if(t.a==='soldout'){const w=x.measureText(l).width;x.fillRect(px+PAD,o+28+i*38,w,3)}});
+      if(right){x.font='700 32px '+M;x.textAlign='right';x.fillText(right,px+pw-PAD,o+38)}})})}
+  const prices=E.tiers.filter(t=>t.a!=='soldout').map(t=>({v:parseFloat(String(t.p).replace(/[^0-9.]/g,'')),p:t.p})).filter(t=>t.p&&t.p!=='FREE'&&!isNaN(t.v)).sort((m,n)=>m.v-n.v);
+  const last=E.status&&STAT[E.status]?['STATUS',STAT[E.status]]:prices.length?['FROM',prices[0].p]:null;
+  if(last){add(50,(o)=>dash(o+24));add(70,(o)=>{x.font='700 44px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(last[0],px+PAD,o+50);x.textAlign='right';x.fillText(last[1],px+pw-PAD,o+50)})}
   add(90,(o)=>{x.fillStyle=INK;for(let i=px+PAD;i<px+pw-PAD;i+=14)x.fillRect(i,o+26,6,36)});
   add(60,(o)=>{x.font='400 28px '+M;x.fillStyle='#1A1A1A99';x.textAlign='center';x.fillText('Printed free at splitsheet.co.uk',W/2,o+36)});
   function dash(yy){x.fillStyle=INK;for(let i=px+PAD;i<px+pw-PAD;i+=24)x.fillRect(i,yy,14,3)}
@@ -117,7 +124,7 @@ async function read(){
     if(!r.ok||!d||!(d.name||d.date))throw 0;
     E.name=String(d.name||'').slice(0,120);E.venue=String(d.venue||'').slice(0,80);E.city=String(d.city||'').slice(0,80);E.date=String(d.date||'').slice(0,10);
     E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.organizer=String(d.organizer||'').slice(0,40);E.performers=Array.isArray(d.performers)?d.performers.map(s=>String(s).slice(0,30)).slice(0,4):[];
-    E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,5).map(t=>({n:String(t.n||'').slice(0,28),p:String(t.p||'').slice(0,10),a:['soldout','limited','in'].includes(t.a)?t.a:'in'})):[];E.status=STAT[d.status]?d.status:'';
+    E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,5).map(t=>({n:String(t.n||'').slice(0,60),p:String(t.p||'').slice(0,10),a:['soldout','limited','in'].includes(t.a)?t.a:'unknown'})):[];E.status=STAT[d.status]?d.status:'';
     toFields();note.textContent='Got it. Check the receipt.';redraw()}
   catch(e){note.className='note bad';note.textContent='Could not read that page. Type it below instead.'}
   finally{btn.disabled=false}}
