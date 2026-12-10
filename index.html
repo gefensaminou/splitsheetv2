@@ -93,10 +93,78 @@ body.dark .add{color:#ECECE8;border-color:#ECECE866}
 body.dark .read{border-color:#ECECE8}
 .box,.box *{transition:background-color .45s ease,border-color .45s ease,color .45s ease,box-shadow .45s ease}
 .stage canvas{transition:opacity .22s ease}
+
+.acct{position:absolute;right:clamp(16px,4vw,48px);top:16px;z-index:5}
+.acct .si{height:36px;padding:0 16px;border:2px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:13px;letter-spacing:.06em}
+.acct .si:hover{background:#1A1A1A;color:#FBF9F3}
+.acct .av{width:38px;height:38px;border-radius:50%;border:2px solid #1A1A1A;background:#1A1A1A;color:#FBF9F3;font:800 16px Manrope,system-ui,sans-serif;padding:0;overflow:hidden;display:grid;place-items:center}
+.acct .av img{width:100%;height:100%;object-fit:cover;display:block}
+.acct .menu{position:absolute;right:0;top:46px;min-width:170px;background:#FBF9F3;border:2px solid #1A1A1A;border-radius:4px;box-shadow:4px 4px 0 #1A1A1A;padding:6px}
+.acct .menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 10px;font-size:13px;letter-spacing:.04em;color:#1A1A1A}
+.acct .menu button:hover{background:#1A1A1A12}
+.acct .menu small{display:block;padding:6px 10px 8px;font-size:11px;color:#4A4A4A;word-break:break-all;border-bottom:2px dashed #1A1A1A33;margin-bottom:4px}
+body.dark .acct .si{border-color:#ECECE8;color:#ECECE8}
+body.dark .acct .si:hover{background:#ECECE8;color:#0E0E10}
+body.dark .acct .av{border-color:#ECECE8;background:#ECECE8;color:#0E0E10}
+body.dark .acct .menu{background:#17171B;border-color:#ECECE8;box-shadow:4px 4px 0 #ECECE8}
+body.dark .acct .menu button{color:#ECECE8}
+body.dark .acct .menu small{color:#A9A9B2;border-color:#ECECE833}
+.prow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.prow .print{margin-top:0;flex:1 1 200px;width:auto}
+.save{flex:0 0 auto;height:58px;padding:0 16px;border:2px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:13px;letter-spacing:.06em}
+.save:hover{background:#1A1A1A;color:#FBF9F3}
+.save:disabled{opacity:.35;cursor:not-allowed}
+.save:disabled:hover{background:transparent;color:#1A1A1A}
+body.dark .save{border-color:#ECECE8;color:#ECECE8}
+body.dark .save:hover{background:#ECECE8;color:#0E0E10}
+.recent{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.recent span{font-size:11px;letter-spacing:.14em;font-weight:700;color:#4A4A4A}
+.recent button{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:30px;padding:0 10px;border:2px dashed #1A1A1A66;background:transparent;color:#1A1A1A;font-size:12px}
+.recent button:hover{border-style:solid}
+body.dark .recent span{color:#A9A9B2}
+body.dark .recent button{color:#ECECE8;border-color:#ECECE866}
+.ssov{position:fixed;inset:0;z-index:50;background:rgba(14,14,16,.55);display:grid;place-items:center;padding:16px;overflow:auto;font-family:"Space Mono",ui-monospace,monospace}
+.ssm{width:min(420px,100%);background:#FBF9F3;color:#1A1A1A;border:2px solid #1A1A1A;border-radius:4px;box-shadow:6px 6px 0 #1A1A1A;padding:22px 22px 20px;position:relative}
+.ssm.wide{width:min(860px,100%)}
+.ssm h2{margin:0 24px 6px 0;font:800 24px/1.1 Manrope,system-ui,sans-serif;letter-spacing:-.02em}
+.ssm p{margin:0 0 14px;font-size:13px;line-height:1.5;color:#4A4A4A}
+.ssm .x{position:absolute;right:10px;top:8px;border:0;background:transparent;font-size:24px;line-height:1;color:#1A1A1A;padding:4px 8px}
+.ssm .prov{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;margin-top:10px;border:2px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:14px}
+.ssm .prov:hover{background:#1A1A1A12}
+.ssm .prov svg{width:18px;height:18px;flex:none}
+.ssm .tabs{display:flex;gap:8px;margin:14px 0 4px}
+.ssm .tabs button{flex:1;height:36px;border:2px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:13px}
+.ssm .tabs button[aria-pressed=true]{background:#1A1A1A;color:#FBF9F3}
+.ssm input.in{display:block;width:100%;height:46px;margin-top:10px;border:2px solid #1A1A1A55;border-radius:3px;background:#fff;padding:0 12px;font:700 15px "Space Mono",monospace;color:#1A1A1A}
+.ssm input.in:focus{border-color:#2340FF;outline:0}
+.ssm .go{display:block;width:100%;height:50px;margin-top:12px;border:2px solid #1A1A1A;background:#1A1A1A;color:#FBF9F3;font-size:15px;letter-spacing:.05em}
+.ssm .go:disabled{opacity:.5;cursor:wait}
+.ssm .lnk{border:0;background:transparent;padding:0;margin-top:12px;font-size:12px;text-decoration:underline;color:#4A4A4A}
+.ssm .msg{min-height:1.3em;margin-top:10px;font-size:12.5px;line-height:1.4;color:#4A4A4A}
+.ssm .msg.bad{color:#8A1F1F}
+.ssm .sep{display:flex;align-items:center;gap:10px;margin:14px 0 2px;font-size:11px;letter-spacing:.14em;font-weight:700;color:#4A4A4A}
+.ssm .sep::before,.ssm .sep::after{content:"";flex:1;border-top:2px dashed #1A1A1A55}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:6px}
+.card{display:flex;flex-direction:column;gap:8px}
+.card .th{background:#E9E4D8;border:2px dashed #1A1A1A44;border-radius:3px;padding:8px;min-height:120px;display:grid;place-items:center;cursor:pointer}
+.card .th img{width:100%;height:auto;display:block}
+.card b{font-size:12.5px;line-height:1.3;word-break:break-word}
+.card .ac{display:flex;gap:6px}
+.card .ac button{flex:1;height:30px;border:2px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:12px;padding:0}
+.card .ac .del{color:#8A1F1F;border-color:#8A1F1F88;flex:0 0 auto;padding:0 10px}
+.sstoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;background:#1A1A1A;color:#FBF9F3;padding:12px 18px;border-radius:4px;font:700 13px "Space Mono",monospace;box-shadow:0 6px 24px #0006}
+.ssov.dk .ssm{background:#17171B;color:#ECECE8;border-color:#ECECE8;box-shadow:6px 6px 0 #ECECE8}
+.ssov.dk .ssm p,.ssov.dk .ssm .msg,.ssov.dk .ssm .sep,.ssov.dk .ssm .lnk{color:#A9A9B2}
+.ssov.dk .ssm .x,.ssov.dk .ssm .prov,.ssov.dk .ssm .tabs button,.ssov.dk .card .ac button{color:#ECECE8;border-color:#ECECE8}
+.ssov.dk .ssm .tabs button[aria-pressed=true],.ssov.dk .ssm .go{background:#ECECE8;color:#0E0E10;border-color:#ECECE8}
+.ssov.dk .ssm input.in{background:#0E0E10;color:#ECECE8;border-color:#ECECE855}
+.ssov.dk .card .th{background:#0E0E10;border-color:#ECECE844}
+.ssov.dk .ssm .msg.bad,.ssov.dk .card .ac .del{color:#FF8A8A}
 </style>
 </head>
 <body>
 <div class="logo"><i></i>splitsheet</div>
+<div class="acct" id="acct" hidden></div>
 <main>
   <div class="lc">
     <h1>Paste the link.<br>Get the receipt.<span class="sub">For events before or after they happen.</span></h1>
@@ -127,7 +195,8 @@ body.dark .read{border-color:#ECECE8}
         <label class="chk"><input type="checkbox" id="showAll"> Show every release (don't group sold out ones)</label>
       </details>
       <div class="seg"><span>PAPER</span><button type="button" data-th="light" aria-pressed="true">WHITE</button><button type="button" data-th="dark" aria-pressed="false">DARK</button></div>
-      <button class="print" id="print" type="button" disabled>PRINT RECEIPT ↓</button>
+      <div class="prow"><button class="print" id="print" type="button" disabled>PRINT RECEIPT ↓</button><button class="save" id="save" type="button" disabled title="Save to my passes">SAVE TO MY PASSES</button></div>
+      <div class="recent" id="recent" hidden></div>
       <div class="warn">Check these details before you post. We read them off the ticket page and they can be wrong. Everything above can be edited.</div>
       <div class="note" id="hint" style="text-align:center" hidden>On a phone, tap Save Image to put it in Photos.</div>
     </div>
@@ -135,6 +204,7 @@ body.dark .read{border-color:#ECECE8}
   <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="Receipt preview"></canvas></div>
 </main>
 <script src="/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),CFG=window.SPLITSHEET_CONFIG||{};
@@ -241,7 +311,7 @@ function draw(withBg){
   x.font='700 15px '+M;x.fillStyle=INK;x.globalAlpha=.18;x.textAlign='left';x.textBaseline='alphabetic';if('letterSpacing'in x)x.letterSpacing='3px';
   const unit='SPLITSHEET.CO.UK     ';let sp='';while(x.measureText(sp).width<phh+40&&sp.length<600)sp+=unit;x.fillText(sp,0,0);x.restore();x.globalAlpha=1;
 }
-let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=!E.name.trim()})};
+let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=$('#save').disabled=!E.name.trim()})};
 /* ---------- the four boxes ---------- */
 function fromFields(){document.querySelectorAll('[data-k]').forEach(el=>{E[el.dataset.k]=el.value.trim()})}
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{fromFields();redraw()}));
@@ -318,6 +388,128 @@ $('#more').addEventListener('toggle',()=>{root.classList.toggle('free',$('#more'
 fit();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(fit,50));
 setTimeout(fit,400);
+
+/* ---------- recent receipts (this device) + account ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const snap=()=>({name:E.name,venue:E.venue,city:E.city,date:E.date,doors:E.doors,starts:E.starts,attend:E.attend,organizer:E.organizer,performers:E.performers.slice(),shot:(E.shot||[]).slice(),age:E.age,sp:{...E.sp},tiers:E.tiers.map(t=>({...t})),status:E.status,statusOv:E.statusOv,showAll:E.showAll,desc:E.desc,theme:E.theme});
+const hash=str=>{let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return 'r'+(h>>>0).toString(36)};
+function thumbOf(){draw(false);const cv=$('#cv'),t=document.createElement('canvas');t.width=260;t.height=Math.max(1,Math.round(cv.height*260/cv.width));t.getContext('2d').drawImage(cv,0,0,t.width,t.height);try{return t.toDataURL('image/webp',.8)}catch(e){return ''}}
+function makeEntry(){const d=snap();return{id:hash(JSON.stringify({...d,theme:''})),ts:Date.now(),title:E.name.trim().slice(0,120),d,thumb:thumbOf()}}
+function addRecent(en){const l=LS.get('ss_recent',[]).filter(x=>x.id!==en.id);l.unshift(en);LS.set('ss_recent',l.slice(0,5));renderRecent()}
+function loadSnap(d){Object.assign(E,{name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:false,desc:''},d||{});
+  E.theme=(d&&d.theme)||E.theme;document.body.classList.toggle('dark',E.theme==='dark');document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===E.theme)));
+  toFields();toEditor();$('#note').className='note';$('#note').textContent='Loaded. Check the receipt.';draw(false);redraw();fit()}
+function renderRecent(){const box=$('#recent'),l=LS.get('ss_recent',[]).slice(0,3);box.textContent='';box.hidden=!l.length;if(!l.length)return;
+  const lab=document.createElement('span');lab.textContent='RECENT';box.appendChild(lab);
+  l.forEach(en=>{const b=document.createElement('button');b.type='button';b.textContent=en.title||'Untitled';b.title=en.title||'';b.onclick=()=>loadSnap(en.d);box.appendChild(b)});fit()}
+const toast=m=>{const t=document.createElement('div');t.className='sstoast';t.textContent=m;document.documentElement.appendChild(t);setTimeout(()=>t.remove(),2600)};
+
+/* ----- account ----- */
+const SBURL=CFG.supabaseUrl,SBKEY=CFG.supabaseAnonKey;
+let sb=null,user=null,prov={email:true};
+const ICON={google:'<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>',apple:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.8c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8 2.2-1.2 3-2.4c1-1.4 1.4-2.7 1.4-2.8 0 0-2.7-1-2.7-4.4zM14 5.1c.7-.9 1.2-2 1.1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1.1 3 1.2.1 2.2-.6 2.9-1.4z"/></svg>'};
+let ov=null;
+function closeOv(){if(ov){ov.remove();ov=null}}
+function openOv(wide){closeOv();ov=document.createElement('div');ov.className='ssov'+(document.body.classList.contains('dark')?' dk':'');
+  const m=document.createElement('div');m.className='ssm'+(wide?' wide':'');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  const x=document.createElement('button');x.className='x';x.type='button';x.textContent='×';x.setAttribute('aria-label','Close');x.onclick=closeOv;m.appendChild(x);
+  ov.appendChild(m);ov.addEventListener('mousedown',e=>{if(e.target===ov)closeOv()});document.documentElement.appendChild(ov);return m}
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+function friendly(err){const m=String(err&&err.message||err||'');
+  if(/invalid login/i.test(m))return 'Wrong email or password.';
+  if(/not confirmed/i.test(m))return 'Confirm your email first. Check your inbox.';
+  if(/already registered|already been registered/i.test(m))return 'That email already has an account. Try signing in.';
+  if(/rate limit|too many/i.test(m))return 'Too many emails sent. Wait a bit and try again.';
+  if(/password/i.test(m)&&/(least|short|weak)/i.test(m))return 'Use a longer password (8 or more characters).';
+  return 'Something went wrong. Try again.'}
+function openAuth(reason,mode){
+  const m=openOv(false);let tab=mode||'in';
+  m.appendChild(el('h2','',reason==='save'?'Save to my passes':'Sign in'));
+  m.appendChild(el('p','',reason==='save'?'Sign in to keep this receipt with all your others.':'Keep every receipt you make in one place.'));
+  const redirectTo=location.origin+'/';
+  [['google','Continue with Google'],['apple','Continue with Apple']].forEach(([k,label])=>{if(!prov[k])return;
+    const b=el('button','prov');b.type='button';b.innerHTML=ICON[k];b.appendChild(document.createTextNode(label));
+    b.onclick=async()=>{if(reason==='save')LS.set('ss_pending',makeEntry());const {error}=await sb.auth.signInWithOAuth({provider:k,options:{redirectTo}});if(error){msg.className='msg bad';msg.textContent='That sign-in is not available right now.'}};m.appendChild(b)});
+  const msg=el('div','msg');
+  if(prov.email!==false){
+    if(prov.google||prov.apple)m.appendChild(el('div','sep','OR'));
+    const tabs=el('div','tabs'),bi=el('button','','Sign in'),bu=el('button','','Create account');bi.type=bu.type='button';tabs.append(bi,bu);m.appendChild(tabs);
+    const em=el('input','in');em.type='email';em.placeholder='Email';em.autocomplete='email';em.setAttribute('aria-label','Email');
+    const pw=el('input','in');pw.type='password';pw.placeholder='Password';pw.setAttribute('aria-label','Password');
+    const go=el('button','go','Continue');go.type='button';
+    const fg=el('button','lnk','Forgot password?');fg.type='button';
+    const paint=()=>{bi.setAttribute('aria-pressed',String(tab==='in'));bu.setAttribute('aria-pressed',String(tab==='up'));pw.autocomplete=tab==='in'?'current-password':'new-password';go.textContent=tab==='in'?'Sign in':'Create account';fg.hidden=tab!=='in';msg.className='msg';msg.textContent=''};
+    bi.onclick=()=>{tab='in';paint()};bu.onclick=()=>{tab='up';paint()};
+    const submit=async()=>{const e=em.value.trim(),p=pw.value;
+      if(!/^\S+@\S+\.\S+$/.test(e)){msg.className='msg bad';msg.textContent='Enter a valid email.';return}
+      if(p.length<8){msg.className='msg bad';msg.textContent='Password needs 8 or more characters.';return}
+      go.disabled=true;msg.className='msg';msg.textContent='One sec…';
+      if(reason==='save'&&!LS.get('ss_pending',null))LS.set('ss_pending',makeEntry());
+      try{
+        if(tab==='in'){const {error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)throw error;closeOv()}
+        else{const {data,error}=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:redirectTo}});if(error)throw error;
+          if(data&&data.session)closeOv();else{msg.className='msg';msg.textContent='Check your email to confirm your account, then sign in.'}}
+      }catch(err){msg.className='msg bad';msg.textContent=friendly(err)}
+      go.disabled=false};
+    go.onclick=submit;[em,pw].forEach(i=>i.addEventListener('keydown',ev=>{if(ev.key==='Enter')submit()}));
+    fg.onclick=async()=>{const e=em.value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){msg.className='msg bad';msg.textContent='Type your email above first.';return}
+      const {error}=await sb.auth.resetPasswordForEmail(e,{redirectTo});msg.className=error?'msg bad':'msg';msg.textContent=error?friendly(error):'If that email has an account, a reset link is on its way.'};
+    m.append(em,pw,go,fg);paint();setTimeout(()=>em.focus(),30)}
+  else if(!prov.google&&!prov.apple){m.appendChild(el('p','','Sign-in is not switched on yet.'))}
+  m.appendChild(msg)}
+function openNewPassword(){const m=openOv(false);m.appendChild(el('h2','','New password'));m.appendChild(el('p','','Choose a new password for your account.'));
+  const pw=el('input','in');pw.type='password';pw.placeholder='New password';pw.autocomplete='new-password';const go=el('button','go','Save password');go.type='button';const msg=el('div','msg');
+  go.onclick=async()=>{if(pw.value.length<8){msg.className='msg bad';msg.textContent='Password needs 8 or more characters.';return}
+    const {error}=await sb.auth.updateUser({password:pw.value});if(error){msg.className='msg bad';msg.textContent=friendly(error)}else{closeOv();toast('Password updated')}};
+  m.append(pw,go,msg);setTimeout(()=>pw.focus(),30)}
+async function insertEntry(en){const {error}=await sb.from('receipts').upsert([{local_id:en.id,title:en.title||'',data:en.d,thumb:en.thumb||null}],{onConflict:'user_id,local_id',ignoreDuplicates:true});if(error)throw error}
+async function afterSignIn(){
+  const pend=LS.get('ss_pending',null),list=LS.get('ss_recent',[]);
+  const rows=[...list.map(en=>({local_id:en.id,title:en.title||'',data:en.d,thumb:en.thumb||null}))];
+  if(pend&&!rows.some(r=>r.local_id===pend.id))rows.push({local_id:pend.id,title:pend.title||'',data:pend.d,thumb:pend.thumb||null});
+  try{if(rows.length){const {error}=await sb.from('receipts').upsert(rows,{onConflict:'user_id,local_id',ignoreDuplicates:true});if(error)throw error}
+    if(pend){LS.del('ss_pending');toast('Saved to my receipts')}}catch(e){if(pend)toast('Could not save that one. Try again.')}}
+async function saveNow(){
+  if(!E.name.trim())return;const en=makeEntry();addRecent(en);
+  if(!user){LS.set('ss_pending',en);openAuth('save');return}
+  try{await insertEntry(en);toast('Saved to my receipts')}catch(e){toast('Could not save. Try again.')}}
+async function openMine(){
+  const m=openOv(true);m.appendChild(el('h2','','My receipts'));const sub=el('p','','Tap a receipt to open it.');m.appendChild(sub);
+  const grid=el('div','grid');m.appendChild(grid);grid.appendChild(el('p','','Loading…'));
+  const {data,error}=await sb.from('receipts').select('id,title,data,thumb,created_at').order('created_at',{ascending:false}).limit(60);
+  grid.textContent='';
+  if(error){grid.appendChild(el('p','','Could not load your receipts.'));return}
+  if(!data||!data.length){sub.textContent='Nothing saved yet. Make a receipt and press Save to my passes.';return}
+  data.forEach(r=>{const c=el('div','card'),th=el('div','th');if(r.thumb){const im=new Image();im.src=r.thumb;im.alt=r.title||'Receipt';th.appendChild(im)}else th.textContent='No preview';
+    th.onclick=()=>{closeOv();loadSnap(r.data)};c.appendChild(th);c.appendChild(el('b','',r.title||'Untitled'));
+    const ac=el('div','ac'),op=el('button','','Open'),dl=el('button','del','Delete');op.type=dl.type='button';op.onclick=th.onclick;
+    dl.onclick=async()=>{if(!confirm('Delete this receipt?'))return;const {error:e2}=await sb.from('receipts').delete().eq('id',r.id);if(e2){toast('Could not delete.');return}c.remove();if(!grid.children.length)sub.textContent='Nothing saved yet. Make a receipt and press Save to my passes.'};
+    ac.append(op,dl);c.appendChild(ac);grid.appendChild(c)})}
+function renderAcct(){
+  const box=$('#acct');if(!sb){box.hidden=true;return}box.hidden=false;box.textContent='';
+  if(!user){const b=el('button','si','Sign in');b.type='button';b.onclick=()=>openAuth('in');box.appendChild(b);return}
+  const md=user.user_metadata||{},nm=md.full_name||md.name||user.email||'?',av=el('button','av');av.type='button';av.setAttribute('aria-label','Account menu');
+  if(md.avatar_url){const im=new Image();im.src=md.avatar_url;im.alt='';im.referrerPolicy='no-referrer';av.appendChild(im)}else av.textContent=String(nm).trim().charAt(0).toUpperCase()||'?';
+  const menu=el('div','menu');menu.hidden=true;menu.appendChild(el('small','',user.email||nm));
+  const mine=el('button','','My receipts'),out=el('button','','Sign out');mine.type=out.type='button';
+  mine.onclick=()=>{menu.hidden=true;openMine()};out.onclick=async()=>{menu.hidden=true;await sb.auth.signOut()};menu.append(mine,out);
+  av.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden};box.append(av,menu)}
+document.addEventListener('click',e=>{const mn=document.querySelector('#acct .menu');if(mn&&!mn.hidden&&!e.target.closest('#acct'))mn.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+async function initAuth(){
+  if(!SBURL||!SBKEY||!window.supabase)return;
+  try{sb=window.supabase.createClient(SBURL,SBKEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){sb=null;return}
+  try{const r=await fetch(SBURL+'/auth/v1/settings',{headers:{apikey:SBKEY}});const j=await r.json(),x=j.external||{};prov={email:x.email!==false,google:!!x.google,apple:!!x.apple}}catch(e){prov={email:true}}
+  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;renderAcct();
+    if(ev==='PASSWORD_RECOVERY')openNewPassword();
+    else if(ev==='SIGNED_IN'&&user&&(!was||was.id!==user.id)){if(ov&&!ov.querySelector('.grid'))closeOv();afterSignIn()}});
+  try{const {data}=await sb.auth.getSession();user=data&&data.session?data.session.user:null}catch(e){}
+  renderAcct()}
+$('#save').onclick=saveNow;
+{const _p=$('#print').onclick;$('#print').onclick=()=>{if(!E.name.trim())return;addRecent(makeEntry());_p()}}
+renderRecent();
+if(document.readyState==='complete')initAuth();else addEventListener('load',initAuth);
+
 renderTiers();draw(false);fit();
 if(document.fonts&&document.fonts.load){Promise.all(["900 128px 'Big Shoulders Display'","700 32px 'Space Mono'","400 32px 'Space Mono'"].map(f=>document.fonts.load(f))).then(redraw).catch(()=>{});document.fonts.ready.then(redraw)}
 })();
