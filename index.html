@@ -32,6 +32,7 @@ body{zoom:var(--z);background:#E9E4D8;color:#1A1A1A;font-family:"Space Mono",ui-
 .logo i{width:14px;height:14px;background:#2340FF;border-radius:3px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:clamp(28px,6vw,80px);row-gap:22px;align-items:start;max-width:1240px;margin:0 auto;min-height:calc(100dvh / var(--z));align-content:center;padding:0 clamp(16px,4vw,48px)}
 main>.lc{display:contents}
+h1 .sub{display:block;margin-top:12px;font:500 clamp(14px,1.3vw,17px)/1.3 Manrope,system-ui,sans-serif;letter-spacing:0;opacity:.6}
 h1{grid-column:1;grid-row:1;margin:0;font:800 clamp(34px,4.4vw,56px)/1.04 Manrope,system-ui,sans-serif;letter-spacing:-.025em}
 .box{grid-column:1;grid-row:2;margin-top:0;background:#FBF9F3;border:2px solid #1A1A1A;border-radius:4px;padding:18px 20px 20px;box-shadow:6px 6px 0 #1A1A1A}
 .lab{font-size:12px;letter-spacing:.16em;font-weight:700;color:#4A4A4A}
@@ -98,7 +99,7 @@ body.dark .read{border-color:#ECECE8}
 <div class="logo"><i></i>splitsheet</div>
 <main>
   <div class="lc">
-    <h1>Paste the link.<br>Get the receipt.</h1>
+    <h1>Paste the link.<br>Get the receipt.<span class="sub">For events before or after they happen.</span></h1>
     <div class="box">
       <div class="lab">TICKET LINK</div>
       <div class="lrow"><input id="link" type="url" inputmode="url" placeholder="Paste your ticket link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">READ IT</button></div>
@@ -113,6 +114,8 @@ body.dark .read{border-color:#ECECE8}
         <div class="fr"><label for="e-djs" style="width:80px">SOUNDS</label><input id="e-djs" placeholder="Name, Name, Name" maxlength="120" autocomplete="off"></div>
         <div class="fr"><label for="e-shot" style="width:80px">SHOT BY</label><input id="e-shot" placeholder="Photographer, Videographer" maxlength="120" autocomplete="off"></div>
         <div class="fr"><label for="e-doors" style="width:80px">DOORS</label><input id="e-doors" type="time"></div>
+        <div class="fr"><label for="e-starts" style="width:80px">STARTS</label><input id="e-starts" type="time"></div>
+        <div class="fr"><label for="e-attend" style="width:80px">ATTENDED</label><input id="e-attend" placeholder="After the event, e.g. 600 people" maxlength="40" autocomplete="off"></div>
         <div class="sub2">EVENT SPECS (ENTRY SHOWS WHEN UNDER 2 RELEASES)</div>
         <div class="fr"><label for="e-entry" style="width:80px">ENTRY</label><input id="e-entry" maxlength="30" autocomplete="off"></div>
         <div class="fr"><label for="e-age" style="width:80px">AGE</label><input id="e-age" maxlength="30" autocomplete="off"></div>
@@ -135,7 +138,7 @@ body.dark .read{border-color:#ECECE8}
 <script>
 (()=>{
 const $=s=>document.querySelector(s),CFG=window.SPLITSHEET_CONFIG||{};
-const E={desc:'',name:'',venue:'',city:'',date:'',doors:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
+const E={desc:'',name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
 const OK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co|luma\.com|lu\.ma|outsavvy\.com|wegottickets\.com|seetickets\.com|ticketweb\.uk)$/i;
 const STAT={soldout:'SOLD OUT',final:'FINAL RELEASE',almost:'ALMOST GONE'};
 const TH={light:{bg:'#E9E4D8',paper:'#FBF9F3',ink:'#1A1A1A',soft:'#1A1A1A99',faint:'#1A1A1A55',shadow:'rgba(0,0,0,.18)'},
@@ -180,7 +183,13 @@ function specAuto(D){const T=D.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknow
   let entry='';if(t)entry=t.a==='soldout'?'SOLD OUT':(t.p==='FREE'?'FREE ENTRY':t.p?'FROM '+t.p:'');
   const g=GENRE_RULES.find(([re])=>re.test(txt));
   return{entry,doors:D.doors||'TBC',age:D.age||'',genre:g?g[1]:''}}
-function specRows(D){const a=specAuto(D),o=D.sp||{},r=[['ENTRY',o.entry||a.entry],['DOORS',a.doors],['AGE',o.age||a.age],['GENRE',o.genre||a.genre]];return(tierCount(D)>=2?r.slice(1):r).filter(([,v])=>v).map(([l,v])=>[l,up(v)])}
+function specRows(D){const a=specAuto(D),o=D.sp||{},r=[];
+  if(tierCount(D)<2)r.push(['ENTRY',o.entry||a.entry]);
+  if(D.doors)r.push(['DOORS',D.doors]);if(D.starts)r.push(['STARTS',D.starts]);if(!D.doors&&!D.starts)r.push(['TIME','TBC']);
+  r.push(['AGE',o.age||a.age],['GENRE',o.genre||a.genre]);if(D.attend)r.push(['ATTENDED',D.attend]);
+  return r.filter(([,v])=>v).map(([l,v])=>[l,up(v)])}
+const isMusic=D=>GENRE_RULES.some(([re])=>re.test(evText(D)))||/\b(dj|club\s*night|party|live|gig|tour|b2b|festival|band|rave)\b/i.test(evText(D));
+const todayISO=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
 const tierCount=D=>D.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknown')).length;
 function pickEmoji(D){const txt=evText(D);
   for(const [re,e] of EMOJI_RULES)if(re.test(txt))return e;return'🎟️'}
@@ -203,7 +212,7 @@ function draw(withBg){
   add(nameLines.length*LH+24,o=>{x.font='900 '+FS+'px '+B;x.textAlign='left';x.fillStyle=D.name?INK:C.faint;nameLines.forEach((l,i)=>x.fillText(l,px+PAD,o+FS*.88+i*LH))});
   const ln=[[cleanVenue(D.venue,D.city),D.city].filter(Boolean).map(up).join(', ')||'YOUR VENUE, YOUR CITY',[dateLabel(D.date)||(ph?'SAT, 20 DEC 2026':'DATE'),''].filter(Boolean).join('  ·  ')];
   add(110,o=>{x.font='400 36px '+M;x.fillStyle=has||ph?INK:C.soft;x.textAlign='left';ln.forEach((l,i)=>x.fillText(l,px+PAD,o+44+i*54))});
-  const rows=[];const org=cleanVenue(D.organizer,D.city);if(org&&org.toLowerCase()!==cleanVenue(D.venue,D.city).toLowerCase())rows.push(['HOSTED BY',org]);if(D.performers.length)rows.push(['SOUNDS BY',D.performers.slice(0,4).join(', ')]);if((D.shot||[]).length)rows.push(['SHOT BY',D.shot.slice(0,3).join(', ')]);
+  const rows=[];const org=cleanVenue(D.organizer,D.city);if(org&&org.toLowerCase()!==cleanVenue(D.venue,D.city).toLowerCase())rows.push(['HOSTED BY',org]);if(D.performers.length)rows.push([isMusic(D)?'SOUNDS BY':'FEATURING',D.performers.slice(0,4).join(', ')]);if((D.shot||[]).length)rows.push(['SHOT BY',D.shot.slice(0,3).join(', ')]);
   if(rows.length){add(50,o=>dash(o+24));rows.forEach(([l,r])=>{const lines=wrap(x,r,pw-PAD*2-230,'700 32px '+M).slice(0,2);add(Math.max(56,lines.length*44+12),o=>{x.font='400 32px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+38);x.font='700 32px '+M;x.textAlign='right';lines.forEach((t,i)=>x.fillText(t,px+pw-PAD,o+38+i*44))})})}
   const TR=tierCount(D)>=2?tierRows(D):[],SPEC=true;
   if(SPEC){add(50,o=>dash(o+24));specRows(D).forEach(([l,r])=>{let fs=38;x.font='700 '+fs+'px '+M;const lw=x.measureText(l).width+40;while(fs>24&&x.measureText(r).width>pw-PAD*2-lw){fs-=2;x.font='700 '+fs+'px '+M}
@@ -216,7 +225,8 @@ function draw(withBg){
       if(right){x.font='700 32px '+M;x.textAlign='right';x.fillText(right,px+pw-PAD,o+38)}})})}
   const st=effStatus(D),allGone=TR.length===1&&TR[0].r==='SOLD OUT'&&st==='soldout';
   const prices=D.tiers.filter(t=>t.a!=='soldout').map(t=>({v:parseFloat(String(t.p).replace(/[^0-9.]/g,'')),p:t.p})).filter(t=>t.p&&t.p!=='FREE'&&!isNaN(t.v)).sort((m,n)=>m.v-n.v);
-  const last=(allGone||tierCount(D)<2)?null:STAT[st]?['STATUS',STAT[st]]:prices.length?['FROM',prices[0].p]:null;
+  const past=!ph&&D.date&&D.date<todayISO();
+  const last=past?['STATUS','COMPLETED']:(allGone||tierCount(D)<2)?null:STAT[st]?['STATUS',STAT[st]]:prices.length?['FROM',prices[0].p]:null;
   if(last){add(50,o=>dash(o+24));add(70,o=>{x.font='700 44px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(last[0],px+PAD,o+50);x.textAlign='right';x.fillText(last[1],px+pw-PAD,o+50)})}
   add(90,o=>{x.fillStyle=INK;for(let i=px+PAD;i<px+pw-PAD;i+=14)x.fillRect(i,o+26,6,36)});
   add(60,o=>{x.font='400 28px '+M;x.fillStyle=C.soft;x.textAlign='center';x.fillText('Printed free at splitsheet.co.uk',W/2,o+36)});
@@ -237,7 +247,7 @@ function fromFields(){document.querySelectorAll('[data-k]').forEach(el=>{E[el.da
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{fromFields();redraw()}));
 function toFields(){document.querySelectorAll('[data-k]').forEach(el=>{el.value=E[el.dataset.k]||''})}
 /* ---------- the "edit more" menu ---------- */
-function toEditor(){$('#e-shot').value=(E.shot||[]).join(', ');$('#e-entry').value=E.sp.entry;$('#e-age').value=E.sp.age;$('#e-genre').value=E.sp.genre;$('#e-host').value=E.organizer;$('#e-djs').value=E.performers.join(', ');$('#e-doors').value=E.doors;$('#e-status').value=E.statusOv;$('#showAll').checked=E.showAll;renderTiers()}
+function toEditor(){$('#e-shot').value=(E.shot||[]).join(', ');$('#e-entry').value=E.sp.entry;$('#e-age').value=E.sp.age;$('#e-genre').value=E.sp.genre;$('#e-host').value=E.organizer;$('#e-djs').value=E.performers.join(', ');$('#e-doors').value=E.doors;$('#e-starts').value=E.starts;$('#e-attend').value=E.attend;$('#e-status').value=E.statusOv;$('#showAll').checked=E.showAll;renderTiers()}
 function renderTiers(){const box=$('#tiers');box.textContent='';
   E.tiers.forEach((t,i)=>{const r=document.createElement('div');r.className='tr';
     const n=document.createElement('input'),p=document.createElement('input'),a=document.createElement('select'),d=document.createElement('button');
@@ -253,6 +263,8 @@ $('#e-djs').oninput=e=>{E.performers=e.target.value.split(',').map(s=>s.trim()).
 $('#e-shot').oninput=e=>{E.shot=e.target.value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);redraw()};
 [['entry','#e-entry'],['age','#e-age'],['genre','#e-genre']].forEach(([k,id])=>{$(id).oninput=e=>{E.sp[k]=e.target.value.trim();redraw()}});
 $('#e-doors').oninput=e=>{E.doors=e.target.value;redraw()};
+$('#e-starts').oninput=e=>{E.starts=e.target.value;redraw()};
+$('#e-attend').oninput=e=>{E.attend=e.target.value.trim();redraw()};
 $('#e-status').onchange=e=>{E.statusOv=e.target.value;redraw()};
 $('#showAll').onchange=e=>{E.showAll=e.target.checked;redraw()};
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{
@@ -269,7 +281,7 @@ async function read(){
   try{const r=await fetch(CFG.supabaseUrl+'/functions/v1/event-from-link',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.supabaseAnonKey,authorization:'Bearer '+CFG.supabaseAnonKey},body:JSON.stringify({url:u.href})}),d=await r.json();
     if(r.status===422)throw 422;if(!r.ok||!d||!(d.name||d.date))throw 0;
     E.name=trim(d.name,120);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.venue=trim(d.venue,80);E.city=trim(d.city,80);E.date=trim(d.date,10);
-    E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
+    E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
     E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,60),p:trim(t.p,10),a:['soldout','limited','in'].includes(t.a)?t.a:'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
     toFields();toEditor();
     const gaps=[];if(!E.date)gaps.push('date');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');if(!E.tiers.length)gaps.push('ticket releases');
