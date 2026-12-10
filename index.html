@@ -101,8 +101,8 @@ body.dark .read{border-color:#ECECE8}
     <h1>Paste the link.<br>Get the receipt.</h1>
     <div class="box">
       <div class="lab">TICKET LINK</div>
-      <div class="lrow"><input id="link" type="url" inputmode="url" placeholder="dice.fm / fatsoma / fixr / luma / skiddle" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">READ IT</button></div>
-      <div class="note" id="note" role="status"></div>
+      <div class="lrow"><input id="link" type="url" inputmode="url" placeholder="Paste your ticket link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">READ IT</button></div>
+      <div class="note" id="note" role="status">Works with Fatsoma, Skiddle, FIXR, DICE, Eventbrite and more.</div>
       <div class="or">OR TYPE IT</div>
       <div class="fr"><label for="f-name">EVENT</label><input id="f-name" data-k="name" placeholder="Subframe: Winter Session" maxlength="120" autocomplete="off"></div>
       <div class="fr"><label for="f-venue">VENUE</label><input id="f-venue" data-k="venue" placeholder="The Vault" maxlength="80" autocomplete="off"></div>
@@ -136,7 +136,7 @@ body.dark .read{border-color:#ECECE8}
 (()=>{
 const $=s=>document.querySelector(s),CFG=window.SPLITSHEET_CONFIG||{};
 const E={desc:'',name:'',venue:'',city:'',date:'',doors:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
-const OK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co|luma\.com|lu\.ma)$/i;
+const OK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co|luma\.com|lu\.ma|outsavvy\.com|wegottickets\.com|seetickets\.com|ticketweb\.uk)$/i;
 const STAT={soldout:'SOLD OUT',final:'FINAL RELEASE',almost:'ALMOST GONE'};
 const TH={light:{bg:'#E9E4D8',paper:'#FBF9F3',ink:'#1A1A1A',soft:'#1A1A1A99',faint:'#1A1A1A55',shadow:'rgba(0,0,0,.18)'},
           dark:{bg:'#0A0A0C',paper:'#1B1B1F',ink:'#F3EFE6',soft:'#F3EFE699',faint:'#F3EFE55A',shadow:'rgba(0,0,0,.8)'}};
@@ -264,19 +264,19 @@ document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{
 async function read(){
   const raw=$('#link').value.trim(),note=$('#note'),btn=$('#read');if(!raw)return;note.className='note';
   let u;try{u=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)}catch(e){note.className='note bad';note.textContent='That does not look like a link.';return}
-  if(!OK.test(u.hostname)){note.className='note bad';note.textContent='We read Fatsoma, Skiddle, Eventbrite, DICE, RA, Fixr and Luma. Type it below instead.';return}
+  if(!OK.test(u.hostname)){note.className='note bad';note.textContent='We cannot read that site yet. Type the details below instead.';return}
   note.textContent='Reading the page…';btn.disabled=true;
   try{const r=await fetch(CFG.supabaseUrl+'/functions/v1/event-from-link',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.supabaseAnonKey,authorization:'Bearer '+CFG.supabaseAnonKey},body:JSON.stringify({url:u.href})}),d=await r.json();
-    if(!r.ok||!d||!(d.name||d.date))throw 0;
+    if(r.status===422)throw 422;if(!r.ok||!d||!(d.name||d.date))throw 0;
     E.name=trim(d.name,120);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.venue=trim(d.venue,80);E.city=trim(d.city,80);E.date=trim(d.date,10);
     E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
     E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,60),p:trim(t.p,10),a:['soldout','limited','in'].includes(t.a)?t.a:'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
     toFields();toEditor();
-    const gaps=[];if(!E.tiers.length)gaps.push('ticket releases');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');
-    note.textContent=gaps.length?'Got most of it, but not the '+gaps.join(' or ')+'. Add them under Edit more details.':'Got it. Check the receipt.';
+    const gaps=[];if(!E.date)gaps.push('date');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');if(!E.tiers.length)gaps.push('ticket releases');
+    note.textContent=gaps.length?'Got most of it, but not the '+gaps.join(', ')+'. Add '+(gaps.length>1?'them':'it')+' below or under Edit more details.':'Got it. Check the receipt.';
     if(!E.tiers.length)$('#more').open=false;
     redraw()}
-  catch(e){note.className='note bad';note.textContent='Could not read that page. Type it below instead.'}
+  catch(e){note.className='note bad';note.textContent=e===422?'No event found on that page. Paste the link to one event, or type it below.':'Could not read that page. Type it below instead.'}
   finally{btn.disabled=false}}
 $('#read').onclick=read;
 $('#link').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();read()}});
