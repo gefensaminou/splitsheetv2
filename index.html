@@ -739,6 +739,25 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
 .oe.opick{transform:none;margin-left:-300px;width:300px;max-height:300px;overflow:auto;box-shadow:4px 4px 0 var(--ink);border:2px solid var(--ink);border-radius:8px;padding:10px;z-index:4;text-transform:none}
 .opick .og{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:8px}.opick .og small{flex:1 1 100%;font:700 10px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-bottom:2px}
 .opick button{width:34px;height:34px;border:0;background:transparent;font-size:22px;line-height:1;border-radius:6px;cursor:pointer;padding:0}.opick button:hover{background:#2340FF33}
+
+.edbar{display:none}
+@media(max-width:860px){
+  body.has:not(.rv) .logo,body.has:not(.rv) .acct,body.has:not(.rv) .foot,body.has:not(.rv) .box,body.has:not(.rv) #note,body.has:not(.rv) h1,body.has:not(.rv) .tabbar .done{display:none!important}
+  body.has:not(.rv) .edbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:15;align-items:center;gap:4px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#E9E4D8;border-bottom:2px solid #1A1A1A22}
+  body.dark.has:not(.rv) .edbar{background:#0E0E10;border-color:#ECECE822}
+  .edbar button{height:40px;min-width:40px;border:0;background:transparent;color:inherit;display:grid;place-items:center;padding:0}
+  .edbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .edbar .ebt{flex:1;text-align:center;font:700 12px "Space Mono",monospace;letter-spacing:.18em;opacity:.6}
+  .edbar .ebd{background:#2340FF;color:#fff;border-radius:8px;padding:0 18px;font:700 12px "Space Mono",monospace;letter-spacing:.08em}
+  body.has:not(.rv) main{padding-top:calc(64px + env(safe-area-inset-top))!important;padding-bottom:96px!important}
+  html.edopen body.has:not(.rv) main{padding-bottom:40px!important}
+}
+
+@media(max-width:860px){
+  html:has(body.has:not(.rv)),body.has:not(.rv){overflow-x:clip;max-width:100vw}
+  body.has:not(.rv) main{overflow-x:clip}
+  body.has:not(.rv) .stage{width:113vw!important;max-width:none!important;margin:0!important}
+}
 </style>
 </head>
 <body>
@@ -795,7 +814,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
         </div>
 </main>
 <div id="intro" hidden><div class="ic" role="dialog" aria-label="Quick tip"><div class="ih"><span id="itip">QUICK TIP · 1 OF 2</span><button type="button" id="introSkip">SKIP</button></div><h2 id="ith">Make it yours.</h2><p id="itp">Your receipt is editable. Just tap any text to change it.</p><div class="ipv" id="ipv"><b>YOUR EVENT<br>NAME</b><span>✎ TAP TO EDIT</span></div><button type="button" id="introOk">GOT IT</button></div></div>
-<nav class="tabbar" id="tabbar" aria-label="Receipt tools"><button type="button" id="tbEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>EDIT</span></button><button type="button" id="tbDesign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" transform="translate(0 -1.5) scale(1 .9)"/></svg><span>DESIGN</span></button><button type="button" id="tbMore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>MORE</span></button><button type="button" id="tbDone" class="done"><span>DONE</span></button></nav><details id="more" hidden></details>
+<div class="edbar" id="edbar"><button type="button" id="ebUndo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 010 12"  transform="translate(0 -6)"/></svg></button><button type="button" id="ebRedo" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 000 12" transform="translate(0 -6)"/></svg></button><span class="ebt">EDITING</span><button type="button" id="ebDone" class="ebd">DONE</button></div><nav class="tabbar" id="tabbar" aria-label="Receipt tools"><button type="button" id="tbEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>EDIT</span></button><button type="button" id="tbDesign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" transform="translate(0 -1.5) scale(1 .9)"/></svg><span>DESIGN</span></button><button type="button" id="tbMore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>MORE</span></button><button type="button" id="tbDone" class="done"><span>DONE</span></button></nav><details id="more" hidden></details>
 <script>
 /* ---------- the site follows the phone's light/dark setting; the receipt's paper is separate (PAPER in DESIGN) ---------- */
 (()=>{const mq=matchMedia('(prefers-color-scheme: dark)'),m=document.querySelector('meta[name=theme-color]');
@@ -1040,7 +1059,8 @@ function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.sty
     mn.style.marginLeft=(L/z).toFixed(1)+'px';const cx=L+cw+gap+sw/2;
     st.style.position='fixed';st.style.margin='0';st.style.width=(sw/z).toFixed(1)+'px';st.style.left=((cx-sw/2)/z).toFixed(1)+'px';st.style.top=((cy-cv.height*sc/2)/z).toFixed(1)+'px';st.style.bottom='auto';st.style.right='auto';return}['position','left','top','right','bottom','width','margin'].forEach(p=>st.style.removeProperty(p));st.style.removeProperty('margin-top');st.style.removeProperty('margin-bottom');
   const dock=$('.dock'),dh=dock?dock.offsetHeight:80,top=st.getBoundingClientRect().top+scrollY,ar=parseFloat(getComputedStyle(root).getPropertyValue('--ar'))||.55,tb=document.getElementById('tabbar'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.offsetHeight:0,avail=innerHeight-top-dh-12-tbh,pw=st.parentElement.clientWidth;
-  st.style.setProperty('--sw',Math.max(160,Math.min(372,pw,avail*ar))+'px')}
+  const ed=document.body.classList.contains('has')&&!document.body.classList.contains('rv');st.style.removeProperty('margin-left');st.style.setProperty('--sw',ed?Math.max(160,Math.min(560,pw))+'px':Math.max(160,Math.min(372,pw,avail*ar))+'px');
+  if(ed){const rc=st.getBoundingClientRect();st.style.setProperty('margin-left',((innerWidth-rc.width)/2-rc.left)+'px','important')}}
 window.__fitStage=fitStage;
 let zLock=false;
 function fit(force){
@@ -1766,7 +1786,7 @@ $('#save').onclick=saveNow;$('#wa').onclick=shareWA;
  const setRv=on=>{bd.classList.toggle('rv',!!on);closeSh();upd();try{__fitStage&&__fitStage()}catch(e){}try{window.__fitStage&&window.__fitStage()}catch(e){}};
  let hadHas=bd.classList.contains('has');if(hadHas&&E.url)bd.classList.add('rv');
  window.__rvCheck=()=>{const h=bd.classList.contains('has');if(h&&!hadHas){if(E.url)bd.classList.add('rv');else bd.classList.remove('rv');setTimeout(()=>{try{window.__fitStage&&window.__fitStage()}catch(e){}},0)}if(!h)bd.classList.remove('rv');hadHas=h;upd()};
- $('#tbDone').onclick=()=>setRv(true);
+ $('#tbDone').onclick=()=>setRv(true);$('#ebDone').onclick=()=>{try{closeEd()}catch(e){}setRv(true);scrollTo(0,0)};$('#ebUndo').onclick=()=>$('#undo').click();$('#ebRedo').onclick=()=>$('#redo').click();
  $('#editRc').onclick=()=>{setRv(false);setTimeout(()=>{const h=HIT.find(x=>x.id==='title')||HIT[0];if(h){try{flashHl(h)}catch(e){}try{openEd(h)}catch(e){}}},250)};
  $('#svpBtn').onclick=()=>openAuth('save');
  $('#rdyChg').onclick=()=>{bd.classList.add('chg');const l=$('#link');if(l){l.focus();try{l.select()}catch(e){}}};
