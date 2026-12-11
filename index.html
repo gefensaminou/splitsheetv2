@@ -624,13 +624,14 @@ body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
 .pg .ssm .lnk{display:block;font:400 13px Manrope,system-ui,sans-serif;margin-top:12px}
 .pg .ssm .sep::before,.pg .ssm .sep::after{border-top:1px solid #1A1A1A26}
 .pg.dk .ssm .sep::before,.pg.dk .ssm .sep::after{border-color:#ffffff26}
-.pg .ssm .echip{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #1A1A1A26;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:4px}
+.pg .ssm .echip{position:relative;display:flex;align-items:center;gap:10px;border:1px solid #1A1A1A26;border-radius:10px;padding:0 70px 0 14px;height:56px;font-size:14px;margin-top:4px}
 .pg.dk .ssm .echip{border-color:#ffffff26}
-.pg .ssm .echip .lnk{display:inline;margin:0;flex:none}
-.pg .ssm .echip span{overflow:hidden;text-overflow:ellipsis}
+.pg .ssm .echip .lnk,.pg .ssm .pwt{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:36px;margin:0;padding:0 8px;border:0;background:transparent;color:inherit;opacity:.7;font:500 12.5px Manrope,system-ui,sans-serif;text-decoration:none}
+.pg .ssm .echip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg .ssm .msg.ld::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ssspin .7s linear infinite}
+@keyframes ssspin{to{transform:rotate(360deg)}}
 .pg .ssm .pwr{position:relative}
 .pg .ssm .pwr input.in{padding-right:64px}
-.pg .ssm .pwt{position:absolute;right:6px;top:16px;height:36px;border:0;background:transparent;color:inherit;opacity:.7;font:500 12.5px Manrope,system-ui,sans-serif;padding:0 8px}
 .pg .ssm .cin{text-align:center;font:600 28px "Space Mono",ui-monospace,monospace;letter-spacing:.35em;height:58px;padding-left:.35em}
 .pg .ssm .alt{margin-top:14px;font-size:13px;color:#4A4A4A}
 .pg.dk .ssm .alt{color:#A9A9B2}
@@ -644,6 +645,8 @@ body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
 .pg .signin .ssm .echip{margin:10px 0 0;font-size:15px}
 .pg .signin .ssm .prov{display:flex;width:100%}
 .pg .signin .ssm .lnk{display:inline-block;margin-right:16px}
+.pg .signin .ssm .echip .lnk{display:block;margin:0;line-height:36px;text-decoration:none}
+.pg .signin .ssm .pwt{line-height:36px}
 .pg .ssm.m-create{border-top:0}
 .pg .signin .ssm p{font-family:Manrope,system-ui,sans-serif}
 .pg .signin .ssm.m-login .go,.pg .signin .ssm.m-start .go,.pg .signin .ssm.m-code .go{background:#1A1A1A;border-color:#1A1A1A;color:#FBF9F3}
@@ -1335,7 +1338,7 @@ function buildAuth(m,reason,mode){
   const redirectTo=location.origin+'/',save=reason==='save';
   const msg=el('div','msg'),tsb=el('div','tsb');
   let email='',optIn=false;
-  const say=(t,bad)=>{msg.className='msg'+(bad?' bad':'');msg.textContent=t||''};
+  const say=(t,bad)=>{msg.className='msg'+(bad?' bad':'')+(!bad&&/…$/.test(t||'')?' ld':'');msg.textContent=t||''};
   const okMail=e=>/^\S+@\S+\.\S+$/.test(e);
   const keepPend=()=>{if(save&&!LS.get('ss_pending',null))LS.set('ss_pending',makeEntry())};
   const view=(eyebrow,title,sub,cls)=>{m.textContent='';m.className='ssm '+(cls||'');if(eyebrow)m.appendChild(el('div','eyb2',eyebrow));m.appendChild(el('h2','',title));if(sub)m.appendChild(el('p','',sub));say('')};
@@ -1357,7 +1360,7 @@ function buildAuth(m,reason,mode){
     if(prov.google||prov.apple)m.appendChild(el('div','sep','OR'));
     const em=field('email','you@email.com','Email','email',email),go=btn('Continue','go',()=>busy(go,async()=>{
       const e=em.value.trim();if(!okMail(e)){say('Enter a valid email.',true);return}
-      say('One sec…');email=e;
+      say('Checking…');email=e;
       const {data,error}=await sb.rpc('email_status',{p_email:e});
       if(error){say(/rate/i.test(error.message||'')?'Too many tries. Wait a minute and try again.':'Something went wrong. Try again.',true);return}
       track('auth:email_continue',{existing:data==='exists'});
@@ -1367,12 +1370,12 @@ function buildAuth(m,reason,mode){
   function login(){
     view('WELCOME BACK','Log in',null,'m-login');m.appendChild(chip());
     const [pw,pi]=pwField('Password','current-password');
-    const go=btn('Log in','go',()=>busy(go,async()=>{if(!pi.value){say('Enter your password.',true);return}say('One sec…');keepPend();
+    const go=btn('Log in','go',()=>busy(go,async()=>{if(!pi.value){say('Enter your password.',true);return}say('Logging you in…');keepPend();
       const captchaToken=await tsToken(tsb);const {error}=await sb.auth.signInWithPassword({email,password:pi.value,options:{captchaToken}});
       if(error){say(friendly(error),true);return}authDone()}));
     enter([pi],()=>go.click());
     m.append(pw,go,lnk('Forgot password?',()=>forgot()),lnk('Email me a code instead',()=>busy(go,async()=>{
-      const captchaToken=await tsToken(tsb);const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,captchaToken}});
+      say('Sending your code…');const captchaToken=await tsToken(tsb);const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,captchaToken}});
       if(error){say(friendly(error),true);return}
       codeStep({eyebrow:'CHECK YOUR EMAIL',title:'Enter your code',type:'email',resend:async()=>{const t=await tsToken(tsb);return sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,captchaToken:t}})},back:login})})),
       el('div','alt'),msg,tsb);
@@ -1386,7 +1389,7 @@ function buildAuth(m,reason,mode){
     const lb=el('label','chk2'),cb=document.createElement('input');cb.type='checkbox';cb.checked=optIn;lb.append(cb,document.createTextNode('Email me the weekend lineup, once a week. Optional.'));
     const go=btn('Create account','go blue',()=>busy(go,async()=>{
       if(pi.value.length<8){say('Password needs 8 or more characters.',true);return}
-      optIn=cb.checked;LS.set('ss_optin',optIn);say('One sec…');keepPend();
+      optIn=cb.checked;LS.set('ss_optin',optIn);say('Creating your account…');keepPend();
       const captchaToken=await tsToken(tsb);
       const {data,error}=await sb.auth.signUp({email,password:pi.value,options:{emailRedirectTo:redirectTo,captchaToken,data:{full_name:nm.value.trim(),marketing_opt_in:optIn}}});
       if(error){say(friendly(error),true);return}
@@ -1417,7 +1420,7 @@ function buildAuth(m,reason,mode){
   function forgot(){
     view('RESET PASSWORD','Forgot your password?','Enter your email. If it has an account, we will send a code to reset it.','m-login');
     const em=field('email','you@email.com','Email','email',email),go=btn('Send code','go',()=>busy(go,async()=>{
-      const e=em.value.trim();if(!okMail(e)){say('Enter a valid email.',true);return}email=e;say('One sec…');
+      const e=em.value.trim();if(!okMail(e)){say('Enter a valid email.',true);return}email=e;say('Sending your code…');
       const captchaToken=await tsToken(tsb);const {error}=await sb.auth.resetPasswordForEmail(e,{redirectTo,captchaToken});
       if(error){say(friendly(error),true);return}
       codeStep({eyebrow:'RESET PASSWORD',title:'Enter your code',type:'recovery',resend:async()=>{const t=await tsToken(tsb);return sb.auth.resetPasswordForEmail(email,{redirectTo,captchaToken:t})},back:forgot})}));
@@ -1430,7 +1433,7 @@ function buildAuth(m,reason,mode){
       const {error}=await sb.auth.updateUser({password:pi.value});if(error){say(friendly(error),true);return}
       window.__inRec=false;toast('Password updated');authDone()}));
     enter([pi],()=>go.click());m.append(pw,go,msg);setTimeout(()=>pi.focus(),30)}
-  start()}
+  if(window.__inRec&&user)newPw();else start()}
 function authDone(){closeOv();if(location.pathname==='/signin')go('/')}
 function bigThumb(raw){if(!raw)drawClean();const cv=$('#cv'),t=document.createElement('canvas'),sh=Math.max(1,cv.height-220);t.width=600;t.height=Math.max(1,Math.round(sh*600/900));t.getContext('2d').drawImage(cv,90,110,900,sh,0,0,t.width,t.height);try{return t.toDataURL('image/webp',.85)}catch(e){return ''}}
 function signupThumb(){
