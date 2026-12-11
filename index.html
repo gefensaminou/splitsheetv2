@@ -718,15 +718,15 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
   body:not(.has) .stage{position:relative!important;left:auto!important;bottom:auto!important;transform:rotate(-3deg)!important;height:auto!important;overflow:visible!important;margin:34px auto 48px!important;width:min(300px,78vw)!important}
 }
 
-.svp,.editrc{display:none}
+.dock .svp,.dock .editrc{display:none}
 @media(max-width:860px){
   body.has.rv .tabbar{display:none}
   body.has.rv .dock{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom));border-top:2px solid #1A1A1A22}
   body.dark.has.rv .dock{border-top-color:#ECECE822}
   body.has.rv .stage{pointer-events:none}
-  body.has.rv .editrc{display:block;grid-column:1/-1;height:44px;border:2px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:700 12px "Space Mono",monospace;letter-spacing:.08em;order:3}
-  body.has.rv .svp{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;gap:10px;font-size:11px;order:-1;padding:0 2px}
-  body.has.rv .svp[hidden]{display:none}
+  body.has.rv .dock .editrc{display:block;grid-column:1/-1;height:44px;border:2px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:700 12px "Space Mono",monospace;letter-spacing:.08em;order:3}
+  body.has.rv .dock .svp{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;gap:10px;font-size:11px;order:-1;padding:0 2px}
+  body.has.rv .dock .svp[hidden]{display:none}
   body.has.rv .svp button{border:0;background:transparent;color:inherit;font:700 11px "Space Mono",monospace;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:6px 0}
   body.has:not(.rv) .dock{display:none}
   body.has:not(.rv) .tabbar button.done{flex:0 0 28%;background:#2340FF;color:#fff;border-radius:8px;height:44px;align-self:center;flex-direction:row;justify-content:center}
@@ -734,6 +734,11 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
   body.has:not(.rv) .tabbar .done{display:flex}
   body.has.rv .rdy .rk{background:#2340FF}
 }
+
+.oe.oemo{width:38px;height:38px;transform:translate(-100%,-100%);box-shadow:none;border:2px solid var(--ink);border-radius:8px;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:3}
+.oe.opick{transform:none;margin-left:-300px;width:300px;max-height:300px;overflow:auto;box-shadow:4px 4px 0 var(--ink);border:2px solid var(--ink);border-radius:8px;padding:10px;z-index:4;text-transform:none}
+.opick .og{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:8px}.opick .og small{flex:1 1 100%;font:700 10px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-bottom:2px}
+.opick button{width:34px;height:34px;border:0;background:transparent;font-size:22px;line-height:1;border-radius:6px;cursor:pointer;padding:0}.opick button:hover{background:#2340FF33}
 </style>
 </head>
 <body>
@@ -1392,7 +1397,17 @@ function buildTitle(){
   let had=hasEmo(E.name);
   t.oninput=()=>{E.name=t.value.replace(/\n/g,' ');const now=hasEmo(E.name);if(now)E.hide.emoji=false;else if(had)E.hide.emoji=true;had=now;redraw()};
   guard(t);
+  let eb=null,ep=null;
+  if(!isTouch){
+    const EMS=[['Party','🎉🪩🎊🥳🍾🥂🍻🍸🍹🎈🎆✨💃🕺'],['Music','🎶🎵🎤🎧🎸🥁🎹🎷🎺🎻📻🔊'],['Night','🔥⚡🌙🌃🖤💜💙❤️🎟️🕶️👑💎'],['Culture','🎭🎬🎨📸🍕🌮🍔☕🥊⚽🏀🏆'],['Other','🌴☀️❄️🎄🎃🌍🇬🇧🏳️‍🌈🚀🦄🐉💥']];
+    eb=ovEl('button','oemo');eb.type='button';eb.textContent='😀';eb.title='Add an emoji';eb.setAttribute('aria-label','Add an emoji');
+    eb.onmousedown=e=>e.preventDefault();
+    eb.onclick=()=>{if(ep){ep.remove();ED.els=ED.els.filter(q=>q!==ep);ep=null;t.focus();return}
+      ep=ovEl('div','opick');EMS.forEach(([n,l])=>{const g=document.createElement('div');g.className='og';const lb=document.createElement('small');lb.textContent=n;g.appendChild(lb);[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(l)].forEach(sg=>{const b=document.createElement('button');b.type='button';b.textContent=sg.segment;b.onclick=()=>{const a=t.selectionStart==null?t.value.length:t.selectionStart,z=t.selectionEnd==null?a:t.selectionEnd;t.setRangeText(sg.segment,a,z,'end');t.dispatchEvent(new Event('input'));t.focus()};g.appendChild(b)});ep.appendChild(g)});
+      ep.onmousedown=e=>{if(e.target.tagName!=='BUTTON')e.preventDefault();else e.preventDefault()};layoutEd()};
+  }
   ED.layout=h=>{const k=geoK(),ex=h.ex||{FS:96,LH:88};place(t,LAY.px+LAY.PAD,h.y0,LAY.pw-LAY.PAD*2,h.y1-h.y0);
+    if(eb){const bx=LAY.px+LAY.pw-LAY.PAD,by=h.y0;eb.style.left=bx/10.8+'%';eb.style.top=by/$('#cv').height*100+'%';if(ep){ep.style.left=bx/10.8+'%';ep.style.top=(h.y1+10)/$('#cv').height*100+'%'}}
     t.style.font='900 '+Math.max(ex.FS*k,isTouch?16:9)+'px "Big Shoulders Display",Impact,sans-serif';t.style.lineHeight=(ex.LH*k)+'px'};
   ED.focus=()=>{t.focus()};
   layoutEd();t.focus();const n=t.value.length;t.setSelectionRange(n,n)}
