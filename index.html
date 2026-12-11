@@ -570,6 +570,39 @@ body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
 .pg .sirc img{width:min(100%,300px);transform:rotate(3deg)}
 .pg .sirc figcaption{max-width:260px;text-align:center;font-weight:400;letter-spacing:0;font-size:13px;line-height:1.5;opacity:.7;margin-top:8px}
 @media(max-width:860px){.pg .sirc img{width:84px!important}.pg .signin{display:grid;gap:18px}.pg .sirc .wt{display:none}.pg .sirc img{transform:rotate(-3deg)}.pg .sirc figcaption{text-align:left;max-width:none;margin:0;font-weight:700;letter-spacing:.06em;font-size:12px}.pg .signin .ssm .prov{width:100%;margin-left:0!important}}
+
+/* My passes (archive look) */
+.pg .wrap.pw{max-width:1180px}
+.pg .eyb{font:700 13px "Space Mono",monospace;letter-spacing:.2em;margin:6px 0 10px}.pg .eyb::after{content:"";display:inline-block;width:8px;height:8px;background:#2340FF;margin-left:10px}
+.pg .pt.big{font-size:clamp(44px,6vw,72px);position:relative;display:table;margin:0 0 14px;padding-bottom:6px;letter-spacing:-.035em}
+.pg .pt.big i{position:absolute;left:0;right:6%;bottom:-6px;height:6px;border-radius:99px;background:#2340FF;transform:rotate(-.7deg)}
+.pg .pw .ps{font-size:16px;margin-bottom:8px}
+.pg .psec{margin-top:34px}
+.pg .psec h3{margin:0 0 16px;font:700 14px "Space Mono",monospace;letter-spacing:.16em;display:flex;align-items:center;gap:10px}
+.pg .psec h3 .cn{background:#1A1A1A18;border-radius:6px;padding:3px 9px;font-size:13px;letter-spacing:0}.pg.dk .psec h3 .cn{background:#ECECE81f}
+.pg .pg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.pg .pc{border:2px solid #1A1A1A;border-radius:6px;background:#FBF9F3;box-shadow:6px 6px 0 #1A1A1A;padding:16px;display:flex;flex-direction:column;gap:14px}
+.pg.dk .pc{background:#17171B;border-color:#ECECE8;box-shadow:6px 6px 0 #2340FF}
+.pg .pth{cursor:pointer;background:#E9E4D8;border-radius:4px;padding:12px;max-height:340px;overflow:hidden;display:grid;place-items:start center;position:relative}
+.pg.dk .pth{background:#0E0E10}
+.pg .pth img{width:100%;height:auto;display:block;box-shadow:0 6px 18px #0003}
+.pg .pbd b{display:block;font:800 21px/1.15 Manrope,system-ui,sans-serif;margin-bottom:12px;word-break:break-word}
+.pg .pac{display:flex;gap:8px}
+.pg .po{flex:1;height:48px;border:0;border-radius:6px;background:#2340FF;color:#fff;font:700 14px "Space Mono",monospace;letter-spacing:.05em;cursor:pointer}
+.pg .po.big{flex:none;height:60px;padding:0 36px;font-size:16px;margin-top:22px}
+.pg .po:hover{filter:brightness(1.1)}
+.pg .pm{flex:none;width:48px;height:48px;border:2px solid currentColor;border-radius:6px;background:transparent;color:inherit;font:700 18px "Space Mono",monospace;cursor:pointer}
+.pg .pm.wide{width:auto;padding:0 14px;font-size:13px}
+.pg .pem{text-align:center;padding:28px 0 10px;display:flex;flex-direction:column;align-items:center}
+.pg .pcd{width:150px;overflow:hidden;background:#FBF9F3;color:#1A1A1A;padding:16px 14px 22px;transform:rotate(4deg);box-shadow:0 10px 26px #0004;text-align:left;font:700 10px "Space Mono",monospace;border-radius:2px}
+.pg .pcd b{display:block;font:900 36px/.9 "Big Shoulders Display",Impact,sans-serif;margin:12px 0}.pg .pcd em{display:block;height:20px;background:repeating-linear-gradient(90deg,#1A1A1A 0 2px,transparent 2px 5px)}
+.pg .pem h3{margin:34px 0 0;font:900 clamp(34px,5vw,60px)/.95 "Big Shoulders Display",Impact,Manrope,sans-serif;letter-spacing:0}
+.pg .pem p{margin:14px 0 0;font-size:16px}
+.pg .gate2{margin-top:34px;border:2px solid currentColor;border-radius:6px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.pg .gate2 b{display:block;font:800 24px Manrope,system-ui,sans-serif;margin-bottom:6px}.pg .gate2 span{font-size:13.5px;line-height:1.5;opacity:.8;display:block;max-width:560px}
+.pg .gate2 .gr{display:flex;flex-direction:column;align-items:center;gap:8px}.pg .gate2 .po{flex:none;padding:0 22px}
+.pg .lnk2{border:0;background:transparent;color:inherit;font:12px "Space Mono",monospace;opacity:.8;text-decoration:underline;cursor:pointer}
+@media(max-width:860px){.pg .gate2{flex-direction:column;align-items:stretch}.pg .gate2 .gr{align-items:stretch}.pg .pth{max-height:260px}}
 </style>
 </head>
 <body>
@@ -1421,27 +1454,53 @@ function passCard(title,thumb,acts){const c=el('div','card'),th=el('div','th');
   acts.forEach(([t,fn,cls])=>{const b=el('button',cls||'',t);b.type='button';b.onclick=()=>fn(c,b);ac.appendChild(b)});
   th.onclick=acts[0][1].bind(null,c);c.appendChild(ac);return c}
 const openPass=d=>{go('/');loadSnap(d)};
+function pCard(title,thumb,open,more,extra){const c=el('div','pc'),th=el('div','pth');
+  if(thumb){const im=new Image();im.src=thumb;im.alt=title||'Receipt';th.appendChild(im)}else th.textContent='No preview';
+  th.onclick=open;th.tabIndex=0;th.onkeydown=e=>{if(e.key==='Enter')open()};
+  const bd=el('div','pbd');bd.appendChild(el('b','',title||'Untitled'));
+  const ac=el('div','pac'),o=el('button','po','OPEN RECEIPT →');o.type='button';o.onclick=open;ac.appendChild(o);
+  if(extra)ac.appendChild(extra);
+  const mb=el('button','pm','⋯');mb.type='button';mb.setAttribute('aria-label','Delete this pass');mb.title='Delete';mb.onclick=()=>more(c);ac.appendChild(mb);
+  bd.appendChild(ac);c.append(th,bd);return c}
+function pHead(box,n){
+  box.appendChild(el('div','eyb','YOUR ARCHIVE'));
+  const h=el('h2','pt big');h.innerHTML='My passes.<i></i>';box.appendChild(h);
+  box.appendChild(el('p','ps','Every night. Every receipt. All in one place.'))}
+function pEmpty(box){
+  const e=el('div','pem');
+  e.innerHTML='<div class="pcd"><span>SPLITSHEET //</span><b>MY<br>PASSES</b><em></em></div>';
+  e.appendChild(el('h3','','YOUR COLLECTION STARTS HERE.'));e.appendChild(el('p','','Create your first receipt and it’ll live here.'));
+  const b=el('button','po big','MAKE MY FIRST RECEIPT →');b.type='button';b.onclick=()=>go('/');e.appendChild(b);box.appendChild(e)}
 async function renderPasses(box){
-  box.append(el('h2','pt','My passes'),el('p','ps','Your last 5 receipts are kept on this device. Sign in to keep every one, on any device.'));
-  const s1=el('div','sec');s1.appendChild(el('h3','','RECENT ON THIS DEVICE'));const rec=LS.get('ss_recent',[]).slice(0,5);
-  if(!rec.length){s1.appendChild(el('p','','Nothing yet. Make a receipt and it shows up here.'));const mk=el('button','btn solid','Make a receipt');mk.type='button';mk.onclick=()=>go('/');s1.appendChild(mk)}
-  else{const g=el('div','grid');rec.forEach(en=>{const acts=[['Open',()=>openPass(en.d)]];
-      if(user)acts.push(['Save',async(c,b)=>{try{await insertEntry(en);b.textContent='Saved';b.disabled=true;toast('Saved to my passes');refreshSaved()}catch(e){toast('Could not save. Try again.')}}]);
-      acts.push(['✕',(c)=>{LS.set('ss_recent',LS.get('ss_recent',[]).filter(x=>x.id!==en.id));c.remove();renderRecent();if(!g.children.length)refreshPg()},'del']);
-      g.appendChild(passCard(en.title,en.thumb,acts))});s1.appendChild(g)}
-  box.appendChild(s1);
-  const s2=el('div','sec');s2.id='saved';s2.appendChild(el('h3','','SAVED TO MY ACCOUNT'));box.appendChild(s2);fillSaved()}
-function refreshSaved(){const s2=document.getElementById('saved');if(s2){while(s2.children.length>1)s2.lastChild.remove();fillSaved()}}
-async function fillSaved(){const s2=document.getElementById('saved');if(!s2)return;
-  if(!user){track('passes:gate_opened',{saved_guest_count:LS.get('ss_recent',[]).length});const g=el('div','gate');g.appendChild(el('p','','Make a free account to save as many passes as you like, open them on any phone or laptop and never lose one.'));
-    if(sb){const r=el('div','row'),a=el('button','btn solid','Create account'),b=el('button','btn','Sign in');a.type=b.type='button';a.onclick=()=>openAuth('in','up');b.onclick=()=>openAuth('in');r.append(a,b);g.appendChild(r)}
-    else g.appendChild(el('p','','Accounts are not available right now.'));s2.appendChild(g);return}
-  s2.appendChild(el('p','','Loading…'));
+  box.classList.add('pw');pHead(box);
+  const rec=LS.get('ss_recent',[]).slice(0,5);
+  const s1=el('div','psec');
+  const fill1=()=>{s1.textContent='';
+    const cur=LS.get('ss_recent',[]).slice(0,5);
+    if(!cur.length)return;
+    s1.appendChild(el('h3','','ON THIS DEVICE'));const g=el('div','pg2');
+    cur.forEach(en=>{
+      let ex=null;if(user){ex=el('button','pm wide','SAVE');ex.type='button';ex.onclick=async()=>{try{await insertEntry(en);ex.textContent='SAVED';ex.disabled=true;toast('Saved to my passes');refreshSaved()}catch(e){toast('Could not save. Try again.')}}}
+      g.appendChild(pCard(en.title,en.thumb,()=>openPass(en.d),(c)=>{LS.set('ss_recent',LS.get('ss_recent',[]).filter(x=>x.id!==en.id));renderRecent();refreshPg()},ex))});
+    s1.appendChild(g)};
+  fill1();
+  const s2=el('div','psec');s2.id='saved';
+  if(user)box.append(s2,s1);else box.append(s1,s2);
+  fillSaved(rec.length>0)}
+function refreshSaved(){const s2=document.getElementById('saved');if(s2){s2.textContent='';fillSaved(true)}}
+async function fillSaved(hasRecent){const s2=document.getElementById('saved');if(!s2)return;
+  if(!user){track('passes:gate_opened',{saved_guest_count:LS.get('ss_recent',[]).length});
+    if(!hasRecent)pEmpty(s2);
+    if(sb){const g=el('div','gate2');g.innerHTML='<div><b>Keep your collection.</b><span>Create a free account to save your passes, sync them across devices and never lose one.</span></div>';
+      const r=el('div','gr'),a=el('button','po','CREATE FREE ACCOUNT →'),l=el('button','lnk2','Already have an account? Sign in');a.type=l.type='button';a.onclick=()=>openAuth('in','up');l.onclick=()=>openAuth('in');r.append(a,l);g.appendChild(r);s2.appendChild(g)}
+    return}
+  s2.appendChild(el('p','ps','Loading…'));
   const {data,error}=await sb.from('receipts').select('id,title,data,thumb,created_at').order('created_at',{ascending:false}).limit(60);
-  if(!s2.isConnected)return;while(s2.children.length>1)s2.lastChild.remove();
-  if(error){s2.appendChild(el('p','','Could not load your passes.'));return}
-  if(!data||!data.length){s2.appendChild(el('p','','Nothing saved yet. Press Save to my passes on a receipt.'));return}
-  const g=el('div','grid');data.forEach(r=>g.appendChild(passCard(r.title,r.thumb,[['Open',()=>openPass(r.data)],['Delete',async(c)=>{if(!confirm('Delete this pass?'))return;const {error:e2}=await sb.from('receipts').delete().eq('id',r.id);if(e2){toast('Could not delete.');return}c.remove();if(!g.children.length)refreshSaved()},'del']])));s2.appendChild(g)}
+  if(!s2.isConnected)return;s2.textContent='';
+  if(error){s2.appendChild(el('p','ps','Could not load your passes.'));return}
+  if(!data||!data.length){if(!hasRecent)pEmpty(s2);else s2.appendChild(el('p','ps','Nothing saved yet. Press Save on a receipt below.'));return}
+  const h=el('h3','','SAVED TO MY ACCOUNT');const cnt=el('span','cn',String(data.length));h.appendChild(cnt);s2.appendChild(h);
+  const g=el('div','pg2');data.forEach(r=>g.appendChild(pCard(r.title,r.thumb,()=>openPass(r.data),async(c)=>{if(!confirm('Delete this pass?'))return;const {error:e2}=await sb.from('receipts').delete().eq('id',r.id);if(e2){toast('Could not delete.');return}c.remove();cnt.textContent=String(g.children.length);if(!g.children.length)refreshSaved()})));s2.appendChild(g)}
 function renderAccount(box){
   box.appendChild(el('h2','pt','Account settings'));
   if(!user){box.appendChild(el('p','ps','Sign in to manage your account.'));const s=el('div','sec'),b=el('button','btn solid','Sign in');b.type='button';b.onclick=()=>openAuth('in');s.appendChild(b);if(!sb)s.appendChild(el('p','','Accounts are not available right now.'));box.appendChild(s);return}
