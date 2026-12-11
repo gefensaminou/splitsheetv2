@@ -717,6 +717,23 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
 @media(max-width:860px){
   body:not(.has) .stage{position:relative!important;left:auto!important;bottom:auto!important;transform:rotate(-3deg)!important;height:auto!important;overflow:visible!important;margin:34px auto 48px!important;width:min(300px,78vw)!important}
 }
+
+.svp,.editrc{display:none}
+@media(max-width:860px){
+  body.has.rv .tabbar{display:none}
+  body.has.rv .dock{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom));border-top:2px solid #1A1A1A22}
+  body.dark.has.rv .dock{border-top-color:#ECECE822}
+  body.has.rv .stage{pointer-events:none}
+  body.has.rv .editrc{display:block;grid-column:1/-1;height:44px;border:2px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:700 12px "Space Mono",monospace;letter-spacing:.08em;order:3}
+  body.has.rv .svp{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;gap:10px;font-size:11px;order:-1;padding:0 2px}
+  body.has.rv .svp[hidden]{display:none}
+  body.has.rv .svp button{border:0;background:transparent;color:inherit;font:700 11px "Space Mono",monospace;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:6px 0}
+  body.has:not(.rv) .dock{display:none}
+  body.has:not(.rv) .tabbar button.done{flex:0 0 28%;background:#2340FF;color:#fff;border-radius:8px;height:44px;align-self:center;flex-direction:row;justify-content:center}
+  .tabbar .done{display:none}
+  body.has:not(.rv) .tabbar .done{display:flex}
+  body.has.rv .rdy .rk{background:#2340FF}
+}
 </style>
 </head>
 <body>
@@ -739,8 +756,10 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
       <div class="addwrap"><button type="button" id="addLine" class="addl" aria-expanded="false">+ ADD A LINE</button><div id="addMenu" class="addmenu" hidden></div></div>
     </div>
     <div class="dock">
+      <div class="svp" id="svp"><span>Keep this receipt in your account.</span><button type="button" id="svpBtn">CREATE FREE ACCOUNT →</button></div>
       <button class="print" id="print" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>SAVE IMAGE</span></button>
       <button class="wa" id="wa" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4"/></svg><span>SHARE</span></button>
+      <button type="button" class="editrc" id="editRc">✎ EDIT RECEIPT</button>
     </div>
     <div class="foot">
       <div class="recent" id="recent" hidden></div>
@@ -771,7 +790,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
         </div>
 </main>
 <div id="intro" hidden><div class="ic" role="dialog" aria-label="Quick tip"><div class="ih"><span id="itip">QUICK TIP · 1 OF 2</span><button type="button" id="introSkip">SKIP</button></div><h2 id="ith">Make it yours.</h2><p id="itp">Your receipt is editable. Just tap any text to change it.</p><div class="ipv" id="ipv"><b>YOUR EVENT<br>NAME</b><span>✎ TAP TO EDIT</span></div><button type="button" id="introOk">GOT IT</button></div></div>
-<nav class="tabbar" id="tabbar" aria-label="Receipt tools"><button type="button" id="tbEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>EDIT</span></button><button type="button" id="tbDesign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" transform="translate(0 -1.5) scale(1 .9)"/></svg><span>DESIGN</span></button><button type="button" id="tbMore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>MORE</span></button></nav><details id="more" hidden></details>
+<nav class="tabbar" id="tabbar" aria-label="Receipt tools"><button type="button" id="tbEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>EDIT</span></button><button type="button" id="tbDesign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" transform="translate(0 -1.5) scale(1 .9)"/></svg><span>DESIGN</span></button><button type="button" id="tbMore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>MORE</span></button><button type="button" id="tbDone" class="done"><span>DONE</span></button></nav><details id="more" hidden></details>
 <script>
 /* ---------- the site follows the phone's light/dark setting; the receipt's paper is separate (PAPER in DESIGN) ---------- */
 (()=>{const mq=matchMedia('(prefers-color-scheme: dark)'),m=document.querySelector('meta[name=theme-color]');
@@ -1729,8 +1748,14 @@ $('#save').onclick=saveNow;$('#wa').onclick=shareWA;
  $('#tbDesign').onclick=()=>sheet('sh-design');$('#tbMore').onclick=()=>sheet('sh-more');
  document.addEventListener('pointerdown',e=>{if((bd.classList.contains('sh-design')||bd.classList.contains('sh-more'))&&!e.target.closest('.tools,#tabbar,.addmenu'))closeSh()},true);
  $('#noLink').onclick=()=>{window.__started=true;window.__syncHas();redraw();setTimeout(()=>{const h=HIT.find(x=>x.id==='title');if(h){try{flashHl(h)}catch(e){}openEd(h)}},450)};
+ const setRv=on=>{bd.classList.toggle('rv',!!on);closeSh();upd();try{__fitStage&&__fitStage()}catch(e){}try{window.__fitStage&&window.__fitStage()}catch(e){}};
+ let hadHas=bd.classList.contains('has');if(hadHas&&E.url)bd.classList.add('rv');
+ window.__rvCheck=()=>{const h=bd.classList.contains('has');if(h&&!hadHas){if(E.url)bd.classList.add('rv');else bd.classList.remove('rv');setTimeout(()=>{try{window.__fitStage&&window.__fitStage()}catch(e){}},0)}if(!h)bd.classList.remove('rv');hadHas=h;upd()};
+ $('#tbDone').onclick=()=>setRv(true);
+ $('#editRc').onclick=()=>{setRv(false);setTimeout(()=>{const h=HIT.find(x=>x.id==='title')||HIT[0];if(h){try{flashHl(h)}catch(e){}try{openEd(h)}catch(e){}}},250)};
+ $('#svpBtn').onclick=()=>openAuth('save');
  $('#rdyChg').onclick=()=>{bd.classList.add('chg');const l=$('#link');if(l){l.focus();try{l.select()}catch(e){}}};
- const upd=()=>{const cb=$('#rdyChg');if(cb)cb.hidden=!E.url;const rb=document.querySelector('#rdy .rt b');if(rb)rb.textContent=E.name.trim()?'Receipt ready':'Start your receipt';const sub=$('#rdySub');if(sub)sub.textContent=E.url?'Your event details have been imported.':'Tap the receipt to edit any line.';if(!bd.classList.contains('has')||document.activeElement!==$('#link'))bd.classList.remove('chg')};
+ const upd=()=>{const sp=$('#svp');if(sp)sp.hidden=!!(typeof user!=='undefined'&&user);const cb=$('#rdyChg');if(cb)cb.hidden=!E.url;const rb=document.querySelector('#rdy .rt b');const rv=bd.classList.contains('rv');if(rb)rb.textContent=rv?'Your receipt is ready':(E.name.trim()?'Editing your receipt':'Start your receipt');const sub=$('#rdySub');if(sub)sub.textContent=rv?'Check it looks right, then save or share.':'Tap any line to change it, then press Done.';if(!bd.classList.contains('has')||document.activeElement!==$('#link'))bd.classList.remove('chg')};
  const _s=window.__syncHas;window.__syncHas=()=>{_s();upd()};upd();
  addEventListener('resize',()=>{if(!mob())closeSh()})})();
 {const ts=$('#thmSlot');if(ts&&window.__themeBtn)ts.replaceWith(window.__themeBtn())}
@@ -1739,7 +1764,7 @@ if(document.readyState==='complete')initAuth();else addEventListener('load',init
 
 
 {const stg=$('#stage')||document.querySelector('.stage');let was=false;
- window.__syncHas=()=>{const h=!!E.name.trim()||!!window.__started;document.body.classList.toggle('has',h);if(h&&window.__tip)window.__tip();
+ window.__syncHas=()=>{const h=!!E.name.trim()||!!window.__started;document.body.classList.toggle('has',h);if(h&&window.__tip)window.__tip();if(window.__rvCheck)window.__rvCheck();
   if(h&&!was&&matchMedia('(max-width:860px)').matches)scrollTo(0,0);
   if(h&&!was&&typeof HIT!=='undefined'&&HIT.length)setTimeout(()=>{try{flashHl(HIT[0])}catch(e){}},700);
   was=h;setTimeout(()=>window.__fitStage&&window.__fitStage(),0)};
