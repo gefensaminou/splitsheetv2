@@ -964,6 +964,7 @@ const pickEmoji=D=>pickInfo(D).e;
 const splitEmoji=name=>{const m=String(name||'').match(EMO);return{clean:String(name||'').replace(EMO,'').replace(/\s{2,}/g,' ').trim(),emoji:m?m[0]:''}};
 /* ---------- drawing ---------- */
 let HIT=[],SHOWN=new Set(),ORDV=[],LAY={px:90,pw:900,PAD:64},EDT=false;const BLANK=new Set(),TRH=120;const DEFAULT_ORDER=['host','djs','shot','entry','time','age','genre','attend','tiers','status'];const SPECG={ENTRY:'entry',DOORS:'time',STARTS:'time',TIME:'time',AGE:'age',GENRE:'genre',ATTENDED:'attend'};
+const PSEED=Math.random();
 function draw(withBg){
   const tm=!CLEAN&&!E.url,ph=tm,hdr=!!(E.venue||E.city||E.date),SM=new Set();
   const D=tm?{...E,name:E.name||SAMPLE.name,venue:hdr?E.venue:SAMPLE.venue,city:hdr?E.city:SAMPLE.city,date:hdr?E.date:SAMPLE.date,organizer:E.organizer||SAMPLE.organizer,performers:E.performers.length?E.performers:SAMPLE.performers,doors:(E.doors||E.starts)?E.doors:SAMPLE.doors,age:E.age||SAMPLE.age,tiers:E.tiers.length?E.tiers:SAMPLE.tiers,status:E.status||SAMPLE.status}:E;
@@ -1004,11 +1005,15 @@ function draw(withBg){
   if(last&&!HD.status)BL.push({key:'status',g:'u',emit:()=>add(70,o=>{x.font='700 44px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(last[0],px+PAD,o+50);x.textAlign='right';x.fillText(last[1],px+pw-PAD,o+50)},'status','status',{lab:last[0],fs:44})});
   {const ord=E.order&&E.order.length?E.order:DEFAULT_ORDER,ix=k=>{const i=ord.indexOf(k);return i<0?DEFAULT_ORDER.indexOf(k)+100:i};BL.sort((p,q)=>ix(p.key)-ix(q.key));ORDV=[];let pg=null;BL.forEach(bk=>{if(bk.g!==pg){dash50();pg=bk.g}bk.emit();if(!ORDV.includes(bk.key))ORDV.push(bk.key)})}
   add(90,o=>{x.fillStyle=INK;for(let i=px+PAD;i<px+pw-PAD;i+=14)x.fillRect(i,o+26,6,36)});
-  add(60,o=>{x.font='400 28px '+M;x.fillStyle=C.soft;x.textAlign='center';x.fillText('Printed free at splitsheet.co.uk',W/2,o+36)});
+  add(60,o=>{x.font='700 30px '+M;x.fillStyle=INK;x.globalAlpha=.8;x.textAlign='center';x.fillText('splitsheet.co.uk',W/2,o+36);x.globalAlpha=1});
   const phh=y+PAD*2+30,top=110,zz=22;H=phh+top*2;cv.height=H;LAY={px,pw,PAD};
   if(withBg){x.fillStyle=C.bg;x.fillRect(0,0,W,H)}else x.clearRect(0,0,W,H);
   x.save();x.shadowColor=C.shadow;x.shadowBlur=36;x.shadowOffsetY=10;x.fillStyle=C.paper;x.beginPath();x.moveTo(px,top);x.lineTo(px+pw,top);x.lineTo(px+pw,top+phh-zz);
   const n=24,sw=pw/n;for(let i=0;i<n;i++){x.lineTo(px+pw-sw*(i+.5),top+phh);x.lineTo(px+pw-sw*(i+1),top+phh-zz)}x.closePath();x.fill();x.restore();
+  /* woven brand micro-text across the whole paper: cropping or painting over the footer leaves a visible patch */
+  {x.save();x.beginPath();x.rect(px,top,pw,phh-zz);x.clip();x.font='700 12px '+M;x.fillStyle=INK;x.globalAlpha=E.theme==='dark'?.17:.13;x.textBaseline='alphabetic';if('letterSpacing'in x)x.letterSpacing='1px';
+   const dg=Math.hypot(W,H),unit='SPLITSHEET.CO.UK   ';x.translate(W/2,H/2);x.rotate(-.3-PSEED*.12);let sp='';while(x.measureText(sp).width<dg*1.1)sp+=unit;
+   const off=Math.floor(PSEED*unit.length*7);let r=0;for(let yy=-dg/2;yy<dg/2;yy+=16,r++)x.fillText(sp,-dg/2-((r*37+off)%90),yy);x.restore();x.globalAlpha=1}
   HIT=[];SHOWN=new Set();items.forEach(it=>{x.globalAlpha=SM.has(it.key)?.42:1;it.fn(top+PAD+it.y);if(it.key){HIT.push({ex:it.ex,mv:DEFAULT_ORDER.includes(it.key),key:it.key,id:it.id,y0:top+PAD+it.y,y1:top+PAD+it.y+it.h});SHOWN.add(it.key)}});x.globalAlpha=1;
   /* faint brand spine down the right edge (hard to crop out) */
   x.save();x.beginPath();x.rect(px,top,pw,phh-zz);x.clip();x.translate(px+pw-26,top+60);x.rotate(Math.PI/2);
