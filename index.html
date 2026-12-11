@@ -480,6 +480,24 @@ body.dark #edhint{background:#ECECE8;color:#0E0E10}
 .note.ok{font-weight:700;color:#1A1A1A}body.dark .note.ok{color:#ECECE8}
 body.dark .note.manual{background:#17171B;color:#ECECE8;border-color:#ECECE8}
 .read.busy{opacity:.85;cursor:progress}
+
+/* desktop polish: bigger receipt, blue primary, underline, link icon, one row of controls */
+h1 .ul{position:relative;display:inline-block}
+h1 .ul::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.14em;height:.16em;background:no-repeat center/100% 100% url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'><path d='M3 8 C40 3 90 3 140 5 S185 6 197 4' fill='none' stroke='%232340FF' stroke-width='5' stroke-linecap='round'/></svg>")}
+.lrow{position:relative}
+.lk{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:#1A1A1A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55;pointer-events:none}
+body.dark .lk{stroke:#ECECE8}
+.lrow input{padding-left:32px}
+.dock .print{background:#2340FF;border-color:#1A1A1A;color:#fff}
+.dock .print:hover:not(:disabled){background:#1A38E0}
+body.dark .dock .print{background:#2340FF;border-color:#2340FF;color:#fff}
+@media(min-width:861px){
+  main{grid-template-columns:minmax(0,1fr) 460px}
+  .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .tools .dsg{flex:1 1 100%}
+  .tools .hbtns,.tools .addwrap{margin-top:12px}
+  .tools .taphint{display:none}
+}
 </style>
 </head>
 <body>
@@ -487,10 +505,10 @@ body.dark .note.manual{background:#17171B;color:#ECECE8;border-color:#ECECE8}
 <div class="acct" id="acct" hidden></div>
 <main>
   <div class="lc">
-    <h1>Paste the link.<br>Get the receipt.<span class="sub">For events before or after they happen.</span></h1>
+    <h1>Paste the link.<br>Get the <span class="ul">receipt</span>.<span class="sub">For events before or after they happen.</span></h1>
     <div class="box">
       <div class="lab">Fatsoma, Skiddle, FIXR, DICE, Eventbrite…</div>
-      <div class="lrow"><input id="link" type="url" inputmode="url" placeholder="Paste your event link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">MAKE MY RECEIPT</button></div>
+      <div class="lrow"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><input id="link" type="url" inputmode="url" placeholder="Paste your event link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">MAKE MY RECEIPT</button></div>
       <div class="note" id="note" role="status"></div>
       
     </div>
@@ -758,6 +776,7 @@ async function read(){
     redraw();setTimeout(()=>window.__unlockFit&&window.__unlockFit(),60);trackGenerated(platformOf(u.href));ok=true;setTimeout(()=>{if(note.classList.contains('ok')){note.className='note';note.textContent=''}},4000)}
   catch(e){manualNote()}
   finally{RBUSY=false;btn.disabled=false;btn.classList.remove('busy');if(ok){btn.textContent='RECEIPT READY ✓';setTimeout(()=>{if(!RBUSY)btn.textContent=RL},1500)}else btn.textContent=RL}}
+{const L=$('#link'),mq=matchMedia('(max-width:860px)'),ph=()=>{L.placeholder=mq.matches?'Paste event link':'Paste your event link'};ph();mq.addEventListener&&mq.addEventListener('change',ph)}
 $('#read').onclick=read;$('#link').addEventListener('input',()=>{const n=$('#note');if(n.classList.contains('manual')){n.className='note';n.textContent=''}});
 $('#link').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();read()}});
 $('#link').addEventListener('paste',()=>setTimeout(read,60));
@@ -773,7 +792,7 @@ $('#print').onclick=()=>{exportPng(E.size).then(async b=>{
 if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)$('#hint').hidden=false;
 /* ---------- fit the whole page to the screen on desktop, no scrolling ---------- */
 const root=document.documentElement;let zNow=1;
-function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.style.removeProperty('--sw');st.style.marginTop=(-110/1080*st.clientWidth).toFixed(1)+'px';return}st.style.removeProperty('margin-top');
+function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.style.removeProperty('--sw');{const m=(-110/1080*st.clientWidth).toFixed(1)+'px';st.style.marginTop=m;st.style.marginBottom=m}return}st.style.removeProperty('margin-top');st.style.removeProperty('margin-bottom');
   const dock=$('.dock'),dh=dock?dock.offsetHeight:80,top=st.getBoundingClientRect().top+scrollY,ar=parseFloat(getComputedStyle(root).getPropertyValue('--ar'))||.55,avail=innerHeight-top-dh-12,pw=st.parentElement.clientWidth;
   st.style.setProperty('--sw',Math.max(160,Math.min(372,pw,avail*ar))+'px')}
 window.__fitStage=fitStage;
