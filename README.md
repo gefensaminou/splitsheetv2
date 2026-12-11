@@ -85,3 +85,9 @@ Every page has its own path. They are all served by the one `index.html` through
 | `/privacy`, `/terms` | Legal |
 
 Old `/#make`, `/#build`, `/#events` and `/#how` links still work: they are rewritten to the new paths on load. Page names that are reserved and can never be a city: `create`, `how`, `events`, `privacy`, `terms`, `wall`.
+
+## Explore, emails, analytics and share links (setup)
+
+- **PostHog:** put the project key (`phc_...`) in `config.js` as `posthogKey`. Events go through `/ingest` (see `functions/ingest/[[path]].js`). If the PostHog project is US, set `POSTHOG_REGION=us` in the Pages environment.
+- **Emails:** Supabase functions `email-send` and `email-unsub`. Needs the `RESEND_API_KEY` secret (and optionally `MAIL_FROM`, default `SplitSheet <hello@splitsheet.co.uk>`; the domain must be verified in Resend). The Thursday 17:00 UTC send is a pg_cron job (`weekly-lineup-email`).
+- **Explore / share links:** tables `events_feed`, `shared_receipts`, `account_prefs`, storage bucket `public-receipts`. `/r/<id>` is served by `functions/r/[id].js` so link previews carry the right title and image.
