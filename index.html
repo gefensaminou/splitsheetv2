@@ -532,6 +532,10 @@ body.dark .note.manual{background:#17171B;color:#ECECE8;border-color:#ECECE8}
 <div id="intro" hidden><div class="ic" role="dialog" aria-label="Quick tip"><div class="ih"><span id="itip">QUICK TIP · 1 OF 2</span><button type="button" id="introSkip">SKIP</button></div><h2 id="ith">Make it yours.</h2><p id="itp">Your receipt is editable. Just tap any text to change it.</p><div class="ipv" id="ipv"><b>SUBFRAME:<br>WINTER SESSION</b><span>✎ TAP TO EDIT</span></div><button type="button" id="introOk">GOT IT</button></div></div>
 <details id="more" hidden></details>
 <script>
+/* ---------- the site follows the phone's light/dark setting; the receipt's paper is separate (PAPER in DESIGN) ---------- */
+(()=>{const mq=matchMedia('(prefers-color-scheme: dark)'),m=document.querySelector('meta[name=theme-color]');
+ const ap=()=>{if(!document.body)return;document.body.classList.toggle('dark',mq.matches);if(m)m.setAttribute('content',mq.matches?'#0E0E10':'#E9E4D8')};
+ if(mq.addEventListener)mq.addEventListener('change',ap);if(document.body)ap();else addEventListener('DOMContentLoaded',ap)})();
 /* ---------- arcade snow: a fixed, click-through canvas. Never drawn into exports (they use their own canvas). ---------- */
 (()=>{const KEY='ss_snow',rm=matchMedia('(prefers-reduced-motion: reduce)'),btns=new Set();
  const stored=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
@@ -724,7 +728,7 @@ function unlockPub(){if(PUBOK)return;PUBOK=true;syncPub()}
 $('#pubChk').onchange=e=>{E.pub=e.target.checked;if(E.pub)logFeed()};
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{
   if(E.theme===b.dataset.th)return;
-  E.theme=b.dataset.th;document.body.classList.toggle('dark',E.theme==='dark');
+  E.theme=b.dataset.th;
   document.querySelectorAll('[data-th]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
   const cv=$('#cv');cv.style.opacity='0';setTimeout(()=>{draw(false);cv.style.opacity='1'},220)});
 /* ---------- reading a ticket link ---------- */
@@ -784,7 +788,7 @@ function thumbOf(){drawClean();const cv=$('#cv'),t=document.createElement('canva
 function makeEntry(){const d=snap();return{id:hash(JSON.stringify({...d,theme:''})),ts:Date.now(),title:E.name.trim().slice(0,120),d,thumb:thumbOf()}}
 function addRecent(en){const l=LS.get('ss_recent',[]).filter(x=>x.id!==en.id);l.unshift(en);LS.set('ss_recent',l.slice(0,5));renderRecent()}
 function loadSnap(d){Object.assign(E,{order:[],hide:{},url:'',pub:false,name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:false,desc:''},d||{});
-  E.theme=(d&&d.theme)||E.theme;document.body.classList.toggle('dark',E.theme==='dark');document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===E.theme)));
+  E.theme=(d&&d.theme)||E.theme;document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===E.theme)));
   toFields();toEditor();$('#note').className='note';$('#note').textContent='Loaded. Check the receipt.';draw(false);redraw();fit()}
 function renderRecent(){const box=$('#recent'),l=LS.get('ss_recent',[]).slice(0,3);box.textContent='';box.hidden=!l.length;if(!l.length)return;
   const lab=document.createElement('span');lab.textContent='RECENT';box.appendChild(lab);
