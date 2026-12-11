@@ -271,7 +271,7 @@ body.dark .prow2 button:disabled:hover{background:transparent;color:#ECECE8}
 main{row-gap:0}
 h1{margin-bottom:22px}
 .tools{grid-column:1;grid-row:3;margin-top:18px;position:relative}
-.dock{grid-column:1;grid-row:4;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dock{grid-column:1;grid-row:4;margin-top:14px;display:grid;grid-template-columns:1fr;gap:10px}
 .dock .print{grid-column:1/-1;margin-top:0;width:auto;flex:none}
 .foot{grid-column:1;grid-row:5;margin-top:12px}
 .foot .recent{margin-top:0;margin-bottom:10px}
@@ -323,7 +323,7 @@ body.dark .dock button.wa:hover,body.dark .dock button.save:hover{background:#EC
   .addwrap{margin-top:0}
   .stage{grid-column:1;grid-row:4;position:static;width:min(340px,100%);margin:16px auto 0}
   .foot{grid-row:5;margin-top:18px;padding-bottom:84px}
-  .dock{grid-row:6;grid-column:1;position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;padding:10px clamp(16px,4vw,48px) calc(10px + env(safe-area-inset-bottom));grid-template-columns:2fr 1fr 1fr;gap:8px;background:#E9E4D8;border-top:2px solid #1A1A1A22}
+  .dock{grid-row:6;grid-column:1;position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;padding:10px clamp(16px,4vw,48px) calc(10px + env(safe-area-inset-bottom));grid-template-columns:2fr 1fr;gap:8px;background:#E9E4D8;border-top:2px solid #1A1A1A22}
   body.dark .dock{background:#0E0E10;border-color:#ECECE822}
   .dock .print{grid-column:auto;height:50px;font-size:14px}
   .dock button.wa,.dock button.save{height:50px}
@@ -423,7 +423,7 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
     </div>
     <div class="dock">
       <button class="print" id="print" type="button" disabled><span class="d">PRINT RECEIPT</span><span class="m">PRINT</span> ↓</button>
-      <button class="wa" id="wa" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.4.6.7-2.3-.2-.3A8 8 0 0 1 12 4zm-3 4c-.3 0-.7.2-.9.6-.3.5-.6 1.4-.1 2.6.5 1.3 1.6 2.8 3.2 3.9 1.5 1 2.6 1.3 3.5 1.3.7 0 1.5-.5 1.7-1.2.1-.4.1-.7 0-.8l-1.8-.9c-.2-.1-.4-.1-.6.1l-.6.8c-.1.1-.3.2-.5.1-.4-.2-1.3-.6-2-1.4-.5-.5-.9-1.1-1-1.4 0-.2 0-.3.1-.4l.4-.5.1-.5-.8-1.9c-.1-.3-.3-.4-.6-.4z"/></svg><span class="d">SHARE ON WHATSAPP</span><span class="m">SHARE</span></button>
+      
       <button class="save" id="save" type="button" disabled title="Save to my passes"><span class="d">SAVE TO MY PASSES</span><span class="m">SAVE</span></button>
     </div>
     <div class="foot">
@@ -591,7 +591,7 @@ function histTrack(){if(HS.busy)return;const j=JSON.stringify(snap());if(HS.cur=
 function histBtns(){const u=$('#undo'),r=$('#redo');if(u)u.disabled=!HS.undo.length;if(r)r.disabled=!HS.redo.length}
 function histGo(from,to){if(!HS[from].length)return;try{closeEd()}catch(e){}HS[to].push(HS.cur);HS.cur=HS[from].pop();HS.busy=true;const keep=E.size,sc=E.sizeChosen,n=$('#note').textContent,nc=$('#note').className;
   loadSnap(JSON.parse(HS.cur));E.size=keep;E.sizeChosen=sc;$('#note').textContent=n;$('#note').className=nc;HS.busy=false;HS.t=0;histBtns()}
-let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);histTrack();{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=$('#save').disabled=$('#wa').disabled=!E.name.trim()})};
+let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);histTrack();{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=$('#save').disabled=!E.name.trim()})};
 /* ---------- the four boxes ---------- */
 function fromFields(){document.querySelectorAll('[data-k]').forEach(el=>{E[el.dataset.k]=el.value.trim()})}
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{fromFields();redraw()}));
@@ -1083,7 +1083,6 @@ function exportPng(size){return new Promise(res=>{
 function paintSize(){document.querySelectorAll('[data-sz]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sz===E.size)))}
 document.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>{E.size=b.dataset.sz;E.sizeChosen=true;paintSize()});
 if(matchMedia('(pointer:coarse)').matches){E.size='story';paintSize()}
-if(matchMedia('(pointer:coarse)').matches&&navigator.canShare){const w=$('#wa');w.title='Share to WhatsApp, Instagram and more';w.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 4-1.4 1.4L13 6.8V15h-2V6.8L9.4 8.4 8 7l4-4zM5 11h3v2H7v7h10v-7h-1v-2h3v11H5V11z"/></svg>SHARE'}
 
 /* ---------- share: OG card, link, WhatsApp ---------- */
 function ogBlob(){return new Promise(res=>{draw(false);const cv=$('#cv'),c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d'),dk=E.theme==='dark',ink=dk?'#ECECE8':'#1A1A1A';
@@ -1122,7 +1121,6 @@ async function shareWA(){
   const link=await publishShare(),t=splitEmoji(E.name).clean,url='https://wa.me/?text='+encodeURIComponent(t+(E.city?' ('+E.city.trim()+')':'')+' — '+link);
   track('receipt:shared_whatsapp',{share_type:'link',channel:'whatsapp_link',event_category:ec,city:cy});
   if(w){try{w.opener=null}catch(e){}w.location.href=url}else if(touch)location.href=url;else window.open(url,'_blank','noopener')}
-$('#wa').onclick=shareWA;
 async function ensurePrefs(){
   const {data:row}=await sb.from('account_prefs').select('user_id').eq('user_id',user.id).maybeSingle();if(row)return;
   const meta=user.user_metadata||{},opt=meta.marketing_opt_in===true||LS.get('ss_optin',false)===true;
