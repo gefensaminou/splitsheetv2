@@ -1307,18 +1307,30 @@ function friendly(err){const m=String(err&&err.message||err||'');
   if(/already registered|already been registered/i.test(m))return 'That email already has an account. Try signing in.';
   if(/rate limit|too many/i.test(m))return 'Too many emails sent. Wait a bit and try again.';
   if(/password/i.test(m)&&/(least|short|weak)/i.test(m))return 'Use a longer password (8 or more characters).';
+  if(/captcha/i.test(m))return "The bot check didn't finish. Wait a moment and press the button again.";
   return 'Something went wrong. Try again.'}
 const TSKEY='0x4AAAAAAGrPqM7bFsHjtk8n';/* Cloudflare Turnstile site key (public). Empty = bot check off. */
-let TSID=null,TSRES=null,TSP=null;
-function tsToken(host){
+let TSID=null,TSP=null,TSTOK=null,TSWAIT=[],TSTRY=0,TSHOST=null;
+function tsGive(t){if(TSWAIT.length){const r=TSWAIT.shift();r(t);try{window.turnstile.reset(TSID)}catch(e){}}else TSTOK=t}
+/* start the bot check as soon as the sign-in screen opens, so a token is ready by the time the button is pressed */
+function tsWarm(){
+  if(!TSKEY||TSID!==null||TSP)return;
+  TSHOST=document.createElement('div');TSHOST.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999';document.body.appendChild(TSHOST);
+  TSP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+  TSP.then(()=>{const T=window.turnstile;if(!T)return;
+    TSID=T.render(TSHOST,{sitekey:TSKEY,appearance:'interaction-only',
+      callback:t=>{TSTRY=0;tsGive(t)},
+      'expired-callback':()=>{TSTOK=null;try{T.reset(TSID)}catch(e){}},
+      'error-callback':()=>{if(TSTRY++<3){setTimeout(()=>{try{T.reset(TSID)}catch(e){}},900)}else{while(TSWAIT.length)TSWAIT.shift()(undefined)}}})}).catch(()=>{while(TSWAIT.length)TSWAIT.shift()(undefined)})}
+function tsToken(){
   if(!TSKEY)return Promise.resolve(undefined);
-  return new Promise(async res=>{try{
-    if(!TSP)TSP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
-    await TSP;const T=window.turnstile;if(!T){res(undefined);return}
-    TSRES=res;
-    if(TSID===null||!host.firstChild){host.textContent='';TSID=T.render(host,{sitekey:TSKEY,execution:'execute',appearance:'interaction-only',callback:t=>TSRES&&TSRES(t),'error-callback':()=>TSRES&&TSRES(undefined)})}else T.reset(TSID);
-    T.execute(TSID)}catch(e){res(undefined)}})}
+  tsWarm();
+  return new Promise(res=>{
+    if(TSTOK){const t=TSTOK;TSTOK=null;try{window.turnstile.reset(TSID)}catch(e){}res(t);return}
+    TSWAIT.push(res);
+    setTimeout(()=>{const i=TSWAIT.indexOf(res);if(i>=0){TSWAIT.splice(i,1);res(undefined)}},15000)})}
 function buildAuth(m,reason,mode){
+  tsWarm();
   const redirectTo=location.origin+'/',save=reason==='save';
   const msg=el('div','msg'),tsb=el('div','tsb');
   let email='',optIn=false;
