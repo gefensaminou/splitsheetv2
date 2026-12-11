@@ -605,6 +605,38 @@ body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
 .pg .lnk2{border:0;background:transparent;color:inherit;font:12px "Space Mono",monospace;opacity:.8;text-decoration:underline;cursor:pointer}
 @media(max-width:860px){.pg .gate2{flex-direction:column;align-items:stretch}.pg .gate2 .gr{align-items:stretch}.pg .pth{max-height:260px}}
 
+
+/* Explore: For You swipe feed */
+.pg .wrap.fyw{max-width:none;padding:0;margin:0}
+.pg .fystage{position:relative;background:#0E0E10;color:#ECECE8;overflow:hidden}
+.pg .fy{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.pg .fy::-webkit-scrollbar{display:none}
+.pg .fys2{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pg .fybg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(38px) brightness(.45) saturate(1.3)}
+.pg .fyrc{position:relative;height:68%;max-height:760px;display:flex;align-items:center;margin-top:-4%}
+.pg .fyrc img{height:100%;width:auto;max-width:min(92vw,520px);object-fit:contain;display:block;box-shadow:0 24px 60px #000a;border-radius:3px}
+.pg .fyrc .nt{background:#FBF9F3;color:#1A1A1A;padding:40px 30px;font:800 24px Manrope,sans-serif;max-width:320px}
+.pg .fycap{position:absolute;left:0;right:0;bottom:0;padding:70px clamp(16px,4vw,40px) 26px;background:linear-gradient(transparent,#000c);display:flex;flex-direction:column;gap:5px;padding-right:96px;pointer-events:none}
+.pg .fycap b{font:800 clamp(20px,3.4vw,30px)/1.15 Manrope,system-ui,sans-serif;color:#fff}
+.pg .fycap small{font-size:12.5px;color:#fffb;letter-spacing:.02em}
+.pg .fyrail{position:absolute;right:clamp(10px,2.4vw,28px);bottom:26px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.pg .fyrail button{display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:0;color:#fff;font:700 9.5px "Space Mono",monospace;letter-spacing:.1em;cursor:pointer;padding:0}
+.pg .fyrail button i{font-style:normal;width:48px;height:48px;border-radius:50%;background:#ffffff26;backdrop-filter:blur(8px);display:grid;place-items:center;font-size:22px;border:1.5px solid #ffffff44}
+.pg .fyrail button:hover i,.pg .fyrail button:focus-visible i{background:#2340FF;border-color:#2340FF}
+.pg .fyrail button:disabled{opacity:.6}
+.pg .fyb{position:absolute;top:0;left:0;right:0;margin:0;padding:12px clamp(12px,3vw,32px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:none;border:0;z-index:3;flex-wrap:nowrap}
+.pg .fystage::before{content:'';position:absolute;top:0;left:0;right:0;height:96px;background:linear-gradient(#000b,transparent);z-index:2;pointer-events:none}
+.pg .fyb::-webkit-scrollbar{display:none}
+.pg .fyb button,.pg .fyb select{flex:none;height:34px;padding:0 14px;border-radius:99px;font-size:11px;background:#00000066;color:#fff;border:1.5px solid #ffffff55;backdrop-filter:blur(6px)}
+.pg .fyb select{max-width:170px}.pg .fyb select option{color:#111}
+.pg .fyb button[aria-pressed=true]{background:#2340FF;border-color:#2340FF;color:#fff}
+.pg .fyc{position:absolute;top:64px;left:clamp(14px,3vw,32px);font:700 11px "Space Mono",monospace;letter-spacing:.1em;color:#fffc;z-index:2;pointer-events:none}
+.pg .fys{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:#ECECE8;pointer-events:none;font-size:14px}
+.pg .fys:empty{display:none}
+.pg .fyh{position:absolute;left:0;right:0;bottom:92px;text-align:center;font:700 11px "Space Mono",monospace;letter-spacing:.2em;color:#fff;animation:fyb 1.3s ease-in-out infinite;pointer-events:none}
+@keyframes fyb{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-8px);opacity:.5}}
+@media(min-width:861px){.pg .fyrc{height:72%}}
+
 /* Explore (archive look) */
 .pg .pills{margin:26px 0 30px;gap:10px}
 .pg .pills button,.pg .pills select{height:42px;padding:0 18px;border-radius:99px;font-size:12.5px}
@@ -1276,7 +1308,7 @@ function showAfter(kind){
   const t=document.createElement('b');t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';t.appendChild(document.createTextNode(kind==='share'?'RECEIPT SHARED':'RECEIPT SAVED'));
   const p=document.createElement('p');p.textContent='Want to find this receipt again? Save it to My Passes.';
   const lb=document.createElement('label'),ck=document.createElement('input');ck.type='checkbox';
-  const sp=document.createElement('span');sp.textContent='Also list it on Explore (optional)';
+  const sp=document.createElement('span');sp.textContent=user?'Also list it on Explore (optional)':'Also list it on Explore (needs a free account)';
   const sm=document.createElement('small');sm.textContent='Public. Details are read off the ticket page and can be wrong, so check them first.';sp.appendChild(sm);lb.append(ck,sp);
   const ar=document.createElement('div');ar.className='ar';
   const go=document.createElement('button');go.type='button';go.className='go';go.textContent='SAVE TO MY PASSES →';
@@ -1315,7 +1347,7 @@ function lite(){const d=snap();delete d.shot;d.attend='';d.desc=(d.desc||'').sli
 function feedKey(){let base;if(E.url){try{const u=new URL(E.url);base=(u.hostname+u.pathname).replace(/\/+$/,'').toLowerCase()}catch(e){base=E.url.toLowerCase()}}else base=splitEmoji(E.name).clean.toLowerCase();return(base+'|'+E.date).slice(0,390)}
 function thumbBlob(w){w=w||360;return new Promise(res=>{drawClean();const cv=$('#cv'),t=document.createElement('canvas');t.width=w;t.height=Math.max(1,Math.round(cv.height*w/cv.width));t.getContext('2d').drawImage(cv,0,0,t.width,t.height);try{t.toBlob(b=>res(b),'image/webp',.82)}catch(e){res(null)}})}
 async function logFeed(){
-  try{await sbReady;if(!sb||E.pub!==true||!PUBOK||!E.name.trim()||!E.date)return;
+  try{await sbReady;if(!sb||!user||E.pub!==true||!PUBOK||!E.name.trim()||!E.date)return;
     const title=splitEmoji(E.name).clean;if(title.length<2)return;
     const key=feedKey(),seen=LS.get('ss_fed',[]);if(seen.includes(key))return;
     const info=pickInfo(E),th=await thumbBlob();let path=null;
@@ -1358,22 +1390,37 @@ function renderPrivacy(box){
   H('Children');P('SplitSheet is not aimed at children.');
   H('Changes');P('If we change this policy we will update the date above. If the change matters, we will say so on the site.')}
 function renderExplore(box){
-  box.classList.add('pw');box.appendChild(el('div','eyb','THE WALL'));{const h=el('h2','pt big');h.innerHTML='Explore.<i></i>';box.appendChild(h)}box.appendChild(el('p','ps','What people are printing right now. Tap a receipt to take a look.'));
-  let cat='all',city='';const bar=el('div','pills'),wall=el('div','wall'),status=el('p','ps');
+  box.classList.add('fyw');box.parentNode.querySelectorAll('.plink').forEach(x=>x.remove());
+  let cat='all',city='';const bar=el('div','pills fyb'),feed=el('div','fy'),status=el('p','fys'),cnt=el('div','fyc');
   const sel=document.createElement('select');sel.setAttribute('aria-label','City');sel.appendChild(new Option('CITY: ALL',''));
   const btns=CATS.map(([k,l])=>{const b=el('button','',l);b.type='button';b.setAttribute('aria-pressed',String(k===cat));b.onclick=()=>{cat=k;btns.forEach((x,i)=>x.setAttribute('aria-pressed',String(CATS[i][0]===k)));paint()};bar.appendChild(b);return b});
-  bar.appendChild(sel);sel.onchange=()=>{city=sel.value;paint()};box.append(bar,status,wall);
-  let rows=[];
-  const paint=()=>{wall.textContent='';const w=nowWindow();
-    const list=rows.filter(r=>(!city||(r.city||'').trim().toUpperCase()===city)&&(cat==='all'||(cat==='now'?(r.event_date&&(r.event_date===w.t||(r.event_date>=w.start&&r.event_date<=w.end))):r.category===cat)));
-    status.textContent=list.length?'':(rows.length?'Nothing here yet. Try another filter.':'Nothing on the wall yet. Print a receipt and yours will show up here.');
-    list.forEach(r=>{const c=el('button','wcard');c.type='button';const rc=el('span','rc');
-      if(r.thumb_path){const im=new Image();im.src=STORE+r.thumb_path;im.alt=r.title;im.loading='lazy';rc.appendChild(im)}else rc.appendChild(el('span','nt',r.title));
-      c.append(rc,el('b','',r.title+' '+(r.emoji||'')),el('small','',[r.city,r.event_date?fmtDay(r.event_date):''].filter(Boolean).join(' · ')));c.onclick=()=>openCard(r);wall.appendChild(c)})};
+  bar.appendChild(sel);sel.onchange=()=>{city=sel.value;paint()};
+  const stage=el('div','fystage');stage.append(feed,bar,status,cnt);box.appendChild(stage);
+  const fit=()=>{if(!stage.isConnected)return;const h=innerHeight-(pgEl.querySelector('.hd')?pgEl.querySelector('.hd').offsetHeight:0);stage.style.height=h+'px'};fit();addEventListener('resize',fit);
+  let rows=[],list=[],cur=0;
+  const go=d=>{const n=Math.max(0,Math.min(list.length-1,cur+d));feed.children[n]&&feed.children[n].scrollIntoView({behavior:'smooth',block:'start'})};
+  const onKey=e=>{if(!stage.isConnected){removeEventListener('keydown',onKey);return}if(/INPUT|SELECT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowDown'||e.key==='j'){e.preventDefault();go(1)}else if(e.key==='ArrowUp'||e.key==='k'){e.preventDefault();go(-1)}};
+  addEventListener('keydown',onKey);
+  feed.addEventListener('scroll',()=>{const h=feed.clientHeight||1,i=Math.round(feed.scrollTop/h);if(i!==cur){cur=i;cnt.textContent=list.length?String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0'):'';const hn=feed.querySelector('.fyh');if(hn)hn.remove()}},{passive:true});
+  const paint=()=>{feed.textContent='';cur=0;const w=nowWindow();
+    list=rows.filter(r=>(!city||(r.city||'').trim().toUpperCase()===city)&&(cat==='all'||(cat==='now'?(r.event_date&&(r.event_date===w.t||(r.event_date>=w.start&&r.event_date<=w.end))):r.category===cat)));
+    status.textContent=list.length?'':(rows.length?'Nothing here yet. Try another filter.':'Nothing on Explore yet. Print a receipt and yours will show up here.');
+    cnt.textContent=list.length?'01 / '+String(list.length).padStart(2,'0'):'';
+    list.forEach((r,i)=>{const sl=el('section','fys2'),src=r.thumb_path?STORE+r.thumb_path:'';
+      if(src){const bg=el('div','fybg');bg.style.backgroundImage='url("'+src+'")';sl.appendChild(bg)}
+      const rc=el('div','fyrc');if(src){const im=new Image();im.src=src;im.alt=r.title;im.loading=i<2?'eager':'lazy';rc.appendChild(im)}else rc.appendChild(el('span','nt',r.title));
+      const ek=feedInfo(r),cl=(r.city||'').toLowerCase();
+      const cap=el('div','fycap');cap.appendChild(el('b','',r.title+' '+(r.emoji||'')));cap.appendChild(el('small','',[r.venue,r.city,r.event_date?fmtDay(r.event_date):''].filter(Boolean).join(' · ')));
+      const rail=el('div','fyrail');
+      const mk=(ic,lb,fn)=>{const b=el('button','');b.type='button';b.innerHTML='<i>'+ic+'</i><span>'+lb+'</span>';b.onclick=fn;rail.appendChild(b);return b};
+      mk('⎘','CLONE',()=>{track('explore:card_action',{action:'clone_stub',event_category:ek,city:cl});openPass(r.data)});
+      if(r.url&&/^https?:\/\//i.test(r.url))mk('↗','EVENT',()=>{track('explore:card_action',{action:'view_original_event',event_category:ek,city:cl});window.open(r.url,'_blank','noopener,noreferrer')});
+      const rp=mk('⚑','REPORT',async()=>{rp.disabled=true;try{await sb.rpc('report_event',{p_id:r.id});rp.querySelector('span').textContent='THANKS'}catch(e){rp.querySelector('span').textContent='FAILED'}});
+      sl.append(rc,cap,rail);if(i===0&&list.length>1)sl.appendChild(el('div','fyh','SWIPE ↑'));feed.appendChild(sl)})};
   (async()=>{status.textContent='Loading…';await sbReady;if(!sb){status.textContent='Explore is not available right now.';return}
-    try{rows=await loadFeed();if(!box.isConnected)return;const cnt={};rows.forEach(r=>{const c=(r.city||'').trim().toUpperCase();if(c)cnt[c]=(cnt[c]||0)+1});
-      Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).forEach(c=>sel.appendChild(new Option(c,c)));paint()}
-    catch(e){status.textContent='Could not load the wall. Try again in a minute.'}})()}
+    try{rows=await loadFeed();if(!box.isConnected)return;const c2={};rows.forEach(r=>{const c=(r.city||'').trim().toUpperCase();if(c)c2[c]=(c2[c]||0)+1});
+      Object.keys(c2).sort((a,b)=>c2[b]-c2[a]||a.localeCompare(b)).forEach(c=>sel.appendChild(new Option(c,c)));paint()}
+    catch(e){status.textContent='Could not load Explore. Try again in a minute.'}})()}
 function openCard(r){const m=openOv(false),cl=(r.city||'').toLowerCase(),ek=feedInfo(r);
   if(r.thumb_path){const im=new Image();im.src=STORE+r.thumb_path;im.alt=r.title;im.className='mimg';m.appendChild(im)}
   m.appendChild(el('h2','',r.title+' '+(r.emoji||'')));m.appendChild(el('p','meta',[r.venue,r.city,r.event_date?fmtDay(r.event_date):''].filter(Boolean).join(' · ')));
@@ -1839,7 +1886,7 @@ async function initAuth(){
   if(!SBURL||!SBKEY||!window.supabase){sbDone();return}
   try{sb=window.supabase.createClient(SBURL,SBKEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){sb=null;sbDone();return}
   try{const r=await fetch(SBURL+'/auth/v1/settings',{headers:{apikey:SBKEY}});const j=await r.json(),x=j.external||{};prov={email:x.email!==false,google:!!x.google,apple:!!x.apple}}catch(e){prov={email:true}}
-  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;renderAcct();if(!was!==!user||(was&&user&&was.id!==user.id))refreshPg();
+  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;renderAcct();if(!was&&user&&E.pub===true)setTimeout(logFeed,800);if(!was!==!user||(was&&user&&was.id!==user.id))refreshPg();
     if(ev==='PASSWORD_RECOVERY')openNewPassword();
     else if(ev==='SIGNED_OUT'){ph(()=>window.posthog.reset())}
     else if(ev==='SIGNED_IN'&&user&&(!was||was.id!==user.id)){ph(()=>window.posthog.identify(user.id,{email:user.email}));if(ov&&!ov.querySelector('.grid'))closeOv();if(location.pathname==='/signin')go('/');afterSignIn().then(maybeWelcome)}});
