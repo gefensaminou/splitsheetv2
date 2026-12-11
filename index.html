@@ -380,7 +380,7 @@ body.dark .mvrow button{border-color:#ECECE899;color:#ECECE8}
 .oe.ad{box-shadow:none;border:2px dashed var(--ink);opacity:.8;cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center}
 .oe input[type=time]::-webkit-calendar-picker-indicator,.oe[type=time]::-webkit-calendar-picker-indicator{display:none}
 .oe[type=time],.oe[type=date]{font-weight:700;color-scheme:light}
-body.dark .oe[type=time],body.dark .oe[type=date]{color-scheme:dark}
+#ov{color-scheme:light}#ov .oe{color-scheme:inherit}
 .chip{position:absolute;z-index:8;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1;padding:0;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
 .chip[hidden]{display:none}
 #rmchip{border:2px solid #1A1A1A;background:#FBF9F3;color:#1A1A1A;box-shadow:2px 2px 0 #1A1A1A}
@@ -1029,7 +1029,7 @@ function openEd(h,evt){
   layoutEd();updChips();
   if(isTouch)setTimeout(()=>{const e=ED.els[0];if(e)e.scrollIntoView({block:'center',behavior:'smooth'})},260)}
 function layoutEd(){if(!ED.id)return;const h=HIT.find(x=>x.id===ED.id);if(!h){closeEd();return}
-  const o=OV();o.style.setProperty('--pp',(TH[E.theme]||TH.light).paper);o.style.setProperty('--ink',(TH[E.theme]||TH.light).ink);
+  const o=OV();o.style.setProperty('--pp',(TH[E.theme]||TH.light).paper);o.style.setProperty('--ink',(TH[E.theme]||TH.light).ink);o.style.colorScheme=E.theme==='dark'?'dark':'light';
   if(ED.layout)ED.layout(h)}
 const TAGN={name:'TITLE',venueline:'VENUE & DATE',host:'HOST',djs:'LINEUP',shot:'SHOT BY',tiers:'TICKETS',status:'STATUS'};
 function showTag(h){const t=$('#etag'),cv=$('#cv');if(!t||!h)return;const n=TAGN[h.key]||(h.ex&&h.ex.lab)||'EDITING';t.textContent='EDITING · '+n;t.hidden=false;t.style.left=(1000/1080*100)+'%';t.style.top=(h.y0/cv.height*100)+'%'}
