@@ -492,7 +492,7 @@ body.dark .lk{stroke:#ECECE8}
 .dock .print:hover:not(:disabled){background:#1A38E0}
 body.dark .dock .print{background:#2340FF;border-color:#2340FF;color:#fff}
 @media(min-width:861px){
-  main{grid-template-columns:minmax(0,1fr) 460px}
+  main{grid-template-columns:minmax(0,1fr);max-width:600px;margin:0 0 0 clamp(24px,7vw,140px)}
   .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
   .tools .dsg{flex:1 1 100%}
   .tools .hbtns,.tools .addwrap{margin-top:12px}
@@ -792,7 +792,8 @@ $('#print').onclick=()=>{exportPng(E.size).then(async b=>{
 if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)$('#hint').hidden=false;
 /* ---------- fit the whole page to the screen on desktop, no scrolling ---------- */
 const root=document.documentElement;let zNow=1;
-function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.style.removeProperty('--sw');{const m=(-110/1080*st.clientWidth).toFixed(1)+'px';st.style.marginTop=m;st.style.marginBottom=m}return}st.style.removeProperty('margin-top');st.style.removeProperty('margin-bottom');
+function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.style.removeProperty('--sw');const z=zNow||1,cv=$('#cv'),mr=$('main').getBoundingClientRect().right,x0=mr+28,x1=innerWidth-190,aw=Math.max(240,x1-x0),ah=innerHeight-120,ph=Math.max(1,cv.height-220),sc=Math.min(aw/1080,ah/ph,.62),sw=1080*sc,cx=(x0+x1)/2,cy=72+(innerHeight-72-16)/2;
+    st.style.position='fixed';st.style.margin='0';st.style.width=(sw/z).toFixed(1)+'px';st.style.left=((cx-sw/2)/z).toFixed(1)+'px';st.style.top=((cy-cv.height*sc/2)/z).toFixed(1)+'px';st.style.bottom='auto';st.style.right='auto';return}['position','left','top','right','bottom','width','margin'].forEach(p=>st.style.removeProperty(p));st.style.removeProperty('margin-top');st.style.removeProperty('margin-bottom');
   const dock=$('.dock'),dh=dock?dock.offsetHeight:80,top=st.getBoundingClientRect().top+scrollY,ar=parseFloat(getComputedStyle(root).getPropertyValue('--ar'))||.55,avail=innerHeight-top-dh-12,pw=st.parentElement.clientWidth;
   st.style.setProperty('--sw',Math.max(160,Math.min(372,pw,avail*ar))+'px')}
 window.__fitStage=fitStage;
@@ -803,7 +804,7 @@ function fit(force){
   if(document.body.style.display==='none')return;
   root.style.setProperty('--z','1');
   const h1=$('h1').getBoundingClientRect(),bx=$('.foot').getBoundingClientRect(),st=$('.stage').getBoundingClientRect();
-  const need=Math.max(bx.bottom,st.bottom)-Math.min(h1.top,st.top);
+  const need=bx.bottom-h1.top;
   const z=Math.max(.6,Math.min(1.5,(innerHeight-108)/need*.9));
   zNow=Math.round(z*100)/100;root.style.setProperty('--z',String(zNow));fitStage();if(document.body.classList.contains('has'))zLock=true}
 window.__unlockFit=()=>{zLock=false;fit(true)};
