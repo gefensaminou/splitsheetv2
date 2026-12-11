@@ -1002,6 +1002,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
         <div class="fr" data-g="djs"><label for="e-djs" style="width:80px">SOUNDS</label><input id="e-djs" placeholder="Name, Name, Name" maxlength="120" autocomplete="off"></div>
         <div class="fr" data-g="shot"><label for="e-shot" style="width:80px">SHOT BY</label><input id="e-shot" placeholder="Photographer, Videographer" maxlength="120" autocomplete="off"></div>
         <div class="fr" data-g="time"><label for="e-starts" style="width:80px">STARTS</label><input id="e-starts" type="time"></div>
+        <div class="fr" data-g="cap"><label for="e-cap" style="width:80px">CAPACITY</label><input id="e-cap" placeholder="Total tickets, e.g. 600" maxlength="12" autocomplete="off" inputmode="numeric"></div>
         <div class="fr" data-g="attend"><label for="e-attend" style="width:80px">ATTENDED</label><input id="e-attend" placeholder="After the event, e.g. 600 people" maxlength="40" autocomplete="off"></div>
         <div class="fr" data-g="entry"><label for="e-entry" style="width:80px">ENTRY</label><input id="e-entry" maxlength="30" autocomplete="off"></div>
         <div class="fr" data-g="age"><label for="e-age" style="width:80px">AGE</label><input id="e-age" maxlength="30" autocomplete="off"></div>
@@ -1055,7 +1056,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
 <script>
 (()=>{
 const $=s=>document.querySelector(s),CFG=window.SPLITSHEET_CONFIG||{};
-const E={order:[],hide:{},size:'story',sizeChosen:false,url:'',pub:false,desc:'',name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:true};
+const E={order:[],hide:{},size:'story',sizeChosen:false,url:'',pub:false,desc:'',name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',cap:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:true};
 const OK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co|luma\.com|lu\.ma|outsavvy\.com|wegottickets\.com|seetickets\.com|ticketweb\.uk)$/i;
 const STAT={soldout:'SOLD OUT',final:'FINAL RELEASE',almost:'ALMOST GONE'};
 const TH={light:{bg:'#E9E4D8',paper:'#FBF9F3',ink:'#1A1A1A',soft:'#1A1A1A99',faint:'#1A1A1A55',shadow:'rgba(0,0,0,.18)'},
@@ -1074,7 +1075,7 @@ const effStatus=D=>D.statusOv==='none'?'':D.statusOv?D.statusOv:D.status;
 /* a full sample receipt shown (faded) until something is typed */
 const SAMPLE={desc:'',name:'Your Event Name',venue:'Venue Name',city:'City',get date(){return todayISO()},doors:'20:00',organizer:'Host Name',performers:['Artist','DJ','Guest'],shot:[],age:'18+',sp:{entry:'',age:'',genre:''},
   tiers:[{n:'Early Bird',p:'£00',a:'soldout'},{n:'Release 2',p:'£00',a:'soldout'},{n:'Final Release',p:'£00',a:'in'}],status:'final',statusOv:'',theme:'light',showAll:true};
-const inPH=()=>!(E.organizer||E.performers.length||E.shot.length||E.tiers.length||E.starts||E.attend||E.age||E.sp.entry||E.sp.age||E.sp.genre||E.statusOv);let CLEAN=0;
+const inPH=()=>!(E.organizer||E.performers.length||E.shot.length||E.tiers.length||E.starts||E.attend||E.cap||E.age||E.sp.entry||E.sp.age||E.sp.genre||E.statusOv);let CLEAN=0;
 function drawClean(){CLEAN=1;try{draw(false)}finally{CLEAN=0}setTimeout(redraw,0)}
 const isEmpty=()=>!(E.name||E.venue||E.city||E.date||E.organizer||E.performers.length||E.shot.length||E.tiers.length);
 function tierRows(D){
@@ -1117,7 +1118,7 @@ function specAuto(D){const T=D.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknow
 function specRows(D){const a=specAuto(D),o=D.sp||{},r=[];
   if(tierCount(D)<2)r.push(['ENTRY',o.entry||a.entry]);
   if(D.starts)r.push(['STARTS',D.starts]);else r.push(['TIME','TBC']);
-  r.push(['AGE',o.age||a.age],['GENRE',o.genre||a.genre]);if(D.attend)r.push(['ATTENDED',D.attend]);
+  r.push(['AGE',o.age||a.age],['GENRE',o.genre||a.genre]);if(D.cap)r.push(['CAPACITY',D.cap]);if(D.attend)r.push(['ATTENDED',D.attend]);
   const hd=D.hide||{};return r.filter(([l,v])=>v&&!hd[SPECG[l]]).map(([l,v])=>[l,up(v)])}
 const isMusic=D=>GENRE_RULES.some(([re])=>re.test(evText(D)))||/\b(dj|club\s*night|party|live|gig|tour|b2b|festival|band|rave)\b/i.test(evText(D));
 const todayISO=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
@@ -1129,7 +1130,7 @@ function pickInfo(D){const nameTxt=String(D.name||'').replace(EMO,' '),all=evTex
 const pickEmoji=D=>pickInfo(D).e;
 const splitEmoji=name=>{const m=String(name||'').match(EMO);return{clean:String(name||'').replace(EMO,'').replace(/\s{2,}/g,' ').trim(),emoji:m?m[0]:''}};
 /* ---------- drawing ---------- */
-let HIT=[],SHOWN=new Set(),ORDV=[],LAY={px:90,pw:900,PAD:64},EDT=false;const BLANK=new Set(),TRH=120;const DEFAULT_ORDER=['host','djs','shot','entry','time','age','genre','attend','tiers','status'];const SPECG={ENTRY:'entry',DOORS:'time',STARTS:'time',TIME:'time',AGE:'age',GENRE:'genre',ATTENDED:'attend'};
+let HIT=[],SHOWN=new Set(),ORDV=[],LAY={px:90,pw:900,PAD:64},EDT=false;const BLANK=new Set(),TRH=120;const DEFAULT_ORDER=['host','djs','shot','entry','time','age','genre','cap','attend','tiers','status'];const SPECG={ENTRY:'entry',DOORS:'time',STARTS:'time',TIME:'time',AGE:'age',GENRE:'genre',CAPACITY:'cap',ATTENDED:'attend'};
 const PSEED=Math.random();
 function draw(withBg){
   const tm=!CLEAN&&!E.url,ph=tm,hdr=!!(E.venue||E.city||E.date),SM=new Set();
@@ -1151,7 +1152,7 @@ function draw(withBg){
   const ln=[[String(D.venue||'').trim(),D.city].filter(Boolean).map(up).join(', ')||'YOUR VENUE, YOUR CITY',[dateLabel(D.date)||(ph&&!hdr?dateLabel(todayISO()):'DATE'),''].filter(Boolean).join('  ·  ')];
   add(110,o=>{x.font='400 36px '+M;const ga=x.globalAlpha;if(ph&&hdr)x.globalAlpha=1;x.fillStyle=has||ph?INK:C.soft;x.textAlign='left';ln.forEach((l,i)=>x.fillText(l,px+PAD,o+44+i*54));x.globalAlpha=ga},'venueline','ln');
   const rows=[];const org=String(D.organizer||'').replace(/\s+/g,' ').trim();if(org&&!HD.host&&org.toLowerCase()!==String(D.venue||'').trim().toLowerCase())rows.push(['HOSTED BY',org,'host']);if(D.performers.length&&!HD.djs)rows.push([isMusic(D)?'SOUNDS BY':'FEATURING',D.performers.slice(0,4).join(', '),'djs']);if((D.shot||[]).length&&!HD.shot)rows.push(['SHOT BY',D.shot.slice(0,3).join(', '),'shot']);
-  const blankSpec=D=>{if(withBg)return[];const have=new Set(specRows(D).map(r=>r[0]));return[['entry','ENTRY'],['starts','STARTS'],['age','AGE'],['genre','GENRE'],['attend','ATTENDED']].filter(([k,l])=>BLANK.has(k)&&!have.has(l)).map(([k,l])=>[l,'…'])};
+  const blankSpec=D=>{if(withBg)return[];const have=new Set(specRows(D).map(r=>r[0]));return[['entry','ENTRY'],['starts','STARTS'],['age','AGE'],['genre','GENRE'],['cap','CAPACITY'],['attend','ATTENDED']].filter(([k,l])=>BLANK.has(k)&&!have.has(l)).map(([k,l])=>[l,'…'])};
   if(!withBg)[['host','HOSTED BY'],['djs',isMusic(D)?'SOUNDS BY':'FEATURING'],['shot','SHOT BY']].forEach(([k,l])=>{if(BLANK.has(k)&&!rows.some(r=>r[2]===k))rows.push([l,'…',k])});
   const BL=[];const dash50=()=>add(50,o=>dash(o+24));
   rows.forEach(([l,r,k])=>{const lines=wrap(x,r,pw-PAD*2-230,'700 32px '+M).slice(0,2);BL.push({key:k,g:'c',emit:()=>add(Math.max(56,lines.length*44+12),o=>{x.font='400 32px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+38);x.font='700 32px '+M;x.textAlign='right';lines.forEach((t,i)=>x.fillText(t,px+pw-PAD,o+38+i*44))},k,k,{lab:l,fs:32})})});
@@ -1200,7 +1201,7 @@ function fromFields(){document.querySelectorAll('[data-k]').forEach(el=>{E[el.da
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{fromFields();redraw()}));
 function toFields(){document.querySelectorAll('[data-k]').forEach(el=>{el.value=E[el.dataset.k]||''})}
 /* ---------- the "edit more" menu ---------- */
-function toEditor(){$('#e-shot').value=(E.shot||[]).join(', ');$('#e-entry').value=E.sp.entry;$('#e-age').value=E.sp.age;$('#e-genre').value=E.sp.genre;$('#e-host').value=E.organizer;$('#e-djs').value=E.performers.join(', ');$('#e-starts').value=E.starts;$('#e-attend').value=E.attend;$('#e-status').value=E.statusOv;$('#showAll').checked=!E.showAll;$('#pubChk').checked=E.pub!==false;renderTiers()}
+function toEditor(){$('#e-shot').value=(E.shot||[]).join(', ');$('#e-entry').value=E.sp.entry;$('#e-age').value=E.sp.age;$('#e-genre').value=E.sp.genre;$('#e-host').value=E.organizer;$('#e-djs').value=E.performers.join(', ');$('#e-starts').value=E.starts;$('#e-cap').value=E.cap;$('#e-attend').value=E.attend;$('#e-status').value=E.statusOv;$('#showAll').checked=!E.showAll;$('#pubChk').checked=E.pub!==false;renderTiers()}
 function renderTiers(){const box=$('#tiers');box.textContent='';
   E.tiers.forEach((t,i)=>{const r=document.createElement('div');r.className='tr';
     const n=document.createElement('input'),p=document.createElement('input'),a=document.createElement('select'),d=document.createElement('button');
@@ -1216,6 +1217,7 @@ $('#e-djs').oninput=e=>{E.performers=e.target.value.split(',').map(s=>s.trim()).
 $('#e-shot').oninput=e=>{E.shot=e.target.value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);redraw()};
 [['entry','#e-entry'],['age','#e-age'],['genre','#e-genre']].forEach(([k,id])=>{$(id).oninput=e=>{E.sp[k]=e.target.value.trim();redraw()}});
 $('#e-starts').oninput=e=>{E.starts=e.target.value;redraw()};
+$('#e-cap').oninput=e=>{E.cap=e.target.value.trim();redraw()};
 $('#e-attend').oninput=e=>{E.attend=e.target.value.trim();redraw()};
 $('#e-status').onchange=e=>{E.statusOv=e.target.value;redraw()};
 $('#showAll').onchange=e=>{E.showAll=!e.target.checked;redraw()};
@@ -1240,7 +1242,7 @@ async function read(){
     if(r.status===422)throw 422;if(!r.ok||!d||!(d.name||d.date))throw 0;
     btn.textContent='BUILDING RECEIPT…';
     E.name=cutName(d.name,108);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.city=trim(d.city,80);E.venue=cleanVenue(trim(d.venue,80),E.city);E.date=trim(d.date,10);
-    E.doors='';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:(/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'');E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
+    E.doors='';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:(/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'');E.attend='';E.cap=/^\d{1,7}$/.test(String(d.capacity||''))?String(d.capacity):'';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
     E.tiers=Array.isArray(d.tiers)?cleanTiers(d.tiers).slice(0,12).map(t=>({n:trim(t.n,100),p:trim(t.p,10),a:t.a==='soldout'?'soldout':t.a==='limited'||t.a==='in'?'in':'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
     E.url=u.href;E.pub=false;PUBOK=false;syncPub();genDone=false;
     toFields();toEditor();
@@ -1290,12 +1292,12 @@ setTimeout(()=>fit(true),400);
 
 /* ---------- recent receipts (this device) + account ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const snap=()=>({order:(E.order||[]).slice(),hide:{...(E.hide||{})},url:E.url||'',pub:E.pub===true,name:E.name,venue:E.venue,city:E.city,date:E.date,doors:E.doors,starts:E.starts,attend:E.attend,organizer:E.organizer,performers:E.performers.slice(),shot:(E.shot||[]).slice(),age:E.age,sp:{...E.sp},tiers:E.tiers.map(t=>({...t})),status:E.status,statusOv:E.statusOv,showAll:E.showAll,desc:E.desc,theme:E.theme});
+const snap=()=>({order:(E.order||[]).slice(),hide:{...(E.hide||{})},url:E.url||'',pub:E.pub===true,name:E.name,venue:E.venue,city:E.city,date:E.date,doors:E.doors,starts:E.starts,attend:E.attend,cap:E.cap,organizer:E.organizer,performers:E.performers.slice(),shot:(E.shot||[]).slice(),age:E.age,sp:{...E.sp},tiers:E.tiers.map(t=>({...t})),status:E.status,statusOv:E.statusOv,showAll:E.showAll,desc:E.desc,theme:E.theme});
 const hash=str=>{let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return 'r'+(h>>>0).toString(36)};
 function thumbOf(){drawClean();const cv=$('#cv'),t=document.createElement('canvas');t.width=260;t.height=Math.max(1,Math.round(cv.height*260/cv.width));t.getContext('2d').drawImage(cv,0,0,t.width,t.height);try{return t.toDataURL('image/webp',.8)}catch(e){return ''}}
 function makeEntry(){const d=snap();return{id:hash(JSON.stringify({...d,theme:''})),ts:Date.now(),title:E.name.trim().slice(0,120),d,thumb:thumbOf()}}
 function addRecent(en){const l=LS.get('ss_recent',[]).filter(x=>x.id!==en.id);l.unshift(en);LS.set('ss_recent',l.slice(0,5));renderRecent()}
-function loadSnap(d){Object.assign(E,{order:[],hide:{},url:'',pub:false,name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:true,desc:''},d||{});
+function loadSnap(d){Object.assign(E,{order:[],hide:{},url:'',pub:false,name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',cap:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:true,desc:''},d||{});
   E.theme=(d&&d.theme)||E.theme;document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===E.theme)));
   toFields();toEditor();$('#note').className='note';$('#note').textContent='Loaded. Check the receipt.';draw(false);redraw();fit(!window.__noZ)}
 function renderRecent(){const box=$('#recent'),l=LS.get('ss_recent',[]).slice(0,3);box.textContent='';box.hidden=!l.length;if(!l.length)return;
@@ -1449,7 +1451,7 @@ function buildAuth(m,reason,mode){
 function authDone(){closeOv();if(location.pathname==='/signin')go('/')}
 function bigThumb(raw){if(!raw)drawClean();const cv=$('#cv'),t=document.createElement('canvas'),sh=Math.max(1,cv.height-220);t.width=600;t.height=Math.max(1,Math.round(sh*600/900));t.getContext('2d').drawImage(cv,90,110,900,sh,0,0,t.width,t.height);try{return t.toDataURL('image/webp',.85)}catch(e){return ''}}
 function signupThumb(){
-  const keep=snap(),reset={order:[],hide:{},url:'',pub:false,name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:true,desc:''};
+  const keep=snap(),reset={order:[],hide:{},url:'',pub:false,name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',cap:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:true,desc:''};
   try{Object.assign(E,reset,{name:'Every night, saved',venue:'Your phone, your laptop',city:'Anywhere',hide:{time:true},date:todayISO(),organizer:'SplitSheet',performers:['You'],age:'12+',sp:{entry:'',age:'12+',genre:'Every night'},
       tiers:[{n:'Save every receipt',p:'FREE',a:'in'},{n:'Open on any device',p:'FREE',a:'in'},{n:'Build your collection',p:'FREE',a:'in'}],theme:'light'});
     return bigThumb()}
@@ -1702,8 +1704,8 @@ async function loadShared(id){await sbReady;if(!sb)return;
 
 /* ---------- tap-to-edit: type straight onto the receipt ---------- */
 const isTouch=matchMedia('(pointer:coarse)').matches;
-const REMOVABLE=new Set(['host','djs','shot','time','attend','entry','age','genre','status']);
-const ROWF={ENTRY:'entry',DOORS:'doors',STARTS:'starts',AGE:'age',GENRE:'genre',ATTENDED:'attend','HOSTED BY':'host','SOUNDS BY':'djs',FEATURING:'djs','SHOT BY':'shot'};
+const REMOVABLE=new Set(['host','djs','shot','time','cap','attend','entry','age','genre','status']);
+const ROWF={ENTRY:'entry',DOORS:'doors',STARTS:'starts',AGE:'age',GENRE:'genre',CAPACITY:'cap',ATTENDED:'attend','HOSTED BY':'host','SOUNDS BY':'djs',FEATURING:'djs','SHOT BY':'shot'};
 const hasEmo=t=>{EMO.lastIndex=0;const r=EMO.test(String(t||''));EMO.lastIndex=0;return r};
 const digs=v=>String(v||'').replace(/\D/g,'');
 function hmFmt(v){let d=digs(v).slice(0,4);if(d.length&&d[0]>'2')d='0'+d;d=d.slice(0,4);if(d.length>=2&&+d.slice(0,2)>23)d='23'+d.slice(2);if(d.length>=3&&d[2]>'5')d=d.slice(0,2)+'5'+d.slice(3);return d.length>2?d.slice(0,2)+':'+d.slice(2):d}
@@ -1718,6 +1720,7 @@ const FD={
   entry:{ph:'£8',get:()=>E.sp.entry||specAuto(E).entry||'',set:v=>{E.sp.entry=v.trim()}},
   age:{ph:'18+',get:()=>E.sp.age||specAuto(E).age||'',set:v=>{E.sp.age=v.trim()}},
   genre:{ph:'GENRE',get:()=>E.sp.genre||specAuto(E).genre||'',set:v=>{E.sp.genre=v.trim()}},
+  cap:{ph:'600',get:()=>E.cap,set:v=>{E.cap=v.trim()}},
   attend:{ph:'600 PEOPLE',get:()=>E.attend,set:v=>{E.attend=v.trim()}},
   host:{ph:'HOSTED BY',get:()=>E.organizer,set:v=>{E.organizer=v.trim()}},
   djs:{ph:'NAME, NAME',get:()=>E.performers.join(', '),set:v=>{E.performers=list(v).slice(0,6)}},
@@ -1866,11 +1869,11 @@ function updChips(){const rm=$('#rmchip'),gr=$('#grip'),h=chipHit(),cv=$('#cv');
   const sm=innerWidth<=860;rm.style.left=((sm?1080-118:1035)/10.8)+'%';rm.style.top=mid+'%';gr.style.left=((sm?118:45)/10.8)+'%';gr.style.top=mid+'%'}
 function removeLine(){const h=chipHit();if(!h)return;const k=h.key,id=h.id;closeEd();E.hide=E.hide||{};
   if(k==='time'){if(id==='spec:DOORS')E.doors='';else if(id==='spec:STARTS')E.starts='';if(id==='spec:TIME'||(!E.doors&&!E.starts))E.hide.time=true}
-  else{E.hide[k]=true;if(k==='host')E.organizer='';if(k==='djs')E.performers=[];if(k==='shot')E.shot=[];if(k==='attend')E.attend='';if(k==='entry')E.sp.entry='';if(k==='age'){E.sp.age='';E.age=''}if(k==='genre')E.sp.genre=''}
+  else{E.hide[k]=true;if(k==='host')E.organizer='';if(k==='djs')E.performers=[];if(k==='shot')E.shot=[];if(k==='attend')E.attend='';if(k==='cap')E.cap='';if(k==='entry')E.sp.entry='';if(k==='age'){E.sp.age='';E.age=''}if(k==='genre')E.sp.genre=''}
   HOVER=null;toFields();toEditor();draw(false);redraw();updChips()}
 $('#rmchip').addEventListener('pointerdown',e=>{e.preventDefault();removeLine()});
-const ADDABLE=[['entry','Entry price'],['time','Start time'],['age','Age limit'],['genre','Genre'],['host','Hosted by'],['djs','Lineup'],['shot','Shot by'],['attend','Attended'],['tiers','Ticket releases'],['status','Status line']];
-const ROWID={host:'host',djs:'djs',shot:'shot',entry:'spec:ENTRY',age:'spec:AGE',genre:'spec:GENRE',attend:'spec:ATTENDED',doors:'spec:DOORS',starts:'spec:STARTS',time:'spec:TIME'};
+const ADDABLE=[['entry','Entry price'],['time','Start time'],['age','Age limit'],['genre','Genre'],['host','Hosted by'],['djs','Lineup'],['shot','Shot by'],['cap','Capacity'],['attend','Attended'],['tiers','Ticket releases'],['status','Status line']];
+const ROWID={host:'host',djs:'djs',shot:'shot',entry:'spec:ENTRY',age:'spec:AGE',genre:'spec:GENRE',cap:'spec:CAPACITY',attend:'spec:ATTENDED',doors:'spec:DOORS',starts:'spec:STARTS',time:'spec:TIME'};
 function addLine(k){closeEd();E.hide=E.hide||{};
   $('#addMenu').hidden=true;$('#addLine').setAttribute('aria-expanded','false');
   if(k==='tiers'){E.hide.tiers=false;if(!E.tiers.length)E.tiers.push({n:'',p:'',a:'in'});EDT=true;draw(false);openEd(HIT.find(h=>h.id==='tiers-edit'));return}
