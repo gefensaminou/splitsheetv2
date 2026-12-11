@@ -1240,7 +1240,7 @@ async function read(){
     if(r.status===422)throw 422;if(!r.ok||!d||!(d.name||d.date))throw 0;
     btn.textContent='BUILDING RECEIPT…';
     E.name=cutName(d.name,108);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.city=trim(d.city,80);E.venue=cleanVenue(trim(d.venue,80),E.city);E.date=trim(d.date,10);
-    E.doors='';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
+    E.doors='';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:(/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'');E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
     E.tiers=Array.isArray(d.tiers)?cleanTiers(d.tiers).slice(0,12).map(t=>({n:trim(t.n,100),p:trim(t.p,10),a:t.a==='soldout'?'soldout':t.a==='limited'||t.a==='in'?'in':'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
     E.url=u.href;E.pub=false;PUBOK=false;syncPub();genDone=false;
     toFields();toEditor();
