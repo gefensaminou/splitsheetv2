@@ -576,7 +576,6 @@ body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
     <div class="foot">
       <div class="recent" id="recent" hidden></div>
       <div hidden><label class="chk"><input type="checkbox" id="pubChk" disabled> <span id="pubLbl"></span></label></div>
-      <div class="note" id="hint" style="text-align:center" hidden>On a phone, tap Save Image to put it in Photos.</div>
       <div class="flinks"><span id="snowSlot"></span><button class="plink" id="save" type="button" disabled hidden>Save to my passes</button><button class="plink" id="how" type="button">How to edit</button><button class="plink" id="plink" type="button">Privacy</button></div>
     </div>
   </div>
@@ -838,7 +837,6 @@ $('#print').onclick=()=>{exportPng(E.size).then(async b=>{
   if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
     try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})};
-if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)$('#hint').hidden=false;
 /* ---------- fit the whole page to the screen on desktop, no scrolling ---------- */
 const root=document.documentElement;let zNow=1;
 function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.style.removeProperty('--sw');const z=zNow||1,cv=$('#cv'),mn=$('main'),cw=mn.getBoundingClientRect().width,gap=8*z,ah=innerHeight-120,ph=Math.max(1,cv.height-220),sc=Math.max(.2,Math.min((innerWidth-150-48-cw-gap)/1080,ah/ph,.62)),sw=1080*sc,L=Math.max(16,(innerWidth-150*.4-(cw+gap+sw))/2),cy=72+(innerHeight-72-16)/2;
