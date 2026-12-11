@@ -888,9 +888,9 @@ function draw(withBg){
   add(50,o=>dash(o+24));
   const LH=Math.round(FS*.92);
   add(nameLines.length*LH+24,o=>{x.font='900 '+FS+'px '+B;x.textAlign='left';const ga=x.globalAlpha;if(ph&&E.name)x.globalAlpha=1;x.fillStyle=D.name?INK:C.faint;nameLines.forEach((l,i)=>x.fillText(l,px+PAD,o+FS*.88+i*LH));x.globalAlpha=ga},'name','title',{FS,LH});
-  const ln=[[cleanVenue(D.venue,D.city),D.city].filter(Boolean).map(up).join(', ')||'YOUR VENUE, YOUR CITY',[dateLabel(D.date)||(ph&&!hdr?'SAT, 20 DEC 2026':'DATE'),''].filter(Boolean).join('  ·  ')];
+  const ln=[[String(D.venue||'').trim(),D.city].filter(Boolean).map(up).join(', ')||'YOUR VENUE, YOUR CITY',[dateLabel(D.date)||(ph&&!hdr?'SAT, 20 DEC 2026':'DATE'),''].filter(Boolean).join('  ·  ')];
   add(110,o=>{x.font='400 36px '+M;const ga=x.globalAlpha;if(ph&&hdr)x.globalAlpha=1;x.fillStyle=has||ph?INK:C.soft;x.textAlign='left';ln.forEach((l,i)=>x.fillText(l,px+PAD,o+44+i*54));x.globalAlpha=ga},'venueline','ln');
-  const rows=[];const org=cleanVenue(D.organizer,D.city);if(org&&!HD.host&&org.toLowerCase()!==cleanVenue(D.venue,D.city).toLowerCase())rows.push(['HOSTED BY',org,'host']);if(D.performers.length&&!HD.djs)rows.push([isMusic(D)?'SOUNDS BY':'FEATURING',D.performers.slice(0,4).join(', '),'djs']);if((D.shot||[]).length&&!HD.shot)rows.push(['SHOT BY',D.shot.slice(0,3).join(', '),'shot']);
+  const rows=[];const org=String(D.organizer||'').replace(/\s+/g,' ').trim();if(org&&!HD.host&&org.toLowerCase()!==String(D.venue||'').trim().toLowerCase())rows.push(['HOSTED BY',org,'host']);if(D.performers.length&&!HD.djs)rows.push([isMusic(D)?'SOUNDS BY':'FEATURING',D.performers.slice(0,4).join(', '),'djs']);if((D.shot||[]).length&&!HD.shot)rows.push(['SHOT BY',D.shot.slice(0,3).join(', '),'shot']);
   const blankSpec=D=>{if(withBg)return[];const have=new Set(specRows(D).map(r=>r[0]));return[['entry','ENTRY'],['doors','DOORS'],['starts','STARTS'],['age','AGE'],['genre','GENRE'],['attend','ATTENDED']].filter(([k,l])=>BLANK.has(k)&&!have.has(l)).map(([k,l])=>[l,'…'])};
   if(!withBg)[['host','HOSTED BY'],['djs',isMusic(D)?'SOUNDS BY':'FEATURING'],['shot','SHOT BY']].forEach(([k,l])=>{if(BLANK.has(k)&&!rows.some(r=>r[2]===k))rows.push([l,'…',k])});
   const BL=[];const dash50=()=>add(50,o=>dash(o+24));
@@ -975,7 +975,7 @@ async function read(){
   try{const r=await fetch(CFG.supabaseUrl+'/functions/v1/event-from-link',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.supabaseAnonKey,authorization:'Bearer '+CFG.supabaseAnonKey},body:JSON.stringify({url:u.href})}),d=await r.json();
     if(r.status===422)throw 422;if(!r.ok||!d||!(d.name||d.date))throw 0;
     btn.textContent='BUILDING RECEIPT…';
-    E.name=cutName(d.name,108);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.venue=trim(d.venue,80);E.city=trim(d.city,80);E.date=trim(d.date,10);
+    E.name=cutName(d.name,108);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.city=trim(d.city,80);E.venue=cleanVenue(trim(d.venue,80),E.city);E.date=trim(d.date,10);
     E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
     E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,60),p:trim(t.p,10),a:t.a==='soldout'?'soldout':t.a==='limited'||t.a==='in'?'in':'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
     E.url=u.href;E.pub=false;PUBOK=false;syncPub();genDone=false;
@@ -1535,7 +1535,7 @@ function ogBlob(){return new Promise(res=>{drawClean();const cv=$('#cv'),c=docum
   const wrap=()=>{x.font=TF(fs);const out=[];let cur='';clean.split(/\s+/).forEach(wd=>{const t=cur?cur+' '+wd:wd;if(x.measureText(t).width>maxW&&cur){out.push(cur);cur=wd}else cur=t});if(cur)out.push(cur);return out};
   for(;fs>=50;fs-=6){lines=wrap();if(lines.length*fs*.98<=330&&lines.every(l=>x.measureText(l).width<=maxW))break}
   lines=lines.slice(0,4);x.font=TF(fs);x.fillStyle=ink;lines.forEach((l,i)=>x.fillText(l,70,150+fs*.86+i*fs*.98));
-  const sub=[E.venue&&cleanVenue(E.venue,E.city),E.city,E.date&&fmtDay(E.date)].filter(Boolean).join('  ·  ').toUpperCase();
+  const sub=[E.venue&&E.venue,E.city,E.date&&fmtDay(E.date)].filter(Boolean).join('  ·  ').toUpperCase();
   x.font='700 26px "Space Mono",monospace';x.globalAlpha=.75;x.fillText(sub.slice(0,40)+' '+info.e,70,150+lines.length*fs*.98+fs*.2+34);x.globalAlpha=1;
   x.font='700 24px "Space Mono",monospace';x.fillText('SPLITSHEET.CO.UK',70,590);
   try{c.toBlob(b=>res(b),'image/jpeg',.86)}catch(e){res(null)}})}
@@ -1546,7 +1546,7 @@ async function publishShare(){
   if(!sb)return location.origin+'/';
   const id=rid(10);let has=false;const ob=await ogBlob();
   if(ob){const {error}=await sb.storage.from('public-receipts').upload('og/'+id+'.jpg',ob,{contentType:'image/jpeg',upsert:false});has=!error}
-  const {error}=await sb.from('shared_receipts').insert([{id,title:splitEmoji(E.name).clean.slice(0,160),city:(E.city||'').trim().slice(0,60),venue:cleanVenue(E.venue||'',E.city||'').slice(0,120),event_date:E.date||'',emoji:pickInfo(E).e,has_img:has,data:lite()}]);
+  const {error}=await sb.from('shared_receipts').insert([{id,title:splitEmoji(E.name).clean.slice(0,160),city:(E.city||'').trim().slice(0,60),venue:(E.venue||'').slice(0,120),event_date:E.date||'',emoji:pickInfo(E).e,has_img:has,data:lite()}]);
   if(error)return location.origin+'/';
   cache[ck]=id;LS.set('ss_shares',cache);return location.origin+'/r/'+id}
 async function shareWA(){
