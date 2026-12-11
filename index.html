@@ -408,7 +408,7 @@ body.dark .oe[type=time],body.dark .oe[type=date]{color-scheme:dark}
     <div class="tools">
       <div class="taphint">Tap a line to type. Hold it to drag.</div>
       <div class="seg"><span>PAPER</span><button type="button" data-th="light" aria-pressed="true">WHITE</button><button type="button" data-th="dark" aria-pressed="false">DARK</button></div>
-      <div class="seg"><span>SIZE</span><button type="button" data-sz="receipt" aria-pressed="true">RECEIPT</button><button type="button" data-sz="story" aria-pressed="false">STORY 9:16</button></div>
+      <div class="seg"><span>SIZE</span><button type="button" data-sz="receipt" aria-pressed="true">POST 1:1</button><button type="button" data-sz="story" aria-pressed="false">STORY 9:16</button></div>
       <div class="addwrap"><button type="button" id="addLine" class="addl" aria-expanded="false">+ ADD A LINE</button><div id="addMenu" class="addmenu" hidden></div></div>
     </div>
     <div class="dock">
@@ -630,7 +630,7 @@ $('#link').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault()
 $('#link').addEventListener('paste',()=>setTimeout(read,60));
 /* ---------- print ---------- */
 $('#print').onclick=()=>{exportPng(E.size).then(async b=>{
-  const fn=(splitEmoji(E.name).clean||'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(E.size==='story'?'-story.png':'-receipt.png');
+  const fn=(splitEmoji(E.name).clean||'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(E.size==='story'?'-story.png':'-post.png');
   const file=new File([b],fn,{type:'image/png'});
   const touch=matchMedia('(pointer:coarse)').matches;
   /* On phones the share sheet has Save Image, which goes to Photos. A plain download lands in Files. */
@@ -1047,11 +1047,11 @@ function uiSync(){refreshAdd();layoutEd();updChips();refreshHl()}
   if(!seen())setTimeout(()=>{intro.hidden=false},500)}
 /* ---------- export: the receipt as is, or on a 9:16 story canvas ---------- */
 function exportPng(size){return new Promise(res=>{
-  if(size!=='story'){draw(true);$('#cv').toBlob(b=>{setTimeout(()=>draw(false),50);res(b)},'image/png');return}
-  draw(false);const cv=$('#cv'),C=TH[E.theme]||TH.light,c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
-  x.fillStyle=C.bg;x.fillRect(0,0,1080,1920);
-  const sc=Math.min(1,1560/cv.height),w=cv.width*sc,h=cv.height*sc;x.drawImage(cv,(1080-w)/2,(1920-h)/2-20,w,h);
-  x.fillStyle=C.ink;x.globalAlpha=.55;x.font='700 26px "Space Mono",monospace';x.textAlign='center';x.fillText('SPLITSHEET.CO.UK',540,1860);x.globalAlpha=1;
+  const story=size==='story',W=1080,Hh=story?1920:1080;
+  draw(false);const cv=$('#cv'),C=TH[E.theme]||TH.light,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
+  x.fillStyle=C.bg;x.fillRect(0,0,W,Hh);
+  const maxH=story?1560:980,sc=Math.min(1,maxH/cv.height),w=cv.width*sc,h=cv.height*sc;x.drawImage(cv,(W-w)/2,(Hh-h)/2-(story?20:6),w,h);
+  x.fillStyle=C.ink;x.globalAlpha=.55;x.font='700 '+(story?26:22)+'px "Space Mono",monospace';x.textAlign='center';x.fillText('SPLITSHEET.CO.UK',540,Hh-(story?60:20));x.globalAlpha=1;
   c.toBlob(b=>{setTimeout(()=>draw(false),50);res(b)},'image/png')})}
 function paintSize(){document.querySelectorAll('[data-sz]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sz===E.size)))}
 document.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>{E.size=b.dataset.sz;E.sizeChosen=true;paintSize()});
