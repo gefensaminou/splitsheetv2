@@ -615,6 +615,21 @@ body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
 .pg .wcard b{font:800 17px/1.2 Manrope,system-ui,sans-serif;margin-top:14px}
 .pg .wcard small{font-size:12px;opacity:.7;margin-top:4px}
 .pg .wcard:focus-visible .rc{outline:3px solid #2340FF;outline-offset:4px}
+
+.after.welc{display:flex;flex-direction:column;align-items:center;text-align:center}.after.welc .wtag{align-self:center}.after.welc .env{display:block;margin:0 auto}
+.after.welc .wtag{border:2px solid #2340FF;color:#2340FF;border-radius:99px;padding:5px 12px;font:700 11px "Space Mono",monospace;letter-spacing:.1em}
+body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
+.after.welc .env{width:92px;height:60px;color:#1A1A1A}body.dark .after.welc .env{color:#ECECE8}
+.after.welc h2{margin:0;font:800 34px/1.05 Manrope,system-ui,sans-serif;letter-spacing:-.025em}
+.after.welc p{margin:0;max-width:340px}
+.after.welc label{justify-content:center;align-items:center;font-size:15px}
+.after.welc label input{width:20px;height:20px;accent-color:#2340FF;margin:0}
+.after.welc .ar{align-self:stretch}
+
+.afterov.dk .after{background:#17171B;color:#ECECE8;border-color:#ECECE8;box-shadow:8px 8px 0 #2340FF}
+.afterov.dk .after button{border-color:#ECECE8;color:#ECECE8}.afterov.dk .after button.go{background:#2340FF;border-color:#2340FF;color:#fff}.afterov.dk .after.welc .env{color:#ECECE8}.afterov.dk .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
+.after.welc label input{appearance:auto;border:0;outline:0}
+.afterov.dk .after.big button.no{border-color:transparent}
 </style>
 </head>
 <body>
@@ -997,7 +1012,6 @@ function buildAuth(m,reason,mode){
       const {error}=await sb.auth.resetPasswordForEmail(e,{redirectTo});msg.className=error?'msg bad':'msg';msg.textContent=error?friendly(error):'If that email has an account, a reset link is on its way.'};
     m.append(em,pw,go,fg);paint();setTimeout(()=>em.focus(),30)}
   else if(!prov.google&&!prov.apple){m.appendChild(el('p','','Sign-in is not switched on yet.'))}
-  if(prov.email!==false||prov.google||prov.apple){const lb=el('label','chk2');optBox=document.createElement('input');optBox.type='checkbox';lb.append(optBox,document.createTextNode('Email me the weekend lineup once a week. New accounts only. Unsubscribe any time.'));m.appendChild(lb)}
   {const pl=el('button','lnk','Privacy policy');pl.type='button';pl.onclick=()=>{go('/privacy')};m.appendChild(pl)}
   m.appendChild(msg)}
 function authDone(){closeOv();if(location.pathname==='/signin')go('/')}
@@ -1024,6 +1038,31 @@ async function afterSignIn(){
   try{if(rows.length){const {error}=await sb.from('receipts').upsert(rows,{onConflict:'user_id,local_id',ignoreDuplicates:true});if(error)throw error}
     if(pend){LS.del('ss_pending');toast('Saved to my passes');unlockPub()}}catch(e){if(pend)toast('Could not save that one. Try again.')}}
 
+
+/* ----- after account creation: "One more thing?" mailing list popup ----- */
+async function maybeWelcome(){
+  try{if(!user||!sb||document.getElementById('welc'))return;const k='ss_welc_'+user.id;
+    if(LS.get(k,false))return;LS.set(k,true);
+    if(Date.now()-new Date(user.created_at).getTime()>15*60*1000)return;
+    const {data}=await sb.from('account_prefs').select('marketing_opt_in').eq('user_id',user.id).maybeSingle();
+    if(data&&data.marketing_opt_in)return;
+    showWelcome()}catch(e){}}
+function showWelcome(){
+  const root=document.createElement('div');root.className='afterov'+(document.body.classList.contains('dark')?' dk':'');root.id='welc';
+  const d=document.createElement('div');d.className='after big welc';d.setAttribute('role','dialog');d.setAttribute('aria-label','One more thing');
+  d.innerHTML='<span class="wtag">✓ ACCOUNT CREATED</span><svg class="env" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="22" width="56" height="40" rx="4"/><path d="M34 26l26 20 26-20"/><path d="M60 6v8M20 40h8M92 40h8M30 14l6 6M90 14l-6 6"/></g></svg><h2>One more thing?</h2><p>Want the weekend lineup, new features and SplitSheet updates? One email a week. No spam.</p>';
+  const lb=document.createElement('label'),ck=document.createElement('input');ck.type='checkbox';lb.append(ck,document.createTextNode('Keep me in the loop'));
+  const ar=document.createElement('div');ar.className='ar';
+  const go=document.createElement('button');go.type='button';go.className='go';go.textContent='CONTINUE';
+  const no=document.createElement('button');no.type='button';no.className='no';no.textContent='NOT NOW';
+  ar.append(go,no);d.append(lb,ar);root.appendChild(d);document.documentElement.appendChild(root);
+  const close=()=>root.remove();
+  no.onclick=close;root.addEventListener('mousedown',e=>{if(e.target===root)close()});
+  go.onclick=async()=>{if(ck.checked&&user){go.disabled=true;try{const {error}=await sb.from('account_prefs').upsert([{user_id:user.id,marketing_opt_in:true}],{onConflict:'user_id'});
+      if(!error){track('user:opted_in',{where:'welcome'});toast('You are on the list');try{const {data:ss}=await sb.auth.getSession();fetch(SBURL+'/functions/v1/email-send',{method:'POST',headers:{'content-type':'application/json',apikey:SBKEY,authorization:'Bearer '+ss.session.access_token},body:JSON.stringify({mode:'welcome'})})}catch(e){}}
+      else toast('Could not save that. Try again in Account settings.')}catch(e){}}
+    close()};
+  setTimeout(()=>ck.focus(),30)}
 /* ----- after save/share: offer My passes (+ Explore) ----- */
 const SAVED=new Set(),afterKey=()=>(E.name||'')+'|'+(E.url||'')+'|'+(E.date||'');
 function closeAfter(){const d=document.getElementById('after');if(d)d.remove()}
@@ -1041,7 +1080,7 @@ function showAfter(kind){
   const go=document.createElement('button');go.type='button';go.className='go';go.textContent='SAVE TO MY PASSES →';
   const no=document.createElement('button');no.type='button';no.className='no';no.textContent='NOT NOW';
   ar.append(go,no);d.append(t,p,lb,ar);
-  let root=d;if(!quiet){root=document.createElement('div');root.className='afterov';root.appendChild(d);root.addEventListener('mousedown',e=>{if(e.target===root)notNow()})}
+  let root=d;if(!quiet){root=document.createElement('div');root.className='afterov'+(document.body.classList.contains('dark')?' dk':'');root.appendChild(d);root.addEventListener('mousedown',e=>{if(e.target===root)notNow()})}
   root.id='after';document.documentElement.appendChild(root);
   const notNow=()=>closeAfter();
   no.onclick=notNow;
@@ -1561,7 +1600,7 @@ async function initAuth(){
   sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;renderAcct();if(!was!==!user||(was&&user&&was.id!==user.id))refreshPg();
     if(ev==='PASSWORD_RECOVERY')openNewPassword();
     else if(ev==='SIGNED_OUT'){ph(()=>window.posthog.reset())}
-    else if(ev==='SIGNED_IN'&&user&&(!was||was.id!==user.id)){ph(()=>window.posthog.identify(user.id,{email:user.email}));if(ov&&!ov.querySelector('.grid'))closeOv();if(location.pathname==='/signin')go('/');afterSignIn()}});
+    else if(ev==='SIGNED_IN'&&user&&(!was||was.id!==user.id)){ph(()=>window.posthog.identify(user.id,{email:user.email}));if(ov&&!ov.querySelector('.grid'))closeOv();if(location.pathname==='/signin')go('/');afterSignIn().then(maybeWelcome)}});
   try{const {data}=await sb.auth.getSession();user=data&&data.session?data.session.user:null}catch(e){}
   sbDone();renderAcct();refreshPg()}
 $('#save').onclick=saveNow;$('#wa').onclick=shareWA;
