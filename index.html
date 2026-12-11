@@ -521,6 +521,33 @@ body.dark .after button{border-color:#ECECE8;color:#ECECE8}body.dark .after butt
 @media(min-width:861px){.flinks{position:fixed;right:calc(28px / var(--z));bottom:calc(20px / var(--z));margin:0;z-index:30}.after{bottom:64px}}@keyframes aft2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(max-width:860px){.after{bottom:112px}}
 #save[hidden],.foot [hidden]{display:none!important}
+
+/* sign-in page + big after-save popup */
+.pg .signin{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:start;margin-top:8px}
+.pg .signin .ssm{width:100%;box-sizing:border-box}
+.pg .bk{display:inline-block;margin:0 0 14px;border:0;background:transparent;padding:0;font:inherit;font-size:12px;text-decoration:underline;color:inherit;opacity:.7;cursor:pointer}
+.pg .sirc{margin:0;display:grid;gap:12px;justify-items:center}
+.pg .sirc img{width:min(100%,340px);height:auto;display:block;box-shadow:0 10px 30px #0003}
+.pg .sirc figcaption{font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.6}
+@media(max-width:860px){.pg .signin{grid-template-columns:1fr}.pg .sirc{order:-1;grid-auto-flow:column;justify-content:start;gap:12px}.pg .sirc img{width:56px}.pg .sirc figcaption{align-self:center}}
+.pg.dk .ssm{background:#17171B;color:#ECECE8;border-color:#ECECE8;box-shadow:6px 6px 0 #ECECE8}
+.pg.dk .ssm p,.pg.dk .ssm .msg,.pg.dk .ssm .sep,.pg.dk .ssm .lnk{color:#A9A9B2}
+.pg.dk .ssm .prov,.pg.dk .ssm .tabs button{color:#ECECE8;border-color:#ECECE8}
+.pg.dk .ssm .tabs button[aria-pressed=true],.pg.dk .ssm .go{background:#ECECE8;color:#0E0E10;border-color:#ECECE8}
+.pg.dk .ssm input.in{background:#0E0E10;color:#ECECE8;border-color:#ECECE855}
+.pg.dk .ssm .msg.bad{color:#FF8A8A}
+.pg.dk .bk{color:#A9A9B2}
+.afterov{position:fixed;inset:0;z-index:70;background:rgba(14,14,16,.6);display:grid;place-items:center;padding:16px;overflow:auto;animation:afo .2s ease-out}
+@keyframes afo{from{opacity:0}to{opacity:1}}
+.afterov .after.big{position:relative;left:auto;right:auto;bottom:auto;transform:none;animation:none;width:min(480px,100%);padding:26px 26px 24px;gap:14px;box-shadow:8px 8px 0 #1A1A1A}
+.after b{display:flex;align-items:center;gap:8px}.after b svg{width:18px;height:18px;flex:none;fill:none;stroke:#2340FF;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.after.big b{display:flex;align-items:center;gap:10px;font:800 26px/1.1 Manrope,system-ui,sans-serif;letter-spacing:-.01em}
+.after.big b svg{width:30px;height:30px;flex:none;padding:5px;box-sizing:border-box;border-radius:50%;background:#2340FF;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.after.big p{font-size:15px;line-height:1.4;opacity:.85}
+.after.big .ar{flex-direction:column}
+.after.big button.go{height:56px;font-size:15px;flex:none}
+.after.big button.no{height:40px;border-color:transparent;font-weight:400;text-decoration:underline;opacity:.75}
+body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
 </style>
 </head>
 <body>
@@ -870,9 +897,9 @@ function friendly(err){const m=String(err&&err.message||err||'');
   if(/rate limit|too many/i.test(m))return 'Too many emails sent. Wait a bit and try again.';
   if(/password/i.test(m)&&/(least|short|weak)/i.test(m))return 'Use a longer password (8 or more characters).';
   return 'Something went wrong. Try again.'}
-function openAuth(reason,mode){
-  const m=openOv(false);let tab=mode||'in';
-  m.appendChild(el('h2','',reason==='save'?'Save to my passes':'Sign in'));
+function buildAuth(m,reason,mode){
+  let tab=mode||'in';
+  m.appendChild(el('h2','',reason==='save'?'Your nights, saved.':'Sign in'));
   m.appendChild(el('p','',reason==='save'?'Sign in to keep this receipt with all your others.':'Keep every receipt you make in one place.'));
   const redirectTo=location.origin+'/';let optBox=null;
   if(reason==='save')track('passes:gate_opened',{saved_guest_count:LS.get('ss_recent',[]).length});
@@ -895,9 +922,9 @@ function openAuth(reason,mode){
       go.disabled=true;msg.className='msg';msg.textContent='One sec…';
       if(reason==='save'&&!LS.get('ss_pending',null))LS.set('ss_pending',makeEntry());
       try{
-        if(tab==='in'){const {error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)throw error;closeOv()}
+        if(tab==='in'){const {error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)throw error;authDone()}
         else{LS.set('ss_optin',!!(optBox&&optBox.checked));const {data,error}=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:redirectTo,data:{marketing_opt_in:!!(optBox&&optBox.checked)}}});if(error)throw error;
-          if(data&&data.session)closeOv();else{msg.className='msg';msg.textContent='Check your email to confirm your account, then sign in.'}}
+          if(data&&data.session)authDone();else{msg.className='msg';msg.textContent='Check your email to confirm your account, then sign in.'}}
       }catch(err){msg.className='msg bad';msg.textContent=friendly(err)}
       go.disabled=false};
     go.onclick=submit;[em,pw].forEach(i=>i.addEventListener('keydown',ev=>{if(ev.key==='Enter')submit()}));
@@ -906,8 +933,18 @@ function openAuth(reason,mode){
     m.append(em,pw,go,fg);paint();setTimeout(()=>em.focus(),30)}
   else if(!prov.google&&!prov.apple){m.appendChild(el('p','','Sign-in is not switched on yet.'))}
   if(prov.email!==false||prov.google||prov.apple){const lb=el('label','chk2');optBox=document.createElement('input');optBox.type='checkbox';lb.append(optBox,document.createTextNode('Email me the weekend lineup once a week. New accounts only. Unsubscribe any time.'));m.appendChild(lb)}
-  {const pl=el('button','lnk','Privacy policy');pl.type='button';pl.onclick=()=>{closeOv();go('/privacy')};m.appendChild(pl)}
+  {const pl=el('button','lnk','Privacy policy');pl.type='button';pl.onclick=()=>{go('/privacy')};m.appendChild(pl)}
   m.appendChild(msg)}
+function authDone(){closeOv();if(location.pathname==='/signin')go('/')}
+function bigThumb(){drawClean();const cv=$('#cv'),t=document.createElement('canvas'),sh=Math.max(1,cv.height-220);t.width=600;t.height=Math.max(1,Math.round(sh*600/900));t.getContext('2d').drawImage(cv,90,110,900,sh,0,0,t.width,t.height);try{return t.toDataURL('image/webp',.85)}catch(e){return ''}}
+let AUTH=null;
+function openAuth(reason,mode){AUTH={reason:reason||'in',mode:mode,img:E.name.trim()?bigThumb():'',title:E.name.trim()};go('/signin')}
+function renderSignin(box){
+  const a=AUTH||{reason:'in'};
+  const back=el('button','lnk bk','← Back');back.type='button';back.onclick=()=>go('/');box.appendChild(back);
+  const g=el('div','signin'),card=el('div','ssm');buildAuth(card,a.reason,a.mode);g.appendChild(card);
+  if(a.img){const f=el('figure','sirc'),im=new Image();im.src=a.img;im.alt='Your receipt';f.append(im,el('figcaption','','YOUR RECEIPT IS WAITING'));g.appendChild(f)}
+  box.appendChild(g)}
 function openNewPassword(){const m=openOv(false);m.appendChild(el('h2','','New password'));m.appendChild(el('p','','Choose a new password for your account.'));
   const pw=el('input','in');pw.type='password';pw.placeholder='New password';pw.autocomplete='new-password';const go=el('button','go','Save password');go.type='button';const msg=el('div','msg');
   go.onclick=async()=>{if(pw.value.length<8){msg.className='msg bad';msg.textContent='Password needs 8 or more characters.';return}
@@ -925,20 +962,24 @@ async function afterSignIn(){
 /* ----- after save/share: offer My passes (+ Explore) ----- */
 const AFTER_DONE=new Set(),afterKey=()=>(E.name||'')+'|'+(E.url||'')+'|'+(E.date||'');
 function closeAfter(){const d=document.getElementById('after');if(d)d.remove()}
-function showAfter(){
+function showAfter(kind){
   if(!E.name.trim()||document.getElementById('after'))return;
   const k=afterKey();if(AFTER_DONE.has(k))return;AFTER_DONE.add(k);
-  const d=document.createElement('div');d.id='after';d.className='after';d.setAttribute('role','dialog');d.setAttribute('aria-label','Save this receipt');
-  const t=document.createElement('b');t.textContent='KEEP THIS RECEIPT?';
-  const p=document.createElement('p');p.textContent='Save it to My passes so you can find it again.';
+  const quiet=(LS.get('ss_after_no',0)||0)>=2;
+  const d=document.createElement('div');d.className='after'+(quiet?'':' big');d.setAttribute('role','dialog');d.setAttribute('aria-label','Save this receipt');
+  const t=document.createElement('b');t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';t.appendChild(document.createTextNode(kind==='share'?'RECEIPT SHARED':'RECEIPT SAVED'));
+  const p=document.createElement('p');p.textContent='Want to find this receipt again? Save it to My Passes.';
   const lb=document.createElement('label'),ck=document.createElement('input');ck.type='checkbox';
   const sp=document.createElement('span');sp.textContent='Also list it on Explore (optional)';
   const sm=document.createElement('small');sm.textContent='Public. Details are read off the ticket page and can be wrong, so check them first.';sp.appendChild(sm);lb.append(ck,sp);
   const ar=document.createElement('div');ar.className='ar';
-  const go=document.createElement('button');go.type='button';go.className='go';go.textContent='SAVE TO MY PASSES';
-  const no=document.createElement('button');no.type='button';no.textContent='NOT NOW';
-  ar.append(go,no);d.append(t,p,lb,ar);document.documentElement.appendChild(d);
-  no.onclick=closeAfter;
+  const go=document.createElement('button');go.type='button';go.className='go';go.textContent='SAVE TO MY PASSES →';
+  const no=document.createElement('button');no.type='button';no.className='no';no.textContent='NOT NOW';
+  ar.append(go,no);d.append(t,p,lb,ar);
+  let root=d;if(!quiet){root=document.createElement('div');root.className='afterov';root.appendChild(d);root.addEventListener('mousedown',e=>{if(e.target===root)notNow()})}
+  root.id='after';document.documentElement.appendChild(root);
+  const notNow=()=>{try{LS.set('ss_after_no',(LS.get('ss_after_no',0)||0)+1)}catch(e){}closeAfter()};
+  no.onclick=notNow;
   go.onclick=()=>{if(ck.checked){PUBOK=true;E.pub=true;logFeed()}closeAfter();saveNow()}}
 async function saveNow(){
   if(!E.name.trim())return;const en=makeEntry();addRecent(en);
@@ -1313,11 +1354,11 @@ async function shareWA(){
   const fn=(splitEmoji(E.name).clean||'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(sz==='story'?'-story.png':'-receipt.png');
   let file=null;try{file=new File([blob],fn,{type:'image/png'})}catch(e){}
   if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file]});track('receipt:shared_whatsapp',{share_type:'native_image',channel:'native_sheet',event_category:ec,city:cy});setTimeout(showAfter,500);return}catch(e){if(e&&e.name==='AbortError')return}}
+    try{await navigator.share({files:[file]});track('receipt:shared_whatsapp',{share_type:'native_image',channel:'native_sheet',event_category:ec,city:cy});setTimeout(()=>showAfter('share'),500);return}catch(e){if(e&&e.name==='AbortError')return}}
   const w=touch?null:window.open('about:blank','_blank');
   const link=await publishShare(),t=splitEmoji(E.name).clean,url='https://wa.me/?text='+encodeURIComponent(t+(E.city?' ('+E.city.trim()+')':'')+' — '+link);
   track('receipt:shared_whatsapp',{share_type:'link',channel:'whatsapp_link',event_category:ec,city:cy});
-  if(w){try{w.opener=null}catch(e){}w.location.href=url}else if(touch)location.href=url;else window.open(url,'_blank','noopener');setTimeout(showAfter,900)}
+  if(w){try{w.opener=null}catch(e){}w.location.href=url}else if(touch)location.href=url;else window.open(url,'_blank','noopener');setTimeout(()=>showAfter('share'),900)}
 async function ensurePrefs(){
   const {data:row}=await sb.from('account_prefs').select('user_id').eq('user_id',user.id).maybeSingle();if(row)return;
   const meta=user.user_metadata||{},opt=meta.marketing_opt_in===true||LS.get('ss_optin',false)===true;
@@ -1329,7 +1370,7 @@ async function ensurePrefs(){
 function resetAll(){closeAfter();PUBOK=false;syncPub();loadSnap({});$('#link').value='';const n=$('#note');n.className='note';n.textContent='';closeEd();genDone=false;scrollTo(0,0);fit()}
 $('#logo').onclick=e=>{e.preventDefault();if(pgEl||location.pathname!=='/'){history.pushState({},'','/');route()}resetAll()};
 let pgEl=null;const baseTitle=document.title;
-const PGS={'/passes':'passes','/account':'account','/explore':'explore','/privacy':'privacy'};
+const PGS={'/passes':'passes','/account':'account','/explore':'explore','/privacy':'privacy','/signin':'signin'};
 $('#plink').onclick=()=>go('/privacy');
 function go(p){if(location.pathname!==p)history.pushState({},'',p);route()}
 let sharedLoaded='';
@@ -1340,10 +1381,10 @@ function showPg(k){
   pgEl.className='pg'+(document.body.classList.contains('dark')?' dk':'');pgEl.textContent='';
   const hd=el('div','hd'),lg=el('button','lg');lg.type='button';lg.appendChild(document.createElement('i'));lg.appendChild(document.createTextNode('splitsheet'));lg.onclick=()=>{go('/');resetAll()};
   const ac=el('div','acct');hd.append(lg,ac);const wrap=el('div','wrap');pgEl.append(hd,wrap);
-  {const pf=el('button','plink','Privacy');pf.type='button';pf.onclick=()=>go('/privacy');wrap.appendChild(pf);wrap.__pf=pf}
-  document.title=({passes:'My passes',account:'Account settings',explore:'Explore',privacy:'Privacy policy'}[k])+' · splitsheet';pgEl.scrollTop=0;renderAcct();wrap.classList.toggle('wide',k==='explore');
-  if(k==='passes')renderPasses(wrap);else if(k==='explore')renderExplore(wrap);else if(k==='privacy')renderPrivacy(wrap);else renderAccount(wrap)}
-function refreshPg(){if(pgEl){const k=PGS[location.pathname.replace(/\/+$/,'')];const w=pgEl.querySelector('.wrap');if(k&&w){w.textContent='';k==='passes'?renderPasses(w):k==='explore'?renderExplore(w):k==='privacy'?renderPrivacy(w):renderAccount(w)}}}
+  {const pf=el('button','plink','Privacy');pf.type='button';pf.onclick=()=>go('/privacy');if(k!=='signin')wrap.appendChild(pf);wrap.__pf=pf}
+  document.title=({passes:'My passes',account:'Account settings',explore:'Explore',privacy:'Privacy policy',signin:'Sign in'}[k])+' · splitsheet';pgEl.scrollTop=0;renderAcct();wrap.classList.toggle('wide',k==='explore'||k==='signin');
+  if(k==='passes')renderPasses(wrap);else if(k==='explore')renderExplore(wrap);else if(k==='privacy')renderPrivacy(wrap);else if(k==='signin')renderSignin(wrap);else renderAccount(wrap)}
+function refreshPg(){if(pgEl){const k=PGS[location.pathname.replace(/\/+$/,'')];const w=pgEl.querySelector('.wrap');if(k&&w){w.textContent='';k==='passes'?renderPasses(w):k==='explore'?renderExplore(w):k==='privacy'?renderPrivacy(w):k==='signin'?renderSignin(w):renderAccount(w)}}}
 function passCard(title,thumb,acts){const c=el('div','card'),th=el('div','th');
   if(thumb){const im=new Image();im.src=thumb;im.alt=title||'Receipt';th.appendChild(im)}else th.textContent='No preview';
   c.appendChild(th);c.appendChild(el('b','',title||'Untitled'));const ac=el('div','ac');
@@ -1419,11 +1460,11 @@ async function initAuth(){
   sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;renderAcct();if(!was!==!user||(was&&user&&was.id!==user.id))refreshPg();
     if(ev==='PASSWORD_RECOVERY')openNewPassword();
     else if(ev==='SIGNED_OUT'){ph(()=>window.posthog.reset())}
-    else if(ev==='SIGNED_IN'&&user&&(!was||was.id!==user.id)){ph(()=>window.posthog.identify(user.id,{email:user.email}));if(ov&&!ov.querySelector('.grid'))closeOv();afterSignIn()}});
+    else if(ev==='SIGNED_IN'&&user&&(!was||was.id!==user.id)){ph(()=>window.posthog.identify(user.id,{email:user.email}));if(ov&&!ov.querySelector('.grid'))closeOv();if(location.pathname==='/signin')go('/');afterSignIn()}});
   try{const {data}=await sb.auth.getSession();user=data&&data.session?data.session.user:null}catch(e){}
   sbDone();renderAcct();refreshPg()}
 $('#save').onclick=saveNow;$('#wa').onclick=shareWA;
-{const _p=$('#print').onclick;$('#print').onclick=()=>{if(!E.name.trim())return;addRecent(makeEntry());noteOutput();track('receipt:downloaded',{event_category:pickInfo(E).k,receipt_mode:modeOf(),city:cityKey()});logFeed();_p();setTimeout(showAfter,1400)}}
+{const _p=$('#print').onclick;$('#print').onclick=()=>{if(!E.name.trim())return;addRecent(makeEntry());noteOutput();track('receipt:downloaded',{event_category:pickInfo(E).k,receipt_mode:modeOf(),city:cityKey()});logFeed();_p();setTimeout(()=>showAfter('dl'),700)}}
 {const sl=$('#snowSlot');if(sl&&window.__snow)sl.replaceWith(window.__snow.btn())}
 renderRecent();renderAcct();addEventListener('popstate',route);route();
 if(document.readyState==='complete')initAuth();else addEventListener('load',initAuth);
