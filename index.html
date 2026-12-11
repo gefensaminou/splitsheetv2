@@ -498,6 +498,27 @@ body.dark .dock .print{background:#2340FF;border-color:#2340FF;color:#fff}
   .tools .hbtns,.tools .addwrap{margin-top:12px}
   .tools .taphint{display:none}
 }
+
+/* footer: just the essentials; after-save prompt */
+.flinks{align-items:center;justify-content:flex-end}
+.flinks .snowb{font-size:0;margin-right:auto;padding:0 4px;opacity:.7}
+.flinks .snowb::before{content:"❄";font-size:15px;line-height:1}
+.flinks .snowb[aria-pressed=false]{opacity:.3}
+.after{font-family:"Space Mono",ui-monospace,monospace;position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:60;width:min(420px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px 16px;background:#FBF9F3;color:#1A1A1A;border:2px solid #1A1A1A;border-radius:4px;box-shadow:5px 5px 0 #1A1A1A;display:grid;gap:10px;animation:aft .22s ease-out}
+@keyframes aft{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.after b{font-size:13px;letter-spacing:.06em}
+.after p{margin:0;font-size:12.5px;line-height:1.45;opacity:.75}
+.after label{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.4}
+.after label input{margin-top:2px;flex:none}
+.after label small{display:block;font-size:11.5px;opacity:.65;margin-top:2px}
+.after .ar{display:flex;gap:8px}
+.after button{height:42px;border:2px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:12px;letter-spacing:.06em;font-weight:700;cursor:pointer;padding:0 14px}
+.after button.go{flex:1;background:#2340FF;color:#fff}
+body.dark .after{background:#17171B;color:#ECECE8;border-color:#ECECE8;box-shadow:5px 5px 0 #ECECE8}
+body.dark .after button{border-color:#ECECE8;color:#ECECE8}body.dark .after button.go{background:#2340FF;border-color:#2340FF;color:#fff}
+@media(min-width:861px){.after{left:28px;transform:none;animation:aft2 .22s ease-out}}@keyframes aft2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.after{bottom:112px}}
+#save[hidden],.foot [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -525,10 +546,9 @@ body.dark .dock .print{background:#2340FF;border-color:#2340FF;color:#fff}
     </div>
     <div class="foot">
       <div class="recent" id="recent" hidden></div>
-      <label class="chk"><input type="checkbox" id="pubChk" disabled> <span id="pubLbl"></span></label>
-      <div class="warn">Check these details before you post. We read them off the ticket page and they can be wrong. Everything on the receipt can be edited.</div>
+      <div hidden><label class="chk"><input type="checkbox" id="pubChk" disabled> <span id="pubLbl"></span></label></div>
       <div class="note" id="hint" style="text-align:center" hidden>On a phone, tap Save Image to put it in Photos.</div>
-      <div class="flinks"><span id="snowSlot"></span><button class="plink" id="save" type="button" disabled title="Save to my passes">Save to my passes</button><button class="plink" id="how" type="button">How to edit</button><button class="plink" id="plink" type="button">Privacy</button></div>
+      <div class="flinks"><span id="snowSlot"></span><button class="plink" id="save" type="button" disabled hidden>Save to my passes</button><button class="plink" id="how" type="button">How to edit</button><button class="plink" id="plink" type="button">Privacy</button></div>
     </div>
   </div>
   <div class="stage"><div class="cvw"><canvas id="cv" width="1080" height="1920" aria-label="Receipt preview. Tap a line to edit it, hold to drag it."></canvas><div id="hl" hidden></div><div id="etag" hidden></div><div id="edhint" hidden>Tap any line to edit · Hold to move</div><div id="dl" hidden></div><div id="ov"></div><button type="button" id="rmchip" class="chip" aria-label="Remove this line" hidden>✕</button><div id="grip" class="chip" aria-label="Drag to move this line" hidden><i></i><i></i><i></i></div></div></div>
@@ -899,6 +919,25 @@ async function afterSignIn(){
   if(pend&&!rows.some(r=>r.local_id===pend.id))rows.push({local_id:pend.id,title:pend.title||'',data:pend.d,thumb:pend.thumb||null});
   try{if(rows.length){const {error}=await sb.from('receipts').upsert(rows,{onConflict:'user_id,local_id',ignoreDuplicates:true});if(error)throw error}
     if(pend){LS.del('ss_pending');toast('Saved to my passes');unlockPub()}}catch(e){if(pend)toast('Could not save that one. Try again.')}}
+
+/* ----- after save/share: offer My passes (+ Explore) ----- */
+const AFTER_DONE=new Set(),afterKey=()=>(E.name||'')+'|'+(E.url||'')+'|'+(E.date||'');
+function closeAfter(){const d=document.getElementById('after');if(d)d.remove()}
+function showAfter(){
+  if(!E.name.trim()||document.getElementById('after'))return;
+  const k=afterKey();if(AFTER_DONE.has(k))return;AFTER_DONE.add(k);
+  const d=document.createElement('div');d.id='after';d.className='after';d.setAttribute('role','dialog');d.setAttribute('aria-label','Save this receipt');
+  const t=document.createElement('b');t.textContent='KEEP THIS RECEIPT?';
+  const p=document.createElement('p');p.textContent='Save it to My passes so you can find it again.';
+  const lb=document.createElement('label'),ck=document.createElement('input');ck.type='checkbox';
+  const sp=document.createElement('span');sp.textContent='Also list it on Explore (optional)';
+  const sm=document.createElement('small');sm.textContent='Public. Details are read off the ticket page and can be wrong, so check them first.';sp.appendChild(sm);lb.append(ck,sp);
+  const ar=document.createElement('div');ar.className='ar';
+  const go=document.createElement('button');go.type='button';go.className='go';go.textContent='SAVE TO MY PASSES';
+  const no=document.createElement('button');no.type='button';no.textContent='NOT NOW';
+  ar.append(go,no);d.append(t,p,lb,ar);document.documentElement.appendChild(d);
+  no.onclick=closeAfter;
+  go.onclick=()=>{if(ck.checked){PUBOK=true;E.pub=true;logFeed()}closeAfter();saveNow()}}
 async function saveNow(){
   if(!E.name.trim())return;const en=makeEntry();addRecent(en);
   if(!user){LS.set('ss_pending',en);openAuth('save');return}
@@ -1222,7 +1261,7 @@ addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=
 {const intro=$('#intro');document.documentElement.appendChild(intro);const KEY='ss_intro_v2';
   const seen=()=>{try{return localStorage.getItem(KEY)}catch(e){return'1'}};
   const hide=()=>{intro.hidden=true;try{localStorage.setItem(KEY,'1')}catch(e){}};
-  const T=[['QUICK TIP · 1 OF 2','Make it yours.','Your receipt is editable. Just tap any text to change it.','<b>SUBFRAME:<br>WINTER SESSION</b><span>✎ TAP TO EDIT</span>'],['QUICK TIP · 2 OF 2','Move things around.','Hold any line, then drag it up or down. The ✕ removes it, + ADD A LINE brings it back.','<em>HOSTED BY</em><b class="r">Subframe Events</b><span>⠿ HOLD TO DRAG</span>']];let st=0;
+  const T=[['QUICK TIP · 1 OF 2','Make it yours.','Tap any text to change it. Details are read off the ticket page and can be wrong, so check them before you post.','<b>SUBFRAME:<br>WINTER SESSION</b><span>✎ TAP TO EDIT</span>'],['QUICK TIP · 2 OF 2','Move things around.','Hold any line, then drag it up or down. The ✕ removes it, + ADD A LINE brings it back.','<em>HOSTED BY</em><b class="r">Subframe Events</b><span>⠿ HOLD TO DRAG</span>']];let st=0;
   const show=i=>{st=i;const t=T[i];$('#itip').textContent=t[0];$('#ith').textContent=t[1];$('#itp').textContent=t[2];$('#ipv').innerHTML=t[3]};
   const hide2=()=>{hide();try{localStorage.setItem('ss_hint2','1')}catch(e){}};
   $('#introOk').onclick=()=>{if(st<T.length-1)show(st+1);else hide2()};$('#introSkip').onclick=hide2;intro.addEventListener('click',e=>{if(e.target===intro)hide2()});
@@ -1272,11 +1311,11 @@ async function shareWA(){
   const fn=(splitEmoji(E.name).clean||'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(sz==='story'?'-story.png':'-receipt.png');
   let file=null;try{file=new File([blob],fn,{type:'image/png'})}catch(e){}
   if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file]});track('receipt:shared_whatsapp',{share_type:'native_image',channel:'native_sheet',event_category:ec,city:cy});unlockPub();return}catch(e){if(e&&e.name==='AbortError')return}}
+    try{await navigator.share({files:[file]});track('receipt:shared_whatsapp',{share_type:'native_image',channel:'native_sheet',event_category:ec,city:cy});setTimeout(showAfter,500);return}catch(e){if(e&&e.name==='AbortError')return}}
   const w=touch?null:window.open('about:blank','_blank');
   const link=await publishShare(),t=splitEmoji(E.name).clean,url='https://wa.me/?text='+encodeURIComponent(t+(E.city?' ('+E.city.trim()+')':'')+' — '+link);
   track('receipt:shared_whatsapp',{share_type:'link',channel:'whatsapp_link',event_category:ec,city:cy});
-  if(w){try{w.opener=null}catch(e){}w.location.href=url}else if(touch)location.href=url;else window.open(url,'_blank','noopener')}
+  if(w){try{w.opener=null}catch(e){}w.location.href=url}else if(touch)location.href=url;else window.open(url,'_blank','noopener');setTimeout(showAfter,900)}
 async function ensurePrefs(){
   const {data:row}=await sb.from('account_prefs').select('user_id').eq('user_id',user.id).maybeSingle();if(row)return;
   const meta=user.user_metadata||{},opt=meta.marketing_opt_in===true||LS.get('ss_optin',false)===true;
@@ -1285,7 +1324,7 @@ async function ensurePrefs(){
   if(opt){try{const {data:ss}=await sb.auth.getSession();await fetch(SBURL+'/functions/v1/email-send',{method:'POST',headers:{'content-type':'application/json',apikey:SBKEY,authorization:'Bearer '+ss.session.access_token},body:JSON.stringify({mode:'welcome'})})}catch(e){}}}
 
 /* ----- pages: /passes and /account ----- */
-function resetAll(){PUBOK=false;syncPub();loadSnap({});$('#link').value='';const n=$('#note');n.className='note';n.textContent='';closeEd();genDone=false;scrollTo(0,0);fit()}
+function resetAll(){closeAfter();PUBOK=false;syncPub();loadSnap({});$('#link').value='';const n=$('#note');n.className='note';n.textContent='';closeEd();genDone=false;scrollTo(0,0);fit()}
 $('#logo').onclick=e=>{e.preventDefault();if(pgEl||location.pathname!=='/'){history.pushState({},'','/');route()}resetAll()};
 let pgEl=null;const baseTitle=document.title;
 const PGS={'/passes':'passes','/account':'account','/explore':'explore','/privacy':'privacy'};
@@ -1382,7 +1421,7 @@ async function initAuth(){
   try{const {data}=await sb.auth.getSession();user=data&&data.session?data.session.user:null}catch(e){}
   sbDone();renderAcct();refreshPg()}
 $('#save').onclick=saveNow;$('#wa').onclick=shareWA;
-{const _p=$('#print').onclick;$('#print').onclick=()=>{if(!E.name.trim())return;addRecent(makeEntry());noteOutput();track('receipt:downloaded',{event_category:pickInfo(E).k,receipt_mode:modeOf(),city:cityKey()});logFeed();_p()}}
+{const _p=$('#print').onclick;$('#print').onclick=()=>{if(!E.name.trim())return;addRecent(makeEntry());noteOutput();track('receipt:downloaded',{event_category:pickInfo(E).k,receipt_mode:modeOf(),city:cityKey()});logFeed();_p();setTimeout(showAfter,1400)}}
 {const sl=$('#snowSlot');if(sl&&window.__snow)sl.replaceWith(window.__snow.btn())}
 renderRecent();renderAcct();addEventListener('popstate',route);route();
 if(document.readyState==='complete')initAuth();else addEventListener('load',initAuth);
