@@ -638,11 +638,11 @@ function nowWindow(){const t=todayISO(),d=new Date(t+'T12:00:00Z'),dow=d.getUTCD
 const feedInfo=r=>{try{return pickInfo({...r.data,performers:r.data.performers||[],tiers:r.data.tiers||[]}).k}catch(e){return r.category||'other'}};
 const CATS=[['all','ALL'],['now','TONIGHT / THIS WEEKEND'],['club','CLUB NIGHTS'],['uni_tech','UNI & TECH'],['run','RUN CLUBS'],['popup','POP-UPS']];
 function renderPrivacy(box){
-  const L=CFG.legal||{},who=L.operator||'the operator of SplitSheet',mail=L.email||'';
+  const L=CFG.legal||{},mail=L.email||'';
   box.className='wrap legal';box.append(el('h2','pt','Privacy policy'),el('p','ps','Last updated 11 December 2026'));
   const H=t=>box.appendChild(el('h3','',t)),P=t=>box.appendChild(el('p','',t)),U=a=>{const u=el('ul');a.forEach(t=>u.appendChild(el('li','',t)));box.appendChild(u)};
-  H('Who we are');P('SplitSheet (splitsheet.co.uk) is run by '+who+'. We decide how your personal data is used, which makes us the "controller" under UK data protection law.'+(mail?' You can reach us at '+mail+'.':''));
-  if(mail){const p=box.lastChild;p.textContent='';p.append(document.createTextNode('SplitSheet (splitsheet.co.uk) is run by '+who+'. We decide how your personal data is used, which makes us the "controller" under UK data protection law. You can reach us at '));const a=el('a','',mail);a.href='mailto:'+mail;p.append(a,document.createTextNode('.'))}
+  H('Who we are');const wp=el('p','');wp.append(document.createTextNode('This is the privacy policy for SplitSheet (splitsheet.co.uk). We decide how your personal data is used, which makes us the "controller" under UK data protection law. For any question or request about your data, email '));
+  if(mail){const a=el('a','',mail);a.href='mailto:'+mail;wp.appendChild(a)}else wp.appendChild(document.createTextNode('us'));wp.appendChild(document.createTextNode('.'));box.appendChild(wp);
   H('What SplitSheet does');P('You paste a ticket link or type event details, and SplitSheet draws a receipt image. You can save receipts to an account, share them, and browse receipts other people have made.');
   H('What we collect, and why');
   U(['Event details. What you type, or what we read from the public ticket page you link to: event name, venue, city, date, times, lineup, ticket prices and the link itself. We use it to make your receipt. When you paste a link, our server fetches that page for you.',
