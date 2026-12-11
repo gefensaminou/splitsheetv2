@@ -41,15 +41,15 @@ main>.lc{display:contents}
 h1 .sub{display:block;margin-top:12px;font:500 clamp(14px,1.3vw,17px)/1.3 Manrope,system-ui,sans-serif;letter-spacing:0;opacity:.6}
 h1{grid-column:1;grid-row:1;margin:0;font:800 clamp(34px,4.4vw,56px)/1.04 Manrope,system-ui,sans-serif;letter-spacing:-.025em}
 .box{grid-column:1;grid-row:2;margin-top:0;background:#FBF9F3;border:2px solid #1A1A1A;border-radius:4px;padding:18px 20px 20px;box-shadow:6px 6px 0 #1A1A1A}
-.lab{font-size:12px;letter-spacing:.16em;font-weight:700;color:#4A4A4A}
+.lab{font-size:10.5px;letter-spacing:0;white-space:nowrap;font-weight:400;color:#4A4A4A;line-height:1.3}
 .lrow{display:flex;gap:10px;margin-top:8px}
 .lrow input{flex:1;min-width:0;height:54px;border:0;border-bottom:2px dashed #1A1A1A;background:transparent;outline:0;font:700 17px "Space Mono",monospace;color:#1A1A1A;padding:0 2px;border-radius:0}
 .lrow input:focus{border-bottom-color:#2340FF}
 button{font:700 15px "Space Mono",monospace;cursor:pointer;border-radius:4px}
-.read{flex:none;height:54px;padding:0 20px;border:2px solid #1A1A1A;background:#2340FF;color:#fff}
+.read{flex:none;height:54px;padding:0 16px;font-size:13px;letter-spacing:.04em;font-weight:700;border:2px solid #1A1A1A;background:#2340FF;color:#fff}
 .read:hover,.print:hover{background:#1A1A1A}
 .read:disabled{opacity:.6;cursor:wait}
-.note{min-height:1.4em;margin-top:8px;font-size:13px;color:#4A4A4A}
+.note{margin-top:8px;font-size:13px;color:#4A4A4A}.note:empty{display:none}
 .note.bad{color:#8A1F1F}
 .or{display:flex;align-items:center;gap:12px;margin:12px 0 4px;font-size:12px;letter-spacing:.16em;font-weight:700;color:#4A4A4A}
 .or::before,.or::after{content:"";flex:1;border-top:2px dashed #1A1A1A55}
@@ -323,7 +323,7 @@ body.dark .dock button.wa:hover,body.dark .dock button.save:hover{background:#EC
 .plink{position:static;display:block;margin:12px 0 0 auto;font-size:11px}
 @media(max-width:860px){
   main{padding-top:74px;padding-bottom:20px}
-  h1{font-size:30px;margin-bottom:14px}h1 .sub{display:none}
+  h1{font-size:25px;margin-bottom:10px}h1 .sub{display:none}
   .box{grid-row:2}
   .tools{grid-row:3;margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
   .tools .seg+.seg{margin-top:0}.taphint{display:block;flex:1 1 100%;margin:0}
@@ -433,9 +433,9 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
   <div class="lc">
     <h1>Paste the link.<br>Get the receipt.<span class="sub">For events before or after they happen.</span></h1>
     <div class="box">
-      <div class="lab">TICKET LINK</div>
-      <div class="lrow"><input id="link" type="url" inputmode="url" placeholder="Paste your ticket link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">READ IT</button></div>
-      <div class="note" id="note" role="status">Works with Fatsoma, Skiddle, FIXR, DICE, Eventbrite and more.</div>
+      <div class="lab">Fatsoma, Skiddle, FIXR, DICE, Eventbrite…</div>
+      <div class="lrow"><input id="link" type="url" inputmode="url" placeholder="Paste link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">MAKE MY RECEIPT</button></div>
+      <div class="note" id="note" role="status"></div>
       
     </div>
     <div class="tools">
@@ -451,7 +451,7 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
     </div>
     <div class="foot">
       <div class="recent" id="recent" hidden></div>
-      <label class="chk"><input type="checkbox" id="pubChk" checked> List this receipt on Explore (the public wall)</label>
+      <label class="chk"><input type="checkbox" id="pubChk" disabled> <span id="pubLbl"></span></label>
       <div class="warn">Check these details before you post. We read them off the ticket page and they can be wrong. Everything on the receipt can be edited.</div>
       <div class="note" id="hint" style="text-align:center" hidden>On a phone, tap Save Image to put it in Photos.</div>
       <div class="flinks"><button class="plink" id="save" type="button" disabled title="Save to my passes">Save to my passes</button><button class="plink" id="how" type="button">How to edit</button><button class="plink" id="plink" type="button">Privacy</button></div>
@@ -486,7 +486,7 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
 <script>
 (()=>{
 const $=s=>document.querySelector(s),CFG=window.SPLITSHEET_CONFIG||{};
-const E={order:[],hide:{},size:'receipt',sizeChosen:false,url:'',pub:true,desc:'',name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
+const E={order:[],hide:{},size:'receipt',sizeChosen:false,url:'',pub:false,desc:'',name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
 const OK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co|luma\.com|lu\.ma|outsavvy\.com|wegottickets\.com|seetickets\.com|ticketweb\.uk)$/i;
 const STAT={soldout:'SOLD OUT',final:'FINAL RELEASE',almost:'ALMOST GONE'};
 const TH={light:{bg:'#E9E4D8',paper:'#FBF9F3',ink:'#1A1A1A',soft:'#1A1A1A99',faint:'#1A1A1A55',shadow:'rgba(0,0,0,.18)'},
@@ -640,7 +640,10 @@ $('#e-starts').oninput=e=>{E.starts=e.target.value;redraw()};
 $('#e-attend').oninput=e=>{E.attend=e.target.value.trim();redraw()};
 $('#e-status').onchange=e=>{E.statusOv=e.target.value;redraw()};
 $('#showAll').onchange=e=>{E.showAll=e.target.checked;redraw()};
-$('#pubChk').onchange=e=>{E.pub=e.target.checked};
+let PUBOK=false;
+function syncPub(){const c=$('#pubChk'),l=$('#pubLbl');if(!c)return;c.disabled=!PUBOK;if(!PUBOK){c.checked=false;E.pub=false}l.textContent=PUBOK?'Also list this receipt on Explore (optional)':'List on Explore (optional). Unlocks once you save it to your passes or share it.'}
+function unlockPub(){if(PUBOK)return;PUBOK=true;syncPub()}
+$('#pubChk').onchange=e=>{E.pub=e.target.checked;if(E.pub)logFeed()};
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{
   if(E.theme===b.dataset.th)return;
   E.theme=b.dataset.th;document.body.classList.toggle('dark',E.theme==='dark');
@@ -657,7 +660,7 @@ async function read(){
     E.name=cutName(d.name,108);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.venue=trim(d.venue,80);E.city=trim(d.city,80);E.date=trim(d.date,10);
     E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
     E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,60),p:trim(t.p,10),a:['soldout','limited','in'].includes(t.a)?t.a:'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
-    E.url=u.href;E.pub=true;genDone=false;
+    E.url=u.href;E.pub=false;PUBOK=false;syncPub();genDone=false;
     toFields();toEditor();
     const gaps=[];if(!E.date)gaps.push('date');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');if(!E.tiers.length)gaps.push('ticket releases');
     note.textContent=gaps.length?'Got most of it, but not the '+gaps.join(', ')+'. Add '+(gaps.length>1?'them':'it')+' below or under Edit more details.':'Got it. Check the receipt.';
@@ -694,12 +697,12 @@ setTimeout(fit,400);
 
 /* ---------- recent receipts (this device) + account ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const snap=()=>({order:(E.order||[]).slice(),hide:{...(E.hide||{})},url:E.url||'',pub:E.pub!==false,name:E.name,venue:E.venue,city:E.city,date:E.date,doors:E.doors,starts:E.starts,attend:E.attend,organizer:E.organizer,performers:E.performers.slice(),shot:(E.shot||[]).slice(),age:E.age,sp:{...E.sp},tiers:E.tiers.map(t=>({...t})),status:E.status,statusOv:E.statusOv,showAll:E.showAll,desc:E.desc,theme:E.theme});
+const snap=()=>({order:(E.order||[]).slice(),hide:{...(E.hide||{})},url:E.url||'',pub:E.pub===true,name:E.name,venue:E.venue,city:E.city,date:E.date,doors:E.doors,starts:E.starts,attend:E.attend,organizer:E.organizer,performers:E.performers.slice(),shot:(E.shot||[]).slice(),age:E.age,sp:{...E.sp},tiers:E.tiers.map(t=>({...t})),status:E.status,statusOv:E.statusOv,showAll:E.showAll,desc:E.desc,theme:E.theme});
 const hash=str=>{let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return 'r'+(h>>>0).toString(36)};
 function thumbOf(){draw(false);const cv=$('#cv'),t=document.createElement('canvas');t.width=260;t.height=Math.max(1,Math.round(cv.height*260/cv.width));t.getContext('2d').drawImage(cv,0,0,t.width,t.height);try{return t.toDataURL('image/webp',.8)}catch(e){return ''}}
 function makeEntry(){const d=snap();return{id:hash(JSON.stringify({...d,theme:''})),ts:Date.now(),title:E.name.trim().slice(0,120),d,thumb:thumbOf()}}
 function addRecent(en){const l=LS.get('ss_recent',[]).filter(x=>x.id!==en.id);l.unshift(en);LS.set('ss_recent',l.slice(0,5));renderRecent()}
-function loadSnap(d){Object.assign(E,{order:[],hide:{},url:'',pub:true,name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:false,desc:''},d||{});
+function loadSnap(d){Object.assign(E,{order:[],hide:{},url:'',pub:false,name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:false,desc:''},d||{});
   E.theme=(d&&d.theme)||E.theme;document.body.classList.toggle('dark',E.theme==='dark');document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===E.theme)));
   toFields();toEditor();$('#note').className='note';$('#note').textContent='Loaded. Check the receipt.';draw(false);redraw();fit()}
 function renderRecent(){const box=$('#recent'),l=LS.get('ss_recent',[]).slice(0,3);box.textContent='';box.hidden=!l.length;if(!l.length)return;
@@ -775,11 +778,11 @@ async function afterSignIn(){
   const rows=[...list.map(en=>({local_id:en.id,title:en.title||'',data:en.d,thumb:en.thumb||null}))];
   if(pend&&!rows.some(r=>r.local_id===pend.id))rows.push({local_id:pend.id,title:pend.title||'',data:pend.d,thumb:pend.thumb||null});
   try{if(rows.length){const {error}=await sb.from('receipts').upsert(rows,{onConflict:'user_id,local_id',ignoreDuplicates:true});if(error)throw error}
-    if(pend){LS.del('ss_pending');toast('Saved to my passes')}}catch(e){if(pend)toast('Could not save that one. Try again.')}}
+    if(pend){LS.del('ss_pending');toast('Saved to my passes');unlockPub()}}catch(e){if(pend)toast('Could not save that one. Try again.')}}
 async function saveNow(){
   if(!E.name.trim())return;const en=makeEntry();addRecent(en);
   if(!user){LS.set('ss_pending',en);openAuth('save');return}
-  try{await insertEntry(en);toast('Saved to my passes')}catch(e){toast('Could not save. Try again.')}}
+  try{await insertEntry(en);toast('Saved to my passes');unlockPub()}catch(e){toast('Could not save. Try again.')}}
 
 /* ---------- analytics: PostHog, sent through our own /ingest proxy so ad blockers leave it alone ---------- */
 let genDone=false,sbDone;const sbReady=new Promise(r=>{sbDone=r});
@@ -804,7 +807,7 @@ function lite(){const d=snap();delete d.shot;d.attend='';d.desc=(d.desc||'').sli
 function feedKey(){let base;if(E.url){try{const u=new URL(E.url);base=(u.hostname+u.pathname).replace(/\/+$/,'').toLowerCase()}catch(e){base=E.url.toLowerCase()}}else base=splitEmoji(E.name).clean.toLowerCase();return(base+'|'+E.date).slice(0,390)}
 function thumbBlob(w){w=w||360;return new Promise(res=>{draw(false);const cv=$('#cv'),t=document.createElement('canvas');t.width=w;t.height=Math.max(1,Math.round(cv.height*w/cv.width));t.getContext('2d').drawImage(cv,0,0,t.width,t.height);try{t.toBlob(b=>res(b),'image/webp',.82)}catch(e){res(null)}})}
 async function logFeed(){
-  try{await sbReady;if(!sb||E.pub===false||!E.name.trim()||!E.date)return;
+  try{await sbReady;if(!sb||E.pub!==true||!PUBOK||!E.name.trim()||!E.date)return;
     const title=splitEmoji(E.name).clean;if(title.length<2)return;
     const key=feedKey(),seen=LS.get('ss_fed',[]);if(seen.includes(key))return;
     const info=pickInfo(E),th=await thumbBlob();let path=null;
@@ -1139,7 +1142,7 @@ async function shareWA(){
   const fn=(splitEmoji(E.name).clean||'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(sz==='story'?'-story.png':'-receipt.png');
   let file=null;try{file=new File([blob],fn,{type:'image/png'})}catch(e){}
   if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file]});track('receipt:shared_whatsapp',{share_type:'native_image',channel:'native_sheet',event_category:ec,city:cy});return}catch(e){if(e&&e.name==='AbortError')return}}
+    try{await navigator.share({files:[file]});track('receipt:shared_whatsapp',{share_type:'native_image',channel:'native_sheet',event_category:ec,city:cy});unlockPub();return}catch(e){if(e&&e.name==='AbortError')return}}
   const w=touch?null:window.open('about:blank','_blank');
   const link=await publishShare(),t=splitEmoji(E.name).clean,url='https://wa.me/?text='+encodeURIComponent(t+(E.city?' ('+E.city.trim()+')':'')+' — '+link);
   track('receipt:shared_whatsapp',{share_type:'link',channel:'whatsapp_link',event_category:ec,city:cy});
@@ -1152,7 +1155,7 @@ async function ensurePrefs(){
   if(opt){try{const {data:ss}=await sb.auth.getSession();await fetch(SBURL+'/functions/v1/email-send',{method:'POST',headers:{'content-type':'application/json',apikey:SBKEY,authorization:'Bearer '+ss.session.access_token},body:JSON.stringify({mode:'welcome'})})}catch(e){}}}
 
 /* ----- pages: /passes and /account ----- */
-function resetAll(){loadSnap({});$('#link').value='';const n=$('#note');n.className='note';n.textContent='Works with Fatsoma, Skiddle, FIXR, DICE, Eventbrite and more.';closeEd();genDone=false;scrollTo(0,0);fit()}
+function resetAll(){PUBOK=false;syncPub();loadSnap({});$('#link').value='';const n=$('#note');n.className='note';n.textContent='';closeEd();genDone=false;scrollTo(0,0);fit()}
 $('#logo').onclick=e=>{e.preventDefault();if(pgEl||location.pathname!=='/'){history.pushState({},'','/');route()}resetAll()};
 let pgEl=null;const baseTitle=document.title;
 const PGS={'/passes':'passes','/account':'account','/explore':'explore','/privacy':'privacy'};
@@ -1259,7 +1262,7 @@ if(document.readyState==='complete')initAuth();else addEventListener('load',init
   if(h&&!was&&matchMedia('(max-width:860px)').matches&&stg){setTimeout(()=>{const r=stg.getBoundingClientRect();if(r.top>innerHeight*.55||r.top<60)scrollTo({top:scrollY+r.top-130,behavior:'smooth'})},250)}
   was=h};
  const b=$('#dsgBtn');b.onclick=()=>{const o=$('#dsg').classList.toggle('open');b.setAttribute('aria-expanded',String(o))}}
-renderTiers();draw(false);fit();window.__syncHas();
+renderTiers();draw(false);fit();window.__syncHas();syncPub();
 if(document.fonts&&document.fonts.load){Promise.all(["900 128px 'Big Shoulders Display'","700 32px 'Space Mono'","400 32px 'Space Mono'"].map(f=>document.fonts.load(f))).then(redraw).catch(()=>{});document.fonts.ready.then(redraw)}
 })();
 </script>
