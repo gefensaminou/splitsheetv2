@@ -389,7 +389,7 @@ body.dark .oe[type=time],body.dark .oe[type=date]{color-scheme:dark}
 #intro{position:fixed;inset:0;z-index:200;background:#0008;display:grid;place-items:center;padding:20px}
 #intro[hidden]{display:none}
 #intro .ic{background:#FBF9F3;color:#1A1A1A;border:2px solid #1A1A1A;border-radius:6px;box-shadow:6px 6px 0 #1A1A1A;max-width:400px;width:100%;padding:22px 22px 20px;font-family:"Space Mono",monospace}
-#intro h2{margin:0 0 14px;font:900 28px/1 "Inter",system-ui,sans-serif;letter-spacing:-.02em}
+#intro video{display:block;margin:0 auto;height:min(54vh,460px);max-width:100%;aspect-ratio:640/1248;object-fit:cover;border:2px solid #1A1A1A;border-radius:6px;background:#E9E4D8}#intro .cap{margin:14px 0 0;text-align:center;font-size:12px;line-height:1.9;white-space:nowrap}#intro .cap b{background:#1A1A1A;color:#FBF9F3;padding:1px 5px;border-radius:3px;font-size:11px;letter-spacing:.04em;margin:0 2px 0 4px}#intro h2{margin:0 0 14px;font:900 28px/1 "Inter",system-ui,sans-serif;letter-spacing:-.02em}
 #intro ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:14px;line-height:1.45}
 #intro li{padding-left:2px}
 #intro li b{background:#1A1A1A;color:#FBF9F3;padding:1px 6px;border-radius:3px;font-size:12px;letter-spacing:.06em;margin-right:4px}
@@ -456,7 +456,7 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
         <label class="chk" data-g="tiers"><input type="checkbox" id="showAll"> Show every release (don't group sold out ones)</label>
         </div>
 </main>
-<div id="intro" hidden><div class="ic" role="dialog" aria-label="How to edit"><h2>Edit it right on the receipt</h2><ul><li><b>TAP</b> any line and type. The keyboard pops up. No forms.</li><li><b>HOLD</b> a line, then drag it up or down. Or grab the dots on its left.</li><li><b>✕</b> on its right removes a line. <b>+ ADD A LINE</b> brings one back.</li><li>The emoji in the title is just text. Backspace it like any letter.</li></ul><button type="button" id="introOk">GOT IT</button></div></div>
+<div id="intro" hidden><div class="ic" role="dialog" aria-label="How it works"><video id="demo" autoplay loop muted playsinline preload="auto" poster="/poster.jpg" aria-label="Demo: paste a ticket link, edit the receipt, drag a line"><source src="/demo.webm" type="video/webm"><source src="/demo.mp4" type="video/mp4"></video><p class="cap"><b>PASTE</b>link <b>TAP</b>edit <b>HOLD</b>drag</p><button type="button" id="introOk">GOT IT</button></div></div>
 <details id="more" hidden></details>
 <script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
@@ -1070,7 +1070,7 @@ addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=
   const seen=()=>{try{return localStorage.getItem(KEY)}catch(e){return'1'}};
   const hide=()=>{intro.hidden=true;try{localStorage.setItem(KEY,'1')}catch(e){}};
   $('#introOk').onclick=hide;intro.addEventListener('click',e=>{if(e.target===intro)hide()});
-  $('#how').onclick=()=>{intro.hidden=false};
+  $('#how').onclick=()=>{intro.hidden=false;const v=$('#demo');try{v.currentTime=0;v.play()}catch(e){}};
   if(!seen())setTimeout(()=>{intro.hidden=false},500)}
 /* ---------- export: the receipt as is, or on a 9:16 story canvas ---------- */
 function exportPng(size){return new Promise(res=>{
