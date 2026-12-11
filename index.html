@@ -652,6 +652,18 @@ body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
 .pg .signin .ssm.m-login .go,.pg .signin .ssm.m-start .go,.pg .signin .ssm.m-code .go{background:#1A1A1A;border-color:#1A1A1A;color:#FBF9F3}
 .pg.dk .signin .ssm.m-login .go,.pg.dk .signin .ssm.m-start .go,.pg.dk .signin .ssm.m-code .go{background:#ECECE8;border-color:#ECECE8;color:#0E0E10}
 
+.msg.nchk{min-height:0;margin:6px 2px 0;font-size:12.5px;font-family:Manrope,system-ui,sans-serif}
+.msg.nchk:empty{display:none}
+.msg.nchk.good{color:#2E8B57}.pg.dk .msg.nchk.good,.ssov.dk .msg.nchk.good{color:#7FD99A}
+.msg.nchk.bad{color:#B3261E}.pg.dk .msg.nchk.bad{color:#FF8A8A}
+.crp{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Manrope,system-ui,sans-serif}
+.crc{width:min(380px,100%);background:#FBF9F3;color:#141414;border:1px solid #1A1A1A26;border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.crp.dk .crc{background:#17171A;color:#ECECE8;border-color:#ffffff22}
+.crc h3{margin:0;font:700 18px Manrope,system-ui,sans-serif}.crc p{margin:4px 0 16px;font-size:13px;opacity:.6}
+.crz{display:flex;align-items:center;gap:10px;margin:16px 0 18px;font-size:14px;opacity:.85}.crz input{flex:1;accent-color:#2340FF}
+.cra{display:flex;gap:10px}.crb{flex:1;padding:13px;border-radius:10px;border:1px solid #1A1A1A33;background:transparent;color:inherit;font:600 14px Manrope,system-ui,sans-serif;cursor:pointer}
+.crp.dk .crb{border-color:#ffffff33}.crb.pri{background:#141414;color:#FBF9F3;border-color:#141414}.crp.dk .crb.pri{background:#ECECE8;color:#0E0E10;border-color:#ECECE8}
+
 /* ===== quiet chrome: menus, nav, settings ===== */
 .acct .mp{font:500 14px Manrope,system-ui,sans-serif;letter-spacing:0;text-decoration:none;opacity:.75;padding:0 6px}
 .acct .mp:hover{opacity:1}
@@ -1319,7 +1331,7 @@ function tsGive(t){if(TSWAIT.length){const r=TSWAIT.shift();r(t);try{window.turn
 /* start the bot check as soon as the sign-in screen opens, so a token is ready by the time the button is pressed */
 function tsWarm(){
   if(!TSKEY||TSID!==null||TSP)return;
-  TSHOST=document.createElement('div');TSHOST.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999';document.body.appendChild(TSHOST);
+  TSHOST=document.createElement('div');TSHOST.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999';document.documentElement.appendChild(TSHOST);
   TSP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
   TSP.then(()=>{const T=window.turnstile;if(!T)return;
     TSID=T.render(TSHOST,{sitekey:TSKEY,appearance:'interaction-only',
@@ -1384,21 +1396,23 @@ function buildAuth(m,reason,mode){
   /* ---- 2b. new ---- */
   function create(){
     view('NEW HERE','Create your account','Your email is not registered yet.','m-create');m.appendChild(chip());
-    const nm=field('text','Your name','Name','name');nm.maxLength=60;
+    const nm=field('text','Choose a display name','Display name','username');nm.maxLength=24;nm.autocapitalize='off';nm.spellcheck=false;const nst=el('div','msg nchk'),nw=nameWatch(nm,nst);
     const [pw,pi]=pwField('Choose a password (8+ characters)','new-password');
     const lb=el('label','chk2'),cb=document.createElement('input');cb.type='checkbox';cb.checked=optIn;lb.append(cb,document.createTextNode('Email me the weekend lineup, once a week. Optional.'));
     const go=btn('Create account','go blue',()=>busy(go,async()=>{
+      if(!nw.value()){say('Pick a display name.',true);return}
+      {const r=await nw.check();if(r!=='ok'){say(r==='err'?'Could not check that name. Try again.':NAMEMSG[r]||'Pick another name.',true);return}}
       if(pi.value.length<8){say('Password needs 8 or more characters.',true);return}
       optIn=cb.checked;LS.set('ss_optin',optIn);say('Creating your account…');keepPend();
       const captchaToken=await tsToken(tsb);
-      const {data,error}=await sb.auth.signUp({email,password:pi.value,options:{emailRedirectTo:redirectTo,captchaToken,data:{full_name:nm.value.trim(),marketing_opt_in:optIn}}});
+      const {data,error}=await sb.auth.signUp({email,password:pi.value,options:{emailRedirectTo:redirectTo,captchaToken,data:{full_name:nw.value(),marketing_opt_in:optIn}}});
       if(error){say(friendly(error),true);return}
       track('auth:signup_submitted',{});
       if(data&&data.session){authDone();return}
       codeStep({eyebrow:'ONE LAST STEP',title:'Confirm your email',type:'signup',resend:async()=>{const t=await tsToken(tsb);return sb.auth.resend({type:'signup',email,options:{emailRedirectTo:redirectTo,captchaToken:t}})},back:create})}));
     enter([nm,pi],()=>go.click());
     const alt=el('div','alt');alt.append(document.createTextNode('Already have an account? '),lnk('Log in',()=>login()));
-    m.append(nm,pw,lb,go,alt,msg,tsb);setTimeout(()=>nm.focus(),30)}
+    m.append(nm,nst,pw,lb,go,alt,msg,tsb);setTimeout(()=>nm.focus(),30)}
   /* ---- code entry (sign-up, log in by code, password reset) ---- */
   function codeStep(o){
     view(o.eyebrow,o.title,'We sent a 6-digit code to '+email+'.','m-code');
@@ -2095,6 +2109,46 @@ async function fillSaved(hasRecent){const s2=document.getElementById('saved');if
   if(!data||!data.length){if(!hasRecent)pEmpty(s2);else s2.appendChild(el('p','ps','Nothing saved yet. Press Save on a receipt below.'));return}
   const h=el('h3','','SAVED TO MY ACCOUNT');const cnt=el('span','cn',String(data.length));h.appendChild(cnt);s2.appendChild(h);
   const g=el('div','pg2');data.forEach(r=>g.appendChild(pCard(r.title,r.thumb,()=>openPass(r.data),async(c)=>{if(!confirm('Delete this pass?'))return;const {error:e2}=await sb.from('receipts').delete().eq('id',r.id);if(e2){toast('Could not delete.');return}c.remove();cnt.textContent=String(g.children.length);if(!g.children.length)refreshSaved()})));s2.appendChild(g)}
+const NAMEMSG={bad:'3 to 24 characters. Letters, numbers, dots, dashes and underscores.',reserved:"That name isn't available.",taken:'That name is taken. Try another.',auth:'Sign in first.'};
+/* live "is this display name free" check: returns {ok(), value()} and paints the status line */
+function nameWatch(input,status,own){
+  let t=0,last='',res='';
+  const paint=(r,v)=>{status.className='msg nchk'+(r==='ok'?' good':r?' bad':'');status.textContent=r==='ok'?(own&&v.toLowerCase()===own().toLowerCase()?'This is your name.':'Available'):(r&&r!=='…'?NAMEMSG[r]||'Could not check that name.':'')};
+  const run=async()=>{const v=input.value.trim();last=v;if(!v){res='';paint('');return}
+    if(!/^[A-Za-z0-9._-]{3,24}$/.test(v)){res='bad';paint('bad',v);return}
+    res='…';status.className='msg nchk ld';status.textContent='Checking…';
+    try{const {data,error}=await sb.rpc('name_check',{p_name:v});if(last!==v)return;res=error?'err':data;paint(res==='err'?'':res,v);if(res==='err')status.textContent='Could not check that name.'}catch(e){if(last===v){res='err';status.textContent='Could not check that name.'}}};
+  input.addEventListener('input',()=>{clearTimeout(t);res='…';status.className='msg nchk';status.textContent='';t=setTimeout(run,350)});
+  return {check:async()=>{clearTimeout(t);await run();return res},value:()=>input.value.trim()}}
+/* crop window: pick which part of a photo to use. Resolves a square JPEG blob, or null if cancelled. */
+async function cropPhoto(file){
+  const bmp=await createImageBitmap(file);
+  return new Promise(done=>{
+    const dk=!!document.querySelector('.pg.dk'),S=Math.min(320,innerWidth-72),D=Math.round(S*.8);
+    const ov=el('div','crp'+(dk?' dk':'')),card=el('div','crc');
+    card.append(el('h3','','Adjust your photo'),el('p','','Drag to move. Zoom to fit.'));
+    const cv=document.createElement('canvas');cv.width=cv.height=S*2;cv.style.cssText='width:'+S+'px;height:'+S+'px;touch-action:none;cursor:grab;border-radius:10px;display:block;margin:0 auto';
+    const zr=document.createElement('input');zr.type='range';zr.min='1';zr.max='3';zr.step='0.01';zr.value='1';zr.setAttribute('aria-label','Zoom');
+    const zw=el('div','crz');zw.append(el('span','','−'),zr,el('span','','+'));
+    const row=el('div','cra'),cn=el('button','crb','Cancel'),sv=el('button','crb pri','Save photo');cn.type=sv.type='button';row.append(cn,sv);
+    card.append(cv,zw,row);ov.appendChild(card);document.documentElement.appendChild(ov);
+    const W=bmp.width,H=bmp.height,base=D/Math.min(W,H);let z=1,ox=0,oy=0;
+    const clamp=()=>{const sc=base*z,mx=Math.max(0,(W*sc-D)/2),my=Math.max(0,(H*sc-D)/2);ox=Math.min(mx,Math.max(-mx,ox));oy=Math.min(my,Math.max(-my,oy))};
+    const draw=()=>{clamp();const g=cv.getContext('2d'),k=2,sc=base*z*k;g.setTransform(1,0,0,1,0,0);g.fillStyle=dk?'#0E0E10':'#EDEBE4';g.fillRect(0,0,cv.width,cv.height);
+      g.drawImage(bmp,S*k/2+ox*k-W*sc/2,S*k/2+oy*k-H*sc/2,W*sc,H*sc);
+      g.save();g.fillStyle='rgba(0,0,0,.58)';g.beginPath();g.rect(0,0,cv.width,cv.height);g.arc(S*k/2,S*k/2,D*k/2,0,Math.PI*2,true);g.fill('evenodd');g.restore();
+      g.strokeStyle='#fff';g.lineWidth=2*k;g.beginPath();g.arc(S*k/2,S*k/2,D*k/2,0,Math.PI*2);g.stroke()};
+    zr.oninput=()=>{z=+zr.value;draw()};
+    let dr=null;cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,ox,oy};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
+    cv.onpointermove=e=>{if(!dr)return;ox=dr.ox+(e.clientX-dr.x);oy=dr.oy+(e.clientY-dr.y);draw()};
+    cv.onpointerup=cv.onpointercancel=()=>{dr=null;cv.style.cursor='grab'};
+    cv.onwheel=e=>{e.preventDefault();z=Math.min(3,Math.max(1,z-e.deltaY*.002));zr.value=z;draw()};
+    const close=v=>{ov.remove();removeEventListener('keydown',esc);done(v)};
+    const esc=e=>{if(e.key==='Escape')close(null)};addEventListener('keydown',esc);
+    cn.onclick=()=>close(null);ov.onclick=e=>{if(e.target===ov)close(null)};
+    sv.onclick=()=>{clamp();const sc=base*z,sw=D/sc,sx=W/2-ox/sc-sw/2,sy=H/2-oy/sc-sw/2,o=document.createElement('canvas');o.width=o.height=384;
+      o.getContext('2d').drawImage(bmp,sx,sy,sw,sw,0,0,384,384);o.toBlob(b=>close(b),'image/jpeg',.88)};
+    draw();sv.focus()})}
 function renderAccount(box){
   box.classList.add('stw');box.appendChild(el('h2','pt','Settings'));
   if(!user){box.appendChild(el('p','ps','Sign in to manage your account.'));const s0=el('div','sec'),b0=el('button','btn solid','Sign in');b0.type='button';b0.onclick=()=>openAuth('in');s0.appendChild(b0);if(!sb)s0.appendChild(el('p','','Accounts are not available right now.'));box.appendChild(s0);return}
@@ -2109,15 +2163,18 @@ function renderAccount(box){
    const fi=document.createElement('input');fi.type='file';fi.accept='image/jpeg,image/png,image/webp';fi.hidden=true;
    const up=bt(md.avatar_url?'Change photo':'Add photo','',()=>fi.click()),rm=bt('Remove','ghost',async()=>{rm.disabled=true;try{await sb.storage.from('avatars').remove([user.id+'/avatar.jpg']).catch(()=>{});const {error}=await sb.auth.updateUser({data:{avatar_url:null}});if(error)throw error;user.user_metadata=Object.assign({},user.user_metadata,{avatar_url:null});paint();up.textContent='Add photo';rm.hidden=true;renderAcct();toast('Photo removed')}catch(e){toast('Could not remove the photo')}rm.disabled=false});rm.hidden=!md.avatar_url;
    fi.onchange=async()=>{const f=fi.files&&fi.files[0];fi.value='';if(!f)return;up.disabled=true;try{
-     const bmp=await createImageBitmap(f),n=Math.min(bmp.width,bmp.height),cv=document.createElement('canvas');cv.width=cv.height=256;cv.getContext('2d').drawImage(bmp,(bmp.width-n)/2,(bmp.height-n)/2,n,n,0,0,256,256);
-     const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86));const path=user.id+'/avatar.jpg';
+     const blob=await cropPhoto(f);if(!blob){up.disabled=false;return}const path=user.id+'/avatar.jpg';
      const {error:e1}=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:true});if(e1)throw e1;
      const url=SBURL+'/storage/v1/object/public/avatars/'+path+'?v='+Date.now();const {error:e2}=await sb.auth.updateUser({data:{avatar_url:url}});if(e2)throw e2;
      user.user_metadata=Object.assign({},user.user_metadata,{avatar_url:url});paint();up.textContent='Change photo';rm.hidden=false;renderAcct();toast('Photo updated')}catch(e){toast('Could not upload that photo')}up.disabled=false};
    const ctl=el('div','stk');ctl.append(up,rm,fi);const r=row(c,'Photo','JPG, PNG or WebP. Shown on your account.',ctl);r.insertBefore(av,r.firstChild)}
-  {const nm=el('input','sin');nm.value=nameOf();nm.placeholder='Your name';nm.maxLength=60;nm.setAttribute('aria-label','Display name');
-   const sv=bt('Save','',async()=>{const {error}=await sb.auth.updateUser({data:{full_name:nm.value.trim()}});if(!error)user.user_metadata=Object.assign({},user.user_metadata,{full_name:nm.value.trim()});toast(error?'Could not save':'Name saved');if(!error)renderAcct()});
-   const ctl=el('div','stk');ctl.append(nm,sv);row(c,'Display name','Shown on your account.',ctl)}
+  {const nm=el('input','sin');nm.value=nameOf();nm.placeholder='Choose a display name';nm.maxLength=24;nm.setAttribute('aria-label','Display name');nm.autocomplete='off';nm.autocapitalize='off';nm.spellcheck=false;
+   const st=el('div','msg nchk'),nw=nameWatch(nm,st,nameOf);
+   const sv=bt('Save','',async()=>{const v=nw.value();if(!v){toast('Pick a display name first');return}sv.disabled=true;
+     try{const r=await nw.check();if(r!=='ok'){if(r==='err')toast('Could not check that name');return}
+       const {data,error}=await sb.rpc('set_my_name',{p_name:v});if(error||data!=='ok'){st.className='msg nchk bad';st.textContent=NAMEMSG[data]||'Could not save that name.';return}
+       user.user_metadata=Object.assign({},user.user_metadata,{full_name:v});try{await sb.auth.refreshSession()}catch(e){}toast('Name saved');renderAcct()}finally{sv.disabled=false}});
+   const ctl=el('div','stk');ctl.append(nm,sv);const rw=row(c,'Display name','Unique to you. 3 to 24 characters: letters, numbers, dots, dashes, underscores.',ctl);rw.querySelector('.stl').appendChild(st)}
   row(c,'Email',user.email||'',null);
   // security
   c=group('Account and security');
