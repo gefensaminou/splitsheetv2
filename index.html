@@ -1305,6 +1305,7 @@ function friendly(err){const m=String(err&&err.message||err||'');
   if(/invalid login/i.test(m))return 'Wrong email or password.';
   if(/not confirmed/i.test(m))return 'Confirm your email first. Check your inbox.';
   if(/already registered|already been registered/i.test(m))return 'That email already has an account. Try signing in.';
+  {const w=m.match(/after (\d+) seconds/i);if(w)return 'Wait '+w[1]+' seconds, then try again.'}
   if(/rate limit|too many/i.test(m))return 'Too many emails sent. Wait a bit and try again.';
   if(/password/i.test(m)&&/(least|short|weak)/i.test(m))return 'Use a longer password (8 or more characters).';
   if(/captcha/i.test(m))return "The bot check didn't finish. Wait a moment and press the button again.";
@@ -2171,7 +2172,7 @@ async function initAuth(){
   if(!SBURL||!SBKEY||!window.supabase){sbDone();return}
   try{sb=window.supabase.createClient(SBURL,SBKEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){sb=null;sbDone();return}
   try{const r=await fetch(SBURL+'/auth/v1/settings',{headers:{apikey:SBKEY}});const j=await r.json(),x=j.external||{};prov={email:x.email!==false,google:!!x.google,apple:!!x.apple}}catch(e){prov={email:true}}
-  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;renderAcct();if(!was&&user&&E.pub===true)setTimeout(logFeed,800);if(!was!==!user||(was&&user&&was.id!==user.id))refreshPg();
+  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;renderAcct();if(!was&&user&&E.pub===true)setTimeout(logFeed,800);if((!was!==!user||(was&&user&&was.id!==user.id))&&!(window.__inRec&&location.pathname==='/signin'))refreshPg();
     if(ev==='PASSWORD_RECOVERY'){if(!window.__inRec)openNewPassword()}
     else if(ev==='SIGNED_OUT'){ph(()=>window.posthog.reset())}
     else if(ev==='SIGNED_IN'&&user&&(!was||was.id!==user.id)){ph(()=>window.posthog.identify(user.id,{email:user.email}));if(ov&&!ov.querySelector('.grid'))closeOv();if(location.pathname==='/signin'&&!window.__inRec)go('/');afterSignIn().then(maybeWelcome)}});
