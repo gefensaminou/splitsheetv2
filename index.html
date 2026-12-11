@@ -172,7 +172,7 @@ body.dark .acct .mp{color:#ECECE8}
 .pg.dk{background:#0E0E10;color:#ECECE8}
 .pg .hd{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(16px,4vw,48px)}
 .pg .lg{display:flex;align-items:center;gap:10px;font:800 21px Manrope,system-ui,sans-serif;border:0;background:transparent;color:inherit;padding:0}
-.pg .lg i{width:14px;height:14px;background:#2340FF;border-radius:3px}
+.pg .lg svg{height:24px;width:auto;flex:none;display:block}
 .pg .acct{position:relative;right:auto;top:auto}
 .pg .wrap{max-width:900px;margin:0 auto;padding:8px clamp(16px,4vw,48px) 80px}
 .pg .pt{margin:8px 0 6px;font:800 clamp(30px,4vw,44px)/1.05 Manrope,system-ui,sans-serif;letter-spacing:-.025em}
@@ -548,6 +548,28 @@ body.dark .after button{border-color:#ECECE8;color:#ECECE8}body.dark .after butt
 .after.big button.go{height:56px;font-size:15px;flex:none}
 .after.big button.no{height:40px;border-color:transparent;font-weight:400;text-decoration:underline;opacity:.75}
 body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
+
+/* sign-in page: open layout (no box) + waiting receipt */
+.pg .signin{display:flex;justify-content:center;align-items:center;gap:clamp(40px,9vw,130px);margin-top:18px}
+.pg .signin .ssm{width:min(440px,100%);background:transparent;border:0;box-shadow:none;padding:0;color:inherit}
+.pg .signin .ssm h2{margin:0 0 22px;font:800 clamp(40px,5vw,56px)/1 Manrope,system-ui,sans-serif;letter-spacing:-.03em;position:relative;display:table;padding-bottom:4px}
+.pg .signin .ssm h2::before{content:"WELCOME BACK \25A0";display:block;font:700 13px "Space Mono",monospace;letter-spacing:.2em;margin-bottom:14px;color:inherit}
+.pg .signin .ssm h2::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:6px;border-radius:99px;background:#2340FF;transform:rotate(-.8deg)}
+.pg .signin .ssm p{font-size:15px;color:#4A4A4A;margin:0 0 18px}
+.pg.dk .signin .ssm p{color:#A9A9B2}
+.pg .signin .ssm .prov{display:inline-flex;width:calc(50% - 5px);height:52px;margin-top:12px;border-radius:6px;font-size:15px}
+.pg .signin .ssm .prov+.prov{margin-left:6px}
+.pg .signin .ssm input.in{height:56px;border-radius:6px;font-size:16px;padding:0 18px}
+.pg .signin .ssm .go{height:60px;border-radius:6px;background:#2340FF;border-color:#2340FF;color:#fff;font-size:17px}
+.pg.dk .signin .ssm .go{background:#2340FF;border-color:#2340FF;color:#fff}
+.pg .signin .ssm .tabs{margin:16px 0 0;gap:22px}
+.pg .signin .ssm .tabs button{flex:none;border:0;border-bottom:3px solid transparent;height:auto;padding:4px 0;font-size:15px;background:transparent!important;color:inherit!important}
+.pg .signin .ssm .tabs button[aria-pressed=true]{border-bottom-color:currentColor}
+.pg .sirc{gap:16px;transform:none}
+.pg .sirc .wt{border:2px solid currentColor;border-radius:6px;padding:6px 12px;font:700 12px "Space Mono",monospace;letter-spacing:.08em}
+.pg .sirc img{width:min(100%,300px);transform:rotate(3deg)}
+.pg .sirc figcaption{max-width:260px;text-align:center;font-weight:400;letter-spacing:0;font-size:13px;line-height:1.5;opacity:.7;margin-top:8px}
+@media(max-width:860px){.pg .sirc img{width:84px!important}.pg .signin{display:grid;gap:18px}.pg .sirc .wt{display:none}.pg .sirc img{transform:rotate(-3deg)}.pg .sirc figcaption{text-align:left;max-width:none;margin:0;font-weight:700;letter-spacing:.06em;font-size:12px}.pg .signin .ssm .prov{width:100%;margin-left:0!important}}
 </style>
 </head>
 <body>
@@ -941,7 +963,7 @@ function renderSignin(box){
   const a=AUTH||{reason:'in'};
   const back=el('button','lnk bk','← Back');back.type='button';back.onclick=()=>go('/');box.appendChild(back);
   const g=el('div','signin'),card=el('div','ssm');buildAuth(card,a.reason,a.mode);g.appendChild(card);
-  if(a.img){const f=el('figure','sirc'),im=new Image();im.src=a.img;im.alt='Your receipt';f.append(im,el('figcaption','','YOUR RECEIPT IS WAITING'));g.appendChild(f)}
+  if(a.img){const f=el('figure','sirc'),im=new Image();im.src=a.img;im.alt='Your receipt';f.append(el('span','wt','WAITING TO BE SAVED'),im,el('figcaption','','Sign in and this one goes straight to My Passes.'));g.appendChild(f)}
   box.appendChild(g)}
 function openNewPassword(){const m=openOv(false);m.appendChild(el('h2','','New password'));m.appendChild(el('p','','Choose a new password for your account.'));
   const pw=el('input','in');pw.type='password';pw.placeholder='New password';pw.autocomplete='new-password';const go=el('button','go','Save password');go.type='button';const msg=el('div','msg');
@@ -1387,7 +1409,7 @@ function hidePg(){if(!pgEl)return;pgEl.remove();pgEl=null;document.body.style.di
 function showPg(k){
   if(!pgEl){pgEl=el('div','pg');document.body.style.display='none';root.classList.add('free');document.documentElement.appendChild(pgEl)}
   pgEl.className='pg'+(document.body.classList.contains('dark')?' dk':'');pgEl.textContent='';
-  const hd=el('div','hd'),lg=el('button','lg');lg.type='button';lg.appendChild(document.createElement('i'));lg.appendChild(document.createTextNode('splitsheet'));lg.onclick=()=>{go('/');resetAll()};
+  const hd=el('div','hd'),lg=el('button','lg');lg.type='button';lg.innerHTML='<svg viewBox="545 479 842 975" aria-hidden="true"><polygon fill="currentColor" points="549,565 609,623 669,565 729,623 790,565 849,623 909,565 973,642 897,735 973,828 897,920 973,1013 897,1105 973,1197 897,1290 973,1383 909,1450 849,1392 790,1450 729,1392 669,1450 609,1392 549,1450"/><polygon fill="#1F4CD9" points="1023,483 1083,541 1143,483 1203,541 1263,483 1323,541 1383,483 1383,1368 1323,1310 1263,1368 1203,1310 1143,1368 1083,1310 1023,1368 960,1290 1035,1197 960,1105 1035,1013 960,920 1035,828 960,735 1035,642 960,550"/></svg>';lg.appendChild(document.createTextNode('splitsheet'));lg.onclick=()=>{go('/');resetAll()};
   const ac=el('div','acct');hd.append(lg,ac);const wrap=el('div','wrap');pgEl.append(hd,wrap);
   {const pf=el('button','plink','Privacy');pf.type='button';pf.onclick=()=>go('/privacy');if(k!=='signin')wrap.appendChild(pf);wrap.__pf=pf}
   document.title=({passes:'My passes',account:'Account settings',explore:'Explore',privacy:'Privacy policy',signin:'Sign in'}[k])+' · splitsheet';pgEl.scrollTop=0;renderAcct();wrap.classList.toggle('wide',k==='explore'||k==='signin');
