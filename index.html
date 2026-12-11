@@ -750,9 +750,9 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
   </div>
   <div class="stage"><div class="cvw"><canvas id="cv" width="1080" height="1920" aria-label="Receipt preview. Tap a line to edit it, hold to drag it."></canvas><div id="hl" hidden></div><div id="etag" hidden></div><div id="edhint" hidden>Tap any line to edit · Hold to move</div><div id="dl" hidden></div><div id="ov"></div><button type="button" id="rmchip" class="chip" aria-label="Remove this line" hidden>✕</button><div id="grip" class="chip" aria-label="Drag to move this line" hidden><i></i><i></i><i></i></div></div></div>
   <div id="src" hidden>
-        <div class="fr" data-g="name"><label for="f-name">EVENT</label><input id="f-name" data-k="name" placeholder="Subframe: Winter Session" maxlength="120" autocomplete="off"></div>
-        <div class="fr" data-g="venueline"><label for="f-venue">VENUE</label><input id="f-venue" data-k="venue" placeholder="The Vault" maxlength="80" autocomplete="off"></div>
-        <div class="fr" data-g="venueline"><label for="f-city">CITY</label><input id="f-city" data-k="city" placeholder="Leeds" maxlength="80" autocomplete="off"></div>
+        <div class="fr" data-g="name"><label for="f-name">EVENT</label><input id="f-name" data-k="name" placeholder="Your Event Name" maxlength="120" autocomplete="off"></div>
+        <div class="fr" data-g="venueline"><label for="f-venue">VENUE</label><input id="f-venue" data-k="venue" placeholder="Venue Name" maxlength="80" autocomplete="off"></div>
+        <div class="fr" data-g="venueline"><label for="f-city">CITY</label><input id="f-city" data-k="city" placeholder="City" maxlength="80" autocomplete="off"></div>
         <div class="fr" data-g="venueline"><label for="f-date">DATE</label><input id="f-date" data-k="date" type="date"></div>
         <div class="fr" data-g="host"><label for="e-host" style="width:80px">HOSTED</label><input id="e-host" placeholder="Milkshake Events" maxlength="60" autocomplete="off"></div>
         <div class="fr" data-g="djs"><label for="e-djs" style="width:80px">SOUNDS</label><input id="e-djs" placeholder="Name, Name, Name" maxlength="120" autocomplete="off"></div>
@@ -1380,7 +1380,7 @@ function buildTitle(){
 /* venue, city and date */
 function buildVenue(evt,h){
   const v=ovEl('input','of'),c=ovEl('input','of'),cm=ovEl('div','lb'),d=ovEl('input','of');
-  v.value=E.venue;v.placeholder='THE VAULT';c.value=E.city;c.placeholder='LEEDS';cm.textContent=',';d.value=isoToD(E.date);d.placeholder='DD/MM/YYYY';
+  v.value=E.venue;v.placeholder='VENUE NAME';c.value=E.city;c.placeholder='CITY';cm.textContent=',';d.value=isoToD(E.date);d.placeholder='DD/MM/YYYY';
   [v,c].forEach(i=>{i.maxLength=80;i.spellcheck=false;i.setAttribute('autocomplete','off')});
   v.oninput=()=>{E.venue=v.value.trim();redraw()};c.oninput=()=>{E.city=c.value.trim();redraw()};numField(d,dFmt,dToIso,null,v=>{E.date=v});
   [v,c,d].forEach(guard);
@@ -1518,7 +1518,7 @@ addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=
 {const intro=$('#intro');document.documentElement.appendChild(intro);const KEY='ss_intro_v2';
   const seen=()=>{try{return localStorage.getItem(KEY)}catch(e){return'1'}};
   const hide=()=>{intro.hidden=true;try{localStorage.setItem(KEY,'1')}catch(e){}};
-  const T=[['QUICK TIP · 1 OF 2','Make it yours.','Tap any text to change it. Details are read off the ticket page and can be wrong, so check them before you post.','<b>SUBFRAME:<br>WINTER SESSION</b><span>✎ TAP TO EDIT</span>'],['QUICK TIP · 2 OF 2','Move things around.','Hold any line, then drag it up or down. The ✕ removes it, + ADD A LINE brings it back.','<em>HOSTED BY</em><b class="r">Subframe Events</b><span>⠿ HOLD TO DRAG</span>']];let st=0;
+  const T=[['QUICK TIP · 1 OF 2','Make it yours.','Tap any text to change it. Details are read off the ticket page and can be wrong, so check them before you post.','<b>YOUR EVENT<br>NAME</b><span>✎ TAP TO EDIT</span>'],['QUICK TIP · 2 OF 2','Move things around.','Hold any line, then drag it up or down. The ✕ removes it, + ADD A LINE brings it back.','<em>HOSTED BY</em><b class="r">Host Name</b><span>⠿ HOLD TO DRAG</span>']];let st=0;
   const show=i=>{st=i;const t=T[i];$('#itip').textContent=t[0];$('#ith').textContent=t[1];$('#itp').textContent=t[2];$('#ipv').innerHTML=t[3]};
   const hide2=()=>{hide();try{localStorage.setItem('ss_hint2','1')}catch(e){}};
   $('#introOk').onclick=()=>{if(st<T.length-1)show(st+1);else hide2()};$('#introSkip').onclick=hide2;intro.addEventListener('click',e=>{if(e.target===intro)hide2()});
