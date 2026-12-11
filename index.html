@@ -529,7 +529,7 @@ function pickInfo(D){const nameTxt=String(D.name||'').replace(EMO,' '),all=evTex
 const pickEmoji=D=>pickInfo(D).e;
 const splitEmoji=name=>{const m=String(name||'').match(EMO);return{clean:String(name||'').replace(EMO,'').replace(/\s{2,}/g,' ').trim(),emoji:m?m[0]:''}};
 /* ---------- drawing ---------- */
-let HIT=[],SHOWN=new Set(),ORDV=[],LAY={px:90,pw:900,PAD:64},EDT=false;const BLANK=new Set();const DEFAULT_ORDER=['host','djs','shot','entry','time','age','genre','attend','tiers','status'];const SPECG={ENTRY:'entry',DOORS:'time',STARTS:'time',TIME:'time',AGE:'age',GENRE:'genre',ATTENDED:'attend'};
+let HIT=[],SHOWN=new Set(),ORDV=[],LAY={px:90,pw:900,PAD:64},EDT=false;const BLANK=new Set(),TRH=120;const DEFAULT_ORDER=['host','djs','shot','entry','time','age','genre','attend','tiers','status'];const SPECG={ENTRY:'entry',DOORS:'time',STARTS:'time',TIME:'time',AGE:'age',GENRE:'genre',ATTENDED:'attend'};
 function draw(withBg){
   const ph=isEmpty(),D=ph?SAMPLE:E;
   const cv=$('#cv'),x=cv.getContext('2d'),W=1080,C=TH[E.theme]||TH.light;let H=1920;
@@ -552,7 +552,7 @@ function draw(withBg){
   if(!withBg&&!ph)[['host','HOSTED BY'],['djs',isMusic(D)?'SOUNDS BY':'FEATURING'],['shot','SHOT BY']].forEach(([k,l])=>{if(BLANK.has(k)&&!rows.some(r=>r[2]===k))rows.push([l,'…',k])});
   const BL=[];const dash50=()=>add(50,o=>dash(o+24));
   rows.forEach(([l,r,k])=>{const lines=wrap(x,r,pw-PAD*2-230,'700 32px '+M).slice(0,2);BL.push({key:k,g:'c',emit:()=>add(Math.max(56,lines.length*44+12),o=>{x.font='400 32px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+38);x.font='700 32px '+M;x.textAlign='right';lines.forEach((t,i)=>x.fillText(t,px+pw-PAD,o+38+i*44))},k,k,{lab:l,fs:32})})});
-  const TR=tierCount(D)>=2&&!HD.tiers&&!EDT?tierRows(D):[];if(EDT&&!ph)BL.push({key:'tiers',g:'t',emit:()=>add((E.tiers.length+1)*64,o=>{},'tiers','tiers-edit')});
+  const TR=tierCount(D)>=2&&!HD.tiers&&!EDT?tierRows(D):[];if(EDT&&!ph)BL.push({key:'tiers',g:'t',emit:()=>add(E.tiers.length*TRH+64,o=>{},'tiers','tiers-edit')});
   specRows(D).concat(blankSpec(D)).forEach(([l,r])=>{let fs=38;x.font='700 '+fs+'px '+M;const lw=x.measureText(l).width+40;while(fs>24&&x.measureText(r).width>pw-PAD*2-lw){fs-=2;x.font='700 '+fs+'px '+M}
     BL.push({key:SPECG[l],g:'s',emit:()=>add(72,o=>{x.font='400 36px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+46);x.font='700 '+fs+'px '+M;x.textAlign='right';x.fillText(r,px+pw-PAD,o+46)},SPECG[l],'spec:'+l,{lab:l,fs:36})})});
   if(TR.length)BL.push({key:'tiers',g:'t',emit:()=>{TR.forEach(t=>{
@@ -854,15 +854,23 @@ const isTouch=matchMedia('(pointer:coarse)').matches;
 const REMOVABLE=new Set(['host','djs','shot','time','attend','entry','age','genre','status']);
 const ROWF={ENTRY:'entry',DOORS:'doors',STARTS:'starts',AGE:'age',GENRE:'genre',ATTENDED:'attend','HOSTED BY':'host','SOUNDS BY':'djs',FEATURING:'djs','SHOT BY':'shot'};
 const hasEmo=t=>{EMO.lastIndex=0;const r=EMO.test(String(t||''));EMO.lastIndex=0;return r};
+const digs=v=>String(v||'').replace(/\D/g,'');
+function hmFmt(v){const d=digs(v).slice(0,4);return d.length>2?d.slice(0,2)+':'+d.slice(2):d}
+function hmOk(v){return /^([01]\d|2[0-3]):[0-5]\d$/.test(v)}
+function dFmt(v){const d=digs(v).slice(0,8);return d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d}
+function dToIso(v){const m=String(v).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return null;const dt=new Date(m[3]+'-'+m[2]+'-'+m[1]+'T12:00:00');return(dt.getFullYear()==m[3]&&dt.getMonth()+1==+m[2]&&dt.getDate()==+m[1])?m[3]+'-'+m[2]+'-'+m[1]:null}
+const isoToD=v=>{const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'/'+m[2]+'/'+m[1]:''};
+function numField(el,fmt,ok,get,set,empty){el.type='text';el.inputMode='numeric';el.setAttribute('autocomplete','off');el.addEventListener('focus',()=>setTimeout(()=>{try{el.setSelectionRange(0,el.value.length)}catch(e){}},0));
+  el.oninput=()=>{const f=fmt(el.value);el.value=f;if(!f){set('');return redraw()}const v=ok(f);if(v!==null&&v!==false){set(v===true?f:v);redraw()}}}
 const list=v=>v.split(',').map(q=>q.trim()).filter(Boolean);
 const FD={
   entry:{ph:'£8',get:()=>E.sp.entry||specAuto(E).entry||'',set:v=>{E.sp.entry=v.trim()}},
   age:{ph:'18+',get:()=>E.sp.age||specAuto(E).age||'',set:v=>{E.sp.age=v.trim()}},
   genre:{ph:'GENRE',get:()=>E.sp.genre||specAuto(E).genre||'',set:v=>{E.sp.genre=v.trim()}},
   attend:{ph:'600 PEOPLE',get:()=>E.attend,set:v=>{E.attend=v.trim()}},
-  host:{ph:'HOSTED BY',get:()=>E.organizer,set:v=>{E.organizer=v.trim()},area:1},
-  djs:{ph:'NAME, NAME',get:()=>E.performers.join(', '),set:v=>{E.performers=list(v).slice(0,6)},area:1},
-  shot:{ph:'NAME',get:()=>(E.shot||[]).join(', '),set:v=>{E.shot=list(v).slice(0,4)},area:1},
+  host:{ph:'HOSTED BY',get:()=>E.organizer,set:v=>{E.organizer=v.trim()}},
+  djs:{ph:'NAME, NAME',get:()=>E.performers.join(', '),set:v=>{E.performers=list(v).slice(0,6)}},
+  shot:{ph:'NAME',get:()=>(E.shot||[]).join(', '),set:v=>{E.shot=list(v).slice(0,4)}},
   doors:{type:'time',get:()=>E.doors,set:v=>{E.doors=v}},
   starts:{type:'time',get:()=>E.starts,set:v=>{E.starts=v}}
 };
@@ -922,34 +930,35 @@ function buildTitle(){
 /* venue, city and date */
 function buildVenue(evt,h){
   const v=ovEl('input','of'),c=ovEl('input','of'),cm=ovEl('div','lb'),d=ovEl('input','of');
-  v.value=E.venue;v.placeholder='THE VAULT';c.value=E.city;c.placeholder='LEEDS';cm.textContent=',';d.type='date';d.value=E.date||'';
+  v.value=E.venue;v.placeholder='THE VAULT';c.value=E.city;c.placeholder='LEEDS';cm.textContent=',';d.value=isoToD(E.date);d.placeholder='DD/MM/YYYY';
   [v,c].forEach(i=>{i.maxLength=80;i.spellcheck=false;i.setAttribute('autocomplete','off')});
-  v.oninput=()=>{E.venue=v.value.trim();redraw()};c.oninput=()=>{E.city=c.value.trim();redraw()};d.oninput=()=>{E.date=d.value;redraw()};
+  v.oninput=()=>{E.venue=v.value.trim();redraw()};c.oninput=()=>{E.city=c.value.trim();redraw()};numField(d,dFmt,dToIso,null,v=>{E.date=v});
   [v,c,d].forEach(guard);
   ED.layout=h=>{const k=geoK(),x=LAY.px+LAY.PAD,w=LAY.pw-LAY.PAD*2,rh=(h.y1-h.y0)/2,f=Math.max(36*k,isTouch?16:9)+'px';
     place(v,x,h.y0,w*.52,rh);place(cm,x+w*.52,h.y0,w*.04,rh);place(c,x+w*.56,h.y0,w*.44,rh);place(d,x,h.y0+rh,w*.7,rh);
-    [v,c,d,cm].forEach(e=>{e.style.fontSize=f;e.style.lineHeight='1'});d.style.fontSize=Math.max(36*k,isTouch?14:9)+'px'};
-  ED.focus=(ev,h)=>{const r=$('#cv').getBoundingClientRect();if(!ev){v.focus();return}const fy=(ev.clientY-r.top)*$('#cv').height/r.height;if(fy>h.y0+(h.y1-h.y0)/2){d.focus();try{d.showPicker&&d.showPicker()}catch(e){}}else if((ev.clientX-r.left)/r.width>.62)c.focus();else v.focus()};
+    [v,c,d,cm].forEach(e=>{e.style.fontSize=f;e.style.lineHeight='1'});d.style.fontSize=Math.max(36*k,minT())+'px'};
+  ED.focus=(ev,h)=>{const r=$('#cv').getBoundingClientRect();if(!ev){v.focus();return}const fy=(ev.clientY-r.top)*$('#cv').height/r.height;if(fy>h.y0+(h.y1-h.y0)/2){d.focus()}else if((ev.clientX-r.left)/r.width>.62)c.focus();else v.focus()};
   layoutEd();ED.focus(evt,h)}
 /* one value on a labelled row */
 function buildRow(h){
   const f=h.id.indexOf('spec:')===0?ROWF[h.id.slice(5)]:h.id,fd=FD[f];if(!fd){ED.id=ED.key=null;return}
   const el=ovEl(fd.area?'textarea':'input',fd.area?'ot or':'or');
-  if(fd.type)el.type=fd.type;el.value=fd.get()||'';el.placeholder=fd.ph||'';el.spellcheck=false;el.setAttribute('autocomplete','off');if(el.maxLength!=null)el.maxLength=fd.area?120:40;
+  if(fd.type)el.type='text';el.value=fd.get()||'';el.placeholder=fd.ph||'';el.spellcheck=false;el.setAttribute('autocomplete','off');if(el.maxLength!=null)el.maxLength=fd.area?120:40;
   if(fd.area)el.rows=1;
-  el.oninput=()=>{fd.set(el.value);redraw()};
+  if(fd.type==='time'){el.placeholder='HH:MM';numField(el,hmFmt,v=>hmOk(v),()=>fd.get(),v=>{fd.set(v);if(!v)BLANK.add(f)})}
+  else el.oninput=()=>{fd.set(el.value);if(!el.value.trim())BLANK.add(f);redraw()};
   guard(el);
   ED.layout=h=>{const k=geoK(),ex=h.ex||{lab:'',fs:32},x0=LAY.px+LAY.PAD+(ex.lab||'').length*ex.fs*.612+30,x1=LAY.px+LAY.pw-LAY.PAD;
     place(el,x0,h.y0,x1-x0,h.y1-h.y0);
     el.style.fontSize=Math.max(ex.fs*k,fd.type?minS():minT())+'px';
     if(fd.area)el.style.lineHeight=(44*k)+'px';else{el.style.lineHeight='1'}};
-  ED.focus=()=>{el.focus();if(fd.type){try{el.showPicker&&el.showPicker()}catch(e){}}};
+  ED.focus=()=>{el.focus()};
   layoutEd();el.focus();if(el.setSelectionRange&&!fd.type){const n=el.value.length;try{el.setSelectionRange(n,n)}catch(e){}}}
 /* TIME TBC: doors + starts */
 function buildTime(){
   const bg=ovEl('div','ob'),l1=ovEl('div','lb'),i1=ovEl('input','or'),l2=ovEl('div','lb'),i2=ovEl('input','or');
-  l1.textContent='DOORS';l2.textContent='STARTS';i1.type=i2.type='time';i1.value=E.doors||'';i2.value=E.starts||'';
-  i1.oninput=()=>{E.doors=i1.value;redraw()};i2.oninput=()=>{E.starts=i2.value;redraw()};
+  l1.textContent='DOORS';l2.textContent='STARTS';i1.value=E.doors||'';i2.value=E.starts||'';i1.placeholder=i2.placeholder='HH:MM';
+  numField(i1,hmFmt,hmOk,null,v=>{E.doors=v});numField(i2,hmFmt,hmOk,null,v=>{E.starts=v});
   [i1,i2].forEach(guard);
   ED.layout=h=>{const k=geoK(),x=LAY.px+LAY.PAD,w=LAY.pw-LAY.PAD*2,y=h.y0,hh=h.y1-h.y0,f=Math.max(30*k,minS())+'px';
     place(bg,x,y,w,hh);place(l1,x,y,w*.17,hh);place(i1,x+w*.17,y,w*.31,hh);place(l2,x+w*.52,y,w*.19,hh);place(i2,x+w*.71,y,w*.29,hh);
@@ -975,8 +984,8 @@ function buildTiers(){
   ED.layout=h=>{const k=geoK(),x=LAY.px+LAY.PAD,w=LAY.pw-LAY.PAD*2,f=Math.max(28*k,minT())+'px';let yy=h.y0;
     place(rows[0].bg,x,h.y0,w,h.y1-h.y0);
     rows.slice(1).forEach(r=>{if(r.ad){place(r.ad,x,yy+6,w,64-12);return}
-      place(r.n,x,yy,w*.42,64);place(r.p,x+w*.43,yy,w*.2,64);place(r.s,x+w*.65,yy+10,w*.2,44);place(r.x,x+w*.87,yy,w*.13,64);
-      [r.n,r.p].forEach(e=>{e.style.fontSize=f;e.style.lineHeight='1'});r.p.style.textAlign='right';yy+=64})};
+      place(r.n,x,yy,w*.86,TRH/2);place(r.x,x+w*.88,yy,w*.12,TRH/2);place(r.p,x,yy+TRH/2,w*.34,TRH/2);place(r.s,x+w*.37,yy+TRH/2+6,w*.22,TRH/2-12);
+      [r.n,r.p].forEach(e=>{e.style.fontSize=f;e.style.lineHeight='1'});r.p.style.textAlign='left';yy+=TRH})};
   ED.focus=()=>{const f=ED.els.find(e=>e.tagName==='INPUT');f&&f.focus()};
   mkAll();const f=ED.els.find(e=>e.tagName==='INPUT');if(f&&E.tiers.length&&!E.tiers[0].n&&!E.tiers[0].p)f.focus()}
 function cycleStatus(){setTimeout(redraw,0);const o=['','soldout','final','almost'],c=o.indexOf(E.statusOv==='none'?'':E.statusOv);E.statusOv=o[(c+1)%o.length];E.hide=E.hide||{};E.hide.status=false;toEditor();draw(false)}
