@@ -654,6 +654,56 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
 .rst.has{height:auto;margin-bottom:22px}.rst.has .top.real{position:relative}
 @media(max-width:860px){.rst.has{height:auto}.rst.has .top.real{position:relative;transform:none;width:150px}.rst.has .b1,.rst.has .b2{height:200px}}
 .pg .hd,.pg .wrap{zoom:var(--pz,1)}
+
+/* ===== mobile redesign (phones only) ===== */
+.rdy{display:none}.tabbar{display:none}
+@media(max-width:860px){
+  /* creation state */
+  body:not(.has) h1{display:block;font:800 40px/1.02 Manrope,system-ui,sans-serif;letter-spacing:-.03em;margin:6px 0 12px}
+  body:not(.has) h1::before{content:"MAKE A RECEIPT \25A0";display:block;font:700 12px "Space Mono",monospace;letter-spacing:.2em;margin-bottom:16px}
+  body:not(.has) h1 .sub{display:block;font:400 13px/1.5 "Space Mono",monospace;letter-spacing:0;margin-top:14px;opacity:.75}
+  body:not(.has) main{padding-top:84px}
+  body:not(.has) .box{background:transparent;border:0;box-shadow:none;padding:0;margin-top:18px}
+  body:not(.has) .lab{order:3;font-size:0;text-align:center;margin-top:14px;white-space:normal}
+  body:not(.has) .lab::after{content:"Works with Fatsoma, Skiddle, FIXR, DICE, Eventbrite and more.";font-size:12px;line-height:1.5;color:inherit;opacity:.75}
+  body:not(.has) .box{display:flex;flex-direction:column}
+  body:not(.has) .lrow{flex-wrap:wrap;margin:0;gap:12px;order:1}
+  body:not(.has) .lrow input{flex:1 1 100%;order:1;height:56px;font-size:16px;padding:0 16px 0 44px;border:2px solid #1A1A1A55;border-radius:8px;background:transparent;box-sizing:border-box}
+  body.dark:not(.has) .lrow input{border-color:#ECECE855}
+  body:not(.has) .lk{left:16px;top:28px}
+  body:not(.has) .read{flex:1 1 100%;order:2;height:56px;font-size:15px;border:0;border-radius:8px;letter-spacing:.06em}
+  body:not(.has) .dock,body:not(.has) .tabbar{display:none}
+  body:not(.has) .foot{margin-top:22px;padding-bottom:20px;grid-row:5}
+  body:not(.has) .stage{position:fixed!important;top:auto!important;left:50%;bottom:0;margin:0!important;transform:translateX(-50%) rotate(-3deg);width:300px!important;height:150px;overflow:hidden;pointer-events:none;z-index:1}
+  body:not(.has) .stage::before{content:"";position:absolute;left:34%;top:8px;width:110px;height:26px;background:#2340FF;transform:rotate(-4deg);z-index:3}
+  /* receipt state */
+  body.has .box{background:transparent;border:0;box-shadow:none;padding:0}
+  body.has .lab,body.has .lrow{display:none}
+  body.has.chg .lrow{display:flex}
+  body.has .rdy{display:flex;align-items:center;gap:12px;padding:10px 14px;border:2px solid #1A1A1A55;border-radius:10px;background:transparent}
+  body.dark.has .rdy{border-color:#ECECE844}
+  body.has.chg .rdy{display:none}
+  .rdy .rk{flex:none;width:28px;height:28px;border-radius:50%;background:#2E9E5B;display:grid;place-items:center}
+  .rdy .rk svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+  .rdy .rt{flex:1;min-width:0}.rdy .rt b{display:block;font:700 14px "Space Mono",monospace}.rdy .rt small{display:block;font-size:11px;opacity:.7;line-height:1.3;margin-top:2px}
+  .rdy button{flex:none;border:0;background:transparent;color:inherit;font:700 11px "Space Mono",monospace;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+  body.has .tools{display:none}
+  body.has .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#E9E4D8;border-top:2px solid #1A1A1A22}
+  body.dark.has .tabbar{background:#0E0E10;border-color:#ECECE822}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:48px;border:0;background:transparent;color:inherit;font:700 11px "Space Mono",monospace;letter-spacing:.08em;padding:0}
+  .tabbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar #tbMore svg{fill:currentColor;stroke:none}
+  body.has .dock{bottom:calc(60px + env(safe-area-inset-bottom));padding-bottom:10px;border-top:0}
+  body.has .foot{padding-bottom:150px}
+  html.edopen .tabbar{display:none}
+  body.has.sh-design .tools,body.has.sh-more .tools{display:flex;position:fixed;left:12px;right:12px;bottom:var(--shb,150px);z-index:16;margin:0;padding:14px;background:#E9E4D8;border:2px solid #1A1A1A;border-radius:10px;box-shadow:4px 4px 0 #1A1A1A;flex-wrap:wrap;gap:10px 14px}
+  body.dark.has.sh-design .tools,body.dark.has.sh-more .tools{background:#17171B;border-color:#ECECE8;box-shadow:4px 4px 0 #2340FF}
+  body.sh-design .tools .hbtns,body.sh-design .tools .addwrap,body.sh-design .tools .dsgb,body.sh-design .tools .taphint{display:none}
+  body.sh-design .dsg{display:flex!important;border:0;padding:0;order:0}
+  body.sh-more .tools .dsg,body.sh-more .tools .dsgb,body.sh-more .tools .taphint{display:none!important}
+  body.sh-more .tools .hbtns{display:flex}body.sh-more .tools .hbtns button{width:auto;padding:0 14px;font-size:12px}body.sh-more .tools .hbtns .tx{display:inline}
+  body.sh-more .tools .addwrap{margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -664,7 +714,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
     <h1>Paste the link.<br>Get the <span class="ul">receipt</span>.<span class="sub">For events before or after they happen.</span></h1>
     <div class="box">
       <div class="lab">Fatsoma, Skiddle, FIXR, DICE, Eventbrite…</div>
-      <div class="lrow"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><input id="link" type="url" inputmode="url" placeholder="Paste your event link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">MAKE MY RECEIPT</button></div>
+      <div class="rdy" id="rdy"><span class="rk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="rt"><b>Receipt ready</b><small id="rdySub">Your event details have been imported.</small></div><button type="button" id="rdyChg">Change link ↗</button></div><div class="lrow"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><input id="link" type="url" inputmode="url" placeholder="Paste your event link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">MAKE MY RECEIPT</button></div>
       <div class="note" id="note" role="status"></div>
       
     </div>
@@ -708,7 +758,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
         </div>
 </main>
 <div id="intro" hidden><div class="ic" role="dialog" aria-label="Quick tip"><div class="ih"><span id="itip">QUICK TIP · 1 OF 2</span><button type="button" id="introSkip">SKIP</button></div><h2 id="ith">Make it yours.</h2><p id="itp">Your receipt is editable. Just tap any text to change it.</p><div class="ipv" id="ipv"><b>SUBFRAME:<br>WINTER SESSION</b><span>✎ TAP TO EDIT</span></div><button type="button" id="introOk">GOT IT</button></div></div>
-<details id="more" hidden></details>
+<nav class="tabbar" id="tabbar" aria-label="Receipt tools"><button type="button" id="tbEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>EDIT</span></button><button type="button" id="tbDesign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" transform="translate(0 -1.5) scale(1 .9)"/></svg><span>DESIGN</span></button><button type="button" id="tbMore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>MORE</span></button></nav><details id="more" hidden></details>
 <script>
 /* ---------- the site follows the phone's light/dark setting; the receipt's paper is separate (PAPER in DESIGN) ---------- */
 (()=>{const mq=matchMedia('(prefers-color-scheme: dark)'),m=document.querySelector('meta[name=theme-color]');
@@ -952,7 +1002,7 @@ const root=document.documentElement;let zNow=1;
 function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.style.removeProperty('--sw');const z=zNow||1,cv=$('#cv'),mn=$('main'),cw=mn.getBoundingClientRect().width,gap=8*z,ah=innerHeight-120,ph=Math.max(1,cv.height-220),sc=Math.max(.2,Math.min((innerWidth-150-48-cw-gap)/1080,ah/ph,.62)),sw=1080*sc,L=Math.max(16,(innerWidth-150*.4-(cw+gap+sw))/2),cy=72+(innerHeight-72-16)/2;
     mn.style.marginLeft=(L/z).toFixed(1)+'px';const cx=L+cw+gap+sw/2;
     st.style.position='fixed';st.style.margin='0';st.style.width=(sw/z).toFixed(1)+'px';st.style.left=((cx-sw/2)/z).toFixed(1)+'px';st.style.top=((cy-cv.height*sc/2)/z).toFixed(1)+'px';st.style.bottom='auto';st.style.right='auto';return}['position','left','top','right','bottom','width','margin'].forEach(p=>st.style.removeProperty(p));st.style.removeProperty('margin-top');st.style.removeProperty('margin-bottom');
-  const dock=$('.dock'),dh=dock?dock.offsetHeight:80,top=st.getBoundingClientRect().top+scrollY,ar=parseFloat(getComputedStyle(root).getPropertyValue('--ar'))||.55,avail=innerHeight-top-dh-12,pw=st.parentElement.clientWidth;
+  const dock=$('.dock'),dh=dock?dock.offsetHeight:80,top=st.getBoundingClientRect().top+scrollY,ar=parseFloat(getComputedStyle(root).getPropertyValue('--ar'))||.55,tb=document.getElementById('tabbar'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.offsetHeight:0,avail=innerHeight-top-dh-12-tbh,pw=st.parentElement.clientWidth;
   st.style.setProperty('--sw',Math.max(160,Math.min(372,pw,avail*ar))+'px')}
 window.__fitStage=fitStage;
 let zLock=false;
@@ -1655,6 +1705,20 @@ async function initAuth(){
 $('#save').onclick=saveNow;$('#wa').onclick=shareWA;
 {const _p=$('#print').onclick;$('#print').onclick=()=>{if(!E.name.trim())return;addRecent(makeEntry());noteOutput();track('receipt:downloaded',{event_category:pickInfo(E).k,receipt_mode:modeOf(),city:cityKey()});logFeed();_p();setTimeout(()=>showAfter('dl'),700)}}
 {const sl=$('#snowSlot');if(sl&&window.__snow)sl.replaceWith(window.__snow.btn())}
+
+/* ---------- mobile redesign: ready bar, tab bar, sheets ---------- */
+(()=>{const bd=document.body,$=q=>document.querySelector(q);
+ const mob=()=>matchMedia('(max-width:860px)').matches;
+ const closeSh=()=>{bd.classList.remove('sh-design','sh-more');const d=$('#dsg');if(d)d.classList.remove('open');const b=$('#dsgBtn');if(b)b.setAttribute('aria-expanded','false')};
+ const place=()=>{const tb=$('#tabbar'),dk=$('.dock');document.documentElement.style.setProperty('--shb',((tb?tb.offsetHeight:0)+(dk?dk.offsetHeight:0)+8)+'px')};
+ const sheet=k=>{const was=bd.classList.contains(k);closeSh();if(!was){place();bd.classList.add(k);if(k==='sh-design'){const d=$('#dsg');if(d)d.classList.add('open')}}};
+ $('#tbEdit').onclick=()=>{closeSh();try{openEd(HIT.find(x=>x.id==='title')||HIT[0])}catch(e){}};
+ $('#tbDesign').onclick=()=>sheet('sh-design');$('#tbMore').onclick=()=>sheet('sh-more');
+ document.addEventListener('pointerdown',e=>{if((bd.classList.contains('sh-design')||bd.classList.contains('sh-more'))&&!e.target.closest('.tools,#tabbar,.addmenu'))closeSh()},true);
+ $('#rdyChg').onclick=()=>{bd.classList.add('chg');const l=$('#link');if(l){l.focus();try{l.select()}catch(e){}}};
+ const upd=()=>{const sub=$('#rdySub');if(sub)sub.textContent=E.url?'Your event details have been imported.':'Tap the receipt to edit any line.';if(!bd.classList.contains('has')||document.activeElement!==$('#link'))bd.classList.remove('chg')};
+ const _s=window.__syncHas;window.__syncHas=()=>{_s();upd()};upd();
+ addEventListener('resize',()=>{if(!mob())closeSh()})})();
 {const ts=$('#thmSlot');if(ts&&window.__themeBtn)ts.replaceWith(window.__themeBtn())}
 renderRecent();renderAcct();addEventListener('popstate',route);route();
 if(document.readyState==='complete')initAuth();else addEventListener('load',initAuth);
