@@ -606,6 +606,50 @@ body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
 @media(max-width:860px){.pg .gate2{flex-direction:column;align-items:stretch}.pg .gate2 .gr{align-items:stretch}.pg .pth{max-height:260px}}
 
 
+/* ===== quiet chrome: menus, nav, settings ===== */
+.acct .mp{font:500 14px Manrope,system-ui,sans-serif;letter-spacing:0;text-decoration:none;opacity:.75;padding:0 6px}
+.acct .mp:hover{opacity:1}
+.acct .si{font:500 13.5px Manrope,system-ui,sans-serif;letter-spacing:0;border-width:1px;border-radius:8px;height:34px}
+.acct .av{border-width:1px}
+.acct .menu{border:1px solid #1A1A1A26;border-radius:12px;box-shadow:0 14px 34px #0003;padding:6px;min-width:200px;font-family:Manrope,system-ui,sans-serif}
+.acct .menu button{font:500 13.5px Manrope,system-ui,sans-serif;letter-spacing:0;border-radius:8px;padding:9px 10px}
+.acct .menu small{font:400 12px Manrope,system-ui,sans-serif;border-bottom:1px solid #1A1A1A1f;margin-bottom:4px}
+body.dark .acct .menu,.pg.dk .acct .menu{border-color:#ffffff24;box-shadow:0 14px 34px #000a}
+body.dark .acct .menu button:hover,.pg.dk .acct .menu button:hover{background:#ffffff12}
+body.dark .acct .menu small,.pg.dk .acct .menu small{border-color:#ffffff1f}
+.pg.dk .acct .si{border-color:#ffffff40}
+.pg .wrap.stw{max-width:760px}
+.pg .stg{margin-top:30px}
+.pg .stg h3{margin:0 0 10px;font:500 11px "Space Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.pg .stc{background:#FBF9F3;border:1px solid #1A1A1A1f;border-radius:12px;padding:2px 18px}
+.pg.dk .stc{background:#17171B;border-color:#ffffff1a}
+.pg .str{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #1A1A1A14;flex-wrap:wrap}
+.pg.dk .str{border-color:#ffffff12}
+.pg .str:first-child{border-top:0}
+.pg .stl{flex:1;min-width:180px;display:flex;flex-direction:column;gap:3px}
+.pg .stl b{font:500 15px Manrope,system-ui,sans-serif}
+.pg .stl small{font:400 12.5px Manrope,system-ui,sans-serif;opacity:.65;overflow-wrap:anywhere}
+.pg .stk{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pg .stb{height:36px;padding:0 14px;border-radius:8px;border:1px solid #1A1A1A33;background:transparent;color:inherit;font:500 13px Manrope,system-ui,sans-serif;letter-spacing:0}
+.pg.dk .stb{border-color:#ffffff33}
+.pg .stb:hover{background:#1A1A1A0d}.pg.dk .stb:hover{background:#ffffff12}
+.pg .stb.ghost{border-color:transparent;opacity:.75}
+.pg .stb.bad{color:#B3261E;border-color:#B3261E55}.pg.dk .stb.bad{color:#FF8A80;border-color:#ff8a8055}
+.pg .sin{height:36px;padding:0 12px;border-radius:8px;border:1px solid #1A1A1A33;background:transparent;color:inherit;font:400 13.5px Manrope,system-ui,sans-serif;min-width:0;width:200px}
+.pg.dk .sin{border-color:#ffffff33}
+.pg .sav{width:48px;height:48px;border-radius:50%;background:#1A1A1A;color:#FBF9F3;display:grid;place-items:center;font:600 18px Manrope,system-ui,sans-serif;overflow:hidden;flex:none}
+.pg.dk .sav{background:#ECECE8;color:#0E0E10}
+.pg .sav img{width:100%;height:100%;object-fit:cover}
+.pg .sseg{display:flex;border:1px solid #1A1A1A33;border-radius:8px;overflow:hidden}
+.pg.dk .sseg{border-color:#ffffff33}
+.pg .sseg button{height:34px;padding:0 14px;border:0;background:transparent;color:inherit;font:500 13px Manrope,system-ui,sans-serif;letter-spacing:0}
+.pg .sseg button[aria-pressed=true]{background:#2340FF;color:#fff}
+.pg .ssw{width:42px;height:24px;border-radius:99px;border:0;background:#1A1A1A33;position:relative;padding:0;flex:none}
+.pg.dk .ssw{background:#ffffff33}
+.pg .ssw i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.pg .ssw[aria-checked=true]{background:#2340FF}.pg .ssw[aria-checked=true] i{transform:translateX(18px)}
+.pg .ssw:disabled{opacity:.5}
+
 /* admin */
 .pg .adm .pills{margin:18px 0}
 .pg .adm .pills button{height:36px;padding:0 16px;border-radius:99px;font-size:12px}
@@ -922,6 +966,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
  const ap=()=>{if(!document.body)return;const d=isDark();document.body.classList.toggle('dark',d);const pg=document.querySelector('.pg');if(pg)pg.classList.toggle('dk',d);if(m)m.setAttribute('content',d?'#0E0E10':'#E9E4D8');document.querySelectorAll('.thm').forEach(b=>b.textContent='Theme: '+({dark:'Dark',light:'Light',system:'Auto'})[get()])};
  window.__themeBtn=()=>{const b=document.createElement('button');b.type='button';b.className='plink thm';b.textContent='Theme: '+({dark:'Dark',light:'Light',system:'Auto'})[get()];
    b.onclick=()=>{const n={dark:'light',light:'system',system:'dark'}[get()];try{localStorage.setItem(KEY,n)}catch(e){}ap()};return b};
+ window.__theme={get,set:v=>{try{localStorage.setItem(KEY,v)}catch(e){}ap()}};
  if(mq.addEventListener)mq.addEventListener('change',ap);if(document.body)ap();else addEventListener('DOMContentLoaded',ap)})();
 /* ---------- arcade snow: a fixed, click-through canvas. Never drawn into exports (they use their own canvas). ---------- */
 (()=>{const KEY='ss_snow',rm=matchMedia('(prefers-reduced-motion: reduce)'),btns=new Set();
@@ -1919,32 +1964,66 @@ async function fillSaved(hasRecent){const s2=document.getElementById('saved');if
   const h=el('h3','','SAVED TO MY ACCOUNT');const cnt=el('span','cn',String(data.length));h.appendChild(cnt);s2.appendChild(h);
   const g=el('div','pg2');data.forEach(r=>g.appendChild(pCard(r.title,r.thumb,()=>openPass(r.data),async(c)=>{if(!confirm('Delete this pass?'))return;const {error:e2}=await sb.from('receipts').delete().eq('id',r.id);if(e2){toast('Could not delete.');return}c.remove();cnt.textContent=String(g.children.length);if(!g.children.length)refreshSaved()})));s2.appendChild(g)}
 function renderAccount(box){
-  box.appendChild(el('h2','pt','Account settings'));
-  if(!user){box.appendChild(el('p','ps','Sign in to manage your account.'));const s=el('div','sec'),b=el('button','btn solid','Sign in');b.type='button';b.onclick=()=>openAuth('in');s.appendChild(b);if(!sb)s.appendChild(el('p','','Accounts are not available right now.'));box.appendChild(s);return}
+  box.classList.add('stw');box.appendChild(el('h2','pt','Settings'));
+  if(!user){box.appendChild(el('p','ps','Sign in to manage your account.'));const s0=el('div','sec'),b0=el('button','btn solid','Sign in');b0.type='button';b0.onclick=()=>openAuth('in');s0.appendChild(b0);if(!sb)s0.appendChild(el('p','','Accounts are not available right now.'));box.appendChild(s0);return}
   const md=user.user_metadata||{},provs=(user.app_metadata&&user.app_metadata.providers)||[];
-  const sec=(t)=>{const s=el('div','sec');s.appendChild(el('h3','',t));box.appendChild(s);return s};
-  const mk=(txt,cls,fn)=>{const b=el('button','btn '+(cls||''),txt);b.type='button';b.onclick=fn;return b};
-  let s=sec('PROFILE');s.appendChild(el('p','',user.email||''));
-  let r=el('div','row');const nm=el('input','in');nm.placeholder='Display name';nm.value=md.full_name||md.name||'';nm.maxLength=60;nm.setAttribute('aria-label','Display name');
-  let m=el('div','msg');r.append(nm,mk('Save name','solid',async()=>{const {error}=await sb.auth.updateUser({data:{full_name:nm.value.trim()}});m.className=error?'msg bad':'msg';m.textContent=error?'Could not save.':'Saved.'}));s.append(r,m);
-  s=sec('PASSWORD');
-  if(provs.includes('email')||!provs.length){r=el('div','row');const pw=el('input','in');pw.type='password';pw.placeholder='New password (8+ characters)';pw.autocomplete='new-password';pw.setAttribute('aria-label','New password');m=el('div','msg');
-    r.append(pw,mk('Change password','solid',async()=>{if(pw.value.length<8){m.className='msg bad';m.textContent='Password needs 8 or more characters.';return}const {error}=await sb.auth.updateUser({password:pw.value});m.className=error?'msg bad':'msg';m.textContent=error?friendly(error):'Password updated.';if(!error)pw.value=''}));s.append(r,m)}
-  else s.appendChild(el('p','','You sign in with '+provs.map(p=>p[0].toUpperCase()+p.slice(1)).join(' and ')+'. There is no password to change here.'));
-  s=sec('EMAILS');{const lb=el('label','chk3'),cb=document.createElement('input');cb.type='checkbox';cb.disabled=true;m=el('div','msg');
-    lb.append(cb,document.createTextNode('Email me the weekend lineup, once a week on Thursdays.'));s.append(lb,m);
-    sb.from('account_prefs').select('marketing_opt_in').eq('user_id',user.id).maybeSingle().then(({data})=>{cb.checked=!!(data&&data.marketing_opt_in);cb.disabled=false});
-    cb.onchange=async()=>{const v=cb.checked;const {error}=await sb.from('account_prefs').upsert([{user_id:user.id,marketing_opt_in:v}],{onConflict:'user_id'});m.className=error?'msg bad':'msg';m.textContent=error?'Could not save.':(v?'You are on the list.':'Unsubscribed.');
-      if(!error&&v){try{const {data:ss}=await sb.auth.getSession();fetch(SBURL+'/functions/v1/email-send',{method:'POST',headers:{'content-type':'application/json',apikey:SBKEY,authorization:'Bearer '+ss.session.access_token},body:JSON.stringify({mode:'welcome'})})}catch(e){}}}}
-  s=sec('YOUR PASSES');const cnt=el('p','','Counting…');s.appendChild(cnt);
-  sb.from('receipts').select('id',{count:'exact',head:true}).then(({count,error})=>{cnt.textContent=error?'':(count||0)+' saved'});
-  m=el('div','msg');s.append(mk('Delete all my passes','bad',async()=>{if(!confirm('Delete every saved pass? This cannot be undone.'))return;const {error}=await sb.from('receipts').delete().eq('user_id',user.id);m.className=error?'msg bad':'msg';m.textContent=error?'Could not delete.':'All saved passes deleted.';if(!error)cnt.textContent='0 saved'}),m);
-  s=sec('SESSION');s.appendChild(mk('Sign out','',async()=>{await sb.auth.signOut();go('/')}));
-  s=el('div','sec dng');s.appendChild(el('h3','','DELETE ACCOUNT'));box.appendChild(s);
-  s.appendChild(el('p','','This permanently deletes your account and every saved pass. Type DELETE to confirm.'));r=el('div','row');const cf=el('input','in');cf.placeholder='DELETE';cf.setAttribute('aria-label','Type DELETE');m=el('div','msg');
-  r.append(cf,mk('Delete my account','bad',async()=>{if(cf.value.trim()!=='DELETE'){m.className='msg bad';m.textContent='Type DELETE first.';return}
-    const {error}=await sb.rpc('delete_my_account');if(error){m.className='msg bad';m.textContent='Could not delete. Try again.';return}
-    LS.del('ss_pending');await sb.auth.signOut();go('/');toast('Account deleted')}));s.append(r,m)}
+  const group=t=>{const g=el('section','stg');g.appendChild(el('h3','',t));const c=el('div','stc');g.appendChild(c);box.appendChild(g);return c};
+  const row=(c,title,desc,ctrl)=>{const r=el('div','str');const l=el('div','stl');l.appendChild(el('b','',title));if(desc)l.appendChild(el('small','',desc));r.appendChild(l);if(ctrl)r.appendChild(ctrl);c.appendChild(r);return r};
+  const bt=(txt,cls,fn)=>{const x=el('button','stb '+(cls||''),txt);x.type='button';x.onclick=fn;return x};
+  const nameOf=()=>{const m=(user.user_metadata||{});return m.full_name||m.name||''};
+  // profile
+  let c=group('Profile');
+  {const av=el('div','sav'),paint=()=>{av.textContent='';const m=user.user_metadata||{};if(m.avatar_url){const im=new Image();im.src=m.avatar_url;im.alt='';im.referrerPolicy='no-referrer';av.appendChild(im)}else av.textContent=String(nameOf()||user.email||'?').trim().charAt(0).toUpperCase()};paint();
+   const fi=document.createElement('input');fi.type='file';fi.accept='image/jpeg,image/png,image/webp';fi.hidden=true;
+   const up=bt(md.avatar_url?'Change photo':'Add photo','',()=>fi.click()),rm=bt('Remove','ghost',async()=>{rm.disabled=true;try{await sb.storage.from('avatars').remove([user.id+'/avatar.jpg']).catch(()=>{});const {error}=await sb.auth.updateUser({data:{avatar_url:null}});if(error)throw error;user.user_metadata=Object.assign({},user.user_metadata,{avatar_url:null});paint();up.textContent='Add photo';rm.hidden=true;renderAcct();toast('Photo removed')}catch(e){toast('Could not remove the photo')}rm.disabled=false});rm.hidden=!md.avatar_url;
+   fi.onchange=async()=>{const f=fi.files&&fi.files[0];fi.value='';if(!f)return;up.disabled=true;try{
+     const bmp=await createImageBitmap(f),n=Math.min(bmp.width,bmp.height),cv=document.createElement('canvas');cv.width=cv.height=256;cv.getContext('2d').drawImage(bmp,(bmp.width-n)/2,(bmp.height-n)/2,n,n,0,0,256,256);
+     const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86));const path=user.id+'/avatar.jpg';
+     const {error:e1}=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:true});if(e1)throw e1;
+     const url=SBURL+'/storage/v1/object/public/avatars/'+path+'?v='+Date.now();const {error:e2}=await sb.auth.updateUser({data:{avatar_url:url}});if(e2)throw e2;
+     user.user_metadata=Object.assign({},user.user_metadata,{avatar_url:url});paint();up.textContent='Change photo';rm.hidden=false;renderAcct();toast('Photo updated')}catch(e){toast('Could not upload that photo')}up.disabled=false};
+   const ctl=el('div','stk');ctl.append(up,rm,fi);const r=row(c,'Photo','JPG, PNG or WebP. Shown on your account.',ctl);r.insertBefore(av,r.firstChild)}
+  {const nm=el('input','sin');nm.value=nameOf();nm.placeholder='Your name';nm.maxLength=60;nm.setAttribute('aria-label','Display name');
+   const sv=bt('Save','',async()=>{const {error}=await sb.auth.updateUser({data:{full_name:nm.value.trim()}});if(!error)user.user_metadata=Object.assign({},user.user_metadata,{full_name:nm.value.trim()});toast(error?'Could not save':'Name saved');if(!error)renderAcct()});
+   const ctl=el('div','stk');ctl.append(nm,sv);row(c,'Display name','Shown on your account.',ctl)}
+  row(c,'Email',user.email||'',null);
+  // security
+  c=group('Account and security');
+  if(provs.includes('email')||!provs.length){const pw=el('input','sin');pw.type='password';pw.placeholder='New password (8+ characters)';pw.autocomplete='new-password';pw.setAttribute('aria-label','New password');pw.hidden=true;
+    const go2=bt('Change','',async()=>{if(pw.hidden){pw.hidden=false;go2.textContent='Save';pw.focus();return}if(pw.value.length<8){toast('Password needs 8 or more characters');return}const {error}=await sb.auth.updateUser({password:pw.value});if(error){toast(friendly(error));return}pw.value='';pw.hidden=true;go2.textContent='Change';toast('Password updated')});
+    const ctl=el('div','stk');ctl.append(pw,go2);row(c,'Password','Use at least 8 characters.',ctl)}
+  else row(c,'Password','You sign in with '+provs.map(x=>x[0].toUpperCase()+x.slice(1)).join(' and ')+', so there is no password to change.',null);
+  row(c,'Sign out',"Sign out on this device.",bt('Sign out','',async()=>{await sb.auth.signOut();go('/')}));
+  row(c,'Sign out everywhere','Signs you out on every phone and computer.',bt('Sign out all','',async()=>{if(!confirm('Sign out on all devices?'))return;await sb.auth.signOut({scope:'global'});go('/')}));
+  // appearance
+  c=group('Appearance');
+  {const seg=el('div','sseg'),T=window.__theme,cur=()=>T?T.get():'dark',opts=[['light','Light'],['dark','Dark'],['system','Auto']];
+   const paintSeg=()=>seg.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',String(opts[i][0]===cur())));
+   opts.forEach(([k,l])=>{const x=el('button','',l);x.type='button';x.onclick=()=>{T&&T.set(k);paintSeg()};seg.appendChild(x)});paintSeg();row(c,'Theme','Light, dark, or match your device.',seg)}
+  // messages
+  c=group('Messages');
+  {const sw=el('button','ssw');sw.type='button';sw.setAttribute('role','switch');sw.setAttribute('aria-checked','false');sw.disabled=true;sw.setAttribute('aria-label','Weekly email');sw.appendChild(el('i'));
+   sb.from('account_prefs').select('marketing_opt_in').eq('user_id',user.id).maybeSingle().then(({data})=>{sw.setAttribute('aria-checked',String(!!(data&&data.marketing_opt_in)));sw.disabled=false});
+   sw.onclick=async()=>{const v=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(v));const {error}=await sb.from('account_prefs').upsert([{user_id:user.id,marketing_opt_in:v}],{onConflict:'user_id'});
+     if(error){sw.setAttribute('aria-checked',String(!v));toast('Could not save');return}toast(v?'You are on the list':'Unsubscribed');
+     if(v){try{const {data:ss}=await sb.auth.getSession();fetch(SBURL+'/functions/v1/email-send',{method:'POST',headers:{'content-type':'application/json',apikey:SBKEY,authorization:'Bearer '+ss.session.access_token},body:JSON.stringify({mode:'welcome'})})}catch(e){}}};
+   row(c,'Weekly email','The weekend lineup, once a week on Thursdays.',sw)}
+  // data
+  c=group('Your data');
+  {const cnt=el('small','','Counting…');const l=row(c,'Saved passes','',null);l.querySelector('.stl').appendChild(cnt);
+   sb.from('receipts').select('id',{count:'exact',head:true}).then(({count,error})=>{cnt.textContent=error?'':(count||0)+' saved'});
+   row(c,'Download my passes','A file with every receipt you have saved.',bt('Download','',async()=>{try{const {data,error}=await sb.from('receipts').select('title,data,created_at').eq('user_id',user.id).order('created_at',{ascending:false});if(error)throw error;
+     const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),email:user.email,passes:data||[]},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='splitsheet-passes.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Downloaded')}catch(e){toast('Could not download')}}));
+   row(c,'Delete all my passes','Removes every saved receipt. This cannot be undone.',bt('Delete passes','bad',async()=>{if(!confirm('Delete every saved pass? This cannot be undone.'))return;const {error}=await sb.from('receipts').delete().eq('user_id',user.id);toast(error?'Could not delete':'All saved passes deleted');if(!error){cnt.textContent='0 saved';try{LS.del('ss_recent')}catch(e){}}}))}
+  // danger
+  c=group('Delete account');c.classList.add('stdng');
+  {const cf=el('input','sin');cf.placeholder='Type DELETE';cf.setAttribute('aria-label','Type DELETE');
+   const ctl=el('div','stk');ctl.append(cf,bt('Delete account','bad',async()=>{if(cf.value.trim()!=='DELETE'){toast('Type DELETE first');return}
+     const {error}=await sb.rpc('delete_my_account');if(error){toast('Could not delete. Try again.');return}
+     LS.del('ss_pending');await sb.auth.signOut();go('/');toast('Account deleted')}));
+   row(c,'Delete my account','Permanently deletes your account and every saved pass.',ctl)}
+}
+const ADM={};
 function renderAcct(){
   [$('#acct'),pgEl&&pgEl.querySelector('.acct')].forEach(box=>{if(!box)return;box.hidden=false;box.textContent='';
     const ex=el('button','mp','Explore');ex.type='button';ex.onclick=()=>go('/explore');box.appendChild(ex);
@@ -1956,6 +2035,8 @@ function renderAcct(){
     const menu=el('div','menu');menu.hidden=true;menu.appendChild(el('small','',user.email||nm));
     const a1=el('button','','My passes'),a2=el('button','','Account settings'),out=el('button','','Sign out');a1.type=a2.type=out.type='button';
     a1.onclick=()=>{menu.hidden=true;go('/passes')};a2.onclick=()=>{menu.hidden=true;go('/account')};out.onclick=async()=>{menu.hidden=true;await sb.auth.signOut()};menu.append(a1,a2,out);
+    const addAdm=()=>{const ad=el('button','','Admin');ad.type='button';ad.onclick=()=>{menu.hidden=true;go('/admin')};menu.insertBefore(ad,out)};
+    if(ADM[user.id]===true)addAdm();else if(!(user.id in ADM))sb.rpc('is_admin').then(({data})=>{ADM[user.id]=data===true;if(data===true)addAdm()});
     av.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden};box.append(av,menu)})}
 document.addEventListener('click',e=>{document.querySelectorAll('.acct .menu').forEach(mn=>{if(!mn.hidden&&!e.target.closest('.acct'))mn.hidden=true})});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
