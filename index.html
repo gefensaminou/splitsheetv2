@@ -474,6 +474,9 @@ body.dark #edhint{background:#ECECE8;color:#0E0E10}
 .note.manual{display:grid;gap:3px;margin-top:8px;padding:9px 10px;border:2px solid #1A1A1A;border-radius:4px;background:#fff;color:#1A1A1A;font-size:12px;line-height:1.4}
 .note.manual b{font-size:12px;letter-spacing:.06em}
 .note.manual small{font-size:11px;opacity:.6}
+.note.manual .nbtn{justify-self:start;margin-top:4px;height:30px;padding:0 10px;border:2px solid currentColor;background:transparent;color:inherit;font-size:11px;letter-spacing:.06em;font-weight:700;cursor:pointer}
+.note.manual,.note.manual .nbtn{pointer-events:auto}
+.note.ok{font-weight:700;color:#1A1A1A}body.dark .note.ok{color:#ECECE8}
 body.dark .note.manual{background:#17171B;color:#ECECE8;border-color:#ECECE8}
 .read.busy{opacity:.85;cursor:progress}
 </style>
@@ -735,7 +738,7 @@ document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{
   const cv=$('#cv');cv.style.opacity='0';setTimeout(()=>{draw(false);cv.style.opacity='1'},220)});
 /* ---------- reading a ticket link ---------- */
 const RL='MAKE MY RECEIPT';let RBUSY=false;
-function manualNote(){const n=$('#note');n.className='note manual';n.textContent='';const b=document.createElement('b'),p=document.createElement('span'),sm=document.createElement('small');b.textContent="LET'S MAKE IT MANUALLY.";p.textContent="We couldn't pull the event details from this link. No worries, tap the receipt and fill it in yourself.";sm.textContent='Your link is still in the box.';n.append(b,p,sm)}
+function manualNote(){const n=$('#note');n.className='note manual';n.textContent='';const b=document.createElement('b'),p=document.createElement('span'),bt=document.createElement('button');b.textContent="! COULDN'T READ THIS LINK";p.textContent='Fill it in on the receipt yourself.';bt.type='button';bt.className='nbtn';bt.textContent='ENTER DETAILS →';bt.onclick=()=>{n.className='note';n.textContent='';const h=HIT.find(x=>x.id==='title');if(h){flashHl(h);openEd(h)}};n.append(b,p,bt)}
 async function read(){
   const raw=$('#link').value.trim(),note=$('#note'),btn=$('#read');if(!raw||RBUSY)return;note.className='note';
   let u;try{u=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)}catch(e){note.className='note bad';note.textContent='That does not look like a link.';return}
@@ -750,8 +753,8 @@ async function read(){
     E.url=u.href;E.pub=false;PUBOK=false;syncPub();genDone=false;
     toFields();toEditor();
     const gaps=[];if(!E.date)gaps.push('date');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');if(!E.tiers.length)gaps.push('ticket releases');
-    note.textContent=gaps.length?'Got most of it, but not the '+gaps.join(', ')+'. Add '+(gaps.length>1?'them':'it')+' below or under Edit more details.':'Got it. Check the receipt.';
-    redraw();trackGenerated(platformOf(u.href));ok=true;setTimeout(()=>{if(note.textContent.startsWith('Got'))note.textContent=''},4000)}
+    note.className='note ok';note.textContent=gaps.length?'✓ Receipt ready · missing '+gaps.join(', ')+', tap the receipt to add':'✓ Receipt ready · check the details';
+    redraw();trackGenerated(platformOf(u.href));ok=true;setTimeout(()=>{if(note.classList.contains('ok')){note.className='note';note.textContent=''}},4000)}
   catch(e){manualNote()}
   finally{RBUSY=false;btn.disabled=false;btn.classList.remove('busy');if(ok){btn.textContent='RECEIPT READY ✓';setTimeout(()=>{if(!RBUSY)btn.textContent=RL},1500)}else btn.textContent=RL}}
 $('#read').onclick=read;$('#link').addEventListener('input',()=>{const n=$('#note');if(n.classList.contains('manual')){n.className='note';n.textContent=''}});
