@@ -1456,6 +1456,7 @@ function rcStack(img){
   w.appendChild(el('span','tape'));return w}
 function renderSignin(box){
   const a=AUTH||{reason:'in'};
+  if(user&&!window.__inRec){setTimeout(()=>go('/'),0);return}
   const back=el('button','lnk bk','← Back');back.type='button';back.onclick=()=>go('/');box.appendChild(back);
   const g=el('div','signin'),card=el('div','ssm');buildAuth(card,a.reason,a.mode);g.appendChild(card);
   const f=el('figure','sirc');
@@ -2028,7 +2029,7 @@ const PGS={'/admin':'admin','/passes':'passes','/account':'account','/explore':'
 $('#plink').onclick=()=>go('/privacy');
 function go(p){if(location.pathname!==p)history.pushState({},'',p);route()}
 let sharedLoaded='';
-function route(){const path=location.pathname.replace(/\/+$/,'')||'/',k=PGS[path];logEv('pageview',null,path);if(!k){hidePg();const m=path.match(/^\/r\/([a-z0-9]{8,12})$/i);if(m&&sharedLoaded!==m[1].toLowerCase()){sharedLoaded=m[1].toLowerCase();loadShared(sharedLoaded)}return}showPg(k)}
+function route(){const path=location.pathname.replace(/\/+$/,'')||'/',k=PGS[path];if(path!=='/signin')window.__inRec=false;logEv('pageview',null,path);if(!k){hidePg();const m=path.match(/^\/r\/([a-z0-9]{8,12})$/i);if(m&&sharedLoaded!==m[1].toLowerCase()){sharedLoaded=m[1].toLowerCase();loadShared(sharedLoaded)}return}showPg(k)}
 function hidePg(){if(!pgEl)return;pgEl.remove();pgEl=null;document.body.style.display='';root.classList.remove('free');document.title=baseTitle;scrollTo(0,0);fit();setTimeout(fit,60);renderAcct()}
 function showPg(k){
   if(!pgEl){pgEl=el('div','pg');document.body.style.display='none';root.classList.add('free');document.documentElement.appendChild(pgEl)}
