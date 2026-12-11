@@ -30,6 +30,7 @@ html{--z:1}
 @media(min-width:861px){html:not(.free){overflow:hidden;height:100dvh}}
 body{zoom:var(--z);background:#E9E4D8;color:#1A1A1A;font-family:"Space Mono",ui-monospace,monospace;min-height:calc(100dvh / var(--z));transition:background .45s ease,color .45s ease}
 .logo{position:absolute;left:clamp(16px,4vw,48px);top:22px;display:flex;align-items:center;gap:10px;font:800 21px Manrope,system-ui,sans-serif}
+.logo{color:inherit;text-decoration:none;cursor:pointer}
 .logo i{width:14px;height:14px;background:#2340FF;border-radius:3px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:clamp(28px,6vw,80px);row-gap:22px;align-items:start;max-width:1240px;margin:0 auto;min-height:calc(100dvh / var(--z));align-content:center;padding:0 clamp(16px,4vw,48px)}
 main>.lc{display:contents}
@@ -264,7 +265,7 @@ body.dark .prow2 button:disabled:hover{background:transparent;color:#ECECE8}
 </style>
 </head>
 <body>
-<div class="logo"><i></i>splitsheet</div>
+<a class="logo" id="logo" href="/" aria-label="splitsheet home"><i></i>splitsheet</a>
 <div class="acct" id="acct" hidden></div>
 <button class="plink" id="plink" type="button">Privacy</button>
 <main>
@@ -751,6 +752,8 @@ async function ensurePrefs(){
   if(opt){try{const {data:ss}=await sb.auth.getSession();await fetch(SBURL+'/functions/v1/email-send',{method:'POST',headers:{'content-type':'application/json',apikey:SBKEY,authorization:'Bearer '+ss.session.access_token},body:JSON.stringify({mode:'welcome'})})}catch(e){}}}
 
 /* ----- pages: /passes and /account ----- */
+function resetAll(){loadSnap({});$('#link').value='';const n=$('#note');n.className='note';n.textContent='Works with Fatsoma, Skiddle, FIXR, DICE, Eventbrite and more.';$('#more').open=false;genDone=false;scrollTo(0,0);fit()}
+$('#logo').onclick=e=>{e.preventDefault();if(pgEl||location.pathname!=='/'){history.pushState({},'','/');route()}resetAll()};
 let pgEl=null;const baseTitle=document.title;
 const PGS={'/passes':'passes','/account':'account','/explore':'explore','/privacy':'privacy'};
 $('#plink').onclick=()=>go('/privacy');
@@ -761,7 +764,7 @@ function hidePg(){if(!pgEl)return;pgEl.remove();pgEl=null;document.body.style.di
 function showPg(k){
   if(!pgEl){pgEl=el('div','pg');document.body.style.display='none';root.classList.add('free');document.documentElement.appendChild(pgEl)}
   pgEl.className='pg'+(document.body.classList.contains('dark')?' dk':'');pgEl.textContent='';
-  const hd=el('div','hd'),lg=el('button','lg');lg.type='button';lg.appendChild(document.createElement('i'));lg.appendChild(document.createTextNode('splitsheet'));lg.onclick=()=>go('/');
+  const hd=el('div','hd'),lg=el('button','lg');lg.type='button';lg.appendChild(document.createElement('i'));lg.appendChild(document.createTextNode('splitsheet'));lg.onclick=()=>{go('/');resetAll()};
   const ac=el('div','acct');hd.append(lg,ac);const wrap=el('div','wrap');pgEl.append(hd,wrap);
   document.title=({passes:'My passes',account:'Account settings',explore:'Explore',privacy:'Privacy policy'}[k])+' · splitsheet';pgEl.scrollTop=0;renderAcct();wrap.classList.toggle('wide',k==='explore');
   if(k==='passes')renderPasses(wrap);else if(k==='explore')renderExplore(wrap);else if(k==='privacy')renderPrivacy(wrap);else renderAccount(wrap)}
