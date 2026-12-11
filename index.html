@@ -600,8 +600,7 @@ const GENRE_RULES=[[/\b(amapiano|afrobeats?|afro\s*beats?|bashment|dancehall)\b/
 const evText=D=>[D.name,D.desc||'',D.venue,D.organizer,D.performers.join(' '),D.tiers.map(t=>t.n).join(' ')].join(' ').replace(EMO,' ');
 function specAuto(D){const T=D.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknown')),t=T[0],txt=evText(D);
   let entry='';if(t)entry=t.a==='soldout'?'SOLD OUT':(t.p==='FREE'?'FREE ENTRY':t.p?'FROM '+t.p:'');
-  const g=GENRE_RULES.find(([re])=>re.test(txt));
-  return{entry,doors:D.doors||'TBC',age:D.age||'',genre:g?g[1]:''}}
+  return{entry,doors:D.doors||'TBC',age:D.age||'',genre:''}}
 function specRows(D){const a=specAuto(D),o=D.sp||{},r=[];
   if(tierCount(D)<2)r.push(['ENTRY',o.entry||a.entry]);
   if(D.doors)r.push(['DOORS',D.doors]);if(D.starts)r.push(['STARTS',D.starts]);if(!D.doors&&!D.starts)r.push(['TIME','TBC']);
