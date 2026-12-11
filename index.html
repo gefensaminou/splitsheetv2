@@ -1012,7 +1012,7 @@ function draw(withBg){
   x.save();x.shadowColor=C.shadow;x.shadowBlur=36;x.shadowOffsetY=10;x.fillStyle=C.paper;x.beginPath();x.moveTo(px,top);x.lineTo(px+pw,top);x.lineTo(px+pw,top+phh-zz);
   const n=24,sw=pw/n;for(let i=0;i<n;i++){x.lineTo(px+pw-sw*(i+.5),top+phh);x.lineTo(px+pw-sw*(i+1),top+phh-zz)}x.closePath();x.fill();x.restore();
   /* woven brand micro-text across the whole paper: cropping or painting over the footer leaves a visible patch */
-  {x.save();x.beginPath();x.rect(px,top,pw,phh-zz);x.clip();x.font='700 12px '+M;x.fillStyle=INK;x.globalAlpha=E.theme==='dark'?.17:.13;x.textBaseline='alphabetic';if('letterSpacing'in x)x.letterSpacing='1px';
+  if(!window.__ED){x.save();x.beginPath();x.rect(px,top,pw,phh-zz);x.clip();x.font='700 12px '+M;x.fillStyle=INK;x.globalAlpha=E.theme==='dark'?.17:.13;x.textBaseline='alphabetic';if('letterSpacing'in x)x.letterSpacing='1px';
    const dg=Math.hypot(W,H),unit='SPLITSHEET.CO.UK   ';x.translate(W/2,H/2);x.rotate(-.3-PSEED*.12);let sp='';while(x.measureText(sp).width<dg*1.1)sp+=unit;
    const off=Math.floor(PSEED*unit.length*7);let r=0;for(let yy=-dg/2;yy<dg/2;yy+=16,r++)x.fillText(sp,-dg/2-((r*37+off)%90),yy);x.restore();x.globalAlpha=1}
   HIT=[];SHOWN=new Set();items.forEach(it=>{x.globalAlpha=SM.has(it.key)?.42:1;it.fn(top+PAD+it.y);if(it.key){HIT.push({ex:it.ex,mv:DEFAULT_ORDER.includes(it.key),key:it.key,id:it.id,y0:top+PAD+it.y,y1:top+PAD+it.y+it.h});SHOWN.add(it.key)}});x.globalAlpha=1;
@@ -1429,7 +1429,7 @@ function openEd(h,evt){
   if(ED.id===h.id&&ED.els.length){const f=ED.focus&&ED.focus(evt,h);return}
   const id0=h.id;closeEd();h=HIT.find(x=>x.id===id0)||(id0.indexOf('tier:')===0?HIT.find(x=>x.key==='tiers'):null);if(!h)return;
   if(h.key==='tiers'){EDT=true;draw(false);h=HIT.find(x=>x.id==='tiers-edit');if(!h)return}
-  ED.id=h.id;ED.key=h.key;showTag(h);try{localStorage.setItem('ss_hint2','1')}catch(e){}hideHint();
+  ED.id=h.id;ED.key=h.key;window.__ED=1;redraw();showTag(h);try{localStorage.setItem('ss_hint2','1')}catch(e){}hideHint();
   if(h.id==='title')buildTitle();
   else if(h.id==='ln')buildVenue(evt,h);
   else if(h.id==='status'){cycleStatus();return updChips()}
@@ -1448,7 +1448,7 @@ function hideHint(){const t=$('#edhint');if(t)t.hidden=true}
 function closeEd(){hideTag();
   if(!ED.id&&!ED.els.length)return;
   const wasTitle=ED.id==='title';
-  ED.els.forEach(e=>e.remove());ED.els=[];ED.layout=null;ED.focus=null;ED.id=ED.key=null;
+  ED.els.forEach(e=>e.remove());ED.els=[];ED.layout=null;ED.focus=null;ED.id=ED.key=null;if(window.__ED){window.__ED=0;redraw()}
   const ao=document.activeElement;if(ao&&ao!==document.body&&ao.blur&&$('#ov').contains(ao))ao.blur();
   if(wasTitle){E.name=E.name.replace(/\s+/g,' ').trim();E.hide=E.hide||{};if(E.name&&!E.hide.emoji&&!hasEmo(E.name))E.name+=' '+pickEmoji(E);toFields()}
   let need=true;if(EDT){EDT=false;E.tiers=E.tiers.filter(t=>t.n||t.p)}
