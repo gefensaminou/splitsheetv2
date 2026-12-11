@@ -406,6 +406,24 @@ body.dark .oe[type=time],body.dark .oe[type=date]{color-scheme:dark}
 .hbtns button:disabled{opacity:.3;cursor:not-allowed}
 body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
 @media(max-width:860px){.hbtns{margin-top:0}}
+
+.dsgb{display:none}
+@media(max-width:860px){
+  body:not(.has) .tools{display:none}
+  body.has h1{display:none}
+  body.has main{padding-top:70px}
+  .tools{flex-wrap:wrap;gap:8px;margin-top:12px}
+  .taphint{display:none!important}
+  .tools .hbtns .tx{display:none}
+  .hbtns button{width:40px;padding:0;font-size:16px}
+  .dsgb{display:block;height:36px;padding:0 14px;border:2px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:12px;letter-spacing:.08em;font-weight:700}
+  .dsgb[aria-expanded=true]{background:#1A1A1A;color:#FBF9F3}
+  body.dark .dsgb{border-color:#ECECE8;color:#ECECE8}body.dark .dsgb[aria-expanded=true]{background:#ECECE8;color:#0E0E10}
+  .dsg{display:none;order:9;flex:1 1 100%;gap:10px 18px;flex-wrap:wrap;padding:12px;border:2px dashed #1A1A1A66}
+  .dsg.open{display:flex}
+  .dsg .seg{margin:0}
+  .addwrap{margin-left:auto}
+}
 </style>
 </head>
 <body>
@@ -422,9 +440,9 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
     </div>
     <div class="tools">
       <div class="taphint">Tap a line to type. Hold it to drag.</div>
-      <div class="seg"><span>PAPER</span><button type="button" data-th="light" aria-pressed="true">WHITE</button><button type="button" data-th="dark" aria-pressed="false">DARK</button></div>
-      <div class="seg"><span>SIZE</span><button type="button" data-sz="receipt" aria-pressed="true">POST 1:1</button><button type="button" data-sz="story" aria-pressed="false">STORY 9:16</button></div>
-      <div class="hbtns"><button type="button" id="undo" disabled aria-label="Undo">↶ UNDO</button><button type="button" id="redo" disabled aria-label="Redo">↷ REDO</button></div>
+      <div class="dsg" id="dsg"><div class="seg"><span>PAPER</span><button type="button" data-th="light" aria-pressed="true">WHITE</button><button type="button" data-th="dark" aria-pressed="false">DARK</button></div>
+      <div class="seg"><span>SIZE</span><button type="button" data-sz="receipt" aria-pressed="true">POST 1:1</button><button type="button" data-sz="story" aria-pressed="false">STORY 9:16</button></div></div>
+      <button type="button" id="dsgBtn" class="dsgb" aria-expanded="false">DESIGN</button><div class="hbtns"><button type="button" id="undo" disabled aria-label="Undo">↶<span class="tx"> UNDO</span></button><button type="button" id="redo" disabled aria-label="Redo">↷<span class="tx"> REDO</span></button></div>
       <div class="addwrap"><button type="button" id="addLine" class="addl" aria-expanded="false">+ ADD A LINE</button><div id="addMenu" class="addmenu" hidden></div></div>
     </div>
     <div class="dock">
@@ -596,7 +614,7 @@ function histTrack(){if(HS.busy)return;const j=JSON.stringify(snap());if(HS.cur=
 function histBtns(){const u=$('#undo'),r=$('#redo');if(u)u.disabled=!HS.undo.length;if(r)r.disabled=!HS.redo.length}
 function histGo(from,to){if(!HS[from].length)return;try{closeEd()}catch(e){}HS[to].push(HS.cur);HS.cur=HS[from].pop();HS.busy=true;const keep=E.size,sc=E.sizeChosen,n=$('#note').textContent,nc=$('#note').className;
   loadSnap(JSON.parse(HS.cur));E.size=keep;E.sizeChosen=sc;$('#note').textContent=n;$('#note').className=nc;HS.busy=false;HS.t=0;histBtns()}
-let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);histTrack();{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=$('#save').disabled=$('#wa').disabled=!E.name.trim()})};
+let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);window.__syncHas&&window.__syncHas();histTrack();{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=$('#save').disabled=$('#wa').disabled=!E.name.trim()})};
 /* ---------- the four boxes ---------- */
 function fromFields(){document.querySelectorAll('[data-k]').forEach(el=>{E[el.dataset.k]=el.value.trim()})}
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{fromFields();redraw()}));
@@ -1235,7 +1253,13 @@ $('#save').onclick=saveNow;$('#wa').onclick=shareWA;
 renderRecent();renderAcct();addEventListener('popstate',route);route();
 if(document.readyState==='complete')initAuth();else addEventListener('load',initAuth);
 
-renderTiers();draw(false);fit();
+
+{const stg=$('#stage')||document.querySelector('.stage');let was=false;
+ window.__syncHas=()=>{const h=!!E.name.trim();document.body.classList.toggle('has',h);
+  if(h&&!was&&matchMedia('(max-width:860px)').matches&&stg){setTimeout(()=>{const r=stg.getBoundingClientRect();if(r.top>innerHeight*.55||r.top<60)scrollTo({top:scrollY+r.top-130,behavior:'smooth'})},250)}
+  was=h};
+ const b=$('#dsgBtn');b.onclick=()=>{const o=$('#dsg').classList.toggle('open');b.setAttribute('aria-expanded',String(o))}}
+renderTiers();draw(false);fit();window.__syncHas();
 if(document.fonts&&document.fonts.load){Promise.all(["900 128px 'Big Shoulders Display'","700 32px 'Space Mono'","400 32px 'Space Mono'"].map(f=>document.fonts.load(f))).then(redraw).catch(()=>{});document.fonts.ready.then(redraw)}
 })();
 </script>
