@@ -687,6 +687,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
   .rdy .rk{flex:none;width:28px;height:28px;border-radius:50%;background:#2E9E5B;display:grid;place-items:center}
   .rdy .rk svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
   .rdy .rt{flex:1;min-width:0}.rdy .rt b{display:block;font:700 14px "Space Mono",monospace}.rdy .rt small{display:block;font-size:11px;opacity:.7;line-height:1.3;margin-top:2px}
+  .rdy button[hidden]{display:none}
   .rdy button{flex:none;border:0;background:transparent;color:inherit;font:700 11px "Space Mono",monospace;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
   body.has .tools{display:none}
   body.has .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#E9E4D8;border-top:2px solid #1A1A1A22}
@@ -1725,7 +1726,7 @@ $('#save').onclick=saveNow;$('#wa').onclick=shareWA;
  document.addEventListener('pointerdown',e=>{if((bd.classList.contains('sh-design')||bd.classList.contains('sh-more'))&&!e.target.closest('.tools,#tabbar,.addmenu'))closeSh()},true);
  $('#noLink').onclick=()=>{window.__started=true;window.__syncHas();redraw();setTimeout(()=>{const h=HIT.find(x=>x.id==='title');if(h){try{flashHl(h)}catch(e){}openEd(h)}},450)};
  $('#rdyChg').onclick=()=>{bd.classList.add('chg');const l=$('#link');if(l){l.focus();try{l.select()}catch(e){}}};
- const upd=()=>{const rb=document.querySelector('#rdy .rt b');if(rb)rb.textContent=E.name.trim()?'Receipt ready':'Start your receipt';const sub=$('#rdySub');if(sub)sub.textContent=E.url?'Your event details have been imported.':'Tap the receipt to edit any line.';if(!bd.classList.contains('has')||document.activeElement!==$('#link'))bd.classList.remove('chg')};
+ const upd=()=>{const cb=$('#rdyChg');if(cb)cb.hidden=!E.url;const rb=document.querySelector('#rdy .rt b');if(rb)rb.textContent=E.name.trim()?'Receipt ready':'Start your receipt';const sub=$('#rdySub');if(sub)sub.textContent=E.url?'Your event details have been imported.':'Tap the receipt to edit any line.';if(!bd.classList.contains('has')||document.activeElement!==$('#link'))bd.classList.remove('chg')};
  const _s=window.__syncHas;window.__syncHas=()=>{_s();upd()};upd();
  addEventListener('resize',()=>{if(!mob())closeSh()})})();
 {const ts=$('#thmSlot');if(ts&&window.__themeBtn)ts.replaceWith(window.__themeBtn())}
