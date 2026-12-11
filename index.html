@@ -700,8 +700,8 @@ const HS={undo:[],redo:[],cur:null,t:0,busy:false};
 function histTrack(){if(HS.busy)return;const j=JSON.stringify(snap());if(HS.cur===null){HS.cur=j;return}if(j===HS.cur)return;const now=Date.now();
   if(now-HS.t>700||!HS.undo.length){HS.undo.push(HS.cur);if(HS.undo.length>60)HS.undo.shift()}HS.t=now;HS.cur=j;HS.redo=[];histBtns()}
 function histBtns(){const u=$('#undo'),r=$('#redo');if(u)u.disabled=!HS.undo.length;if(r){r.disabled=!HS.redo.length;r.classList.toggle('off',!HS.redo.length)}}
-function histGo(from,to){if(!HS[from].length)return;try{closeEd()}catch(e){}HS[to].push(HS.cur);HS.cur=HS[from].pop();HS.busy=true;const keep=E.size,sc=E.sizeChosen,n=$('#note').textContent,nc=$('#note').className;
-  loadSnap(JSON.parse(HS.cur));E.size=keep;E.sizeChosen=sc;$('#note').textContent=n;$('#note').className=nc;HS.busy=false;HS.t=0;histBtns()}
+function histGo(from,to){if(!HS[from].length)return;try{closeEd()}catch(e){}HS[to].push(HS.cur);HS.cur=HS[from].pop();HS.busy=true;window.__noZ=1;const keep=E.size,sc=E.sizeChosen,n=$('#note').textContent,nc=$('#note').className;
+  loadSnap(JSON.parse(HS.cur));E.size=keep;E.sizeChosen=sc;$('#note').textContent=n;$('#note').className=nc;HS.busy=false;window.__noZ=0;HS.t=0;histBtns()}
 let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);window.__syncHas&&window.__syncHas();{const c=$('#cv');document.documentElement.style.setProperty('--ar',(c.width/c.height).toFixed(4));fitStage()}histTrack();{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=$('#save').disabled=$('#wa').disabled=!E.name.trim()})};
 /* ---------- the four boxes ---------- */
 function fromFields(){document.querySelectorAll('[data-k]').forEach(el=>{E[el.dataset.k]=el.value.trim()})}
@@ -713,7 +713,7 @@ function renderTiers(){const box=$('#tiers');box.textContent='';
   E.tiers.forEach((t,i)=>{const r=document.createElement('div');r.className='tr';
     const n=document.createElement('input'),p=document.createElement('input'),a=document.createElement('select'),d=document.createElement('button');
     n.value=t.n;n.placeholder='Release name';n.maxLength=60;p.value=t.p;p.placeholder='£8';p.maxLength=10;
-    [['in','Open'],['limited','Limited'],['soldout','Sold out'],['unknown','Not sure']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;a.appendChild(o)});a.value=t.a||'unknown';
+    [['in','Open'],['soldout','Sold out']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;a.appendChild(o)});a.value=t.a==='soldout'?'soldout':'in';
     d.type='button';d.textContent='×';d.setAttribute('aria-label','Remove this release');
     n.oninput=()=>{t.n=n.value;redraw()};p.oninput=()=>{t.p=p.value.trim();redraw()};a.onchange=()=>{t.a=a.value;redraw()};
     d.onclick=()=>{E.tiers.splice(i,1);renderTiers();redraw()};
@@ -750,12 +750,12 @@ async function read(){
     btn.textContent='BUILDING RECEIPT…';
     E.name=cutName(d.name,108);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.venue=trim(d.venue,80);E.city=trim(d.city,80);E.date=trim(d.date,10);
     E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
-    E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,60),p:trim(t.p,10),a:['soldout','limited','in'].includes(t.a)?t.a:'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
+    E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,60),p:trim(t.p,10),a:t.a==='soldout'?'soldout':t.a==='limited'||t.a==='in'?'in':'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
     E.url=u.href;E.pub=false;PUBOK=false;syncPub();genDone=false;
     toFields();toEditor();
     const gaps=[];if(!E.date)gaps.push('date');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');if(!E.tiers.length)gaps.push('ticket releases');
     note.className='note ok';note.textContent=gaps.length?'✓ Receipt ready · missing '+gaps.join(', ')+', tap the receipt to add':'✓ Receipt ready · check the details';
-    redraw();trackGenerated(platformOf(u.href));ok=true;setTimeout(()=>{if(note.classList.contains('ok')){note.className='note';note.textContent=''}},4000)}
+    redraw();setTimeout(()=>window.__unlockFit&&window.__unlockFit(),60);trackGenerated(platformOf(u.href));ok=true;setTimeout(()=>{if(note.classList.contains('ok')){note.className='note';note.textContent=''}},4000)}
   catch(e){manualNote()}
   finally{RBUSY=false;btn.disabled=false;btn.classList.remove('busy');if(ok){btn.textContent='RECEIPT READY ✓';setTimeout(()=>{if(!RBUSY)btn.textContent=RL},1500)}else btn.textContent=RL}}
 $('#read').onclick=read;$('#link').addEventListener('input',()=>{const n=$('#note');if(n.classList.contains('manual')){n.className='note';n.textContent=''}});
@@ -777,19 +777,22 @@ function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.sty
   const dock=$('.dock'),dh=dock?dock.offsetHeight:80,top=st.getBoundingClientRect().top+scrollY,ar=parseFloat(getComputedStyle(root).getPropertyValue('--ar'))||.55,avail=innerHeight-top-dh-12,pw=st.parentElement.clientWidth;
   st.style.setProperty('--sw',Math.max(160,Math.min(372,pw,avail*ar))+'px')}
 window.__fitStage=fitStage;
-function fit(){
+let zLock=false;
+function fit(force){
+  if(force===true||(force&&force.type)){zLock=false}else if(zLock)return;
   if(innerWidth<=860){root.style.setProperty('--z','1');zNow=1;fitStage();return}
   if(document.body.style.display==='none')return;
   root.style.setProperty('--z','1');
   const h1=$('h1').getBoundingClientRect(),bx=$('.foot').getBoundingClientRect(),st=$('.stage').getBoundingClientRect();
   const need=Math.max(bx.bottom,st.bottom)-Math.min(h1.top,st.top);
   const z=Math.max(.6,Math.min(1.5,(innerHeight-108)/need*.9));
-  zNow=Math.round(z*100)/100;root.style.setProperty('--z',String(zNow))}
+  zNow=Math.round(z*100)/100;root.style.setProperty('--z',String(zNow));if(document.body.classList.contains('has'))zLock=true}
+window.__unlockFit=()=>{zLock=false;fit(true)};
 addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>fitStage());['.box','.tools','.dock'].forEach(q=>{const e=document.querySelector(q);if(e)ro.observe(e)})}
 fit();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(fit,50));
-setTimeout(fit,400);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(()=>fit(true),50));
+setTimeout(()=>fit(true),400);
 
 /* ---------- recent receipts (this device) + account ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -800,7 +803,7 @@ function makeEntry(){const d=snap();return{id:hash(JSON.stringify({...d,theme:''
 function addRecent(en){const l=LS.get('ss_recent',[]).filter(x=>x.id!==en.id);l.unshift(en);LS.set('ss_recent',l.slice(0,5));renderRecent()}
 function loadSnap(d){Object.assign(E,{order:[],hide:{},url:'',pub:false,name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:false,desc:''},d||{});
   E.theme=(d&&d.theme)||E.theme;document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===E.theme)));
-  toFields();toEditor();$('#note').className='note';$('#note').textContent='Loaded. Check the receipt.';draw(false);redraw();fit()}
+  toFields();toEditor();$('#note').className='note';$('#note').textContent='Loaded. Check the receipt.';draw(false);redraw();fit(!window.__noZ)}
 function renderRecent(){const box=$('#recent'),l=LS.get('ss_recent',[]).slice(0,3);box.textContent='';box.hidden=!l.length;if(!l.length)return;
   const lab=document.createElement('span');lab.textContent='RECENT';box.appendChild(lab);
   l.forEach(en=>{const b=document.createElement('button');b.type='button';b.textContent=en.title||'Untitled';b.title=en.title||'';b.onclick=()=>loadSnap(en.d);box.appendChild(b)});fit()}
@@ -1097,14 +1100,14 @@ function buildTime(){
     [l1,l2,i1,i2].forEach(e=>{e.style.fontSize=f;e.style.lineHeight='1'});i1.style.textAlign=i2.style.textAlign='left'};
   ED.focus=()=>{i1.focus()};layoutEd();i1.focus()}
 /* ticket releases: the whole block turns into rows you can type in */
-const TS={in:'OPEN',limited:'LTD',soldout:'SOLD',unknown:'?'},TN=['in','limited','soldout','unknown'];
+const TS={in:'OPEN',limited:'OPEN',soldout:'SOLD',unknown:'OPEN'};
 function buildTiers(){
   const rows=[];
   function mkAll(){ED.els.forEach(e=>e.remove());ED.els=[];rows.length=0;
     const bg=ovEl('div','ob');rows.push({bg});
     E.tiers.forEach((t,i)=>{
       const n=ovEl('input','of'),p=ovEl('input','or'),s=ovEl('button','tb'),x=ovEl('button','tx');
-      n.value=t.n;n.placeholder='RELEASE NAME';n.maxLength=60;p.value=t.p;p.placeholder='£8';p.maxLength=10;s.type=x.type='button';s.textContent=TS[t.a||'unknown']||'?';x.textContent='✕';x.setAttribute('aria-label','Remove this release');
+      n.value=t.n;n.placeholder='RELEASE NAME';n.maxLength=60;p.value=t.p;p.placeholder='£8';p.maxLength=10;s.type=x.type='button';s.textContent=TS[t.a||'unknown']||'OPEN';x.textContent='✕';x.setAttribute('aria-label','Remove this release');
       n.oninput=()=>{t.n=n.value;redraw()};p.oninput=()=>{t.p=p.value.trim();redraw()};
       s.onclick=()=>{t.a=t.a==='soldout'?'in':'soldout';s.textContent=TS[t.a];redraw()};
       x.onclick=()=>{E.tiers.splice(i,1);mkAll();draw(false)};
