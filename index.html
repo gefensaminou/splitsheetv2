@@ -60,7 +60,7 @@ button{font:700 15px "Space Mono",monospace;cursor:pointer;border-radius:4px}
 .print{margin-top:18px;width:100%;height:58px;border:2px solid #1A1A1A;background:#1A1A1A;color:#FBF9F3;font-size:17px;letter-spacing:.06em}
 .print:disabled{opacity:.35;cursor:not-allowed}
 .print:disabled:hover{background:#1A1A1A}
-.stage{grid-column:2;grid-row:2;width:100%;justify-self:center;position:sticky;top:24px;align-self:center}
+.stage{grid-column:2;grid-row:2;width:100%;justify-self:center;position:sticky;top:24px;align-self:start}
 .stage canvas{display:block;width:100%;height:auto;}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:80px;padding-bottom:40px;align-content:start}.stage{grid-column:1;grid-row:3;position:static;width:min(320px,100%)}}
 
@@ -281,7 +281,7 @@ body.dark .dock button.wa:hover{background:#ECECE8;color:#0E0E10}
 .foot .recent{margin-top:0;margin-bottom:10px}
 .foot .chk{display:flex;gap:8px;align-items:center;font-size:12px;margin:6px 0}
 .foot .warn{margin-top:8px}
-.stage{grid-column:2;grid-row:2 / span 4;align-self:center}
+.stage{grid-column:2;grid-row:2 / span 4;align-self:start}
 .cvw{position:relative}
 .stage canvas{cursor:pointer}
 #hl{position:absolute;border:2px dashed #2340FF;background:#2340FF14;border-radius:3px;pointer-events:none;box-sizing:border-box}
@@ -773,7 +773,7 @@ $('#print').onclick=()=>{exportPng(E.size).then(async b=>{
 if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)$('#hint').hidden=false;
 /* ---------- fit the whole page to the screen on desktop, no scrolling ---------- */
 const root=document.documentElement;let zNow=1;
-function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.style.removeProperty('--sw');return}
+function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.style.removeProperty('--sw');st.style.marginTop=(-110/1080*st.clientWidth).toFixed(1)+'px';return}st.style.removeProperty('margin-top');
   const dock=$('.dock'),dh=dock?dock.offsetHeight:80,top=st.getBoundingClientRect().top+scrollY,ar=parseFloat(getComputedStyle(root).getPropertyValue('--ar'))||.55,avail=innerHeight-top-dh-12,pw=st.parentElement.clientWidth;
   st.style.setProperty('--sw',Math.max(160,Math.min(372,pw,avail*ar))+'px')}
 window.__fitStage=fitStage;
@@ -786,7 +786,7 @@ function fit(force){
   const h1=$('h1').getBoundingClientRect(),bx=$('.foot').getBoundingClientRect(),st=$('.stage').getBoundingClientRect();
   const need=Math.max(bx.bottom,st.bottom)-Math.min(h1.top,st.top);
   const z=Math.max(.6,Math.min(1.5,(innerHeight-108)/need*.9));
-  zNow=Math.round(z*100)/100;root.style.setProperty('--z',String(zNow));if(document.body.classList.contains('has'))zLock=true}
+  zNow=Math.round(z*100)/100;root.style.setProperty('--z',String(zNow));fitStage();if(document.body.classList.contains('has'))zLock=true}
 window.__unlockFit=()=>{zLock=false;fit(true)};
 addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>fitStage());['.box','.tools','.dock'].forEach(q=>{const e=document.querySelector(q);if(e)ro.observe(e)})}
