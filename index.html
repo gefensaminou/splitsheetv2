@@ -1511,7 +1511,7 @@ addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=
   const hide2=()=>{hide();try{localStorage.setItem('ss_hint2','1')}catch(e){}};
   $('#introOk').onclick=()=>{if(st<T.length-1)show(st+1);else hide2()};$('#introSkip').onclick=hide2;intro.addEventListener('click',e=>{if(e.target===intro)hide2()});
   $('#how').onclick=()=>{show(0);intro.hidden=false};
-  if(!seen())setTimeout(()=>{intro.hidden=false},500)}
+  const tryShow=()=>{if(!seen()&&document.body.classList.contains('has')&&intro.hidden)setTimeout(()=>{if(document.body.classList.contains('has')&&!seen())intro.hidden=false},600)};window.__tip=tryShow}
 /* ---------- export: the receipt as is, or on a 9:16 story canvas ---------- */
 function exportPng(size){return new Promise(res=>{
   const story=size==='story',W=1080,Hh=story?1920:1080;
@@ -1726,11 +1726,11 @@ if(document.readyState==='complete')initAuth();else addEventListener('load',init
 
 
 {const stg=$('#stage')||document.querySelector('.stage');let was=false;
- window.__syncHas=()=>{const h=!!E.name.trim();document.body.classList.toggle('has',h);
+ window.__syncHas=()=>{const h=!!E.name.trim();document.body.classList.toggle('has',h);if(h&&window.__tip)window.__tip();
   if(h&&!was&&matchMedia('(max-width:860px)').matches)scrollTo(0,0);
   if(h&&!was&&typeof HIT!=='undefined'&&HIT.length)setTimeout(()=>{try{flashHl(HIT[0])}catch(e){}},700);
   was=h;setTimeout(()=>window.__fitStage&&window.__fitStage(),0)};
- window.__hint=()=>{let seen=false;try{seen=localStorage.getItem('ss_hint2')==='1'}catch(e){}if(seen)return;setTimeout(()=>{const t=$('#edhint');if(!t)return;try{if(localStorage.getItem('ss_hint2')==='1')return}catch(e){}if(!$('#intro').hidden)return;t.hidden=false;t.classList.remove('go');void t.offsetWidth;t.classList.add('go');setTimeout(()=>{t.hidden=true},8000)},1800)};
+ window.__hint=()=>{let seen=false;try{seen=localStorage.getItem('ss_hint2')==='1'}catch(e){}if(seen)return;setTimeout(()=>{const t=$('#edhint');if(!t)return;try{if(localStorage.getItem('ss_hint2')==='1')return}catch(e){}if(!$('#intro').hidden||!document.body.classList.contains('has'))return;t.hidden=false;t.classList.remove('go');void t.offsetWidth;t.classList.add('go');setTimeout(()=>{t.hidden=true},8000)},1800)};
 
  const b=$('#dsgBtn');b.onclick=()=>{const o=$('#dsg').classList.toggle('open');b.setAttribute('aria-expanded',String(o))}}
 renderTiers();draw(false);fit();window.__syncHas();syncPub();window.__hint();{const c=$('#cv');document.documentElement.style.setProperty('--ar',(c.width/c.height).toFixed(4))}
