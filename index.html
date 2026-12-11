@@ -391,6 +391,11 @@ body.dark .oe[type=time],body.dark .oe[type=date]{color-scheme:dark}
 #intro li b{background:#1A1A1A;color:#FBF9F3;padding:1px 6px;border-radius:3px;font-size:12px;letter-spacing:.06em;margin-right:4px}
 #intro button{margin-top:18px;width:100%;height:50px;border:2px solid #1A1A1A;background:#2340FF;color:#fff;font-size:15px;letter-spacing:.08em}
 @media(max-width:860px){.stage{width:min(520px,100%)}.chip{width:28px;height:28px}}
+.hbtns{display:flex;gap:8px;margin-top:12px}
+.hbtns button{height:36px;padding:0 12px;border:2px solid #1A1A1A99;background:transparent;color:#1A1A1A;font-size:12px;letter-spacing:.06em}
+.hbtns button:disabled{opacity:.3;cursor:not-allowed}
+body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
+@media(max-width:860px){.hbtns{margin-top:0}}
 </style>
 </head>
 <body>
@@ -409,6 +414,7 @@ body.dark .oe[type=time],body.dark .oe[type=date]{color-scheme:dark}
       <div class="taphint">Tap a line to type. Hold it to drag.</div>
       <div class="seg"><span>PAPER</span><button type="button" data-th="light" aria-pressed="true">WHITE</button><button type="button" data-th="dark" aria-pressed="false">DARK</button></div>
       <div class="seg"><span>SIZE</span><button type="button" data-sz="receipt" aria-pressed="true">POST 1:1</button><button type="button" data-sz="story" aria-pressed="false">STORY 9:16</button></div>
+      <div class="hbtns"><button type="button" id="undo" disabled aria-label="Undo">↶ UNDO</button><button type="button" id="redo" disabled aria-label="Redo">↷ REDO</button></div>
       <div class="addwrap"><button type="button" id="addLine" class="addl" aria-expanded="false">+ ADD A LINE</button><div id="addMenu" class="addmenu" hidden></div></div>
     </div>
     <div class="dock">
@@ -575,7 +581,13 @@ function draw(withBg){
   const unit='SPLITSHEET.CO.UK     ';let sp='';while(x.measureText(sp).width<phh+40&&sp.length<600)sp+=unit;x.fillText(sp,0,0);x.restore();x.globalAlpha=1;
   if(!withBg)uiSync();
 }
-let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=$('#save').disabled=$('#wa').disabled=!E.name.trim()})};
+const HS={undo:[],redo:[],cur:null,t:0,busy:false};
+function histTrack(){if(HS.busy)return;const j=JSON.stringify(snap());if(HS.cur===null){HS.cur=j;return}if(j===HS.cur)return;const now=Date.now();
+  if(now-HS.t>700||!HS.undo.length){HS.undo.push(HS.cur);if(HS.undo.length>60)HS.undo.shift()}HS.t=now;HS.cur=j;HS.redo=[];histBtns()}
+function histBtns(){const u=$('#undo'),r=$('#redo');if(u)u.disabled=!HS.undo.length;if(r)r.disabled=!HS.redo.length}
+function histGo(from,to){if(!HS[from].length)return;try{closeEd()}catch(e){}HS[to].push(HS.cur);HS.cur=HS[from].pop();HS.busy=true;const keep=E.size,sc=E.sizeChosen,n=$('#note').textContent,nc=$('#note').className;
+  loadSnap(JSON.parse(HS.cur));E.size=keep;E.sizeChosen=sc;$('#note').textContent=n;$('#note').className=nc;HS.busy=false;HS.t=0;histBtns()}
+let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);histTrack();{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=$('#save').disabled=$('#wa').disabled=!E.name.trim()})};
 /* ---------- the four boxes ---------- */
 function fromFields(){document.querySelectorAll('[data-k]').forEach(el=>{E[el.dataset.k]=el.value.trim()})}
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{fromFields();redraw()}));
@@ -967,7 +979,7 @@ function buildTiers(){
       [r.n,r.p].forEach(e=>{e.style.fontSize=f;e.style.lineHeight='1'});r.p.style.textAlign='right';yy+=64})};
   ED.focus=()=>{const f=ED.els.find(e=>e.tagName==='INPUT');f&&f.focus()};
   mkAll();const f=ED.els.find(e=>e.tagName==='INPUT');if(f&&E.tiers.length&&!E.tiers[0].n&&!E.tiers[0].p)f.focus()}
-function cycleStatus(){const o=['','soldout','final','almost'],c=o.indexOf(E.statusOv==='none'?'':E.statusOv);E.statusOv=o[(c+1)%o.length];E.hide=E.hide||{};E.hide.status=false;toEditor();draw(false)}
+function cycleStatus(){setTimeout(redraw,0);const o=['','soldout','final','almost'],c=o.indexOf(E.statusOv==='none'?'':E.statusOv);E.statusOv=o[(c+1)%o.length];E.hide=E.hide||{};E.hide.status=false;toEditor();draw(false)}
 /* the little ✕ and drag-dots that sit in the margins of the line you're on */
 function chipHit(){return(ED.id&&HIT.find(x=>x.id===ED.id))||(!isTouch&&HOVER&&HIT.find(x=>x.id===HOVER))||null}
 function updChips(){const rm=$('#rmchip'),gr=$('#grip'),h=chipHit(),cv=$('#cv');
@@ -1038,6 +1050,8 @@ $('#grip').addEventListener('pointermove',e=>{if(DR.on)dragMove(e.clientY)});
 $('#grip').addEventListener('pointerup',()=>{if(DR.on)dragEnd()});
 $('#grip').addEventListener('pointercancel',()=>{if(DR.on)dragEnd()});
 function uiSync(){refreshAdd();layoutEd();updChips();refreshHl()}
+$('#undo').onclick=()=>histGo('undo','redo');$('#redo').onclick=()=>histGo('redo','undo');
+addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=='z')return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;e.preventDefault();e.shiftKey?histGo('redo','undo'):histGo('undo','redo')});
 /* ---------- first-time tips ---------- */
 {const intro=$('#intro');document.documentElement.appendChild(intro);const KEY='ss_intro_v2';
   const seen=()=>{try{return localStorage.getItem(KEY)}catch(e){return'1'}};
