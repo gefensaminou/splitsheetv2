@@ -792,7 +792,8 @@ $('#print').onclick=()=>{exportPng(E.size).then(async b=>{
 if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)$('#hint').hidden=false;
 /* ---------- fit the whole page to the screen on desktop, no scrolling ---------- */
 const root=document.documentElement;let zNow=1;
-function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.style.removeProperty('--sw');const z=zNow||1,cv=$('#cv'),mr=$('main').getBoundingClientRect().right,x0=mr+28,x1=innerWidth-190,aw=Math.max(240,x1-x0),ah=innerHeight-120,ph=Math.max(1,cv.height-220),sc=Math.min(aw/1080,ah/ph,.62),sw=1080*sc,cx=(x0+x1)/2,cy=72+(innerHeight-72-16)/2;
+function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.style.removeProperty('--sw');const z=zNow||1,cv=$('#cv'),mn=$('main'),cw=mn.getBoundingClientRect().width,gap=8*z,ah=innerHeight-120,ph=Math.max(1,cv.height-220),sc=Math.max(.2,Math.min((innerWidth-150-48-cw-gap)/1080,ah/ph,.62)),sw=1080*sc,L=Math.max(16,(innerWidth-150*.4-(cw+gap+sw))/2),cy=72+(innerHeight-72-16)/2;
+    mn.style.marginLeft=(L/z).toFixed(1)+'px';const cx=L+cw+gap+sw/2;
     st.style.position='fixed';st.style.margin='0';st.style.width=(sw/z).toFixed(1)+'px';st.style.left=((cx-sw/2)/z).toFixed(1)+'px';st.style.top=((cy-cv.height*sc/2)/z).toFixed(1)+'px';st.style.bottom='auto';st.style.right='auto';return}['position','left','top','right','bottom','width','margin'].forEach(p=>st.style.removeProperty(p));st.style.removeProperty('margin-top');st.style.removeProperty('margin-bottom');
   const dock=$('.dock'),dh=dock?dock.offsetHeight:80,top=st.getBoundingClientRect().top+scrollY,ar=parseFloat(getComputedStyle(root).getPropertyValue('--ar'))||.55,avail=innerHeight-top-dh-12,pw=st.parentElement.clientWidth;
   st.style.setProperty('--sw',Math.max(160,Math.min(372,pw,avail*ar))+'px')}
