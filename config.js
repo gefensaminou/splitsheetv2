@@ -8,7 +8,7 @@ window.SPLITSHEET_CONFIG = {
 
   // PostHog project key (public, starts with phc_). Events go through /ingest on our own domain.
   // Leave blank to switch analytics off. posthogPersistence 'memory' sets no cookies, so no banner is needed.
-  posthogKey: '',
+  posthogKey: 'phc_mz4TfM97jkoPNjo3kN5q4h6mVBCUaszwsnSCq7URHBKQ',
   posthogUiHost: 'https://eu.posthog.com',
   posthogPersistence: 'memory',
 
