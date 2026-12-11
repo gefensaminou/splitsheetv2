@@ -442,8 +442,11 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
 @media(max-width:860px){
   .box{padding:8px 12px 10px}
   .lrow{margin-top:2px}.lrow input{height:37px;font-size:14px}.read{height:37px;font-size:11px;padding:0 10px;letter-spacing:.02em}
-  .stage{margin-top:4px;width:min(372px,100%,calc((100dvh - 206px) * var(--ar,.55)))}
-  body.has .stage{width:min(372px,100%,calc((100dvh - 254px) * var(--ar,.55)))}
+  .stage{margin-top:4px;width:var(--sw,min(340px,100%))}
+  .box{position:relative}
+  .note{position:absolute;pointer-events:none;left:0;right:0;top:calc(100% + 10px);z-index:8;margin:0;padding:8px 10px;background:#FBF9F3;border:2px solid #1A1A1A;border-radius:4px;box-shadow:3px 3px 0 #1A1A1A;color:#1A1A1A}
+  body.dark .note{background:#17171B;border-color:#ECECE8;box-shadow:3px 3px 0 #ECECE8;color:#ECECE8}
+  .note.manual{box-shadow:3px 3px 0 #1A1A1A}body.dark .note.manual{box-shadow:3px 3px 0 #ECECE8}
   .tools{margin-top:8px}
   .dock{grid-template-columns:1.5fr 1fr}
   .dock .print{background:#2340FF;border-color:#1A1A1A;color:#fff}
@@ -696,7 +699,7 @@ function histTrack(){if(HS.busy)return;const j=JSON.stringify(snap());if(HS.cur=
 function histBtns(){const u=$('#undo'),r=$('#redo');if(u)u.disabled=!HS.undo.length;if(r)r.disabled=!HS.redo.length}
 function histGo(from,to){if(!HS[from].length)return;try{closeEd()}catch(e){}HS[to].push(HS.cur);HS.cur=HS[from].pop();HS.busy=true;const keep=E.size,sc=E.sizeChosen,n=$('#note').textContent,nc=$('#note').className;
   loadSnap(JSON.parse(HS.cur));E.size=keep;E.sizeChosen=sc;$('#note').textContent=n;$('#note').className=nc;HS.busy=false;HS.t=0;histBtns()}
-let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);window.__syncHas&&window.__syncHas();{const c=$('#cv');document.documentElement.style.setProperty('--ar',(c.width/c.height).toFixed(4))}histTrack();{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=$('#save').disabled=$('#wa').disabled=!E.name.trim()})};
+let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);window.__syncHas&&window.__syncHas();{const c=$('#cv');document.documentElement.style.setProperty('--ar',(c.width/c.height).toFixed(4));fitStage()}histTrack();{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=$('#save').disabled=$('#wa').disabled=!E.name.trim()})};
 /* ---------- the four boxes ---------- */
 function fromFields(){document.querySelectorAll('[data-k]').forEach(el=>{E[el.dataset.k]=el.value.trim()})}
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{fromFields();redraw()}));
@@ -749,10 +752,10 @@ async function read(){
     toFields();toEditor();
     const gaps=[];if(!E.date)gaps.push('date');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');if(!E.tiers.length)gaps.push('ticket releases');
     note.textContent=gaps.length?'Got most of it, but not the '+gaps.join(', ')+'. Add '+(gaps.length>1?'them':'it')+' below or under Edit more details.':'Got it. Check the receipt.';
-    redraw();trackGenerated(platformOf(u.href));ok=true}
+    redraw();trackGenerated(platformOf(u.href));ok=true;setTimeout(()=>{if(note.textContent.startsWith('Got'))note.textContent=''},4000)}
   catch(e){manualNote()}
   finally{RBUSY=false;btn.disabled=false;btn.classList.remove('busy');if(ok){btn.textContent='RECEIPT READY ✓';setTimeout(()=>{if(!RBUSY)btn.textContent=RL},1500)}else btn.textContent=RL}}
-$('#read').onclick=read;
+$('#read').onclick=read;$('#link').addEventListener('input',()=>{const n=$('#note');if(n.classList.contains('manual')){n.className='note';n.textContent=''}});
 $('#link').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();read()}});
 $('#link').addEventListener('paste',()=>setTimeout(read,60));
 /* ---------- print ---------- */
@@ -767,15 +770,20 @@ $('#print').onclick=()=>{exportPng(E.size).then(async b=>{
 if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)$('#hint').hidden=false;
 /* ---------- fit the whole page to the screen on desktop, no scrolling ---------- */
 const root=document.documentElement;let zNow=1;
+function fitStage(){const st=$('.stage');if(!st)return;if(innerWidth>860){st.style.removeProperty('--sw');return}
+  const dock=$('.dock'),dh=dock?dock.offsetHeight:80,top=st.getBoundingClientRect().top+scrollY,ar=parseFloat(getComputedStyle(root).getPropertyValue('--ar'))||.55,avail=innerHeight-top-dh-12,pw=st.parentElement.clientWidth;
+  st.style.setProperty('--sw',Math.max(160,Math.min(372,pw,avail*ar))+'px')}
+window.__fitStage=fitStage;
 function fit(){
-  if(innerWidth<=860){root.style.setProperty('--z','1');zNow=1;return}
+  if(innerWidth<=860){root.style.setProperty('--z','1');zNow=1;fitStage();return}
   if(document.body.style.display==='none')return;
   root.style.setProperty('--z','1');
   const h1=$('h1').getBoundingClientRect(),bx=$('.foot').getBoundingClientRect(),st=$('.stage').getBoundingClientRect();
   const need=Math.max(bx.bottom,st.bottom)-Math.min(h1.top,st.top);
   const z=Math.max(.6,Math.min(1.5,(innerHeight-108)/need*.9));
   zNow=Math.round(z*100)/100;root.style.setProperty('--z',String(zNow))}
-addEventListener('resize',fit);
+addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>fitStage());['.box','.tools','.dock'].forEach(q=>{const e=document.querySelector(q);if(e)ro.observe(e)})}
 fit();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(fit,50));
 setTimeout(fit,400);
@@ -1355,9 +1363,9 @@ if(document.readyState==='complete')initAuth();else addEventListener('load',init
 
 {const stg=$('#stage')||document.querySelector('.stage');let was=false;
  window.__syncHas=()=>{const h=!!E.name.trim();document.body.classList.toggle('has',h);
-  if(h&&!was&&matchMedia('(max-width:860px)').matches&&stg){setTimeout(()=>{const r=stg.getBoundingClientRect();if(r.top>innerHeight*.55||r.top<60)scrollTo({top:scrollY+r.top-130,behavior:'smooth'})},250)}
+  if(h&&!was&&matchMedia('(max-width:860px)').matches)scrollTo(0,0);
   if(h&&!was&&typeof HIT!=='undefined'&&HIT.length)setTimeout(()=>{try{flashHl(HIT[0])}catch(e){}},700);
-  was=h};
+  was=h;setTimeout(()=>window.__fitStage&&window.__fitStage(),0)};
  window.__hint=()=>{let seen=false;try{seen=localStorage.getItem('ss_hint2')==='1'}catch(e){}if(seen)return;setTimeout(()=>{const t=$('#edhint');if(!t)return;try{if(localStorage.getItem('ss_hint2')==='1')return}catch(e){}if(!$('#intro').hidden)return;t.hidden=false;t.classList.remove('go');void t.offsetWidth;t.classList.add('go');setTimeout(()=>{t.hidden=true},8000)},1800)};
 
  const b=$('#dsgBtn');b.onclick=()=>{const o=$('#dsg').classList.toggle('open');b.setAttribute('aria-expanded',String(o))}}
