@@ -454,6 +454,7 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
   .dock button.wa{border-width:2px;font-weight:700}
 }
 
+#etag.side{transform:translate(10px,-50%)}
 #etag{position:absolute;transform:translate(-100%,-115%);background:#2340FF;color:#fff;font:700 10px "Space Mono",monospace;letter-spacing:.08em;padding:3px 7px;border-radius:3px;pointer-events:none;white-space:nowrap;z-index:6}
 #edhint{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:#1A1A1A;color:#FBF9F3;font:700 11px "Space Mono",monospace;letter-spacing:.04em;padding:7px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;z-index:5;box-shadow:0 4px 14px #0003}
 #edhint.go{animation:hnt 8s ease both}
@@ -980,7 +981,7 @@ const REMOVABLE=new Set(['host','djs','shot','time','attend','entry','age','genr
 const ROWF={ENTRY:'entry',DOORS:'doors',STARTS:'starts',AGE:'age',GENRE:'genre',ATTENDED:'attend','HOSTED BY':'host','SOUNDS BY':'djs',FEATURING:'djs','SHOT BY':'shot'};
 const hasEmo=t=>{EMO.lastIndex=0;const r=EMO.test(String(t||''));EMO.lastIndex=0;return r};
 const digs=v=>String(v||'').replace(/\D/g,'');
-function hmFmt(v){const d=digs(v).slice(0,4);return d.length>2?d.slice(0,2)+':'+d.slice(2):d}
+function hmFmt(v){let d=digs(v).slice(0,4);if(d.length&&d[0]>'2')d='0'+d;d=d.slice(0,4);if(d.length>=2&&+d.slice(0,2)>23)d='23'+d.slice(2);if(d.length>=3&&d[2]>'5')d=d.slice(0,2)+'5'+d.slice(3);return d.length>2?d.slice(0,2)+':'+d.slice(2):d}
 function hmOk(v){return /^([01]\d|2[0-3]):[0-5]\d$/.test(v)}
 function dFmt(v){const d=digs(v).slice(0,8);return d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d}
 function dToIso(v){const m=String(v).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return null;const dt=new Date(m[3]+'-'+m[2]+'-'+m[1]+'T12:00:00');return(dt.getFullYear()==m[3]&&dt.getMonth()+1==+m[2]&&dt.getDate()==+m[1])?m[3]+'-'+m[2]+'-'+m[1]:null}
@@ -1032,7 +1033,7 @@ function layoutEd(){if(!ED.id)return;const h=HIT.find(x=>x.id===ED.id);if(!h){cl
   const o=OV();o.style.setProperty('--pp',(TH[E.theme]||TH.light).paper);o.style.setProperty('--ink',(TH[E.theme]||TH.light).ink);o.style.colorScheme=E.theme==='dark'?'dark':'light';
   if(ED.layout)ED.layout(h)}
 const TAGN={name:'TITLE',venueline:'VENUE & DATE',host:'HOST',djs:'LINEUP',shot:'SHOT BY',tiers:'TICKETS',status:'STATUS'};
-function showTag(h){const t=$('#etag'),cv=$('#cv');if(!t||!h)return;const n=TAGN[h.key]||(h.ex&&h.ex.lab)||'EDITING';t.textContent='EDITING · '+n;t.hidden=false;t.style.left=(1000/1080*100)+'%';t.style.top=(h.y0/cv.height*100)+'%'}
+function showTag(h){const t=$('#etag'),cv=$('#cv');if(!t||!h)return;const n=TAGN[h.key]||(h.ex&&h.ex.lab)||'EDITING';t.textContent='EDITING · '+n;t.hidden=false;if(matchMedia('(min-width:861px)').matches){t.classList.add('side');t.style.left='100%';t.style.top=(((h.y0+(h.y1||h.y0))/2)/cv.height*100)+'%'}else{t.classList.remove('side');t.style.left=(1000/1080*100)+'%';t.style.top=(h.y0/cv.height*100)+'%'}}
 function hideTag(){const t=$('#etag');if(t)t.hidden=true}
 function hideHint(){const t=$('#edhint');if(t)t.hidden=true}
 function closeEd(){hideTag();
@@ -1105,7 +1106,7 @@ function buildTiers(){
       const n=ovEl('input','of'),p=ovEl('input','or'),s=ovEl('button','tb'),x=ovEl('button','tx');
       n.value=t.n;n.placeholder='RELEASE NAME';n.maxLength=60;p.value=t.p;p.placeholder='£8';p.maxLength=10;s.type=x.type='button';s.textContent=TS[t.a||'unknown']||'?';x.textContent='✕';x.setAttribute('aria-label','Remove this release');
       n.oninput=()=>{t.n=n.value;redraw()};p.oninput=()=>{t.p=p.value.trim();redraw()};
-      s.onclick=()=>{t.a=TN[(TN.indexOf(t.a||'unknown')+1)%TN.length];s.textContent=TS[t.a];redraw()};
+      s.onclick=()=>{t.a=t.a==='soldout'?'in':'soldout';s.textContent=TS[t.a];redraw()};
       x.onclick=()=>{E.tiers.splice(i,1);mkAll();draw(false)};
       [n,p].forEach(guard);[s,x].forEach(b=>{b.onmousedown=e=>e.preventDefault()});
       rows.push({n,p,s,x})});
