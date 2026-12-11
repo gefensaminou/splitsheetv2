@@ -1308,7 +1308,7 @@ function friendly(err){const m=String(err&&err.message||err||'');
   if(/rate limit|too many/i.test(m))return 'Too many emails sent. Wait a bit and try again.';
   if(/password/i.test(m)&&/(least|short|weak)/i.test(m))return 'Use a longer password (8 or more characters).';
   return 'Something went wrong. Try again.'}
-const TSKEY='';/* Cloudflare Turnstile site key (public). Empty = bot check off. */
+const TSKEY='0x4AAAAAAGrPqM7bFsHjtk8n';/* Cloudflare Turnstile site key (public). Empty = bot check off. */
 let TSID=null,TSRES=null,TSP=null;
 function tsToken(host){
   if(!TSKEY)return Promise.resolve(undefined);
