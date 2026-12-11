@@ -457,6 +457,23 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
 #edhint.go{animation:hnt 8s ease both}
 @keyframes hnt{0%{opacity:0;transform:translate(-50%,8px)}8%{opacity:1;transform:translate(-50%,0)}88%{opacity:1}100%{opacity:0}}
 body.dark #edhint{background:#ECECE8;color:#0E0E10}
+
+#intro .ic{background:#FBF9F3;max-width:360px;padding:16px 18px 18px}
+#intro .ih{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.08em;color:#6a6a6a;font-weight:700}
+#intro .ih button{margin:0;width:auto;height:auto;border:0;background:transparent;color:#6a6a6a;font-size:11px;letter-spacing:.08em;font-weight:700;padding:4px 0}
+#intro h2{margin:14px 0 6px;font-size:28px}
+#intro p{margin:0;font-size:13px;line-height:1.5;color:#3a3a3a}
+#intro .ipv{margin-top:14px;border:2px solid #1A1A1A;background:#fff;border-radius:4px;padding:14px;display:grid;gap:8px;position:relative;overflow:hidden}
+#intro .ipv b{font:900 22px/1 "Inter",system-ui,sans-serif;letter-spacing:-.01em;color:#8b8b8b;background:none;padding:0;margin:0}
+#intro .ipv b.r{font:700 13px "Space Mono",monospace;color:#1A1A1A;text-align:right;letter-spacing:0}
+#intro .ipv em{font:400 12px "Space Mono",monospace;font-style:normal;color:#6a6a6a;position:absolute;left:14px;top:14px}
+#intro .ipv span{font:700 11px "Space Mono",monospace;letter-spacing:.08em;color:#2340FF}
+#intro #introOk{margin-top:14px;height:46px}
+.note.manual{display:grid;gap:3px;margin-top:8px;padding:9px 10px;border:2px solid #1A1A1A;border-radius:4px;background:#fff;color:#1A1A1A;font-size:12px;line-height:1.4}
+.note.manual b{font-size:12px;letter-spacing:.06em}
+.note.manual small{font-size:11px;opacity:.6}
+body.dark .note.manual{background:#17171B;color:#ECECE8;border-color:#ECECE8}
+.read.busy{opacity:.85;cursor:progress}
 </style>
 </head>
 <body>
@@ -512,7 +529,7 @@ body.dark #edhint{background:#ECECE8;color:#0E0E10}
         <label class="chk" data-g="tiers"><input type="checkbox" id="showAll"> Show every release (don't group sold out ones)</label>
         </div>
 </main>
-<div id="intro" hidden><div class="ic" role="dialog" aria-label="How to edit"><h2>Edit it right on the receipt</h2><ul><li><b>TAP</b> any line and type. The keyboard pops up. No forms.</li><li><b>HOLD</b> a line, then drag it up or down. Or grab the dots on its left.</li><li><b>✕</b> on its right removes a line. <b>+ ADD A LINE</b> brings one back.</li><li>The emoji in the title is just text. Backspace it like any letter.</li></ul><button type="button" id="introOk">GOT IT</button></div></div>
+<div id="intro" hidden><div class="ic" role="dialog" aria-label="Quick tip"><div class="ih"><span id="itip">QUICK TIP · 1 OF 2</span><button type="button" id="introSkip">SKIP</button></div><h2 id="ith">Make it yours.</h2><p id="itp">Your receipt is editable. Just tap any text to change it.</p><div class="ipv" id="ipv"><b>SUBFRAME:<br>WINTER SESSION</b><span>✎ TAP TO EDIT</span></div><button type="button" id="introOk">GOT IT</button></div></div>
 <details id="more" hidden></details>
 <script>
 /* ---------- arcade snow: a fixed, click-through canvas. Never drawn into exports (they use their own canvas). ---------- */
@@ -711,13 +728,16 @@ document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('[data-th]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
   const cv=$('#cv');cv.style.opacity='0';setTimeout(()=>{draw(false);cv.style.opacity='1'},220)});
 /* ---------- reading a ticket link ---------- */
+const RL='MAKE MY RECEIPT';let RBUSY=false;
+function manualNote(){const n=$('#note');n.className='note manual';n.textContent='';const b=document.createElement('b'),p=document.createElement('span'),sm=document.createElement('small');b.textContent="LET'S MAKE IT MANUALLY.";p.textContent="We couldn't pull the event details from this link. No worries, tap the receipt and fill it in yourself.";sm.textContent='Your link is still in the box.';n.append(b,p,sm)}
 async function read(){
-  const raw=$('#link').value.trim(),note=$('#note'),btn=$('#read');if(!raw)return;note.className='note';
+  const raw=$('#link').value.trim(),note=$('#note'),btn=$('#read');if(!raw||RBUSY)return;note.className='note';
   let u;try{u=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)}catch(e){note.className='note bad';note.textContent='That does not look like a link.';return}
-  if(!OK.test(u.hostname)){note.className='note bad';note.textContent='We cannot read that site yet. Type the details below instead.';return}
-  note.textContent='Reading the page…';btn.disabled=true;
+  if(!OK.test(u.hostname)){manualNote();return}
+  note.textContent='';RBUSY=true;btn.disabled=true;btn.classList.add('busy');btn.textContent='READING EVENT…';let ok=false;
   try{const r=await fetch(CFG.supabaseUrl+'/functions/v1/event-from-link',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.supabaseAnonKey,authorization:'Bearer '+CFG.supabaseAnonKey},body:JSON.stringify({url:u.href})}),d=await r.json();
     if(r.status===422)throw 422;if(!r.ok||!d||!(d.name||d.date))throw 0;
+    btn.textContent='BUILDING RECEIPT…';
     E.name=cutName(d.name,108);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.venue=trim(d.venue,80);E.city=trim(d.city,80);E.date=trim(d.date,10);
     E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
     E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,60),p:trim(t.p,10),a:['soldout','limited','in'].includes(t.a)?t.a:'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
@@ -725,9 +745,9 @@ async function read(){
     toFields();toEditor();
     const gaps=[];if(!E.date)gaps.push('date');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');if(!E.tiers.length)gaps.push('ticket releases');
     note.textContent=gaps.length?'Got most of it, but not the '+gaps.join(', ')+'. Add '+(gaps.length>1?'them':'it')+' below or under Edit more details.':'Got it. Check the receipt.';
-    redraw();trackGenerated(platformOf(u.href))}
-  catch(e){note.className='note bad';note.textContent=e===422?'No event found on that page. Paste the link to one event, or type it below.':'Could not read that page. Type it below instead.'}
-  finally{btn.disabled=false}}
+    redraw();trackGenerated(platformOf(u.href));ok=true}
+  catch(e){manualNote()}
+  finally{RBUSY=false;btn.disabled=false;btn.classList.remove('busy');if(ok){btn.textContent='RECEIPT READY ✓';setTimeout(()=>{if(!RBUSY)btn.textContent=RL},1500)}else btn.textContent=RL}}
 $('#read').onclick=read;
 $('#link').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();read()}});
 $('#link').addEventListener('paste',()=>setTimeout(read,60));
@@ -1163,8 +1183,11 @@ addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=
 {const intro=$('#intro');document.documentElement.appendChild(intro);const KEY='ss_intro_v2';
   const seen=()=>{try{return localStorage.getItem(KEY)}catch(e){return'1'}};
   const hide=()=>{intro.hidden=true;try{localStorage.setItem(KEY,'1')}catch(e){}};
-  $('#introOk').onclick=hide;intro.addEventListener('click',e=>{if(e.target===intro)hide()});
-  $('#how').onclick=()=>{intro.hidden=false};
+  const T=[['QUICK TIP · 1 OF 2','Make it yours.','Your receipt is editable. Just tap any text to change it.','<b>SUBFRAME:<br>WINTER SESSION</b><span>✎ TAP TO EDIT</span>'],['QUICK TIP · 2 OF 2','Move things around.','Hold any line, then drag it up or down. The ✕ removes it, + ADD A LINE brings it back.','<em>HOSTED BY</em><b class="r">Subframe Events</b><span>⠿ HOLD TO DRAG</span>']];let st=0;
+  const show=i=>{st=i;const t=T[i];$('#itip').textContent=t[0];$('#ith').textContent=t[1];$('#itp').textContent=t[2];$('#ipv').innerHTML=t[3]};
+  const hide2=()=>{hide();try{localStorage.setItem('ss_hint2','1')}catch(e){}};
+  $('#introOk').onclick=()=>{if(st<T.length-1)show(st+1);else hide2()};$('#introSkip').onclick=hide2;intro.addEventListener('click',e=>{if(e.target===intro)hide2()});
+  $('#how').onclick=()=>{show(0);intro.hidden=false};
   if(!seen())setTimeout(()=>{intro.hidden=false},500)}
 /* ---------- export: the receipt as is, or on a 9:16 story canvas ---------- */
 function exportPng(size){return new Promise(res=>{
@@ -1331,7 +1354,7 @@ if(document.readyState==='complete')initAuth();else addEventListener('load',init
   if(h&&!was&&matchMedia('(max-width:860px)').matches&&stg){setTimeout(()=>{const r=stg.getBoundingClientRect();if(r.top>innerHeight*.55||r.top<60)scrollTo({top:scrollY+r.top-130,behavior:'smooth'})},250)}
   if(h&&!was&&typeof HIT!=='undefined'&&HIT.length)setTimeout(()=>{try{flashHl(HIT[0])}catch(e){}},700);
   was=h};
- window.__hint=()=>{let seen=false;try{seen=localStorage.getItem('ss_hint2')==='1'}catch(e){}if(seen)return;setTimeout(()=>{const t=$('#edhint');if(!t)return;t.hidden=false;t.classList.remove('go');void t.offsetWidth;t.classList.add('go');setTimeout(()=>{t.hidden=true},8000)},1800)};
+ window.__hint=()=>{let seen=false;try{seen=localStorage.getItem('ss_hint2')==='1'}catch(e){}if(seen)return;setTimeout(()=>{const t=$('#edhint');if(!t)return;try{if(localStorage.getItem('ss_hint2')==='1')return}catch(e){}if(!$('#intro').hidden)return;t.hidden=false;t.classList.remove('go');void t.offsetWidth;t.classList.add('go');setTimeout(()=>{t.hidden=true},8000)},1800)};
 
  const b=$('#dsgBtn');b.onclick=()=>{const o=$('#dsg').classList.toggle('open');b.setAttribute('aria-expanded',String(o))}}
 renderTiers();draw(false);fit();window.__syncHas();syncPub();window.__hint();{const c=$('#cv');document.documentElement.style.setProperty('--ar',(c.width/c.height).toFixed(4))}
