@@ -682,7 +682,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
     <div class="foot">
       <div class="recent" id="recent" hidden></div>
       <div hidden><label class="chk"><input type="checkbox" id="pubChk" disabled> <span id="pubLbl"></span></label></div>
-      <div class="flinks"><span id="snowSlot"></span><button class="plink" id="save" type="button" disabled hidden>Save to my passes</button><button class="plink" id="how" type="button">How to edit</button><button class="plink" id="plink" type="button">Privacy</button></div>
+      <div class="flinks"><span id="snowSlot"></span><button class="plink" id="save" type="button" disabled hidden>Save to my passes</button><span id="thmSlot"></span><button class="plink" id="how" type="button">How to edit</button><button class="plink" id="plink" type="button">Privacy</button></div>
     </div>
   </div>
   <div class="stage"><div class="cvw"><canvas id="cv" width="1080" height="1920" aria-label="Receipt preview. Tap a line to edit it, hold to drag it."></canvas><div id="hl" hidden></div><div id="etag" hidden></div><div id="edhint" hidden>Tap any line to edit · Hold to move</div><div id="dl" hidden></div><div id="ov"></div><button type="button" id="rmchip" class="chip" aria-label="Remove this line" hidden>✕</button><div id="grip" class="chip" aria-label="Drag to move this line" hidden><i></i><i></i><i></i></div></div></div>
@@ -712,7 +712,11 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
 <script>
 /* ---------- the site follows the phone's light/dark setting; the receipt's paper is separate (PAPER in DESIGN) ---------- */
 (()=>{const mq=matchMedia('(prefers-color-scheme: dark)'),m=document.querySelector('meta[name=theme-color]');
- const ap=()=>{if(!document.body)return;document.body.classList.toggle('dark',mq.matches);if(m)m.setAttribute('content',mq.matches?'#0E0E10':'#E9E4D8')};
+ const KEY='ss_theme',get=()=>{try{const v=localStorage.getItem(KEY);return v==='light'||v==='system'?v:'dark'}catch(e){return'dark'}};
+ const isDark=()=>{const v=get();return v==='system'?mq.matches:v==='dark'};
+ const ap=()=>{if(!document.body)return;const d=isDark();document.body.classList.toggle('dark',d);const pg=document.querySelector('.pg');if(pg)pg.classList.toggle('dk',d);if(m)m.setAttribute('content',d?'#0E0E10':'#E9E4D8');document.querySelectorAll('.thm').forEach(b=>b.textContent='Theme: '+({dark:'Dark',light:'Light',system:'Auto'})[get()])};
+ window.__themeBtn=()=>{const b=document.createElement('button');b.type='button';b.className='plink thm';b.textContent='Theme: '+({dark:'Dark',light:'Light',system:'Auto'})[get()];
+   b.onclick=()=>{const n={dark:'light',light:'system',system:'dark'}[get()];try{localStorage.setItem(KEY,n)}catch(e){}ap()};return b};
  if(mq.addEventListener)mq.addEventListener('change',ap);if(document.body)ap();else addEventListener('DOMContentLoaded',ap)})();
 /* ---------- arcade snow: a fixed, click-through canvas. Never drawn into exports (they use their own canvas). ---------- */
 (()=>{const KEY='ss_snow',rm=matchMedia('(prefers-reduced-motion: reduce)'),btns=new Set();
@@ -1538,7 +1542,7 @@ function showPg(k){
   pgEl.className='pg'+(document.body.classList.contains('dark')?' dk':'');pgEl.textContent='';
   const hd=el('div','hd'),lg=el('button','lg');lg.type='button';lg.innerHTML='<svg viewBox="545 479 842 975" aria-hidden="true"><polygon fill="currentColor" points="549,565 609,623 669,565 729,623 790,565 849,623 909,565 973,642 897,735 973,828 897,920 973,1013 897,1105 973,1197 897,1290 973,1383 909,1450 849,1392 790,1450 729,1392 669,1450 609,1392 549,1450"/><polygon fill="#1F4CD9" points="1023,483 1083,541 1143,483 1203,541 1263,483 1323,541 1383,483 1383,1368 1323,1310 1263,1368 1203,1310 1143,1368 1083,1310 1023,1368 960,1290 1035,1197 960,1105 1035,1013 960,920 1035,828 960,735 1035,642 960,550"/></svg>';lg.appendChild(document.createTextNode('splitsheet'));lg.onclick=()=>{go('/');resetAll()};
   const ac=el('div','acct');hd.append(lg,ac);const wrap=el('div','wrap');pgEl.append(hd,wrap);
-  {const pf=el('button','plink','Privacy');pf.type='button';pf.onclick=()=>go('/privacy');if(k!=='signin')wrap.appendChild(pf);wrap.__pf=pf}
+  {const pf=el('button','plink','Privacy');pf.type='button';pf.onclick=()=>go('/privacy');if(k!=='signin')wrap.appendChild(pf);wrap.__pf=pf;if(k!=='signin'&&window.__themeBtn)wrap.appendChild(window.__themeBtn())}
   pgZoom();document.title=({passes:'My passes',account:'Account settings',explore:'Explore',privacy:'Privacy policy',signin:'Sign in'}[k])+' · splitsheet';pgEl.scrollTop=0;renderAcct();wrap.classList.toggle('wide',k==='explore'||k==='signin');
   if(k==='passes')renderPasses(wrap);else if(k==='explore')renderExplore(wrap);else if(k==='privacy')renderPrivacy(wrap);else if(k==='signin')renderSignin(wrap);else renderAccount(wrap)}
 function pgZoom(){if(!pgEl)return;const z=innerWidth<=860?1:Math.max(1,Math.min(1.5,Math.round(innerHeight/720*100)/100));pgEl.style.setProperty('--pz',String(z))}
@@ -1651,6 +1655,7 @@ async function initAuth(){
 $('#save').onclick=saveNow;$('#wa').onclick=shareWA;
 {const _p=$('#print').onclick;$('#print').onclick=()=>{if(!E.name.trim())return;addRecent(makeEntry());noteOutput();track('receipt:downloaded',{event_category:pickInfo(E).k,receipt_mode:modeOf(),city:cityKey()});logFeed();_p();setTimeout(()=>showAfter('dl'),700)}}
 {const sl=$('#snowSlot');if(sl&&window.__snow)sl.replaceWith(window.__snow.btn())}
+{const ts=$('#thmSlot');if(ts&&window.__themeBtn)ts.replaceWith(window.__themeBtn())}
 renderRecent();renderAcct();addEventListener('popstate',route);route();
 if(document.readyState==='complete')initAuth();else addEventListener('load',initAuth);
 
