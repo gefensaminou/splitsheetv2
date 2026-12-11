@@ -705,6 +705,13 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
   body.sh-more .tools .hbtns{display:flex}body.sh-more .tools .hbtns button{width:auto;padding:0 14px;font-size:12px}body.sh-more .tools .hbtns .tx{display:inline}
   body.sh-more .tools .addwrap{margin-left:0}
 }
+
+.nolink{display:none}
+@media(max-width:860px){
+  body:not(.has) .nolink{display:block;order:4;margin:16px auto 0;border:0;background:transparent;color:inherit;font:700 13px "Space Mono",monospace;text-decoration:underline;text-underline-offset:4px;padding:8px}
+  body:not(.has) .stage{height:250px!important;bottom:-6px!important}
+  body:not(.has) .foot{margin-top:14px}
+}
 </style>
 </head>
 <body>
@@ -714,7 +721,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
   <div class="lc">
     <h1>Paste the link.<br>Get the <span class="ul">receipt</span>.<span class="sub">For events before or after they happen.</span></h1>
     <div class="box">
-      <div class="lab">Fatsoma, Skiddle, FIXR, DICE, Eventbrite…</div>
+      <div class="lab">Fatsoma, Skiddle, FIXR, DICE, Eventbrite…</div><button type="button" id="noLink" class="nolink">No link? Enter the details yourself <span aria-hidden="true">→</span></button>
       <div class="rdy" id="rdy"><span class="rk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="rt"><b>Receipt ready</b><small id="rdySub">Your event details have been imported.</small></div><button type="button" id="rdyChg">Change link ↗</button></div><div class="lrow"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><input id="link" type="url" inputmode="url" placeholder="Paste your event link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">MAKE MY RECEIPT</button></div>
       <div class="note" id="note" role="status"></div>
       
@@ -1716,8 +1723,9 @@ $('#save').onclick=saveNow;$('#wa').onclick=shareWA;
  $('#tbEdit').onclick=()=>{closeSh();try{openEd(HIT.find(x=>x.id==='title')||HIT[0])}catch(e){}};
  $('#tbDesign').onclick=()=>sheet('sh-design');$('#tbMore').onclick=()=>sheet('sh-more');
  document.addEventListener('pointerdown',e=>{if((bd.classList.contains('sh-design')||bd.classList.contains('sh-more'))&&!e.target.closest('.tools,#tabbar,.addmenu'))closeSh()},true);
+ $('#noLink').onclick=()=>{window.__started=true;window.__syncHas();redraw();setTimeout(()=>{const h=HIT.find(x=>x.id==='title');if(h){try{flashHl(h)}catch(e){}openEd(h)}},450)};
  $('#rdyChg').onclick=()=>{bd.classList.add('chg');const l=$('#link');if(l){l.focus();try{l.select()}catch(e){}}};
- const upd=()=>{const sub=$('#rdySub');if(sub)sub.textContent=E.url?'Your event details have been imported.':'Tap the receipt to edit any line.';if(!bd.classList.contains('has')||document.activeElement!==$('#link'))bd.classList.remove('chg')};
+ const upd=()=>{const rb=document.querySelector('#rdy .rt b');if(rb)rb.textContent=E.name.trim()?'Receipt ready':'Start your receipt';const sub=$('#rdySub');if(sub)sub.textContent=E.url?'Your event details have been imported.':'Tap the receipt to edit any line.';if(!bd.classList.contains('has')||document.activeElement!==$('#link'))bd.classList.remove('chg')};
  const _s=window.__syncHas;window.__syncHas=()=>{_s();upd()};upd();
  addEventListener('resize',()=>{if(!mob())closeSh()})})();
 {const ts=$('#thmSlot');if(ts&&window.__themeBtn)ts.replaceWith(window.__themeBtn())}
@@ -1726,7 +1734,7 @@ if(document.readyState==='complete')initAuth();else addEventListener('load',init
 
 
 {const stg=$('#stage')||document.querySelector('.stage');let was=false;
- window.__syncHas=()=>{const h=!!E.name.trim();document.body.classList.toggle('has',h);if(h&&window.__tip)window.__tip();
+ window.__syncHas=()=>{const h=!!E.name.trim()||!!window.__started;document.body.classList.toggle('has',h);if(h&&window.__tip)window.__tip();
   if(h&&!was&&matchMedia('(max-width:860px)').matches)scrollTo(0,0);
   if(h&&!was&&typeof HIT!=='undefined'&&HIT.length)setTimeout(()=>{try{flashHl(HIT[0])}catch(e){}},700);
   was=h;setTimeout(()=>window.__fitStage&&window.__fitStage(),0)};
