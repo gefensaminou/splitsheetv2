@@ -435,7 +435,7 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
   .stage{width:min(340px,100%,calc((100dvh - 232px) * var(--ar,.55)));margin:10px auto 0}
   body.has .stage{width:min(340px,100%,calc((100dvh - 282px) * var(--ar,.55)))}
 }
-.snowb{font-family:inherit;text-decoration:none!important;opacity:.75;white-space:nowrap}.snowb:disabled{opacity:.4;cursor:default}@media(max-width:520px){.acct .snowb{font-size:10px;letter-spacing:0}}@media print{#snow{display:none!important}}
+.plink.snowb{font-family:inherit;opacity:.8;white-space:nowrap}.snowb:disabled{opacity:.4;cursor:default}@media(max-width:860px){.flinks{flex-wrap:wrap;justify-content:center;gap:6px 16px}.flinks .plink{white-space:nowrap;margin:0}}@media print{#snow{display:none!important}}
 </style>
 </head>
 <body>
@@ -466,7 +466,7 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
       <label class="chk"><input type="checkbox" id="pubChk" disabled> <span id="pubLbl"></span></label>
       <div class="warn">Check these details before you post. We read them off the ticket page and they can be wrong. Everything on the receipt can be edited.</div>
       <div class="note" id="hint" style="text-align:center" hidden>On a phone, tap Save Image to put it in Photos.</div>
-      <div class="flinks"><button class="plink" id="save" type="button" disabled title="Save to my passes">Save to my passes</button><button class="plink" id="how" type="button">How to edit</button><button class="plink" id="plink" type="button">Privacy</button></div>
+      <div class="flinks"><span id="snowSlot"></span><button class="plink" id="save" type="button" disabled title="Save to my passes">Save to my passes</button><button class="plink" id="how" type="button">How to edit</button><button class="plink" id="plink" type="button">Privacy</button></div>
     </div>
   </div>
   <div class="stage"><div class="cvw"><canvas id="cv" width="1080" height="1920" aria-label="Receipt preview. Tap a line to edit it, hold to drag it."></canvas><div id="hl" hidden></div><div id="dl" hidden></div><div id="ov"></div><button type="button" id="rmchip" class="chip" aria-label="Remove this line" hidden>✕</button><div id="grip" class="chip" aria-label="Drag to move this line" hidden><i></i><i></i><i></i></div></div></div>
@@ -516,7 +516,7 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
   else if(!go&&raf){cancelAnimationFrame(raf);raf=0;cv.remove();fl=[]}};
  addEventListener('resize',()=>{if(raf)size()});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else run()});
  if(rm.addEventListener)rm.addEventListener('change',()=>{label();run()});
- window.__snow={btn(){const b=document.createElement('button');b.type='button';b.className='mp snowb';b.onclick=()=>{on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}label();run()};btns.add(b);label();return b},run};
+ window.__snow={btn(){const b=document.createElement('button');b.type='button';b.className='plink snowb';b.onclick=()=>{on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}label();run()};btns.add(b);label();return b},run};
  const boot=()=>{label();run()};if(document.body)boot();else addEventListener('DOMContentLoaded',boot)})();
 </script>
 <script src="/config.js"></script>
@@ -1267,7 +1267,6 @@ function renderAccount(box){
     LS.del('ss_pending');await sb.auth.signOut();go('/');toast('Account deleted')}));s.append(r,m)}
 function renderAcct(){
   [$('#acct'),pgEl&&pgEl.querySelector('.acct')].forEach(box=>{if(!box)return;box.hidden=false;box.textContent='';
-    if(window.__snow)box.appendChild(window.__snow.btn());
     const ex=el('button','mp','Explore');ex.type='button';ex.onclick=()=>go('/explore');box.appendChild(ex);
     const mp=el('button','mp','My passes');mp.type='button';mp.onclick=()=>go('/passes');box.appendChild(mp);
     if(!sb)return;
@@ -1292,6 +1291,7 @@ async function initAuth(){
   sbDone();renderAcct();refreshPg()}
 $('#save').onclick=saveNow;$('#wa').onclick=shareWA;
 {const _p=$('#print').onclick;$('#print').onclick=()=>{if(!E.name.trim())return;addRecent(makeEntry());noteOutput();track('receipt:downloaded',{event_category:pickInfo(E).k,receipt_mode:modeOf(),city:cityKey()});logFeed();_p()}}
+{const sl=$('#snowSlot');if(sl&&window.__snow)sl.replaceWith(window.__snow.btn())}
 renderRecent();renderAcct();addEventListener('popstate',route);route();
 if(document.readyState==='complete')initAuth();else addEventListener('load',initAuth);
 
