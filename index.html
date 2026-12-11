@@ -904,6 +904,9 @@ const cutName=(v,n)=>{v=String(v==null?'':v).replace(/\s+/g,' ').trim();if(v.len
 function dateLabel(d){try{return d?new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).toUpperCase():''}catch(e){return''}}
 function wrap(x,t,max,font){x.font=font;const w=t.split(/\s+/),L=[];let c='';for(const a of w){const n=c?c+' '+a:a;if(x.measureText(n).width>max&&c){L.push(c);c=a}else c=n}if(c)L.push(c);return L}
 /* ---------- deciding what is worth printing ---------- */
+/* importer tidy-up: drop donation / add-on lines, and the generic "Tickets" line that only repeats the lowest price when real releases exist */
+function cleanTiers(L){const ok=L.filter(t=>t&&!/\b(donation|donate)\b/i.test(t.n||'')&&!/^buy (a|the|your)\b.*\b(drink|round|coffee|beer|pint)\b/i.test((t.n||'').trim()));
+  const named=ok.filter(t=>!/^tickets?$/i.test((t.n||'').trim()));return named.length?named:ok}
 const cleanName=n=>{let t=String(n||'').replace(/\s+/g,' ').trim();const c=t.replace(/\s*[-–—]\s*(tickets?|entry)\s*$/i,'').replace(/\btickets?\b/ig,'').replace(/\(\s*\)/g,'').replace(/\s{2,}/g,' ').trim();return c||t};
 const effStatus=D=>D.statusOv==='none'?'':D.statusOv?D.statusOv:D.status;
 /* a full sample receipt shown (faded) until something is typed */
@@ -1077,7 +1080,7 @@ async function read(){
     btn.textContent='BUILDING RECEIPT…';
     E.name=cutName(d.name,108);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.city=trim(d.city,80);E.venue=cleanVenue(trim(d.venue,80),E.city);E.date=trim(d.date,10);
     E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
-    E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,100),p:trim(t.p,10),a:t.a==='soldout'?'soldout':t.a==='limited'||t.a==='in'?'in':'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
+    E.tiers=Array.isArray(d.tiers)?cleanTiers(d.tiers).slice(0,12).map(t=>({n:trim(t.n,100),p:trim(t.p,10),a:t.a==='soldout'?'soldout':t.a==='limited'||t.a==='in'?'in':'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
     E.url=u.href;E.pub=false;PUBOK=false;syncPub();genDone=false;
     toFields();toEditor();
     const gaps=[];if(!E.date)gaps.push('date');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');if(!E.tiers.length)gaps.push('ticket releases');
