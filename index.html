@@ -821,7 +821,7 @@ async function read(){
     E.url=u.href;E.pub=false;PUBOK=false;syncPub();genDone=false;
     toFields();toEditor();
     const gaps=[];if(!E.date)gaps.push('date');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');if(!E.tiers.length)gaps.push('ticket releases');
-    note.className='note ok';note.textContent=gaps.length?'✓ Receipt ready · missing '+gaps.join(', ')+', tap the receipt to add':'✓ Receipt ready · check the details';
+    note.className='note ok';note.textContent=gaps.length?'✓ Receipt ready · missing '+gaps.join(', ')+', tap the receipt to add':'';
     redraw();setTimeout(()=>window.__unlockFit&&window.__unlockFit(),60);trackGenerated(platformOf(u.href));ok=true;setTimeout(()=>{if(note.classList.contains('ok')){note.className='note';note.textContent=''}},4000)}
   catch(e){manualNote()}
   finally{RBUSY=false;btn.disabled=false;btn.classList.remove('busy');if(ok){btn.textContent='RECEIPT READY ✓';setTimeout(()=>{if(!RBUSY)btn.textContent=RL},1500)}else btn.textContent=RL}}
@@ -960,12 +960,12 @@ async function afterSignIn(){
     if(pend){LS.del('ss_pending');toast('Saved to my passes');unlockPub()}}catch(e){if(pend)toast('Could not save that one. Try again.')}}
 
 /* ----- after save/share: offer My passes (+ Explore) ----- */
-const AFTER_DONE=new Set(),afterKey=()=>(E.name||'')+'|'+(E.url||'')+'|'+(E.date||'');
+const SAVED=new Set(),afterKey=()=>(E.name||'')+'|'+(E.url||'')+'|'+(E.date||'');
 function closeAfter(){const d=document.getElementById('after');if(d)d.remove()}
 function showAfter(kind){
   if(!E.name.trim()||document.getElementById('after'))return;
-  const k=afterKey();if(AFTER_DONE.has(k))return;AFTER_DONE.add(k);
-  const quiet=(LS.get('ss_after_no',0)||0)>=2;
+  if(user&&SAVED.has(afterKey()))return;
+  const quiet=false;
   const d=document.createElement('div');d.className='after'+(quiet?'':' big');d.setAttribute('role','dialog');d.setAttribute('aria-label','Save this receipt');
   const t=document.createElement('b');t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';t.appendChild(document.createTextNode(kind==='share'?'RECEIPT SHARED':'RECEIPT SAVED'));
   const p=document.createElement('p');p.textContent='Want to find this receipt again? Save it to My Passes.';
@@ -978,13 +978,13 @@ function showAfter(kind){
   ar.append(go,no);d.append(t,p,lb,ar);
   let root=d;if(!quiet){root=document.createElement('div');root.className='afterov';root.appendChild(d);root.addEventListener('mousedown',e=>{if(e.target===root)notNow()})}
   root.id='after';document.documentElement.appendChild(root);
-  const notNow=()=>{try{LS.set('ss_after_no',(LS.get('ss_after_no',0)||0)+1)}catch(e){}closeAfter()};
+  const notNow=()=>closeAfter();
   no.onclick=notNow;
   go.onclick=()=>{if(ck.checked){PUBOK=true;E.pub=true;logFeed()}closeAfter();saveNow()}}
 async function saveNow(){
   if(!E.name.trim())return;const en=makeEntry();addRecent(en);
   if(!user){LS.set('ss_pending',en);openAuth('save');return}
-  try{await insertEntry(en);toast('Saved to my passes');unlockPub()}catch(e){toast('Could not save. Try again.')}}
+  try{await insertEntry(en);SAVED.add(afterKey());toast('Saved to my passes');unlockPub()}catch(e){toast('Could not save. Try again.')}}
 
 /* ---------- analytics: PostHog, sent through our own /ingest proxy so ad blockers leave it alone ---------- */
 let genDone=false,sbDone;const sbReady=new Promise(r=>{sbDone=r});
@@ -1355,10 +1355,20 @@ async function shareWA(){
   let file=null;try{file=new File([blob],fn,{type:'image/png'})}catch(e){}
   if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
     try{await navigator.share({files:[file]});track('receipt:shared_whatsapp',{share_type:'native_image',channel:'native_sheet',event_category:ec,city:cy});setTimeout(()=>showAfter('share'),500);return}catch(e){if(e&&e.name==='AbortError')return}}
-  const w=touch?null:window.open('about:blank','_blank');
+  if(!touch){shareMenu(blob);return}
+  const w=null;
   const link=await publishShare(),t=splitEmoji(E.name).clean,url='https://wa.me/?text='+encodeURIComponent(t+(E.city?' ('+E.city.trim()+')':'')+' — '+link);
   track('receipt:shared_whatsapp',{share_type:'link',channel:'whatsapp_link',event_category:ec,city:cy});
-  if(w){try{w.opener=null}catch(e){}w.location.href=url}else if(touch)location.href=url;else window.open(url,'_blank','noopener');setTimeout(()=>showAfter('share'),900)}
+  location.href=url;setTimeout(()=>showAfter('share'),900)}
+function shareMenu(blob){
+  const m=openOv(false),ec=pickInfo(E).k,cy=cityKey(),t=splitEmoji(E.name).clean,sub=t+(E.city?' ('+E.city.trim()+')':'');
+  m.appendChild(el('h2','','Share your receipt'));m.appendChild(el('p','','Pick how you want to send it.'));
+  const item=(label,fn)=>{const b=el('button','prov',label);b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){toast('Could not do that. Try again.')}b.disabled=false};m.appendChild(b)};
+  const done=(ch)=>{track('receipt:shared',{channel:ch,event_category:ec,city:cy});closeOv();setTimeout(()=>showAfter('share'),500)};
+  item('Copy link',async()=>{const lp=publishShare();try{await navigator.clipboard.write([new ClipboardItem({'text/plain':lp.then(l=>new Blob([l],{type:'text/plain'}))})])}catch(e){await navigator.clipboard.writeText(await lp)}toast('Link copied');done('copy_link')});
+  item('Copy image',async()=>{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('Image copied');done('copy_image')});
+  item('WhatsApp',async()=>{const w=window.open('about:blank','_blank');const link=await publishShare(),url='https://wa.me/?text='+encodeURIComponent(sub+' — '+link);track('receipt:shared_whatsapp',{share_type:'link',channel:'whatsapp_link',event_category:ec,city:cy});if(w){try{w.opener=null}catch(e){}w.location.href=url}else window.open(url,'_blank','noopener');done('whatsapp')});
+  item('Email',async()=>{const link=await publishShare();location.href='mailto:?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(sub+'\n'+link);done('email')})}
 async function ensurePrefs(){
   const {data:row}=await sb.from('account_prefs').select('user_id').eq('user_id',user.id).maybeSingle();if(row)return;
   const meta=user.user_metadata||{},opt=meta.marketing_opt_in===true||LS.get('ss_optin',false)===true;
