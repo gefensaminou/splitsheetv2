@@ -567,9 +567,9 @@ body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
 .pg .signin .ssm .tabs button[aria-pressed=true]{border-bottom-color:currentColor}
 .pg .sirc{gap:16px;transform:none}
 .pg .sirc .wt{border:2px solid currentColor;border-radius:6px;padding:6px 12px;font:700 12px "Space Mono",monospace;letter-spacing:.08em}
-.pg .sirc img{width:min(100%,300px);transform:rotate(3deg)}
+.pg .sirc img{box-shadow:none}
 .pg .sirc figcaption{max-width:260px;text-align:center;font-weight:400;letter-spacing:0;font-size:13px;line-height:1.5;opacity:.7;margin-top:8px}
-@media(max-width:860px){.pg .sirc img{width:84px!important}.pg .signin{display:grid;gap:18px}.pg .sirc .wt{display:none}.pg .sirc img{transform:rotate(-3deg)}.pg .sirc figcaption{text-align:left;max-width:none;margin:0;font-weight:700;letter-spacing:.06em;font-size:12px}.pg .signin .ssm .prov{width:100%;margin-left:0!important}}
+@media(max-width:860px){.pg .signin{display:grid;gap:18px}.pg .sirc .wt{display:none}.pg .sirc img{transform:rotate(-3deg)}.pg .sirc figcaption{text-align:left;max-width:none;margin:0;font-weight:700;letter-spacing:.06em;font-size:12px}.pg .signin .ssm .prov{width:100%;margin-left:0!important}}
 
 /* My passes (archive look) */
 .pg .wrap.pw{max-width:1180px}
@@ -630,6 +630,29 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
 .afterov.dk .after button{border-color:#ECECE8;color:#ECECE8}.afterov.dk .after button.go{background:#2340FF;border-color:#2340FF;color:#fff}.afterov.dk .after.welc .env{color:#ECECE8}.afterov.dk .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
 .after.welc label input{appearance:auto;border:0;outline:0}
 .afterov.dk .after.big button.no{border-color:transparent}
+
+/* sign-in receipt stack */
+.pg .sirc{position:relative}
+.pg .sirc figcaption:empty{display:none}
+.rst{position:relative;width:300px;height:430px;margin:10px 0 0}
+.rst .sr{position:absolute;left:0;top:0;width:300px;background:#FBF9F3;color:#1A1A1A;box-sizing:border-box;padding:20px 20px 30px;box-shadow:0 14px 34px #0005;font:700 11px "Space Mono",monospace;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100%}
+.rst .sr small{display:block;text-align:center;letter-spacing:.04em;font-size:10px}
+.rst .sr hr{border:0;border-top:2px dashed #1A1A1A;margin:12px 0}
+.rst .sr b{display:block;font:900 54px/.92 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+.rst .sr p{margin:0;font-size:11px;line-height:1.5;font-weight:400}
+.rst .ln{height:9px;background:#1A1A1A22;margin:9px 0;border-radius:2px}.rst .ln.s{width:60%}
+.rst .bc{display:block;height:34px;margin-top:16px;background:repeating-linear-gradient(90deg,#1A1A1A 0 2px,transparent 2px 4px,#1A1A1A 4px 5px,transparent 5px 9px)}
+.rst .b2{transform:rotate(-9deg) translate(-26px,14px);height:360px;opacity:.9}
+.rst .b1{transform:rotate(6deg) translate(26px,8px);height:380px}
+.rst .top{transform:rotate(-1.5deg);height:410px}
+.rst .top.real{padding:0;height:auto;background:transparent;box-shadow:none;-webkit-mask:none;mask:none;filter:drop-shadow(0 14px 22px #0005)}
+.rst .top.real img{width:100%;display:block}
+.rst .tape{position:absolute;left:92px;top:-14px;width:120px;height:30px;background:#2340FF;opacity:.92;transform:rotate(-4deg);z-index:5}
+.pg.dk .rst .b2,.pg.dk .rst .b1{background:#E4DFD2}
+@media(max-width:860px){.rst{width:150px;height:215px;margin:0}.rst .sr{transform-origin:top left}.rst .top{transform:scale(.5)}.rst .b1{transform:scale(.5) rotate(5deg) translate(30px,6px)}.rst .b2{transform:scale(.5) rotate(-8deg) translate(-20px,10px)}.rst .top.real{transform:scale(.5)}.rst .tape{left:46px;width:60px;height:16px}}
+.pg .signin .ssm .lnk{display:inline-block;margin:14px 22px 0 0;font-size:13px}
+.rst.has{height:auto;margin-bottom:22px}.rst.has .top.real{position:relative}
+@media(max-width:860px){.rst.has{height:auto}.rst.has .top.real{position:relative;transform:none;width:150px}.rst.has .b1,.rst.has .b2{height:200px}}
 </style>
 </head>
 <body>
@@ -1015,15 +1038,34 @@ function buildAuth(m,reason,mode){
   {const pl=el('button','lnk','Privacy policy');pl.type='button';pl.onclick=()=>{go('/privacy')};m.appendChild(pl)}
   m.appendChild(msg)}
 function authDone(){closeOv();if(location.pathname==='/signin')go('/')}
-function bigThumb(){drawClean();const cv=$('#cv'),t=document.createElement('canvas'),sh=Math.max(1,cv.height-220);t.width=600;t.height=Math.max(1,Math.round(sh*600/900));t.getContext('2d').drawImage(cv,90,110,900,sh,0,0,t.width,t.height);try{return t.toDataURL('image/webp',.85)}catch(e){return ''}}
+function bigThumb(raw){if(!raw)drawClean();const cv=$('#cv'),t=document.createElement('canvas'),sh=Math.max(1,cv.height-220);t.width=600;t.height=Math.max(1,Math.round(sh*600/900));t.getContext('2d').drawImage(cv,90,110,900,sh,0,0,t.width,t.height);try{return t.toDataURL('image/webp',.85)}catch(e){return ''}}
+function signupThumb(){
+  const keep=snap(),reset={order:[],hide:{},url:'',pub:false,name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:false,desc:''};
+  try{Object.assign(E,reset,{name:'Create your account',venue:'Your phone, your laptop',city:'Anywhere',hide:{time:true},date:todayISO(),organizer:'SplitSheet',performers:['You'],age:'12+',sp:{entry:'',age:'12+',genre:'Every night'},
+      tiers:[{n:'Save every receipt',p:'FREE',a:'in'},{n:'Open on any device',p:'FREE',a:'in'},{n:'Build your collection',p:'FREE',a:'in'}],theme:'light'});
+    return bigThumb()}
+  catch(e){return ''}
+  finally{Object.assign(E,reset,keep);draw(false);redraw()}}
 let AUTH=null;
 function openAuth(reason,mode){AUTH={reason:reason||'in',mode:mode,img:E.name.trim()?bigThumb():'',title:E.name.trim()};go('/signin')}
+function rcStack(img){
+  const w=el('div','rst'+(img?' has':''));
+  const mk=(cls,inner)=>{const d=el('div','sr '+cls);d.innerHTML=inner;return d};
+  const bar='<i class="bc"></i>';
+  w.appendChild(mk('b2','<small>SPLITSHEET //</small><hr><div class="ln"></div><div class="ln s"></div><div class="ln"></div><hr>'+bar));
+  w.appendChild(mk('b1','<small>SPLITSHEET //</small><hr><div class="ln"></div><div class="ln s"></div><div class="ln"></div><hr>'+bar));
+  if(img){const t=el('div','sr top real'),im=new Image();im.src=img;im.alt='Your receipt';t.appendChild(im);w.appendChild(t)}
+  else w.appendChild(mk('top','<small>SPLITSHEET //</small><hr><b>YOUR EVENTS.<br>SAVED.</b><hr><p>Every night. Every receipt.<br>All in one place.</p>'+bar));
+  w.appendChild(el('span','tape'));return w}
 function renderSignin(box){
   const a=AUTH||{reason:'in'};
   const back=el('button','lnk bk','← Back');back.type='button';back.onclick=()=>go('/');box.appendChild(back);
   const g=el('div','signin'),card=el('div','ssm');buildAuth(card,a.reason,a.mode);g.appendChild(card);
-  if(a.img){const f=el('figure','sirc'),im=new Image();im.src=a.img;im.alt='Your receipt';f.append(el('span','wt','WAITING TO BE SAVED'),im,el('figcaption','','Sign in and this one goes straight to My Passes.'));g.appendChild(f)}
-  box.appendChild(g)}
+  const f=el('figure','sirc');
+  if(a.img)f.appendChild(el('span','wt','WAITING TO BE SAVED'));
+  f.appendChild(rcStack(a.img||signupThumb()));
+  f.appendChild(el('figcaption','',a.img?'Sign in and this one goes straight to My Passes.':''));
+  g.appendChild(f);box.appendChild(g)}
 function openNewPassword(){const m=openOv(false);m.appendChild(el('h2','','New password'));m.appendChild(el('p','','Choose a new password for your account.'));
   const pw=el('input','in');pw.type='password';pw.placeholder='New password';pw.autocomplete='new-password';const go=el('button','go','Save password');go.type='button';const msg=el('div','msg');
   go.onclick=async()=>{if(pw.value.length<8){msg.className='msg bad';msg.textContent='Password needs 8 or more characters.';return}
