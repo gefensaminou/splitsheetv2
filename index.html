@@ -814,7 +814,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
     <div class="tools">
       <div class="taphint">Tap a line to type. Hold it to drag.</div>
       <div class="dsg" id="dsg"><div class="seg"><span>PAPER</span><button type="button" data-th="light" aria-pressed="true">WHITE</button><button type="button" data-th="dark" aria-pressed="false">DARK</button></div>
-      <div class="seg"><span>SIZE</span><button type="button" data-sz="receipt" aria-pressed="true">POST 1:1</button><button type="button" data-sz="story" aria-pressed="false">STORY 9:16</button></div></div>
+      <div class="seg"><span>SIZE</span><button type="button" data-sz="receipt" aria-pressed="false">POST 1:1</button><button type="button" data-sz="story" aria-pressed="true">STORY 9:16</button></div></div>
       <button type="button" id="dsgBtn" class="dsgb" aria-expanded="false" aria-label="Design"><svg class="pal" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.5-1.3.3-2.5 1.7-2.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10.5" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg><span class="dt">DESIGN</span></button><div class="hbtns"><button type="button" id="undo" disabled aria-label="Undo">↶<span class="tx"> UNDO</span></button><button type="button" id="redo" disabled aria-label="Redo">↷<span class="tx"> REDO</span></button></div>
       <div class="addwrap"><button type="button" id="addLine" class="addl" aria-expanded="false">+ ADD A LINE</button><div id="addMenu" class="addmenu" hidden></div></div>
     </div>
@@ -893,7 +893,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
 <script>
 (()=>{
 const $=s=>document.querySelector(s),CFG=window.SPLITSHEET_CONFIG||{};
-const E={order:[],hide:{},size:'receipt',sizeChosen:false,url:'',pub:false,desc:'',name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:true};
+const E={order:[],hide:{},size:'story',sizeChosen:false,url:'',pub:false,desc:'',name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:true};
 const OK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co|luma\.com|lu\.ma|outsavvy\.com|wegottickets\.com|seetickets\.com|ticketweb\.uk)$/i;
 const STAT={soldout:'SOLD OUT',final:'FINAL RELEASE',almost:'ALMOST GONE'};
 const TH={light:{bg:'#E9E4D8',paper:'#FBF9F3',ink:'#1A1A1A',soft:'#1A1A1A99',faint:'#1A1A1A55',shadow:'rgba(0,0,0,.18)'},
@@ -1661,7 +1661,7 @@ function exportPng(size){return new Promise(res=>{
   c.toBlob(b=>{setTimeout(()=>draw(false),50);res(b)},'image/png')})}
 function paintSize(){document.querySelectorAll('[data-sz]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sz===E.size)))}
 document.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>{E.size=b.dataset.sz;E.sizeChosen=true;paintSize()});
-if(matchMedia('(pointer:coarse)').matches){E.size='story';paintSize()}
+E.size='story';paintSize();
 
 /* ---------- share: OG card, link, WhatsApp ---------- */
 function ogBlob(){return new Promise(res=>{drawClean();const cv=$('#cv'),c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d'),dk=E.theme==='dark',ink=dk?'#ECECE8':'#1A1A1A';
