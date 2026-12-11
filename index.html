@@ -603,6 +603,18 @@ body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
 .pg .gate2 .gr{display:flex;flex-direction:column;align-items:center;gap:8px}.pg .gate2 .po{flex:none;padding:0 22px}
 .pg .lnk2{border:0;background:transparent;color:inherit;font:12px "Space Mono",monospace;opacity:.8;text-decoration:underline;cursor:pointer}
 @media(max-width:860px){.pg .gate2{flex-direction:column;align-items:stretch}.pg .gate2 .gr{align-items:stretch}.pg .pth{max-height:260px}}
+
+/* Explore (archive look) */
+.pg .pills{margin:26px 0 30px;gap:10px}
+.pg .pills button,.pg .pills select{height:42px;padding:0 18px;border-radius:99px;font-size:12.5px}
+.pg .pills select{padding:0 14px;max-width:200px}
+.pg .pills button[aria-pressed=true]{background:#2340FF;border-color:#2340FF;color:#fff}
+.pg.dk .pills button[aria-pressed=true]{background:#2340FF;border-color:#2340FF;color:#fff}
+.pg .wall{column-width:240px;column-gap:26px}
+.pg .wcard{margin-bottom:26px}
+.pg .wcard b{font:800 17px/1.2 Manrope,system-ui,sans-serif;margin-top:14px}
+.pg .wcard small{font-size:12px;opacity:.7;margin-top:4px}
+.pg .wcard:focus-visible .rc{outline:3px solid #2340FF;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -1105,7 +1117,7 @@ function renderPrivacy(box){
   H('Children');P('SplitSheet is not aimed at children.');
   H('Changes');P('If we change this policy we will update the date above. If the change matters, we will say so on the site.')}
 function renderExplore(box){
-  box.append(el('h2','pt','Explore'),el('p','ps','What people are printing right now. Tap a receipt to take a look.'));
+  box.classList.add('pw');box.appendChild(el('div','eyb','THE WALL'));{const h=el('h2','pt big');h.innerHTML='Explore.<i></i>';box.appendChild(h)}box.appendChild(el('p','ps','What people are printing right now. Tap a receipt to take a look.'));
   let cat='all',city='';const bar=el('div','pills'),wall=el('div','wall'),status=el('p','ps');
   const sel=document.createElement('select');sel.setAttribute('aria-label','City');sel.appendChild(new Option('CITY: ALL',''));
   const btns=CATS.map(([k,l])=>{const b=el('button','',l);b.type='button';b.setAttribute('aria-pressed',String(k===cat));b.onclick=()=>{cat=k;btns.forEach((x,i)=>x.setAttribute('aria-pressed',String(CATS[i][0]===k)));paint()};bar.appendChild(b);return b});
