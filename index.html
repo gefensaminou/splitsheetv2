@@ -332,6 +332,28 @@ body.dark .dock button.wa:hover,body.dark .dock button.save:hover{background:#EC
   html.edopen main{padding-bottom:58vh}
   html.edopen .dock{display:none}
 }
+
+#pop{position:absolute;left:50%;transform:translateX(-50%);width:max(100%,320px);max-width:92vw;z-index:30;background:#FBF9F3;color:#1A1A1A;border:2px solid #1A1A1A;border-radius:6px;box-shadow:5px 5px 0 #1A1A1A;padding:10px 12px 12px}
+body.dark #pop{background:#17171B;color:#ECECE8;border-color:#ECECE8;box-shadow:5px 5px 0 #ECECE8}
+#pop[hidden]{display:none}
+#pop .edbody .fr{margin:4px 0}
+#pop .edbody .fr label{width:64px!important;font-size:10px}
+.emorow{margin-top:8px}
+.emorow button{height:34px;padding:0 12px;border:2px solid #1A1A1A99;background:transparent;color:inherit;font-size:12px;letter-spacing:.04em}
+.emorow button:hover{background:#1A1A1A14}
+.ed{height:auto!important}
+.edidle{height:auto!important;min-height:64px}
+@media(max-width:860px){
+  .ed{position:static!important;transform:none!important;box-shadow:none!important;border:0!important;padding:0!important;max-height:none!important;background:transparent!important;pointer-events:auto!important;margin-top:10px}
+  .edidle{display:none!important}
+  html.edopen main{padding-bottom:20px!important}
+}
+.mvrow{display:flex;gap:8px;margin-top:10px}
+.mvrow button{flex:1;height:36px;border:2px solid #1A1A1A88;background:transparent;color:#1A1A1A;font-size:11px;letter-spacing:.06em}
+body.dark .mvrow button{border-color:#ECECE899;color:#ECECE8}
+#dl{position:absolute;left:6%;width:88%;height:0;border-top:4px solid #2340FF;pointer-events:none;z-index:5}
+#dl[hidden]{display:none}
+.cvw.dragging canvas{cursor:grabbing}
 </style>
 </head>
 <body>
@@ -345,29 +367,7 @@ body.dark .dock button.wa:hover,body.dark .dock button.save:hover{background:#EC
       <div class="lrow"><input id="link" type="url" inputmode="url" placeholder="Paste your ticket link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">READ IT</button></div>
       <div class="note" id="note" role="status">Works with Fatsoma, Skiddle, FIXR, DICE, Eventbrite and more.</div>
       <div class="ed" id="ed">
-        <div class="edidle" id="edIdle">Tap any line on the receipt to edit it. No link? Tap the title and type it in.</div>
-        <div class="edhead" id="edHead" hidden><b id="edTitle"></b><button type="button" id="edDone">DONE</button></div>
-        <div class="edbody" id="edBody">
-        <div class="fr" data-g="name"><label for="f-name">EVENT</label><input id="f-name" data-k="name" placeholder="Subframe: Winter Session" maxlength="120" autocomplete="off"></div>
-        <div class="fr" data-g="venueline"><label for="f-venue">VENUE</label><input id="f-venue" data-k="venue" placeholder="The Vault" maxlength="80" autocomplete="off"></div>
-        <div class="fr" data-g="venueline"><label for="f-city">CITY</label><input id="f-city" data-k="city" placeholder="Leeds" maxlength="80" autocomplete="off"></div>
-        <div class="fr" data-g="venueline"><label for="f-date">DATE</label><input id="f-date" data-k="date" type="date"></div>
-        <div class="fr" data-g="host"><label for="e-host" style="width:80px">HOSTED</label><input id="e-host" placeholder="Milkshake Events" maxlength="60" autocomplete="off"></div>
-        <div class="fr" data-g="djs"><label for="e-djs" style="width:80px">SOUNDS</label><input id="e-djs" placeholder="Name, Name, Name" maxlength="120" autocomplete="off"></div>
-        <div class="fr" data-g="shot"><label for="e-shot" style="width:80px">SHOT BY</label><input id="e-shot" placeholder="Photographer, Videographer" maxlength="120" autocomplete="off"></div>
-        <div class="fr" data-g="time"><label for="e-doors" style="width:80px">DOORS</label><input id="e-doors" type="time"></div>
-        <div class="fr" data-g="time"><label for="e-starts" style="width:80px">STARTS</label><input id="e-starts" type="time"></div>
-        <div class="fr" data-g="attend"><label for="e-attend" style="width:80px">ATTENDED</label><input id="e-attend" placeholder="After the event, e.g. 600 people" maxlength="40" autocomplete="off"></div>
-        <div class="fr" data-g="entry"><label for="e-entry" style="width:80px">ENTRY</label><input id="e-entry" maxlength="30" autocomplete="off"></div>
-        <div class="fr" data-g="age"><label for="e-age" style="width:80px">AGE</label><input id="e-age" maxlength="30" autocomplete="off"></div>
-        <div class="fr" data-g="genre"><label for="e-genre" style="width:80px">GENRE</label><input id="e-genre" maxlength="40" autocomplete="off"></div>
-        <div class="fr" data-g="status"><label for="e-status" style="width:80px">STATUS</label><select id="e-status" class="sel" style="flex:1"><option value="">Auto (from the ticket page)</option><option value="none">Don't show one</option><option value="soldout">Sold out</option><option value="final">Final release</option><option value="almost">Almost gone</option></select></div>
-        <div class="sub2" data-g="tiers">TICKET RELEASES</div>
-        <div id="tiers" data-g="tiers"></div>
-        <button class="add" data-g="tiers" id="addTier" type="button">+ Add a release</button>
-        <label class="chk" data-g="tiers"><input type="checkbox" id="showAll"> Show every release (don't group sold out ones)</label>
-        </div>
-        <button type="button" class="edrm" id="edRemove" hidden>Remove this line</button>
+        <div class="edidle" id="edIdle">Tap any line on the receipt to edit it right there. No link? Tap the title and type it in.</div>
       </div>
     </div>
     <div class="tools">
@@ -389,7 +389,26 @@ body.dark .dock button.wa:hover,body.dark .dock button.save:hover{background:#EC
       <button class="plink" id="plink" type="button">Privacy</button>
     </div>
   </div>
-  <div class="stage"><div class="cvw"><canvas id="cv" width="1080" height="1920" aria-label="Receipt preview. Tap a line to edit it."></canvas><div id="hl" hidden></div></div></div>
+  <div class="stage"><div class="cvw"><canvas id="cv" width="1080" height="1920" aria-label="Receipt preview. Tap a line to edit it."></canvas><div id="hl" hidden></div><div id="dl" hidden></div><div id="pop" hidden><div class="edhead" id="edHead" hidden><b id="edTitle"></b><button type="button" id="edDone">DONE</button></div><div class="edbody" id="edBody">
+        <div class="fr" data-g="name"><label for="f-name">EVENT</label><input id="f-name" data-k="name" placeholder="Subframe: Winter Session" maxlength="120" autocomplete="off"></div>
+        <div class="fr" data-g="venueline"><label for="f-venue">VENUE</label><input id="f-venue" data-k="venue" placeholder="The Vault" maxlength="80" autocomplete="off"></div>
+        <div class="fr" data-g="venueline"><label for="f-city">CITY</label><input id="f-city" data-k="city" placeholder="Leeds" maxlength="80" autocomplete="off"></div>
+        <div class="fr" data-g="venueline"><label for="f-date">DATE</label><input id="f-date" data-k="date" type="date"></div>
+        <div class="fr" data-g="host"><label for="e-host" style="width:80px">HOSTED</label><input id="e-host" placeholder="Milkshake Events" maxlength="60" autocomplete="off"></div>
+        <div class="fr" data-g="djs"><label for="e-djs" style="width:80px">SOUNDS</label><input id="e-djs" placeholder="Name, Name, Name" maxlength="120" autocomplete="off"></div>
+        <div class="fr" data-g="shot"><label for="e-shot" style="width:80px">SHOT BY</label><input id="e-shot" placeholder="Photographer, Videographer" maxlength="120" autocomplete="off"></div>
+        <div class="fr" data-g="time"><label for="e-doors" style="width:80px">DOORS</label><input id="e-doors" type="time"></div>
+        <div class="fr" data-g="time"><label for="e-starts" style="width:80px">STARTS</label><input id="e-starts" type="time"></div>
+        <div class="fr" data-g="attend"><label for="e-attend" style="width:80px">ATTENDED</label><input id="e-attend" placeholder="After the event, e.g. 600 people" maxlength="40" autocomplete="off"></div>
+        <div class="fr" data-g="entry"><label for="e-entry" style="width:80px">ENTRY</label><input id="e-entry" maxlength="30" autocomplete="off"></div>
+        <div class="fr" data-g="age"><label for="e-age" style="width:80px">AGE</label><input id="e-age" maxlength="30" autocomplete="off"></div>
+        <div class="fr" data-g="genre"><label for="e-genre" style="width:80px">GENRE</label><input id="e-genre" maxlength="40" autocomplete="off"></div>
+        <div class="fr" data-g="status"><label for="e-status" style="width:80px">STATUS</label><select id="e-status" class="sel" style="flex:1"><option value="">Auto (from the ticket page)</option><option value="none">Don't show one</option><option value="soldout">Sold out</option><option value="final">Final release</option><option value="almost">Almost gone</option></select></div>
+        <div class="sub2" data-g="tiers">TICKET RELEASES</div>
+        <div id="tiers" data-g="tiers"></div>
+        <button class="add" data-g="tiers" id="addTier" type="button">+ Add a release</button>
+        <label class="chk" data-g="tiers"><input type="checkbox" id="showAll"> Show every release (don't group sold out ones)</label>
+        </div><div class="emorow" data-g="name"><button type="button" id="emoBtn"></button></div><div class="mvrow" id="mvRow" hidden><button type="button" id="mvUp">▲ MOVE UP</button><button type="button" id="mvDn">▼ MOVE DOWN</button></div><button type="button" class="edrm" id="edRemove" hidden>Remove this line</button></div></div></div>
 </main>
 <details id="more" hidden></details>
 <script src="/config.js"></script>
@@ -397,7 +416,7 @@ body.dark .dock button.wa:hover,body.dark .dock button.save:hover{background:#EC
 <script>
 (()=>{
 const $=s=>document.querySelector(s),CFG=window.SPLITSHEET_CONFIG||{};
-const E={hide:{},size:'receipt',sizeChosen:false,url:'',pub:true,desc:'',name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
+const E={order:[],hide:{},size:'receipt',sizeChosen:false,url:'',pub:true,desc:'',name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
 const OK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co|luma\.com|lu\.ma|outsavvy\.com|wegottickets\.com|seetickets\.com|ticketweb\.uk)$/i;
 const STAT={soldout:'SOLD OUT',final:'FINAL RELEASE',almost:'ALMOST GONE'};
 const TH={light:{bg:'#E9E4D8',paper:'#FBF9F3',ink:'#1A1A1A',soft:'#1A1A1A99',faint:'#1A1A1A55',shadow:'rgba(0,0,0,.18)'},
@@ -467,40 +486,42 @@ function pickInfo(D){const nameTxt=String(D.name||'').replace(EMO,' '),all=evTex
 const pickEmoji=D=>pickInfo(D).e;
 const splitEmoji=name=>{const m=String(name||'').match(EMO);return{clean:String(name||'').replace(EMO,'').replace(/\s{2,}/g,' ').trim(),emoji:m?m[0]:''}};
 /* ---------- drawing ---------- */
-let HIT=[],SHOWN=new Set();const SPECG={ENTRY:'entry',DOORS:'time',STARTS:'time',TIME:'time',AGE:'age',GENRE:'genre',ATTENDED:'attend'};
+let HIT=[],SHOWN=new Set(),ORDV=[];const DEFAULT_ORDER=['host','djs','shot','entry','time','age','genre','attend','tiers','status'];const SPECG={ENTRY:'entry',DOORS:'time',STARTS:'time',TIME:'time',AGE:'age',GENRE:'genre',ATTENDED:'attend'};
 function draw(withBg){
   const ph=isEmpty(),D=ph?SAMPLE:E;
   const cv=$('#cv'),x=cv.getContext('2d'),W=1080,C=TH[E.theme]||TH.light;let H=1920;
   const px=90,pw=W-px*2,PAD=64,M="'Space Mono',monospace",B="'Big Shoulders Display',Impact,sans-serif",INK=C.ink;
-  let title=String(D.name||'').replace(/\s{2,}/g,' ').trim();const emoji=ph?'🎟️':pickEmoji(D);if(title&&!ph&&!EMO.test(title))title+=' '+emoji;EMO.lastIndex=0;
+  let title=String(D.name||'').replace(/\s{2,}/g,' ').trim();const emoji=ph?'🎟️':pickEmoji(D);if(D.hide&&D.hide.emoji&&!ph){title=title.replace(EMO,'').replace(/\s{2,}/g,' ').trim()}else if(title&&!ph&&!EMO.test(title))title+=' '+emoji;EMO.lastIndex=0;
   const items=[],HD=D.hide||{};let y=0;const add=(h,fn,key,id)=>{items.push({y,h,fn,key,id});y+=h};
   const dash=yy=>{x.fillStyle=INK;for(let i=px+PAD;i<px+pw-PAD;i+=24)x.fillRect(i,yy,14,3)};
   const has=D.name||D.venue||D.city||D.date;
   let FS=128,nameLines;const nm=up(title||'Your event name');
   for(;;){nameLines=wrap(x,nm,pw-PAD*2,'900 '+FS+'px '+B);x.font='900 '+FS+'px '+B;if(FS<=56||(nameLines.length<=4&&nameLines.every(l=>x.measureText(l).width<=pw-PAD*2)))break;FS-=6}
   nameLines=nameLines.slice(0,6);
-  add(40,o=>{x.font='700 28px '+M;x.fillStyle=INK;x.textAlign='center';x.fillText('SPLITSHEET // #SS-'+(up(D.city).replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'NIGHT')+' '+emoji,W/2,o+28)},'venueline','stamp');
+  add(40,o=>{x.font='700 28px '+M;x.fillStyle=INK;x.textAlign='center';x.fillText('SPLITSHEET // #SS-'+(up(D.city).replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'NIGHT')+((D.hide&&D.hide.emoji)?'':' '+emoji),W/2,o+28)},'venueline','stamp');
   add(50,o=>dash(o+24));
   const LH=Math.round(FS*.92);
   add(nameLines.length*LH+24,o=>{x.font='900 '+FS+'px '+B;x.textAlign='left';x.fillStyle=D.name?INK:C.faint;nameLines.forEach((l,i)=>x.fillText(l,px+PAD,o+FS*.88+i*LH))},'name','title');
   const ln=[[cleanVenue(D.venue,D.city),D.city].filter(Boolean).map(up).join(', ')||'YOUR VENUE, YOUR CITY',[dateLabel(D.date)||(ph?'SAT, 20 DEC 2026':'DATE'),''].filter(Boolean).join('  ·  ')];
   add(110,o=>{x.font='400 36px '+M;x.fillStyle=has||ph?INK:C.soft;x.textAlign='left';ln.forEach((l,i)=>x.fillText(l,px+PAD,o+44+i*54))},'venueline','ln');
   const rows=[];const org=cleanVenue(D.organizer,D.city);if(org&&!HD.host&&org.toLowerCase()!==cleanVenue(D.venue,D.city).toLowerCase())rows.push(['HOSTED BY',org,'host']);if(D.performers.length&&!HD.djs)rows.push([isMusic(D)?'SOUNDS BY':'FEATURING',D.performers.slice(0,4).join(', '),'djs']);if((D.shot||[]).length&&!HD.shot)rows.push(['SHOT BY',D.shot.slice(0,3).join(', '),'shot']);
-  if(rows.length){add(50,o=>dash(o+24));rows.forEach(([l,r,k])=>{const lines=wrap(x,r,pw-PAD*2-230,'700 32px '+M).slice(0,2);add(Math.max(56,lines.length*44+12),o=>{x.font='400 32px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+38);x.font='700 32px '+M;x.textAlign='right';lines.forEach((t,i)=>x.fillText(t,px+pw-PAD,o+38+i*44))},k,k)})}
-  const TR=tierCount(D)>=2&&!HD.tiers?tierRows(D):[],SPEC=true;
-  if(SPEC){add(50,o=>dash(o+24));specRows(D).forEach(([l,r])=>{let fs=38;x.font='700 '+fs+'px '+M;const lw=x.measureText(l).width+40;while(fs>24&&x.measureText(r).width>pw-PAD*2-lw){fs-=2;x.font='700 '+fs+'px '+M}
-    add(72,o=>{x.font='400 36px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+46);x.font='700 '+fs+'px '+M;x.textAlign='right';x.fillText(r,px+pw-PAD,o+46)},SPECG[l],'spec:'+l)})}
-  if(TR.length){add(50,o=>dash(o+24));TR.forEach(t=>{
+  const BL=[];const dash50=()=>add(50,o=>dash(o+24));
+  rows.forEach(([l,r,k])=>{const lines=wrap(x,r,pw-PAD*2-230,'700 32px '+M).slice(0,2);BL.push({key:k,g:'c',emit:()=>add(Math.max(56,lines.length*44+12),o=>{x.font='400 32px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+38);x.font='700 32px '+M;x.textAlign='right';lines.forEach((t,i)=>x.fillText(t,px+pw-PAD,o+38+i*44))},k,k)})});
+  const TR=tierCount(D)>=2&&!HD.tiers?tierRows(D):[];
+  specRows(D).forEach(([l,r])=>{let fs=38;x.font='700 '+fs+'px '+M;const lw=x.measureText(l).width+40;while(fs>24&&x.measureText(r).width>pw-PAD*2-lw){fs-=2;x.font='700 '+fs+'px '+M}
+    BL.push({key:SPECG[l],g:'s',emit:()=>add(72,o=>{x.font='400 36px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+46);x.font='700 '+fs+'px '+M;x.textAlign='right';x.fillText(r,px+pw-PAD,o+46)},SPECG[l],'spec:'+l)})});
+  if(TR.length)BL.push({key:'tiers',g:'t',emit:()=>{TR.forEach(t=>{
     const right=t.r,avail=pw-PAD*2;x.font='700 32px '+M;const rw=right?x.measureText(right).width+28:0;let fs=32;
     for(;fs>22;fs-=2){x.font='400 '+fs+'px '+M;if(x.measureText(t.l).width<=avail-rw)break}
     x.font='400 '+fs+'px '+M;const lines=x.measureText(t.l).width<=avail-rw?[t.l]:wrap(x,t.l,avail-rw,'400 '+fs+'px '+M).slice(0,2);
     add(lines.length>1?96:56,o=>{x.font=(t.group?'700 ':'400 ')+fs+'px '+M;x.fillStyle=INK;x.textAlign='left';lines.forEach((l,i)=>{x.fillText(l,px+PAD,o+38+i*38);if(t.gone)x.fillRect(px+PAD,o+28+i*38,x.measureText(l).width,3)});
-      if(right){x.font='700 32px '+M;x.textAlign='right';x.fillText(right,px+pw-PAD,o+38)}},'tiers','tier:'+t.l)})}
+      if(right){x.font='700 32px '+M;x.textAlign='right';x.fillText(right,px+pw-PAD,o+38)}},'tiers','tier:'+t.l)})}});
   const st=effStatus(D),allGone=TR.length===1&&TR[0].r==='SOLD OUT'&&st==='soldout';
   const prices=D.tiers.filter(t=>t.a!=='soldout').map(t=>({v:parseFloat(String(t.p).replace(/[^0-9.]/g,'')),p:t.p})).filter(t=>t.p&&t.p!=='FREE'&&!isNaN(t.v)).sort((m,n)=>m.v-n.v);
   const past=!ph&&D.date&&D.date<todayISO();
   const last=past?['STATUS','COMPLETED']:(allGone||tierCount(D)<2)?null:STAT[st]?['STATUS',STAT[st]]:prices.length?['FROM',prices[0].p]:null;
-  if(last&&!HD.status){add(50,o=>dash(o+24));add(70,o=>{x.font='700 44px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(last[0],px+PAD,o+50);x.textAlign='right';x.fillText(last[1],px+pw-PAD,o+50)},'status','status')}
+  if(last&&!HD.status)BL.push({key:'status',g:'u',emit:()=>add(70,o=>{x.font='700 44px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(last[0],px+PAD,o+50);x.textAlign='right';x.fillText(last[1],px+pw-PAD,o+50)},'status','status')});
+  {const ord=E.order&&E.order.length?E.order:DEFAULT_ORDER,ix=k=>{const i=ord.indexOf(k);return i<0?DEFAULT_ORDER.indexOf(k)+100:i};BL.sort((p,q)=>ix(p.key)-ix(q.key));ORDV=[];let pg=null;BL.forEach(bk=>{if(bk.g!==pg){dash50();pg=bk.g}bk.emit();if(!ORDV.includes(bk.key))ORDV.push(bk.key)})}
   add(90,o=>{x.fillStyle=INK;for(let i=px+PAD;i<px+pw-PAD;i+=14)x.fillRect(i,o+26,6,36)});
   add(60,o=>{x.font='400 28px '+M;x.fillStyle=C.soft;x.textAlign='center';x.fillText('Printed free at splitsheet.co.uk',W/2,o+36)});
   const phh=y+PAD*2+30,top=110,zz=22;H=phh+top*2;cv.height=H;
@@ -508,7 +529,7 @@ function draw(withBg){
   x.save();x.shadowColor=C.shadow;x.shadowBlur=36;x.shadowOffsetY=10;x.fillStyle=C.paper;x.beginPath();x.moveTo(px,top);x.lineTo(px+pw,top);x.lineTo(px+pw,top+phh-zz);
   const n=24,sw=pw/n;for(let i=0;i<n;i++){x.lineTo(px+pw-sw*(i+.5),top+phh);x.lineTo(px+pw-sw*(i+1),top+phh-zz)}x.closePath();x.fill();x.restore();
   if(ph)x.globalAlpha=.42;
-  HIT=[];SHOWN=new Set();items.forEach(it=>{it.fn(top+PAD+it.y);if(it.key){HIT.push({key:it.key,id:it.id,y0:top+PAD+it.y,y1:top+PAD+it.y+it.h});SHOWN.add(it.key)}});x.globalAlpha=1;
+  HIT=[];SHOWN=new Set();items.forEach(it=>{it.fn(top+PAD+it.y);if(it.key){HIT.push({mv:DEFAULT_ORDER.includes(it.key),key:it.key,id:it.id,y0:top+PAD+it.y,y1:top+PAD+it.y+it.h});SHOWN.add(it.key)}});x.globalAlpha=1;
   /* faint brand spine down the right edge (hard to crop out) */
   x.save();x.beginPath();x.rect(px,top,pw,phh-zz);x.clip();x.translate(px+pw-26,top+60);x.rotate(Math.PI/2);
   x.font='700 15px '+M;x.fillStyle=INK;x.globalAlpha=.18;x.textAlign='left';x.textBaseline='alphabetic';if('letterSpacing'in x)x.letterSpacing='3px';
@@ -556,7 +577,7 @@ async function read(){
   try{const r=await fetch(CFG.supabaseUrl+'/functions/v1/event-from-link',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.supabaseAnonKey,authorization:'Bearer '+CFG.supabaseAnonKey},body:JSON.stringify({url:u.href})}),d=await r.json();
     if(r.status===422)throw 422;if(!r.ok||!d||!(d.name||d.date))throw 0;
     E.name=cutName(d.name,108);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.venue=trim(d.venue,80);E.city=trim(d.city,80);E.date=trim(d.date,10);
-    E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.hide={};E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
+    E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
     E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,60),p:trim(t.p,10),a:['soldout','limited','in'].includes(t.a)?t.a:'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
     E.url=u.href;E.pub=true;genDone=false;
     toFields();toEditor();
@@ -595,12 +616,12 @@ setTimeout(fit,400);
 
 /* ---------- recent receipts (this device) + account ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const snap=()=>({hide:{...(E.hide||{})},url:E.url||'',pub:E.pub!==false,name:E.name,venue:E.venue,city:E.city,date:E.date,doors:E.doors,starts:E.starts,attend:E.attend,organizer:E.organizer,performers:E.performers.slice(),shot:(E.shot||[]).slice(),age:E.age,sp:{...E.sp},tiers:E.tiers.map(t=>({...t})),status:E.status,statusOv:E.statusOv,showAll:E.showAll,desc:E.desc,theme:E.theme});
+const snap=()=>({order:(E.order||[]).slice(),hide:{...(E.hide||{})},url:E.url||'',pub:E.pub!==false,name:E.name,venue:E.venue,city:E.city,date:E.date,doors:E.doors,starts:E.starts,attend:E.attend,organizer:E.organizer,performers:E.performers.slice(),shot:(E.shot||[]).slice(),age:E.age,sp:{...E.sp},tiers:E.tiers.map(t=>({...t})),status:E.status,statusOv:E.statusOv,showAll:E.showAll,desc:E.desc,theme:E.theme});
 const hash=str=>{let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return 'r'+(h>>>0).toString(36)};
 function thumbOf(){draw(false);const cv=$('#cv'),t=document.createElement('canvas');t.width=260;t.height=Math.max(1,Math.round(cv.height*260/cv.width));t.getContext('2d').drawImage(cv,0,0,t.width,t.height);try{return t.toDataURL('image/webp',.8)}catch(e){return ''}}
 function makeEntry(){const d=snap();return{id:hash(JSON.stringify({...d,theme:''})),ts:Date.now(),title:E.name.trim().slice(0,120),d,thumb:thumbOf()}}
 function addRecent(en){const l=LS.get('ss_recent',[]).filter(x=>x.id!==en.id);l.unshift(en);LS.set('ss_recent',l.slice(0,5));renderRecent()}
-function loadSnap(d){Object.assign(E,{hide:{},url:'',pub:true,name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:false,desc:''},d||{});
+function loadSnap(d){Object.assign(E,{order:[],hide:{},url:'',pub:true,name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',showAll:false,desc:''},d||{});
   E.theme=(d&&d.theme)||E.theme;document.body.classList.toggle('dark',E.theme==='dark');document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===E.theme)));
   toFields();toEditor();$('#note').className='note';$('#note').textContent='Loaded. Check the receipt.';draw(false);redraw();fit()}
 function renderRecent(){const box=$('#recent'),l=LS.get('ss_recent',[]).slice(0,3);box.textContent='';box.hidden=!l.length;if(!l.length)return;
@@ -785,36 +806,67 @@ const ED={key:null,id:null,sel:null};
 const isTouch=matchMedia('(pointer:coarse)').matches;
 function openEd(key,id){
   if(isEmpty()&&key!=='name'&&key!=='venueline'){key='name';id='title'}
-  ED.key=key;ED.id=id;$('#ed').classList.add('open');root.classList.add('edopen');
-  document.querySelectorAll('#ed [data-g]').forEach(n=>{n.hidden=!n.dataset.g.split(' ').includes(key)});
-  $('#edTitle').textContent=GL[key]||'Edit';$('#edHead').hidden=false;$('#edIdle').hidden=true;$('#edRemove').hidden=!REMOVABLE.has(key);$('#addMenu').hidden=true;
+  ED.key=key;ED.id=id;
+  document.querySelectorAll('#pop [data-g]').forEach(n=>{n.hidden=!n.dataset.g.split(' ').includes(key)});
+  $('#edTitle').textContent=GL[key]||'Edit';$('#pop').hidden=false;updEmo();$('#edHead').hidden=false;$('#edIdle').hidden=true;$('#edRemove').hidden=!REMOVABLE.has(key);$('#mvRow').hidden=!DEFAULT_ORDER.includes(key);$('#addMenu').hidden=true;
   refreshHl();
   const h=HIT.find(h=>h.id===id)||HIT.find(h=>h.key===key);
-  if(isTouch&&h){const cv=$('#cv'),r=cv.getBoundingClientRect(),yy=r.top+scrollY+h.y0*r.height/cv.height;setTimeout(()=>scrollTo({top:Math.max(0,yy-innerHeight*.16),behavior:'smooth'}),60)}
-  setTimeout(()=>{const f=document.querySelector('#ed [data-g]:not([hidden]) input:not([type=checkbox]),#ed [data-g]:not([hidden]) select');if(f)f.focus({preventScroll:true})},isTouch?220:30)}
-function closeEd(){ED.key=ED.id=null;const ed=$('#ed');ed.classList.remove('open');root.classList.remove('edopen');document.querySelectorAll('#ed [data-g]').forEach(n=>{n.hidden=true});$('#edHead').hidden=true;$('#edIdle').hidden=false;$('#edRemove').hidden=true;if(document.activeElement&&ed.contains(document.activeElement))document.activeElement.blur();refreshHl()}
+  if(isTouch)setTimeout(()=>{$('#pop').scrollIntoView({block:'center',behavior:'smooth'})},80)
+  setTimeout(()=>{const f=document.querySelector('#pop [data-g]:not([hidden]) input:not([type=checkbox]),#pop [data-g]:not([hidden]) select');if(f)f.focus({preventScroll:true})},isTouch?220:30)}
+function updEmo(){const on=!(E.hide&&E.hide.emoji),e=pickEmoji(E);$('#emoBtn').textContent=on?'Remove emoji '+(splitEmoji(E.name).emoji||e):'+ Add emoji back'}
+function placePop(h){const pop=$('#pop'),cv=$('#cv');if(!h||pop.hidden)return;const zz=(typeof zNow==='number'&&zNow)||1,r=cv.getBoundingClientRect(),k=r.height/cv.height/zz,y0=h.y0*k,y1=h.y1*k;
+  pop.style.top=pop.style.bottom='auto';if((y0+y1)/2>r.height/zz*.55){pop.style.bottom=(r.height/zz-y0+8)+'px'}else pop.style.top=(y1+8)+'px'}
+function closeEd(){$('#pop').hidden=true;ED.key=ED.id=null;const ed=$('#pop');document.querySelectorAll('#pop [data-g]').forEach(n=>{n.hidden=true});$('#edHead').hidden=true;$('#edIdle').hidden=false;$('#edRemove').hidden=true;$('#mvRow').hidden=true;if(document.activeElement&&ed.contains(document.activeElement))document.activeElement.blur();refreshHl()}
 function hitAt(e){const cv=$('#cv'),r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*cv.height/r.height;let best=null,bd=1e9;
   HIT.forEach(h=>{const d=y<h.y0?h.y0-y:y>h.y1?y-h.y1:0;if(d<bd){bd=d;best=h}});return bd<=26?best:null}
 function showHl(h){const hl=$('#hl'),cv=$('#cv');if(!h){hl.hidden=true;return}hl.hidden=false;
   hl.style.left=(80/1080*100)+'%';hl.style.width=(920/1080*100)+'%';hl.style.top=(h.y0/cv.height*100)+'%';hl.style.height=((h.y1-h.y0)/cv.height*100)+'%'}
-function refreshHl(){if(!ED.key){$('#hl').hidden=true;return}showHl(HIT.find(h=>h.id===ED.id)||HIT.find(h=>h.key===ED.key)||null)}
-$('#cv').addEventListener('click',e=>{const h=hitAt(e);if(h)openEd(h.key,h.id)});
+function refreshHl(){if(!ED.key){$('#hl').hidden=true;return}const h=HIT.find(h=>h.id===ED.id)||HIT.find(h=>h.key===ED.key)||null;showHl(h);placePop(h)}
+$('#cv').addEventListener('click',e=>{if(DR.moved)return;const h=hitAt(e);if(h)openEd(h.key,h.id)});
 $('#cv').addEventListener('mousemove',e=>{if(isTouch)return;const h=hitAt(e);$('#cv').style.cursor=h?'pointer':'default';if(h)showHl(h)});
 $('#cv').addEventListener('mouseleave',()=>refreshHl());
 $('#edDone').onclick=closeEd;
+$('#emoBtn').onclick=()=>{E.hide=E.hide||{};if(E.hide.emoji){E.hide.emoji=false}else{E.hide.emoji=true;E.name=splitEmoji(E.name).clean;toFields()}redraw();updEmo()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ED.key)closeEd()});
 $('#edRemove').onclick=()=>{const k=ED.key;if(!k)return;E.hide=E.hide||{};E.hide[k]=true;
   if(k==='host')E.organizer='';if(k==='djs')E.performers=[];if(k==='shot')E.shot=[];if(k==='attend')E.attend='';
   if(k==='entry')E.sp.entry='';if(k==='age'){E.sp.age='';E.age=''}if(k==='genre')E.sp.genre='';if(k==='time'){E.doors='';E.starts=''}
   toFields();toEditor();closeEd();redraw()};
-function addLine(k){E.hide=E.hide||{};E.hide[k]=false;$('#addMenu').hidden=true;$('#addLine').setAttribute('aria-expanded','false');redraw();
+function addLine(k){E.hide=E.hide||{};E.hide[k]=false;if(k==='emoji'){$('#addMenu').hidden=true;redraw();return}$('#addMenu').hidden=true;$('#addLine').setAttribute('aria-expanded','false');redraw();
   const pick=()=>{ED.sel=null;openEdKey(k)};setTimeout(pick,30)}
 function openEdKey(k){const h=HIT.find(h=>h.key===k);ED.key=k;openEd(k,h?h.id:k)}
-function refreshAdd(){const menu=$('#addMenu');if(!menu)return;const miss=ADDABLE.filter(([k])=>!SHOWN.has(k)&&!(k==='entry'&&tierCount(E)>=2));
-  menu.textContent='';if(!miss.length){const p=document.createElement('p');p.textContent='Every line is already on the receipt.';menu.appendChild(p);return}
+function refreshAdd(){const menu=$('#addMenu');if(!menu)return;if($('#emoBtn'))updEmo();const miss=ADDABLE.filter(([k])=>!SHOWN.has(k)&&!(k==='entry'&&tierCount(E)>=2));
+  menu.textContent='';if(E.hide&&E.hide.emoji)miss.unshift(['emoji','Title emoji']);if(!miss.length){const p=document.createElement('p');p.textContent='Every line is already on the receipt.';menu.appendChild(p);return}
   miss.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>addLine(k);menu.appendChild(b)})}
 $('#addLine').onclick=e=>{e.stopPropagation();const m=$('#addMenu');m.hidden=!m.hidden;$('#addLine').setAttribute('aria-expanded',String(!m.hidden))};
 document.addEventListener('click',e=>{if(!e.target.closest('.addwrap')){$('#addMenu').hidden=true;$('#addLine').setAttribute('aria-expanded','false')}});
+
+/* ---------- drag a line up or down the receipt ---------- */
+const DR={on:false,key:null,to:null,timer:0,sx:0,sy:0,moved:false,done:false};
+function newOrder(key,beforeKey,after){const v=ORDV.filter(k=>k!==key);let i=v.indexOf(beforeKey);if(i<0)i=v.length;else if(after)i++;v.splice(i,0,key);return v.concat((E.order||[]).filter(k=>!v.includes(k)))}
+function span(k){const hs=HIT.filter(h=>h.key===k&&h.mv);return hs.length?{y0:hs[0].y0,y1:hs[hs.length-1].y1}:null}
+function dragTarget(cy){const cv=$('#cv'),r=cv.getBoundingClientRect(),y=(cy-r.top)*cv.height/r.height;let best=null;
+  ORDV.forEach(k=>{if(k===DR.key)return;const sp=span(k);if(!sp)return;const m=(sp.y0+sp.y1)/2;if(!best||Math.abs(y-m)<best.d)best={k,after:y>m,d:Math.abs(y-m),sp}});
+  return best}
+function dragStart(h){DR.on=true;DR.key=h.key;DR.moved=true;$('.cvw').classList.add('dragging');if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}closeEdQuiet();showHl({y0:span(h.key).y0,y1:span(h.key).y1})}
+function closeEdQuiet(){if(ED.key)closeEd()}
+function dragMove(cy){const t=dragTarget(cy);DR.to=t;const dl=$('#dl'),cv=$('#cv');if(!t){dl.hidden=true;return}
+  const yy=t.after?t.sp.y1:t.sp.y0;dl.hidden=false;dl.style.top=(yy/cv.height*100)+'%'}
+function dragEnd(){clearTimeout(DR.timer);if(DR.on){const t=DR.to;if(t){E.order=newOrder(DR.key,t.k,t.after);redraw();const k=DR.key;setTimeout(()=>{const sp=span(k);if(sp)showHl(sp)},0)}else refreshHl()}
+  DR.on=false;$('#dl').hidden=true;$('.cvw').classList.remove('dragging');setTimeout(()=>{DR.moved=false},0)}
+const cvEl=$('#cv');
+cvEl.addEventListener('mousedown',e=>{if(e.button!==0)return;const h=hitAt(e);if(!h||!h.mv)return;DR.sx=e.clientX;DR.sy=e.clientY;DR.key=h.key;DR.pre=h;DR.armed=true});
+addEventListener('mousemove',e=>{if(DR.armed&&!DR.on&&Math.abs(e.clientY-DR.sy)>7)dragStart(DR.pre);if(DR.on)dragMove(e.clientY)});
+addEventListener('mouseup',()=>{DR.armed=false;if(DR.on)dragEnd()});
+cvEl.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0],h=hitAt(t);clearTimeout(DR.timer);if(!h||!h.mv)return;DR.sx=t.clientX;DR.sy=t.clientY;DR.key=h.key;
+  DR.timer=setTimeout(()=>dragStart(h),380)},{passive:true});
+cvEl.addEventListener('touchmove',e=>{const t=e.touches[0];if(DR.on){e.preventDefault();dragMove(t.clientY);return}if(Math.abs(t.clientY-DR.sy)>10||Math.abs(t.clientX-DR.sx)>10)clearTimeout(DR.timer)},{passive:false});
+cvEl.addEventListener('touchend',e=>{clearTimeout(DR.timer);if(DR.on){e.preventDefault();dragEnd()}});
+cvEl.addEventListener('touchcancel',()=>{clearTimeout(DR.timer);if(DR.on)dragEnd()});
+cvEl.addEventListener('contextmenu',e=>{if(isTouch)e.preventDefault()});
+function moveKey(dir){const k=ED.key;if(!k||!DEFAULT_ORDER.includes(k))return;const v=ORDV,i=v.indexOf(k),j=i+dir;if(i<0||j<0||j>=v.length)return;
+  const o=v.slice();o.splice(i,1);o.splice(j,0,k);E.order=o.concat((E.order||[]).filter(q=>!o.includes(q)));const id=ED.id;redraw();refreshHl()}
+$('#mvUp').onclick=()=>moveKey(-1);$('#mvDn').onclick=()=>moveKey(1);
 function uiSync(){refreshAdd();refreshHl()}
 if(window.visualViewport){const vv=window.visualViewport,kb=()=>root.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px');vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
 /* ---------- export: the receipt as is, or on a 9:16 story canvas ---------- */
