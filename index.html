@@ -517,7 +517,8 @@ body.dark .dock .print{background:#2340FF;border-color:#2340FF;color:#fff}
 body.dark .after{background:#17171B;color:#ECECE8;border-color:#ECECE8;box-shadow:5px 5px 0 #ECECE8}
 body.dark .after button{border-color:#ECECE8;color:#ECECE8}body.dark .after button.go{background:#2340FF;border-color:#2340FF;color:#fff}
 @media(min-width:861px){.after{left:auto;right:28px;transform:none;animation:aft2 .22s ease-out}}
-#recent{display:none!important}@keyframes aft2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#recent{display:none!important}
+@media(min-width:861px){.flinks{position:fixed;right:calc(28px / var(--z));bottom:calc(20px / var(--z));margin:0;z-index:30}.after{bottom:64px}}@keyframes aft2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(max-width:860px){.after{bottom:112px}}
 #save[hidden],.foot [hidden]{display:none!important}
 </style>
