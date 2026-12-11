@@ -43,8 +43,7 @@ h1{grid-column:1;grid-row:1;margin:0;font:800 clamp(34px,4.4vw,56px)/1.04 Manrop
 .box{grid-column:1;grid-row:2;margin-top:0;background:#FBF9F3;border:2px solid #1A1A1A;border-radius:4px;padding:18px 20px 20px;box-shadow:6px 6px 0 #1A1A1A}
 .lab{font-size:10.5px;letter-spacing:0;white-space:nowrap;font-weight:400;color:#4A4A4A;line-height:1.3}
 .lrow{display:flex;gap:10px;margin-top:8px}
-.lrow input{flex:1;min-width:0;height:54px;border:0;border-bottom:2px dashed #1A1A1A;background:transparent;outline:0;font:700 17px "Space Mono",monospace;color:#1A1A1A;padding:0 2px;border-radius:0}
-.lrow input:focus{border-bottom-color:#2340FF}
+.lrow input{flex:1;min-width:0;height:54px;border:0;background:transparent;outline:0;font:700 17px "Space Mono",monospace;color:#1A1A1A;padding:0 2px;border-radius:0}
 button{font:700 15px "Space Mono",monospace;cursor:pointer;border-radius:4px}
 .read{flex:none;height:54px;padding:0 16px;font-size:13px;letter-spacing:.04em;font-weight:700;border:2px solid #1A1A1A;background:#2340FF;color:#fff}
 .read:hover,.print:hover{background:#1A1A1A}
@@ -87,7 +86,6 @@ body.dark{background:#0E0E10;color:#ECECE8}
 body.dark .box{background:#17171B;border-color:#ECECE8;box-shadow:6px 6px 0 #ECECE8}
 body.dark .lab,body.dark .note,body.dark .or,body.dark .fr label,body.dark .seg span,body.dark .sub2,body.dark .warn{color:#A9A9B2}
 body.dark .lrow input,body.dark .fr input,body.dark details.more summary,body.dark .chk{color:#ECECE8}
-body.dark .lrow input{border-bottom-color:#ECECE8}
 body.dark .or::before,body.dark .or::after,body.dark .fr,body.dark details.more{border-color:#ECECE855}
 body.dark .fr input::placeholder{color:#ECECE866}
 body.dark .print{background:#ECECE8;border-color:#ECECE8;color:#0E0E10}
@@ -407,7 +405,8 @@ body.dark .oe[type=time],body.dark .oe[type=date]{color-scheme:dark}
 body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
 @media(max-width:860px){.hbtns{margin-top:0}}
 
-.dsgb{display:none}
+.dsgb{display:none}.dsgb .pal{display:none}
+#redo.off{display:none}
 @media(max-width:860px){
   body:not(.has) .tools{display:none}
   body.has h1{display:none}
@@ -416,7 +415,7 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
   .taphint{display:none!important}
   .tools .hbtns .tx{display:none}
   .hbtns button{width:40px;padding:0;font-size:16px}
-  .dsgb{display:block;height:36px;padding:0 14px;border:2px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:12px;letter-spacing:.08em;font-weight:700}
+  .dsgb .pal{display:block}.dsgb .dt{display:none}.dsgb{display:flex;align-items:center;justify-content:center;width:44px;height:36px;padding:0;border:2px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:12px;letter-spacing:.08em;font-weight:700}
   .dsgb[aria-expanded=true]{background:#1A1A1A;color:#FBF9F3}
   body.dark .dsgb{border-color:#ECECE8;color:#ECECE8}body.dark .dsgb[aria-expanded=true]{background:#ECECE8;color:#0E0E10}
   .dsg{display:none;order:9;flex:1 1 100%;gap:10px 18px;flex-wrap:wrap;padding:12px;border:2px dashed #1A1A1A66}
@@ -487,7 +486,7 @@ body.dark .note.manual{background:#17171B;color:#ECECE8;border-color:#ECECE8}
     <h1>Paste the link.<br>Get the receipt.<span class="sub">For events before or after they happen.</span></h1>
     <div class="box">
       <div class="lab">Fatsoma, Skiddle, FIXR, DICE, Eventbrite…</div>
-      <div class="lrow"><input id="link" type="url" inputmode="url" placeholder="Paste link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">MAKE MY RECEIPT</button></div>
+      <div class="lrow"><input id="link" type="url" inputmode="url" placeholder="Paste your event link" autocomplete="off" aria-label="Ticket link"><button class="read" id="read" type="button">MAKE MY RECEIPT</button></div>
       <div class="note" id="note" role="status"></div>
       
     </div>
@@ -495,7 +494,7 @@ body.dark .note.manual{background:#17171B;color:#ECECE8;border-color:#ECECE8}
       <div class="taphint">Tap a line to type. Hold it to drag.</div>
       <div class="dsg" id="dsg"><div class="seg"><span>PAPER</span><button type="button" data-th="light" aria-pressed="true">WHITE</button><button type="button" data-th="dark" aria-pressed="false">DARK</button></div>
       <div class="seg"><span>SIZE</span><button type="button" data-sz="receipt" aria-pressed="true">POST 1:1</button><button type="button" data-sz="story" aria-pressed="false">STORY 9:16</button></div></div>
-      <button type="button" id="dsgBtn" class="dsgb" aria-expanded="false">DESIGN</button><div class="hbtns"><button type="button" id="undo" disabled aria-label="Undo">↶<span class="tx"> UNDO</span></button><button type="button" id="redo" disabled aria-label="Redo">↷<span class="tx"> REDO</span></button></div>
+      <button type="button" id="dsgBtn" class="dsgb" aria-expanded="false" aria-label="Design"><svg class="pal" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.5-1.3.3-2.5 1.7-2.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10.5" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg><span class="dt">DESIGN</span></button><div class="hbtns"><button type="button" id="undo" disabled aria-label="Undo">↶<span class="tx"> UNDO</span></button><button type="button" id="redo" disabled aria-label="Redo">↷<span class="tx"> REDO</span></button></div>
       <div class="addwrap"><button type="button" id="addLine" class="addl" aria-expanded="false">+ ADD A LINE</button><div id="addMenu" class="addmenu" hidden></div></div>
     </div>
     <div class="dock">
@@ -696,7 +695,7 @@ function draw(withBg){
 const HS={undo:[],redo:[],cur:null,t:0,busy:false};
 function histTrack(){if(HS.busy)return;const j=JSON.stringify(snap());if(HS.cur===null){HS.cur=j;return}if(j===HS.cur)return;const now=Date.now();
   if(now-HS.t>700||!HS.undo.length){HS.undo.push(HS.cur);if(HS.undo.length>60)HS.undo.shift()}HS.t=now;HS.cur=j;HS.redo=[];histBtns()}
-function histBtns(){const u=$('#undo'),r=$('#redo');if(u)u.disabled=!HS.undo.length;if(r)r.disabled=!HS.redo.length}
+function histBtns(){const u=$('#undo'),r=$('#redo');if(u)u.disabled=!HS.undo.length;if(r){r.disabled=!HS.redo.length;r.classList.toggle('off',!HS.redo.length)}}
 function histGo(from,to){if(!HS[from].length)return;try{closeEd()}catch(e){}HS[to].push(HS.cur);HS.cur=HS[from].pop();HS.busy=true;const keep=E.size,sc=E.sizeChosen,n=$('#note').textContent,nc=$('#note').className;
   loadSnap(JSON.parse(HS.cur));E.size=keep;E.sizeChosen=sc;$('#note').textContent=n;$('#note').className=nc;HS.busy=false;HS.t=0;histBtns()}
 let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(false);window.__syncHas&&window.__syncHas();{const c=$('#cv');document.documentElement.style.setProperty('--ar',(c.width/c.height).toFixed(4));fitStage()}histTrack();{const a=specAuto(E);$('#e-entry').placeholder=a.entry||'Only if you know it, e.g. £10 on the door';$('#e-age').placeholder=a.age||'Only if you know it, e.g. 18+';$('#e-genre').placeholder=a.genre||'Only if you know it, e.g. HOUSE / TECHNO'}$('#print').disabled=$('#save').disabled=$('#wa').disabled=!E.name.trim()})};
