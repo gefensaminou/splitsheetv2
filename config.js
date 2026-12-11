@@ -24,7 +24,7 @@ window.SPLITSHEET_CONFIG = {
 
   // Shown in the privacy policy and terms. Both must be filled in before launch.
   legal: {
-    operator: '', // your full name, or your company name and number
+    operator: 'SplitSheet', // your full name, or your company name and number
     email: 'jeff@splitsheet.co.uk',
     updated: '11 December 2026'
   }
