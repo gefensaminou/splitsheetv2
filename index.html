@@ -64,7 +64,7 @@ button{font:700 15px "Space Mono",monospace;cursor:pointer;border-radius:4px}
 .seg span{font-size:12px;letter-spacing:.16em;font-weight:700;color:#4A4A4A}
 .seg button{height:36px;padding:0 16px;border:2px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:13px;letter-spacing:.06em}
 .seg button[aria-pressed=true]{background:#1A1A1A;color:#FBF9F3}
-details.more{margin-top:14px;border-top:2px dashed #1A1A1A55;padding-top:10px}
+details.more{margin-top:12px;padding-top:2px}
 details.more summary{cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.06em;list-style:none;padding:6px 0}
 details.more summary::-webkit-details-marker{display:none}
 details.more summary::before{content:"+ ";}
@@ -220,6 +220,11 @@ body.dark .acct .mp{color:#ECECE8}
 .prow2 button{flex:1 1 0;min-width:0;height:44px;padding:0 8px;border:2px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:12px;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;gap:8px}
 .prow2 button:hover{background:#1A1A1A;color:#FBF9F3}
 .prow2 button:disabled{opacity:.35;cursor:not-allowed}.prow2 button:disabled:hover{background:transparent;color:#1A1A1A}
+.seg span{min-width:50px}
+button:focus:not(:focus-visible){outline:none}
+button:focus-visible{outline:2px solid #2340FF;outline-offset:2px}
+.prow2 button{height:42px;border-color:#1A1A1A99;font-size:11.5px}
+body.dark .prow2 button{border-color:#ECECE899}
 .prow2 .wa svg{width:16px;height:16px;flex:none;fill:#1FA855}
 body.dark .prow2 button{border-color:#ECECE8;color:#ECECE8}
 body.dark .prow2 button:hover{background:#ECECE8;color:#0E0E10}
@@ -293,6 +298,7 @@ body.dark .prow2 button:disabled:hover{background:transparent;color:#ECECE8}
         <label class="chk"><input type="checkbox" id="pubChk" checked> List this receipt on Explore (the public wall)</label>
       </details>
       <div class="seg"><span>PAPER</span><button type="button" data-th="light" aria-pressed="true">WHITE</button><button type="button" data-th="dark" aria-pressed="false">DARK</button></div>
+      <div class="seg" style="margin-top:10px"><span>SIZE</span><button type="button" data-sz="receipt" aria-pressed="true">RECEIPT</button><button type="button" data-sz="story" aria-pressed="false">STORY 9:16</button></div>
       <div class="prow"><button class="print" id="print" type="button" disabled>PRINT RECEIPT ↓</button></div>
       <div class="prow2"><button class="wa" id="wa" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.4.6.7-2.3-.2-.3A8 8 0 0 1 12 4zm-3 4c-.3 0-.7.2-.9.6-.3.5-.6 1.4-.1 2.6.5 1.3 1.6 2.8 3.2 3.9 1.5 1 2.6 1.3 3.5 1.3.7 0 1.5-.5 1.7-1.2.1-.4.1-.7 0-.8l-1.8-.9c-.2-.1-.4-.1-.6.1l-.6.8c-.1.1-.3.2-.5.1-.4-.2-1.3-.6-2-1.4-.5-.5-.9-1.1-1-1.4 0-.2 0-.3.1-.4l.4-.5.1-.5-.8-1.9c-.1-.3-.3-.4-.6-.4z"/></svg>SHARE ON WHATSAPP</button><button class="save" id="save" type="button" disabled title="Save to my passes">SAVE TO MY PASSES</button></div>
       <div class="recent" id="recent" hidden></div>
@@ -307,7 +313,7 @@ body.dark .prow2 button:disabled:hover{background:transparent;color:#ECECE8}
 <script>
 (()=>{
 const $=s=>document.querySelector(s),CFG=window.SPLITSHEET_CONFIG||{};
-const E={url:'',pub:true,desc:'',name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
+const E={size:'receipt',sizeChosen:false,url:'',pub:true,desc:'',name:'',venue:'',city:'',date:'',doors:'',starts:'',attend:'',organizer:'',performers:[],shot:[],age:'',sp:{entry:'',age:'',genre:''},tiers:[],status:'',statusOv:'',theme:'light',showAll:false};
 const OK=/(^|\.)(fatsoma\.com|skiddle\.com|eventbrite\.(com|co\.uk)|dice\.fm|ra\.co|fixr\.co|luma\.com|lu\.ma|outsavvy\.com|wegottickets\.com|seetickets\.com|ticketweb\.uk)$/i;
 const STAT={soldout:'SOLD OUT',final:'FINAL RELEASE',almost:'ALMOST GONE'};
 const TH={light:{bg:'#E9E4D8',paper:'#FBF9F3',ink:'#1A1A1A',soft:'#1A1A1A99',faint:'#1A1A1A55',shadow:'rgba(0,0,0,.18)'},
@@ -477,14 +483,14 @@ $('#read').onclick=read;
 $('#link').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();read()}});
 $('#link').addEventListener('paste',()=>setTimeout(read,60));
 /* ---------- print ---------- */
-$('#print').onclick=()=>{draw(true);$('#cv').toBlob(async b=>{
-  const fn=(splitEmoji(E.name).clean||'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-receipt.png';
+$('#print').onclick=()=>{exportPng(E.size).then(async b=>{
+  const fn=(splitEmoji(E.name).clean||'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(E.size==='story'?'-story.png':'-receipt.png');
   const file=new File([b],fn,{type:'image/png'});
   const touch=matchMedia('(pointer:coarse)').matches;
   /* On phones the share sheet has Save Image, which goes to Photos. A plain download lands in Files. */
   if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
     try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png');setTimeout(()=>draw(false),50)};
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})};
 if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)$('#hint').hidden=false;
 /* ---------- fit the whole page to the screen on desktop, no scrolling ---------- */
 const root=document.documentElement;let zNow=1;
@@ -685,6 +691,20 @@ async function loadShared(id){await sbReady;if(!sb)return;
   if(error||!row||!row.data){toast('That shared receipt was not found.');return}
   loadSnap(row.data);$('#note').className='note';$('#note').textContent='Shared receipt loaded. Make your own below.'}
 
+
+/* ---------- export: the receipt as is, or on a 9:16 story canvas ---------- */
+function exportPng(size){return new Promise(res=>{
+  if(size!=='story'){draw(true);$('#cv').toBlob(b=>{setTimeout(()=>draw(false),50);res(b)},'image/png');return}
+  draw(false);const cv=$('#cv'),C=TH[E.theme]||TH.light,c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+  x.fillStyle=C.bg;x.fillRect(0,0,1080,1920);
+  const sc=Math.min(1,1560/cv.height),w=cv.width*sc,h=cv.height*sc;x.drawImage(cv,(1080-w)/2,(1920-h)/2-20,w,h);
+  x.fillStyle=C.ink;x.globalAlpha=.55;x.font='700 26px "Space Mono",monospace';x.textAlign='center';x.fillText('SPLITSHEET.CO.UK',540,1860);x.globalAlpha=1;
+  c.toBlob(b=>{setTimeout(()=>draw(false),50);res(b)},'image/png')})}
+function paintSize(){document.querySelectorAll('[data-sz]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sz===E.size)))}
+document.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>{E.size=b.dataset.sz;E.sizeChosen=true;paintSize()});
+if(matchMedia('(pointer:coarse)').matches){E.size='story';paintSize()}
+if(matchMedia('(pointer:coarse)').matches&&navigator.canShare){const w=$('#wa');w.title='Share to WhatsApp, Instagram and more';w.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 4-1.4 1.4L13 6.8V15h-2V6.8L9.4 8.4 8 7l4-4zM5 11h3v2H7v7h10v-7h-1v-2h3v11H5V11z"/></svg>SHARE'}
+
 /* ---------- share: OG card, link, WhatsApp ---------- */
 function ogBlob(){return new Promise(res=>{draw(false);const cv=$('#cv'),c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d'),dk=E.theme==='dark',ink=dk?'#ECECE8':'#1A1A1A';
   x.fillStyle=dk?'#0E0E10':'#E9E4D8';x.fillRect(0,0,1200,630);
@@ -713,14 +733,14 @@ async function publishShare(){
 async function shareWA(){
   if(!E.name.trim())return;const touch=matchMedia('(pointer:coarse)').matches,ec=pickInfo(E).k,cy=cityKey();
   noteOutput();logFeed();
-  draw(true);const blob=await new Promise(r=>$('#cv').toBlob(r,'image/png'));setTimeout(()=>draw(false),50);
-  const fn=(splitEmoji(E.name).clean||'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-receipt.png';
+  const sz=E.sizeChosen?E.size:(touch?'story':E.size),blob=await exportPng(sz);
+  const fn=(splitEmoji(E.name).clean||'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(sz==='story'?'-story.png':'-receipt.png');
   let file=null;try{file=new File([blob],fn,{type:'image/png'})}catch(e){}
   if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file]});track('receipt:shared_whatsapp',{share_type:'native_image',event_category:ec,city:cy});return}catch(e){if(e&&e.name==='AbortError')return}}
+    try{await navigator.share({files:[file]});track('receipt:shared_whatsapp',{share_type:'native_image',channel:'native_sheet',event_category:ec,city:cy});return}catch(e){if(e&&e.name==='AbortError')return}}
   const w=touch?null:window.open('about:blank','_blank');
   const link=await publishShare(),t=splitEmoji(E.name).clean,url='https://wa.me/?text='+encodeURIComponent(t+(E.city?' ('+E.city.trim()+')':'')+' — '+link);
-  track('receipt:shared_whatsapp',{share_type:'link',event_category:ec,city:cy});
+  track('receipt:shared_whatsapp',{share_type:'link',channel:'whatsapp_link',event_category:ec,city:cy});
   if(w){try{w.opener=null}catch(e){}w.location.href=url}else if(touch)location.href=url;else window.open(url,'_blank','noopener')}
 $('#wa').onclick=shareWA;
 async function ensurePrefs(){
