@@ -20,7 +20,11 @@
 <meta name="twitter:title" content="SplitSheet — Turn any event link into a receipt">
 <meta name="twitter:description" content="Paste any event link for instant thermal receipts — pre-event promo or post-event recaps.">
 <meta name="twitter:image" content="https://splitsheet.co.uk/og-receipt.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#E9E4D8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Manrope:wght@600;800&family=Space+Mono:wght@400;700&display=swap">
 <style>
@@ -31,7 +35,7 @@ html{--z:1}
 body{zoom:var(--z);background:#E9E4D8;color:#1A1A1A;font-family:"Space Mono",ui-monospace,monospace;min-height:calc(100dvh / var(--z));transition:background .45s ease,color .45s ease}
 .logo{position:absolute;left:clamp(16px,4vw,48px);top:22px;display:flex;align-items:center;gap:10px;font:800 21px Manrope,system-ui,sans-serif}
 .logo{color:inherit;text-decoration:none;cursor:pointer}
-.logo i{width:14px;height:14px;background:#2340FF;border-radius:3px}
+.logo svg{height:24px;width:auto;flex:none;display:block}.logo .la{fill:#000}body.dark .logo .la{fill:#F3EFE6}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:clamp(28px,6vw,80px);row-gap:22px;align-items:start;max-width:1240px;margin:0 auto;min-height:calc(100dvh / var(--z));align-content:center;padding:0 clamp(16px,4vw,48px)}
 main>.lc{display:contents}
 h1 .sub{display:block;margin-top:12px;font:500 clamp(14px,1.3vw,17px)/1.3 Manrope,system-ui,sans-serif;letter-spacing:0;opacity:.6}
@@ -399,7 +403,7 @@ body.dark .hbtns button{border-color:#ECECE899;color:#ECECE8}
 </style>
 </head>
 <body>
-<a class="logo" id="logo" href="/" aria-label="splitsheet home"><i></i>splitsheet</a>
+<a class="logo" id="logo" href="/" aria-label="splitsheet home"><svg viewBox="545 479 842 975" aria-hidden="true"><polygon class="la" points="549,565 609,623 669,565 729,623 790,565 849,623 909,565 973,642 897,735 973,828 897,920 973,1013 897,1105 973,1197 897,1290 973,1383 909,1450 849,1392 790,1450 729,1392 669,1450 609,1392 549,1450"/><polygon fill="#1F4CD9" points="1023,483 1083,541 1143,483 1203,541 1263,483 1323,541 1383,483 1383,1368 1323,1310 1263,1368 1203,1310 1143,1368 1083,1310 1023,1368 960,1290 1035,1197 960,1105 1035,1013 960,920 1035,828 960,735 1035,642 960,550"/></svg>splitsheet</a>
 <div class="acct" id="acct" hidden></div>
 <main>
   <div class="lc">
@@ -1087,7 +1091,7 @@ function ogBlob(){return new Promise(res=>{draw(false);const cv=$('#cv'),c=docum
   const h=570,w=Math.round(cv.width*h/cv.height),rx=1200-60-w;
   x.save();x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=26;x.shadowOffsetY=10;x.drawImage(cv,rx,30,w,h);x.restore();
   const info=pickInfo(E),clean=splitEmoji(E.name).clean.toUpperCase(),maxW=rx-60-70;
-  x.fillStyle='#2340FF';x.fillRect(70,64,18,18);x.fillStyle=ink;x.font='800 26px Manrope,system-ui,sans-serif';x.textBaseline='alphabetic';x.fillText('splitsheet',98,81);
+  {const sc=26/975,ox=70-545*sc,oy=62-479*sc;const poly=(pts,c)=>{x.fillStyle=c;x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(ox+a*sc,oy+b*sc):x.moveTo(ox+a*sc,oy+b*sc));x.closePath();x.fill()};poly([[549, 565], [609, 623], [669, 565], [729, 623], [790, 565], [849, 623], [909, 565], [973, 642], [897, 735], [973, 828], [897, 920], [973, 1013], [897, 1105], [973, 1197], [897, 1290], [973, 1383], [909, 1450], [849, 1392], [790, 1450], [729, 1392], [669, 1450], [609, 1392], [549, 1450]],dk?'#F3EFE6':'#000');poly([[1023, 483], [1083, 541], [1143, 483], [1203, 541], [1263, 483], [1323, 541], [1383, 483], [1383, 1368], [1323, 1310], [1263, 1368], [1203, 1310], [1143, 1368], [1083, 1310], [1023, 1368], [960, 1290], [1035, 1197], [960, 1105], [1035, 1013], [960, 920], [1035, 828], [960, 735], [1035, 642], [960, 550]],'#1F4CD9')}x.fillStyle=ink;x.font='800 26px Manrope,system-ui,sans-serif';x.textBaseline='alphabetic';x.fillText('splitsheet',70+26*.864+10,81);
   let fs=150,lines=[];const TF=n=>'900 '+n+'px "Big Shoulders Display",Impact,sans-serif';
   const wrap=()=>{x.font=TF(fs);const out=[];let cur='';clean.split(/\s+/).forEach(wd=>{const t=cur?cur+' '+wd:wd;if(x.measureText(t).width>maxW&&cur){out.push(cur);cur=wd}else cur=t});if(cur)out.push(cur);return out};
   for(;fs>=50;fs-=6){lines=wrap();if(lines.length*fs*.98<=330&&lines.every(l=>x.measureText(l).width<=maxW))break}
