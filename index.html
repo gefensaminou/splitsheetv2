@@ -572,7 +572,7 @@ body.dark .afterov .after.big{box-shadow:8px 8px 0 #ECECE8}
 .pg .sirc figcaption{max-width:260px;text-align:center;font-weight:400;letter-spacing:0;font-size:13px;line-height:1.5;opacity:.7;margin-top:8px}
 @media(max-width:860px){.pg .signin{display:grid;gap:18px}.pg .sirc .wt{display:none}.pg .sirc img{transform:rotate(-3deg)}.pg .sirc figcaption{text-align:left;max-width:none;margin:0;font-weight:700;letter-spacing:.06em;font-size:12px}.pg .signin .ssm .prov{width:100%;margin-left:0!important}}
 
-/* My passes (archive look) */
+/* My receipts (archive look) */
 .pg .wrap.pw{max-width:1180px}
 .pg .eyb{font:700 13px "Space Mono",monospace;letter-spacing:.2em;margin:6px 0 10px}.pg .eyb::after{content:"";display:inline-block;width:8px;height:8px;background:#2340FF;margin-left:10px}
 .pg .pt.big{font-size:clamp(44px,6vw,72px);position:relative;display:table;margin:0 0 14px;padding-bottom:6px;letter-spacing:-.035em}
@@ -989,7 +989,7 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
     <div class="foot">
       <div class="recent" id="recent" hidden></div>
       <div hidden><label class="chk"><input type="checkbox" id="pubChk" disabled> <span id="pubLbl"></span></label></div>
-      <div class="flinks"><span id="snowSlot"></span><button class="plink" id="save" type="button" disabled hidden>Save to my passes</button><span id="thmSlot"></span><button class="plink" id="how" type="button">How to edit</button><button class="plink" id="plink" type="button">Privacy</button></div>
+      <div class="flinks"><span id="snowSlot"></span><button class="plink" id="save" type="button" disabled hidden>Save to my receipts</button><span id="thmSlot"></span><button class="plink" id="how" type="button">How to edit</button><button class="plink" id="plink" type="button">Privacy</button></div>
     </div>
   </div>
   <div class="stage"><div class="cvw"><canvas id="cv" width="1080" height="1920" aria-label="Receipt preview. Tap a line to edit it, hold to drag it."></canvas><div id="hl" hidden></div><div id="etag" hidden></div><div id="edhint" hidden>Tap any line to edit · Hold to move</div><div id="dl" hidden></div><div id="ov"></div><button type="button" id="rmchip" class="chip" aria-label="Remove this line" hidden>✕</button><div id="grip" class="chip" aria-label="Drag to move this line" hidden><i></i><i></i><i></i></div></div></div>
@@ -1001,7 +1001,6 @@ body.dark .after.welc .wtag{color:#8FA0FF;border-color:#8FA0FF}
         <div class="fr" data-g="host"><label for="e-host" style="width:80px">HOSTED</label><input id="e-host" placeholder="Milkshake Events" maxlength="60" autocomplete="off"></div>
         <div class="fr" data-g="djs"><label for="e-djs" style="width:80px">SOUNDS</label><input id="e-djs" placeholder="Name, Name, Name" maxlength="120" autocomplete="off"></div>
         <div class="fr" data-g="shot"><label for="e-shot" style="width:80px">SHOT BY</label><input id="e-shot" placeholder="Photographer, Videographer" maxlength="120" autocomplete="off"></div>
-        <div class="fr" data-g="time"><label for="e-doors" style="width:80px">DOORS</label><input id="e-doors" type="time"></div>
         <div class="fr" data-g="time"><label for="e-starts" style="width:80px">STARTS</label><input id="e-starts" type="time"></div>
         <div class="fr" data-g="attend"><label for="e-attend" style="width:80px">ATTENDED</label><input id="e-attend" placeholder="After the event, e.g. 600 people" maxlength="40" autocomplete="off"></div>
         <div class="fr" data-g="entry"><label for="e-entry" style="width:80px">ENTRY</label><input id="e-entry" maxlength="30" autocomplete="off"></div>
@@ -1075,7 +1074,7 @@ const effStatus=D=>D.statusOv==='none'?'':D.statusOv?D.statusOv:D.status;
 /* a full sample receipt shown (faded) until something is typed */
 const SAMPLE={desc:'',name:'Your Event Name',venue:'Venue Name',city:'City',get date(){return todayISO()},doors:'20:00',organizer:'Host Name',performers:['Artist','DJ','Guest'],shot:[],age:'18+',sp:{entry:'',age:'',genre:''},
   tiers:[{n:'Early Bird',p:'£00',a:'soldout'},{n:'Release 2',p:'£00',a:'soldout'},{n:'Final Release',p:'£00',a:'in'}],status:'final',statusOv:'',theme:'light',showAll:true};
-const inPH=()=>!(E.organizer||E.performers.length||E.shot.length||E.tiers.length||E.doors||E.starts||E.attend||E.age||E.sp.entry||E.sp.age||E.sp.genre||E.statusOv);let CLEAN=0;
+const inPH=()=>!(E.organizer||E.performers.length||E.shot.length||E.tiers.length||E.starts||E.attend||E.age||E.sp.entry||E.sp.age||E.sp.genre||E.statusOv);let CLEAN=0;
 function drawClean(){CLEAN=1;try{draw(false)}finally{CLEAN=0}setTimeout(redraw,0)}
 const isEmpty=()=>!(E.name||E.venue||E.city||E.date||E.organizer||E.performers.length||E.shot.length||E.tiers.length);
 function tierRows(D){
@@ -1117,7 +1116,7 @@ function specAuto(D){const T=D.tiers.filter(t=>(t.n||t.p)&&!(!t.p&&t.a==='unknow
   return{entry,doors:D.doors||'TBC',age:D.age||'',genre:''}}
 function specRows(D){const a=specAuto(D),o=D.sp||{},r=[];
   if(tierCount(D)<2)r.push(['ENTRY',o.entry||a.entry]);
-  if(D.doors)r.push(['DOORS',D.doors]);if(D.starts)r.push(['STARTS',D.starts]);if(!D.doors&&!D.starts)r.push(['TIME','TBC']);
+  if(D.starts)r.push(['STARTS',D.starts]);else r.push(['TIME','TBC']);
   r.push(['AGE',o.age||a.age],['GENRE',o.genre||a.genre]);if(D.attend)r.push(['ATTENDED',D.attend]);
   const hd=D.hide||{};return r.filter(([l,v])=>v&&!hd[SPECG[l]]).map(([l,v])=>[l,up(v)])}
 const isMusic=D=>GENRE_RULES.some(([re])=>re.test(evText(D)))||/\b(dj|club\s*night|party|live|gig|tour|b2b|festival|band|rave)\b/i.test(evText(D));
@@ -1135,7 +1134,7 @@ const PSEED=Math.random();
 function draw(withBg){
   const tm=!CLEAN&&!E.url,ph=tm,hdr=!!(E.venue||E.city||E.date),SM=new Set();
   const D=tm?{...E,name:E.name||SAMPLE.name,venue:hdr?E.venue:SAMPLE.venue,city:hdr?E.city:SAMPLE.city,date:hdr?E.date:SAMPLE.date,organizer:E.organizer||SAMPLE.organizer,performers:E.performers.length?E.performers:SAMPLE.performers,doors:(E.doors||E.starts)?E.doors:SAMPLE.doors,age:E.age||SAMPLE.age,tiers:E.tiers.length?E.tiers:SAMPLE.tiers,status:E.status||SAMPLE.status}:E;
-  if(tm){if(!E.name)SM.add('name');if(!hdr)SM.add('venueline');if(!E.organizer)SM.add('host');if(!E.performers.length)SM.add('djs');if(!(E.doors||E.starts))SM.add('time');if(!E.age)SM.add('age');if(!E.tiers.length)SM.add('tiers');if(!E.status&&!E.statusOv)SM.add('status')}
+  if(tm){if(!E.name)SM.add('name');if(!hdr)SM.add('venueline');if(!E.organizer)SM.add('host');if(!E.performers.length)SM.add('djs');if(!E.starts)SM.add('time');if(!E.age)SM.add('age');if(!E.tiers.length)SM.add('tiers');if(!E.status&&!E.statusOv)SM.add('status')}
   const cv=$('#cv'),x=cv.getContext('2d'),W=1080,C=TH[E.theme]||TH.light;let H=1920;
   const px=90,pw=W-px*2,PAD=64,M="'Space Mono',monospace",B="'Big Shoulders Display',Impact,sans-serif",INK=C.ink;
   let title=String(D.name||'').replace(/\s{2,}/g,' ').trim();const emoji=ph?'🎟️':pickEmoji(D);if(D.hide&&D.hide.emoji&&!ph){title=title.replace(EMO,'').replace(/\s{2,}/g,' ').trim()}else if(title&&!ph&&!EMO.test(title))title+=' '+emoji;EMO.lastIndex=0;const tEmo=(title.match(EMO)||[])[0]||emoji;EMO.lastIndex=0;
@@ -1152,7 +1151,7 @@ function draw(withBg){
   const ln=[[String(D.venue||'').trim(),D.city].filter(Boolean).map(up).join(', ')||'YOUR VENUE, YOUR CITY',[dateLabel(D.date)||(ph&&!hdr?dateLabel(todayISO()):'DATE'),''].filter(Boolean).join('  ·  ')];
   add(110,o=>{x.font='400 36px '+M;const ga=x.globalAlpha;if(ph&&hdr)x.globalAlpha=1;x.fillStyle=has||ph?INK:C.soft;x.textAlign='left';ln.forEach((l,i)=>x.fillText(l,px+PAD,o+44+i*54));x.globalAlpha=ga},'venueline','ln');
   const rows=[];const org=String(D.organizer||'').replace(/\s+/g,' ').trim();if(org&&!HD.host&&org.toLowerCase()!==String(D.venue||'').trim().toLowerCase())rows.push(['HOSTED BY',org,'host']);if(D.performers.length&&!HD.djs)rows.push([isMusic(D)?'SOUNDS BY':'FEATURING',D.performers.slice(0,4).join(', '),'djs']);if((D.shot||[]).length&&!HD.shot)rows.push(['SHOT BY',D.shot.slice(0,3).join(', '),'shot']);
-  const blankSpec=D=>{if(withBg)return[];const have=new Set(specRows(D).map(r=>r[0]));return[['entry','ENTRY'],['doors','DOORS'],['starts','STARTS'],['age','AGE'],['genre','GENRE'],['attend','ATTENDED']].filter(([k,l])=>BLANK.has(k)&&!have.has(l)).map(([k,l])=>[l,'…'])};
+  const blankSpec=D=>{if(withBg)return[];const have=new Set(specRows(D).map(r=>r[0]));return[['entry','ENTRY'],['starts','STARTS'],['age','AGE'],['genre','GENRE'],['attend','ATTENDED']].filter(([k,l])=>BLANK.has(k)&&!have.has(l)).map(([k,l])=>[l,'…'])};
   if(!withBg)[['host','HOSTED BY'],['djs',isMusic(D)?'SOUNDS BY':'FEATURING'],['shot','SHOT BY']].forEach(([k,l])=>{if(BLANK.has(k)&&!rows.some(r=>r[2]===k))rows.push([l,'…',k])});
   const BL=[];const dash50=()=>add(50,o=>dash(o+24));
   rows.forEach(([l,r,k])=>{const lines=wrap(x,r,pw-PAD*2-230,'700 32px '+M).slice(0,2);BL.push({key:k,g:'c',emit:()=>add(Math.max(56,lines.length*44+12),o=>{x.font='400 32px '+M;x.fillStyle=INK;x.textAlign='left';x.fillText(l,px+PAD,o+38);x.font='700 32px '+M;x.textAlign='right';lines.forEach((t,i)=>x.fillText(t,px+pw-PAD,o+38+i*44))},k,k,{lab:l,fs:32})})});
@@ -1201,7 +1200,7 @@ function fromFields(){document.querySelectorAll('[data-k]').forEach(el=>{E[el.da
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{fromFields();redraw()}));
 function toFields(){document.querySelectorAll('[data-k]').forEach(el=>{el.value=E[el.dataset.k]||''})}
 /* ---------- the "edit more" menu ---------- */
-function toEditor(){$('#e-shot').value=(E.shot||[]).join(', ');$('#e-entry').value=E.sp.entry;$('#e-age').value=E.sp.age;$('#e-genre').value=E.sp.genre;$('#e-host').value=E.organizer;$('#e-djs').value=E.performers.join(', ');$('#e-doors').value=E.doors;$('#e-starts').value=E.starts;$('#e-attend').value=E.attend;$('#e-status').value=E.statusOv;$('#showAll').checked=!E.showAll;$('#pubChk').checked=E.pub!==false;renderTiers()}
+function toEditor(){$('#e-shot').value=(E.shot||[]).join(', ');$('#e-entry').value=E.sp.entry;$('#e-age').value=E.sp.age;$('#e-genre').value=E.sp.genre;$('#e-host').value=E.organizer;$('#e-djs').value=E.performers.join(', ');$('#e-starts').value=E.starts;$('#e-attend').value=E.attend;$('#e-status').value=E.statusOv;$('#showAll').checked=!E.showAll;$('#pubChk').checked=E.pub!==false;renderTiers()}
 function renderTiers(){const box=$('#tiers');box.textContent='';
   E.tiers.forEach((t,i)=>{const r=document.createElement('div');r.className='tr';
     const n=document.createElement('input'),p=document.createElement('input'),a=document.createElement('select'),d=document.createElement('button');
@@ -1216,13 +1215,12 @@ $('#e-host').oninput=e=>{E.organizer=e.target.value.trim();redraw()};
 $('#e-djs').oninput=e=>{E.performers=e.target.value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,6);redraw()};
 $('#e-shot').oninput=e=>{E.shot=e.target.value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);redraw()};
 [['entry','#e-entry'],['age','#e-age'],['genre','#e-genre']].forEach(([k,id])=>{$(id).oninput=e=>{E.sp[k]=e.target.value.trim();redraw()}});
-$('#e-doors').oninput=e=>{E.doors=e.target.value;redraw()};
 $('#e-starts').oninput=e=>{E.starts=e.target.value;redraw()};
 $('#e-attend').oninput=e=>{E.attend=e.target.value.trim();redraw()};
 $('#e-status').onchange=e=>{E.statusOv=e.target.value;redraw()};
 $('#showAll').onchange=e=>{E.showAll=!e.target.checked;redraw()};
 let PUBOK=false;
-function syncPub(){const c=$('#pubChk'),l=$('#pubLbl');if(!c)return;c.disabled=!PUBOK;if(!PUBOK){c.checked=false;E.pub=false}l.textContent=PUBOK?'Also list this receipt on Explore (optional)':'List on Explore (optional). Unlocks once you save it to your passes or share it.'}
+function syncPub(){const c=$('#pubChk'),l=$('#pubLbl');if(!c)return;c.disabled=!PUBOK;if(!PUBOK){c.checked=false;E.pub=false}l.textContent=PUBOK?'Also list this receipt on Explore (optional)':'List on Explore (optional). Unlocks once you save it to your receipts or share it.'}
 function unlockPub(){if(PUBOK)return;PUBOK=true;syncPub()}
 $('#pubChk').onchange=e=>{E.pub=e.target.checked;if(E.pub)logFeed()};
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{
@@ -1242,7 +1240,7 @@ async function read(){
     if(r.status===422)throw 422;if(!r.ok||!d||!(d.name||d.date))throw 0;
     btn.textContent='BUILDING RECEIPT…';
     E.name=cutName(d.name,108);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.city=trim(d.city,80);E.venue=cleanVenue(trim(d.venue,80),E.city);E.date=trim(d.date,10);
-    E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
+    E.doors='';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
     E.tiers=Array.isArray(d.tiers)?cleanTiers(d.tiers).slice(0,12).map(t=>({n:trim(t.n,100),p:trim(t.p,10),a:t.a==='soldout'?'soldout':t.a==='limited'||t.a==='in'?'in':'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
     E.url=u.href;E.pub=false;PUBOK=false;syncPub();genDone=false;
     toFields();toEditor();
@@ -1476,7 +1474,7 @@ function renderSignin(box){
   const f=el('figure','sirc');
   if(a.img)f.appendChild(el('span','wt','WAITING TO BE SAVED'));
   f.appendChild(rcStack(a.img||signupThumb()));
-  f.appendChild(el('figcaption','',a.img?'Sign in and this one goes straight to My Passes.':''));
+  f.appendChild(el('figcaption','',a.img?'Sign in and this one goes straight to My Receipts.':''));
   g.appendChild(f);box.appendChild(g)}
 function openNewPassword(){const m=openOv(false);m.appendChild(el('h2','','New password'));m.appendChild(el('p','','Choose a new password for your account.'));
   const pw=el('input','in');pw.type='password';pw.placeholder='New password';pw.autocomplete='new-password';const go=el('button','go','Save password');go.type='button';const msg=el('div','msg');
@@ -1490,7 +1488,7 @@ async function afterSignIn(){
   const rows=[...list.map(en=>({local_id:en.id,title:en.title||'',data:en.d,thumb:en.thumb||null}))];
   if(pend&&!rows.some(r=>r.local_id===pend.id))rows.push({local_id:pend.id,title:pend.title||'',data:pend.d,thumb:pend.thumb||null});
   try{if(rows.length){const {error}=await sb.from('receipts').upsert(rows,{onConflict:'user_id,local_id',ignoreDuplicates:true});if(error)throw error}
-    if(pend){LS.del('ss_pending');toast('Saved to my passes');unlockPub()}}catch(e){if(pend)toast('Could not save that one. Try again.')}}
+    if(pend){LS.del('ss_pending');toast('Saved to my receipts');unlockPub()}}catch(e){if(pend)toast('Could not save that one. Try again.')}}
 
 
 /* ----- after account creation: "One more thing?" mailing list popup ----- */
@@ -1517,7 +1515,7 @@ function showWelcome(){
       else toast('Could not save that. Try again in Account settings.')}catch(e){}}
     close()};
   setTimeout(()=>ck.focus(),30)}
-/* ----- after save/share: offer My passes (+ Explore) ----- */
+/* ----- after save/share: offer My receipts (+ Explore) ----- */
 const SAVED=new Set(),afterKey=()=>(E.name||'')+'|'+(E.url||'')+'|'+(E.date||'');
 function closeAfter(){const d=document.getElementById('after');if(d)d.remove()}
 function showAfter(kind){
@@ -1526,12 +1524,12 @@ function showAfter(kind){
   const quiet=false;
   const d=document.createElement('div');d.className='after'+(quiet?'':' big');d.setAttribute('role','dialog');d.setAttribute('aria-label','Save this receipt');
   const t=document.createElement('b');t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';t.appendChild(document.createTextNode(kind==='share'?'RECEIPT SHARED':'RECEIPT SAVED'));
-  const p=document.createElement('p');p.textContent='Want to find this receipt again? Save it to My Passes.';
+  const p=document.createElement('p');p.textContent='Want to find this receipt again? Save it to My Receipts.';
   const lb=document.createElement('label'),ck=document.createElement('input');ck.type='checkbox';
   const sp=document.createElement('span');sp.textContent=user?'Also list it on Explore (optional)':'Also list it on Explore (needs a free account)';
   const sm=document.createElement('small');sm.textContent='Public. Details are read off the ticket page and can be wrong, so check them first.';sp.appendChild(sm);lb.append(ck,sp);
   const ar=document.createElement('div');ar.className='ar';
-  const go=document.createElement('button');go.type='button';go.className='go';go.textContent='SAVE TO MY PASSES →';
+  const go=document.createElement('button');go.type='button';go.className='go';go.textContent='SAVE TO MY RECEIPTS →';
   const no=document.createElement('button');no.type='button';no.className='no';no.textContent='NOT NOW';
   ar.append(go,no);d.append(t,p,lb,ar);
   let root=d;if(!quiet){root=document.createElement('div');root.className='afterov'+(document.body.classList.contains('dark')?' dk':'');root.appendChild(d);root.addEventListener('mousedown',e=>{if(e.target===root)notNow()})}
@@ -1542,7 +1540,7 @@ function showAfter(kind){
 async function saveNow(){
   if(!E.name.trim())return;const en=makeEntry();addRecent(en);
   if(!user){LS.set('ss_pending',en);openAuth('save');return}
-  try{await insertEntry(en);SAVED.add(afterKey());toast('Saved to my passes');unlockPub()}catch(e){toast('Could not save. Try again.')}}
+  try{await insertEntry(en);SAVED.add(afterKey());toast('Saved to my receipts');unlockPub()}catch(e){toast('Could not save. Try again.')}}
 
 /* ---------- analytics: PostHog, sent through our own /ingest proxy so ad blockers leave it alone ---------- */
 let genDone=false,sbDone;const sbReady=new Promise(r=>{sbDone=r});
@@ -1600,8 +1598,8 @@ function renderPrivacy(box){
   H('What SplitSheet does');P('You paste a ticket link or type event details, and SplitSheet draws a receipt image. You can save receipts to an account, share them, and browse receipts other people have made.');
   H('What we collect, and why');
   U(['Event details. What you type, or what we read from the public ticket page you link to: event name, venue, city, date, times, lineup, ticket prices and the link itself. We use it to make your receipt. When you paste a link, our server fetches that page for you.',
-     'Your account. If you sign up: your email address and a password (stored scrambled, we cannot read it), or the name, email and picture your Google or Apple account shares with us. We use it to sign you in and keep your saved passes.',
-     'Saved passes. The receipts you choose to save, including a small preview image. They are private to your account.',
+     'Your account. If you sign up: your email address and a password (stored scrambled, we cannot read it), or the name, email and picture your Google or Apple account shares with us. We use it to sign you in and keep your saved receipts.',
+     'Saved receipts. The receipts you choose to save, including a small preview image. They are private to your account.',
      'Marketing emails. Only if you tick the box. We send a welcome email and one weekly email (Thursdays) with the weekend lineup, and keep a record that you opted in. You can switch it off in Account settings or with the unsubscribe link in every email.',
      'Analytics. We count things like receipts made and downloaded, the platform a link came from, the city and the type of event. Events are sent through our own domain to PostHog. We do not use advertising cookies, and the analytics runs without storing cookies or other data on your device. If you are signed in, events are linked to your account ID and email.',
      'Technical data. Our hosts (Cloudflare and Supabase) handle your IP address and browser details to serve the site and keep it secure.']);
@@ -1614,7 +1612,7 @@ function renderPrivacy(box){
   U(['Supabase: our database, sign-in and file storage.','Cloudflare: hosting and delivery of the site.','Resend: sends our emails, only to people who opted in.','PostHog: product analytics.','Google or Apple: only if you choose to sign in with them.']);
   P('Some of these companies are based outside the UK. Where data is transferred, it relies on safeguards recognised under UK law. We do not sell your data.');
   H('Legal basis');U(['To make receipts, run accounts and keep the site working: this is needed to give you the service.','Marketing emails: your consent, which you can withdraw at any time.','Analytics, security and the public wall: our legitimate interest in running and improving a free tool, balanced against your rights.']);
-  H('How long we keep it');P('Saved passes and your account stay until you delete them. You can delete all your passes or your whole account from Account settings, which removes your saved passes and email preferences. Wall entries and share links stay until removed on request. Analytics data is kept for as long as it is useful for understanding how the site is used.');
+  H('How long we keep it');P('Saved receipts and your account stay until you delete them. You can delete all your receipts or your whole account from Account settings, which removes your saved receipts and email preferences. Wall entries and share links stay until removed on request. Analytics data is kept for as long as it is useful for understanding how the site is used.');
   H('Your rights');P('You can ask to see, correct, delete or take a copy of your data, object to how we use it, or withdraw consent. Most of this you can do yourself in Account settings; for the rest, email us. If you are unhappy with how we handle your data you can complain to the Information Commissioner\'s Office at ico.org.uk.');
   H('Children');P('SplitSheet is not aimed at children.');
   H('Changes');P('If we change this policy we will update the date above. If the change matters, we will say so on the site.')}
@@ -1824,15 +1822,15 @@ function buildRow(h){
     if(fd.area)el.style.lineHeight=(44*k)+'px';else{el.style.lineHeight='1'}};
   ED.focus=()=>{el.focus()};
   layoutEd();el.focus();if(el.setSelectionRange&&!fd.type){const n=el.value.length;try{el.setSelectionRange(n,n)}catch(e){}}}
-/* TIME TBC: doors + starts */
+/* TIME TBC: start time */
 function buildTime(){
-  const bg=ovEl('div','ob'),l1=ovEl('div','lb'),i1=ovEl('input','or'),l2=ovEl('div','lb'),i2=ovEl('input','or');
-  l1.textContent='DOORS';l2.textContent='STARTS';i1.value=E.doors||'';i2.value=E.starts||'';i1.placeholder=i2.placeholder='HH:MM';
-  numField(i1,hmFmt,hmOk,null,v=>{E.doors=v});numField(i2,hmFmt,hmOk,null,v=>{E.starts=v});
-  [i1,i2].forEach(guard);
+  const bg=ovEl('div','ob'),l1=ovEl('div','lb'),i1=ovEl('input','or');
+  l1.textContent='STARTS';i1.value=E.starts||'';i1.placeholder='HH:MM';
+  numField(i1,hmFmt,hmOk,null,v=>{E.starts=v});
+  [i1].forEach(guard);
   ED.layout=h=>{const k=geoK(),x=LAY.px+LAY.PAD,w=LAY.pw-LAY.PAD*2,y=h.y0,hh=h.y1-h.y0,f=Math.max(30*k,minS())+'px';
-    place(bg,x,y,w,hh);place(l1,x,y,w*.17,hh);place(i1,x+w*.17,y,w*.31,hh);place(l2,x+w*.52,y,w*.19,hh);place(i2,x+w*.71,y,w*.29,hh);
-    [l1,l2,i1,i2].forEach(e=>{e.style.fontSize=f;e.style.lineHeight='1'});i1.style.textAlign=i2.style.textAlign='left'};
+    place(bg,x,y,w,hh);place(l1,x,y,w*.3,hh);place(i1,x+w*.3,y,w*.7,hh);
+    [l1,i1].forEach(e=>{e.style.fontSize=f;e.style.lineHeight='1'});i1.style.textAlign='left'};
   ED.focus=()=>{i1.focus()};layoutEd();i1.focus()}
 /* ticket releases: the whole block turns into rows you can type in */
 const TS={in:'OPEN',limited:'OPEN',soldout:'SOLD',unknown:'OPEN'};
@@ -1871,7 +1869,7 @@ function removeLine(){const h=chipHit();if(!h)return;const k=h.key,id=h.id;close
   else{E.hide[k]=true;if(k==='host')E.organizer='';if(k==='djs')E.performers=[];if(k==='shot')E.shot=[];if(k==='attend')E.attend='';if(k==='entry')E.sp.entry='';if(k==='age'){E.sp.age='';E.age=''}if(k==='genre')E.sp.genre=''}
   HOVER=null;toFields();toEditor();draw(false);redraw();updChips()}
 $('#rmchip').addEventListener('pointerdown',e=>{e.preventDefault();removeLine()});
-const ADDABLE=[['entry','Entry price'],['time','Doors / start time'],['age','Age limit'],['genre','Genre'],['host','Hosted by'],['djs','Lineup'],['shot','Shot by'],['attend','Attended'],['tiers','Ticket releases'],['status','Status line']];
+const ADDABLE=[['entry','Entry price'],['time','Start time'],['age','Age limit'],['genre','Genre'],['host','Hosted by'],['djs','Lineup'],['shot','Shot by'],['attend','Attended'],['tiers','Ticket releases'],['status','Status line']];
 const ROWID={host:'host',djs:'djs',shot:'shot',entry:'spec:ENTRY',age:'spec:AGE',genre:'spec:GENRE',attend:'spec:ATTENDED',doors:'spec:DOORS',starts:'spec:STARTS',time:'spec:TIME'};
 function addLine(k){closeEd();E.hide=E.hide||{};
   $('#addMenu').hidden=true;$('#addLine').setAttribute('aria-expanded','false');
@@ -1882,8 +1880,7 @@ function addLine(k){closeEd();E.hide=E.hide||{};
   draw(false);const h=HIT.find(x=>x.id===ROWID[k]);if(h)openEd(h,null);else draw(false)}
 function refreshAdd(){const menu=$('#addMenu');if(!menu)return;
   let miss=ADDABLE.filter(([k])=>!SHOWN.has(k)&&!(k==='entry'&&tierCount(E)>=2)&&!(k==='status'&&tierCount(E)<2));
-  if(E.doors&&!E.starts&&!SHOWN.has('starts_'))miss.push(['starts','Start time']);if(E.starts&&!E.doors)miss.push(['doors','Doors time']);
-  if(ED.id==='tiers-edit')miss=miss.filter(([k])=>k!=='tiers');
+    if(ED.id==='tiers-edit')miss=miss.filter(([k])=>k!=='tiers');
   menu.textContent='';if(!miss.length){const p=document.createElement('p');p.textContent='Every line is already on the receipt.';menu.appendChild(p);return}
   miss.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>addLine(k);menu.appendChild(b)})}
 $('#addLine').onclick=e=>{e.stopPropagation();const m=$('#addMenu');m.hidden=!m.hidden;$('#addLine').setAttribute('aria-expanded',String(!m.hidden))};
@@ -2039,7 +2036,7 @@ async function ensurePrefs(){
 function resetAll(){closeAfter();PUBOK=false;syncPub();loadSnap({});$('#link').value='';const n=$('#note');n.className='note';n.textContent='';closeEd();genDone=false;scrollTo(0,0);fit()}
 $('#logo').onclick=e=>{e.preventDefault();if(pgEl||location.pathname!=='/'){history.pushState({},'','/');route()}resetAll()};
 let pgEl=null;const baseTitle=document.title;
-const PGS={'/admin':'admin','/passes':'passes','/account':'account','/explore':'explore','/privacy':'privacy','/signin':'signin'};
+const PGS={'/admin':'admin','/receipts':'passes','/passes':'passes','/account':'account','/explore':'explore','/privacy':'privacy','/signin':'signin'};
 $('#plink').onclick=()=>go('/privacy');
 function go(p){if(location.pathname!==p)history.pushState({},'',p);route()}
 let sharedLoaded='';
@@ -2051,7 +2048,7 @@ function showPg(k){
   const hd=el('div','hd'),lg=el('button','lg');lg.type='button';lg.innerHTML='<svg viewBox="545 479 842 975" aria-hidden="true"><polygon fill="currentColor" points="549,565 609,623 669,565 729,623 790,565 849,623 909,565 973,642 897,735 973,828 897,920 973,1013 897,1105 973,1197 897,1290 973,1383 909,1450 849,1392 790,1450 729,1392 669,1450 609,1392 549,1450"/><polygon fill="#1F4CD9" points="1023,483 1083,541 1143,483 1203,541 1263,483 1323,541 1383,483 1383,1368 1323,1310 1263,1368 1203,1310 1143,1368 1083,1310 1023,1368 960,1290 1035,1197 960,1105 1035,1013 960,920 1035,828 960,735 1035,642 960,550"/></svg>';lg.appendChild(document.createTextNode('splitsheet'));lg.onclick=()=>{go('/');resetAll()};
   const ac=el('div','acct');hd.append(lg,ac);const wrap=el('div','wrap');pgEl.append(hd,wrap);
   {const pf=el('button','plink','Privacy');pf.type='button';pf.onclick=()=>go('/privacy');if(k!=='signin')wrap.appendChild(pf);wrap.__pf=pf;if(k!=='signin'&&window.__themeBtn)wrap.appendChild(window.__themeBtn())}
-  pgZoom();document.title=({passes:'My passes',account:'Account settings',explore:'Explore',privacy:'Privacy policy',signin:'Sign in',admin:'splitsheet'}[k])+' · splitsheet';pgEl.scrollTop=0;renderAcct();wrap.classList.toggle('wide',k==='explore'||k==='signin'||k==='admin');
+  pgZoom();document.title=({passes:'My receipts',account:'Account settings',explore:'Explore',privacy:'Privacy policy',signin:'Sign in',admin:'splitsheet'}[k])+' · splitsheet';pgEl.scrollTop=0;renderAcct();wrap.classList.toggle('wide',k==='explore'||k==='signin'||k==='admin');
   if(k==='passes')renderPasses(wrap);else if(k==='explore')renderExplore(wrap);else if(k==='privacy')renderPrivacy(wrap);else if(k==='signin')renderSignin(wrap);else if(k==='admin')renderAdmin(wrap);else renderAccount(wrap)}
 function pgZoom(){if(!pgEl)return;const z=innerWidth<=860?1:Math.max(1,Math.min(1.5,Math.round(innerHeight/720*100)/100));pgEl.style.setProperty('--pz',String(z))}
 addEventListener('resize',pgZoom);
@@ -2068,15 +2065,15 @@ function pCard(title,thumb,open,more,extra){const c=el('div','pc'),th=el('div','
   const bd=el('div','pbd');bd.appendChild(el('b','',title||'Untitled'));
   const ac=el('div','pac'),o=el('button','po','OPEN RECEIPT →');o.type='button';o.onclick=open;ac.appendChild(o);
   if(extra)ac.appendChild(extra);
-  const mb=el('button','pm','⋯');mb.type='button';mb.setAttribute('aria-label','Delete this pass');mb.title='Delete';mb.onclick=()=>more(c);ac.appendChild(mb);
+  const mb=el('button','pm','⋯');mb.type='button';mb.setAttribute('aria-label','Delete this receipt');mb.title='Delete';mb.onclick=()=>more(c);ac.appendChild(mb);
   bd.appendChild(ac);c.append(th,bd);return c}
 function pHead(box,n){
   box.appendChild(el('div','eyb','YOUR ARCHIVE'));
-  const h=el('h2','pt big');h.innerHTML='My passes.<i></i>';box.appendChild(h);
+  const h=el('h2','pt big');h.innerHTML='My receipts.<i></i>';box.appendChild(h);
   box.appendChild(el('p','ps','Every night. Every receipt. All in one place.'))}
 function pEmpty(box){
   const e=el('div','pem');
-  e.innerHTML='<div class="pcd"><span>SPLITSHEET //</span><b>MY<br>PASSES</b><em></em></div>';
+  e.innerHTML='<div class="pcd"><span>SPLITSHEET //</span><b>MY<br>RECEIPTS</b><em></em></div>';
   e.appendChild(el('h3','','YOUR COLLECTION STARTS HERE.'));e.appendChild(el('p','','Create your first receipt and it’ll live here.'));
   const b=el('button','po big','MAKE MY FIRST RECEIPT →');b.type='button';b.onclick=()=>go('/');e.appendChild(b);box.appendChild(e)}
 async function renderPasses(box){
@@ -2088,7 +2085,7 @@ async function renderPasses(box){
     if(!cur.length)return;
     s1.appendChild(el('h3','','ON THIS DEVICE'));const g=el('div','pg2');
     cur.forEach(en=>{
-      let ex=null;if(user){ex=el('button','pm wide','SAVE');ex.type='button';ex.onclick=async()=>{try{await insertEntry(en);ex.textContent='SAVED';ex.disabled=true;toast('Saved to my passes');refreshSaved()}catch(e){toast('Could not save. Try again.')}}}
+      let ex=null;if(user){ex=el('button','pm wide','SAVE');ex.type='button';ex.onclick=async()=>{try{await insertEntry(en);ex.textContent='SAVED';ex.disabled=true;toast('Saved to my receipts');refreshSaved()}catch(e){toast('Could not save. Try again.')}}}
       g.appendChild(pCard(en.title,en.thumb,()=>openPass(en.d),(c)=>{LS.set('ss_recent',LS.get('ss_recent',[]).filter(x=>x.id!==en.id));renderRecent();refreshPg()},ex))});
     s1.appendChild(g)};
   fill1();
@@ -2099,16 +2096,16 @@ function refreshSaved(){const s2=document.getElementById('saved');if(s2){s2.text
 async function fillSaved(hasRecent){const s2=document.getElementById('saved');if(!s2)return;
   if(!user){track('passes:gate_opened',{saved_guest_count:LS.get('ss_recent',[]).length});
     if(!hasRecent)pEmpty(s2);
-    if(sb){const g=el('div','gate2');g.innerHTML='<div><b>Keep your collection.</b><span>Create a free account to save your passes, sync them across devices and never lose one.</span></div>';
+    if(sb){const g=el('div','gate2');g.innerHTML='<div><b>Keep your collection.</b><span>Create a free account to save your receipts, sync them across devices and never lose one.</span></div>';
       const r=el('div','gr'),a=el('button','po','CREATE FREE ACCOUNT →'),l=el('button','lnk2','Already have an account? Sign in');a.type=l.type='button';a.onclick=()=>openAuth('in','up');l.onclick=()=>openAuth('in');r.append(a,l);g.appendChild(r);s2.appendChild(g)}
     return}
   s2.appendChild(el('p','ps','Loading…'));
   const {data,error}=await sb.from('receipts').select('id,title,data,thumb,created_at').order('created_at',{ascending:false}).limit(60);
   if(!s2.isConnected)return;s2.textContent='';
-  if(error){s2.appendChild(el('p','ps','Could not load your passes.'));return}
+  if(error){s2.appendChild(el('p','ps','Could not load your receipts.'));return}
   if(!data||!data.length){if(!hasRecent)pEmpty(s2);else s2.appendChild(el('p','ps','Nothing saved yet. Press Save on a receipt below.'));return}
   const h=el('h3','','SAVED TO MY ACCOUNT');const cnt=el('span','cn',String(data.length));h.appendChild(cnt);s2.appendChild(h);
-  const g=el('div','pg2');data.forEach(r=>g.appendChild(pCard(r.title,r.thumb,()=>openPass(r.data),async(c)=>{if(!confirm('Delete this pass?'))return;const {error:e2}=await sb.from('receipts').delete().eq('id',r.id);if(e2){toast('Could not delete.');return}c.remove();cnt.textContent=String(g.children.length);if(!g.children.length)refreshSaved()})));s2.appendChild(g)}
+  const g=el('div','pg2');data.forEach(r=>g.appendChild(pCard(r.title,r.thumb,()=>openPass(r.data),async(c)=>{if(!confirm('Delete this receipt?'))return;const {error:e2}=await sb.from('receipts').delete().eq('id',r.id);if(e2){toast('Could not delete.');return}c.remove();cnt.textContent=String(g.children.length);if(!g.children.length)refreshSaved()})));s2.appendChild(g)}
 const NAMEMSG={bad:'3 to 24 characters. Letters, numbers, dots, dashes and underscores.',reserved:"That name isn't available.",taken:'That name is taken. Try another.',auth:'Sign in first.'};
 /* live "is this display name free" check: returns {ok(), value()} and paints the status line */
 function nameWatch(input,status,own){
@@ -2199,31 +2196,31 @@ function renderAccount(box){
    row(c,'Weekly email','The weekend lineup, once a week on Thursdays.',sw)}
   // data
   c=group('Your data');
-  {const cnt=el('small','','Counting…');const l=row(c,'Saved passes','',null);l.querySelector('.stl').appendChild(cnt);
+  {const cnt=el('small','','Counting…');const l=row(c,'Saved receipts','',null);l.querySelector('.stl').appendChild(cnt);
    sb.from('receipts').select('id',{count:'exact',head:true}).then(({count,error})=>{cnt.textContent=error?'':(count||0)+' saved'});
-   row(c,'Download my passes','A file with every receipt you have saved.',bt('Download','',async()=>{try{const {data,error}=await sb.from('receipts').select('title,data,created_at').eq('user_id',user.id).order('created_at',{ascending:false});if(error)throw error;
-     const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),email:user.email,passes:data||[]},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='splitsheet-passes.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Downloaded')}catch(e){toast('Could not download')}}));
-   row(c,'Delete all my passes','Removes every saved receipt. This cannot be undone.',bt('Delete passes','bad',async()=>{if(!confirm('Delete every saved pass? This cannot be undone.'))return;const {error}=await sb.from('receipts').delete().eq('user_id',user.id);toast(error?'Could not delete':'All saved passes deleted');if(!error){cnt.textContent='0 saved';try{LS.del('ss_recent')}catch(e){}}}))}
+   row(c,'Download my receipts','A file with every receipt you have saved.',bt('Download','',async()=>{try{const {data,error}=await sb.from('receipts').select('title,data,created_at').eq('user_id',user.id).order('created_at',{ascending:false});if(error)throw error;
+     const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),email:user.email,receipts:data||[]},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='splitsheet-receipts.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Downloaded')}catch(e){toast('Could not download')}}));
+   row(c,'Delete all my receipts','Removes every saved receipt. This cannot be undone.',bt('Delete receipts','bad',async()=>{if(!confirm('Delete every saved receipt? This cannot be undone.'))return;const {error}=await sb.from('receipts').delete().eq('user_id',user.id);toast(error?'Could not delete':'All saved receipts deleted');if(!error){cnt.textContent='0 saved';try{LS.del('ss_recent')}catch(e){}}}))}
   // danger
   c=group('Delete account');c.classList.add('stdng');
   {const cf=el('input','sin');cf.placeholder='Type DELETE';cf.setAttribute('aria-label','Type DELETE');
    const ctl=el('div','stk');ctl.append(cf,bt('Delete account','bad',async()=>{if(cf.value.trim()!=='DELETE'){toast('Type DELETE first');return}
      const {error}=await sb.rpc('delete_my_account');if(error){toast('Could not delete. Try again.');return}
      LS.del('ss_pending');await sb.auth.signOut();go('/');toast('Account deleted')}));
-   row(c,'Delete my account','Permanently deletes your account and every saved pass.',ctl)}
+   row(c,'Delete my account','Permanently deletes your account and every saved receipt.',ctl)}
 }
 const ADM={};
 function renderAcct(){
   [$('#acct'),pgEl&&pgEl.querySelector('.acct')].forEach(box=>{if(!box)return;box.hidden=false;box.textContent='';
     const ex=el('button','mp','Explore');ex.type='button';ex.onclick=()=>go('/explore');box.appendChild(ex);
-    const mp=el('button','mp','My passes');mp.type='button';mp.onclick=()=>go('/passes');box.appendChild(mp);
+    const mp=el('button','mp','My receipts');mp.type='button';mp.onclick=()=>go('/receipts');box.appendChild(mp);
     if(!sb)return;
     if(!user){const b=el('button','si','Sign in');b.type='button';b.onclick=()=>openAuth('in');box.appendChild(b);return}
     const md=user.user_metadata||{},nm=md.full_name||md.name||user.email||'?',av=el('button','av');av.type='button';av.setAttribute('aria-label','Account menu');
     if(md.avatar_url){const im=new Image();im.src=md.avatar_url;im.alt='';im.referrerPolicy='no-referrer';av.appendChild(im)}else av.textContent=String(nm).trim().charAt(0).toUpperCase()||'?';
     const menu=el('div','menu');menu.hidden=true;menu.appendChild(el('small','',user.email||nm));
-    const a1=el('button','','My passes'),a2=el('button','','Account settings'),out=el('button','','Sign out');a1.type=a2.type=out.type='button';
-    a1.onclick=()=>{menu.hidden=true;go('/passes')};a2.onclick=()=>{menu.hidden=true;go('/account')};out.onclick=async()=>{menu.hidden=true;await sb.auth.signOut()};menu.append(a1,a2,out);
+    const a1=el('button','','My receipts'),a2=el('button','','Account settings'),out=el('button','','Sign out');a1.type=a2.type=out.type='button';
+    a1.onclick=()=>{menu.hidden=true;go('/receipts')};a2.onclick=()=>{menu.hidden=true;go('/account')};out.onclick=async()=>{menu.hidden=true;await sb.auth.signOut()};menu.append(a1,a2,out);
     const addAdm=()=>{const ad=el('button','','Admin');ad.type='button';ad.onclick=()=>{menu.hidden=true;go('/admin')};menu.insertBefore(ad,out)};
     if(ADM[user.id]===true)addAdm();else if(!(user.id in ADM))sb.rpc('is_admin').then(({data})=>{ADM[user.id]=data===true;if(data===true)addAdm()});
     av.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden};box.append(av,menu)})}
