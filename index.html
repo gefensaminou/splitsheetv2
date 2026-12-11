@@ -996,7 +996,8 @@ function draw(withBg){
   if(TR.length)BL.push({key:'tiers',g:'t',emit:()=>{TR.forEach(t=>{
     const right=t.r,avail=pw-PAD*2;x.font='700 32px '+M;const rw=right?x.measureText(right).width+28:0;let fs=32;
     for(;fs>22;fs-=2){x.font='400 '+fs+'px '+M;if(x.measureText(t.l).width<=avail-rw)break}
-    x.font='400 '+fs+'px '+M;const lines=x.measureText(t.l).width<=avail-rw?[t.l]:wrap(x,t.l,avail-rw,'400 '+fs+'px '+M).slice(0,2);
+    x.font='400 '+fs+'px '+M;const fitL=(txt,mx)=>{if(x.measureText(txt).width<=mx)return txt;const wd=txt.split(' ');while(wd.length>1&&x.measureText(wd.join(' ')+'…').width>mx)wd.pop();let r=wd.join(' ');while(r.length>1&&x.measureText(r+'…').width>mx)r=r.slice(0,-1);return r.replace(/[\s,&\-–(]+$/,'')+'…'};
+    const lines=(()=>{if(x.measureText(t.l).width<=avail-rw)return[t.l];const W=wrap(x,t.l,avail-rw,'400 '+fs+'px '+M);if(W.length<=2)return W.map(l=>fitL(l,avail-rw));const rest=W.slice(1).join(' ');return[W[0],fitL(rest,avail-rw)]})();
     add(lines.length>1?96:56,o=>{x.font=(t.group?'700 ':'400 ')+fs+'px '+M;x.fillStyle=INK;x.textAlign='left';lines.forEach((l,i)=>{x.fillText(l,px+PAD,o+38+i*38);if(t.gone)x.fillRect(px+PAD,o+28+i*38,x.measureText(l).width,3)});
       if(right){x.font='700 32px '+M;x.textAlign='right';x.fillText(right,px+pw-PAD,o+38)}},'tiers','tier:'+t.l)})}});
   const st=effStatus(D),allGone=TR.length===1&&TR[0].r==='SOLD OUT'&&st==='soldout';
@@ -1038,7 +1039,7 @@ function toEditor(){$('#e-shot').value=(E.shot||[]).join(', ');$('#e-entry').val
 function renderTiers(){const box=$('#tiers');box.textContent='';
   E.tiers.forEach((t,i)=>{const r=document.createElement('div');r.className='tr';
     const n=document.createElement('input'),p=document.createElement('input'),a=document.createElement('select'),d=document.createElement('button');
-    n.value=t.n;n.placeholder='Release name';n.maxLength=60;p.value=t.p;p.placeholder='£8';p.maxLength=10;
+    n.value=t.n;n.placeholder='Release name';n.maxLength=100;p.value=t.p;p.placeholder='£8';p.maxLength=10;
     [['in','Open'],['soldout','Sold out']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;a.appendChild(o)});a.value=t.a==='soldout'?'soldout':'in';
     d.type='button';d.textContent='×';d.setAttribute('aria-label','Remove this release');
     n.oninput=()=>{t.n=n.value;redraw()};p.oninput=()=>{t.p=p.value.trim();redraw()};a.onchange=()=>{t.a=a.value;redraw()};
@@ -1076,7 +1077,7 @@ async function read(){
     btn.textContent='BUILDING RECEIPT…';
     E.name=cutName(d.name,108);EMO.lastIndex=0;if(E.name&&!EMO.test(E.name)){EMO.lastIndex=0;E.name=trim(E.name+' '+pickEmoji({name:E.name,desc:d.description||'',venue:d.venue||'',organizer:d.organizer||'',performers:d.performers||[],tiers:(d.tiers||[]).map(t=>({n:t.n||''}))}),120)}EMO.lastIndex=0;E.desc=trim(d.description,400);E.city=trim(d.city,80);E.venue=cleanVenue(trim(d.venue,80),E.city);E.date=trim(d.date,10);
     E.doors=/^\d{2}:\d{2}$/.test(d.doors||'')?d.doors:'';E.starts=/^\d{2}:\d{2}$/.test(d.starts||'')?d.starts:'';E.attend='';E.hide={};E.order=[];E.organizer=trim(d.organizer,60);E.shot=[];E.sp={entry:'',age:'',genre:''};E.age=/^((14|16|18|19|21)\+|ALL AGES|U18)$/.test(d.age||'')?d.age:'';E.performers=Array.isArray(d.performers)?d.performers.map(s=>trim(s,40)).slice(0,6):[];
-    E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,60),p:trim(t.p,10),a:t.a==='soldout'?'soldout':t.a==='limited'||t.a==='in'?'in':'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
+    E.tiers=Array.isArray(d.tiers)?d.tiers.slice(0,12).map(t=>({n:trim(t.n,100),p:trim(t.p,10),a:t.a==='soldout'?'soldout':t.a==='limited'||t.a==='in'?'in':'unknown'})):[];E.status=STAT[d.status]?d.status:'';E.statusOv='';
     E.url=u.href;E.pub=false;PUBOK=false;syncPub();genDone=false;
     toFields();toEditor();
     const gaps=[];if(!E.date)gaps.push('date');if(!E.venue)gaps.push('venue');if(!E.city)gaps.push('city');if(!E.tiers.length)gaps.push('ticket releases');
@@ -1523,7 +1524,7 @@ function buildTiers(){
     const bg=ovEl('div','ob');rows.push({bg});
     E.tiers.forEach((t,i)=>{
       const n=ovEl('input','of'),p=ovEl('input','or'),s=ovEl('button','tb'),x=ovEl('button','tx');
-      n.value=t.n;n.placeholder='RELEASE NAME';n.maxLength=60;p.value=t.p;p.placeholder='£8';p.maxLength=10;s.type=x.type='button';s.textContent=TS[t.a||'unknown']||'OPEN';x.textContent='✕';x.setAttribute('aria-label','Remove this release');
+      n.value=t.n;n.placeholder='RELEASE NAME';n.maxLength=100;p.value=t.p;p.placeholder='£8';p.maxLength=10;s.type=x.type='button';s.textContent=TS[t.a||'unknown']||'OPEN';x.textContent='✕';x.setAttribute('aria-label','Remove this release');
       n.oninput=()=>{t.n=n.value;redraw()};p.oninput=()=>{t.p=p.value.trim();redraw()};
       s.onclick=()=>{t.a=t.a==='soldout'?'in':'soldout';s.textContent=TS[t.a];redraw()};
       x.onclick=()=>{E.tiers.splice(i,1);mkAll();draw(false)};
@@ -1596,7 +1597,7 @@ function openTierSheet(){
   const build=focusLast=>{list.textContent='';
     E.tiers.forEach((t,i)=>{
       const row=document.createElement('div');row.className='tr2';
-      const n=document.createElement('input');n.className='tn';n.placeholder='Release name';n.maxLength=60;n.value=t.n;n.setAttribute('autocomplete','off');n.oninput=()=>{t.n=n.value;redraw()};
+      const n=document.createElement('input');n.className='tn';n.placeholder='Release name';n.maxLength=100;n.value=t.n;n.setAttribute('autocomplete','off');n.oninput=()=>{t.n=n.value;redraw()};
       const b=document.createElement('div');b.className='trb';
       const p=document.createElement('input');p.className='tp';p.placeholder='£8';p.maxLength=10;p.value=t.p;p.setAttribute('autocomplete','off');p.oninput=()=>{t.p=p.value.trim();redraw()};
       const st=document.createElement('button');st.type='button';st.className='ts'+(t.a==='soldout'?' gone':'');st.textContent=t.a==='soldout'?'SOLD OUT':'OPEN';st.onclick=()=>{t.a=t.a==='soldout'?'in':'soldout';st.className='ts'+(t.a==='soldout'?' gone':'');st.textContent=t.a==='soldout'?'SOLD OUT':'OPEN';redraw()};
