@@ -26,6 +26,6 @@ window.SPLITSHEET_CONFIG = {
   legal: {
     operator: '', // your full name, or your company name and number
     email: '',
-    updated: '6 December 2026'
+    updated: '11 December 2026'
   }
 };

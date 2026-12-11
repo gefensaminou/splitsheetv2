@@ -250,11 +250,18 @@ body.dark .prow2 button:disabled:hover{background:transparent;color:#ECECE8}
 .ssov.dk .ssm .chk2{color:#A9A9B2}
 .pg .chk3{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5}
 @media(max-width:520px){.acct{gap:6px}.acct .mp{font-size:12px;padding:0 2px}.acct .si{padding:0 10px}.logo{font-size:18px}}
+.plink{position:fixed;right:clamp(16px,4vw,48px);bottom:10px;z-index:4;font-size:11px;letter-spacing:.08em;color:inherit;opacity:.55;text-decoration:underline;text-underline-offset:3px;background:transparent;border:0;padding:4px}
+.plink:hover{opacity:1}
+.pg .legal h3{margin:22px 0 6px;font:800 17px Manrope,system-ui,sans-serif;letter-spacing:-.01em;color:inherit}
+.pg .legal p,.pg .legal li{font-size:13.5px;line-height:1.65;margin:0 0 10px}
+.pg .legal ul{margin:0 0 10px;padding-left:20px}
+.pg .legal a{color:inherit}
 </style>
 </head>
 <body>
 <div class="logo"><i></i>splitsheet</div>
 <div class="acct" id="acct" hidden></div>
+<button class="plink" id="plink" type="button">Privacy</button>
 <main>
   <div class="lc">
     <h1>Paste the link.<br>Get the receipt.<span class="sub">For events before or after they happen.</span></h1>
@@ -565,6 +572,7 @@ function openAuth(reason,mode){
     m.append(em,pw,go,fg);paint();setTimeout(()=>em.focus(),30)}
   else if(!prov.google&&!prov.apple){m.appendChild(el('p','','Sign-in is not switched on yet.'))}
   if(prov.email!==false||prov.google||prov.apple){const lb=el('label','chk2');optBox=document.createElement('input');optBox.type='checkbox';lb.append(optBox,document.createTextNode('Email me the weekend lineup once a week. New accounts only. Unsubscribe any time.'));m.appendChild(lb)}
+  {const pl=el('button','lnk','Privacy policy');pl.type='button';pl.onclick=()=>{closeOv();go('/privacy')};m.appendChild(pl)}
   m.appendChild(msg)}
 function openNewPassword(){const m=openOv(false);m.appendChild(el('h2','','New password'));m.appendChild(el('p','','Choose a new password for your account.'));
   const pw=el('input','in');pw.type='password';pw.placeholder='New password';pw.autocomplete='new-password';const go=el('button','go','Save password');go.type='button';const msg=el('div','msg');
@@ -622,6 +630,33 @@ function nowWindow(){const t=todayISO(),d=new Date(t+'T12:00:00Z'),dow=d.getUTCD
   return{t,start:(dow===0||dow>=5)?t:add(5-dow),end:add((7-dow)%7)}}
 const feedInfo=r=>{try{return pickInfo({...r.data,performers:r.data.performers||[],tiers:r.data.tiers||[]}).k}catch(e){return r.category||'other'}};
 const CATS=[['all','ALL'],['now','TONIGHT / THIS WEEKEND'],['club','CLUB NIGHTS'],['uni_tech','UNI & TECH'],['run','RUN CLUBS'],['popup','POP-UPS']];
+function renderPrivacy(box){
+  const L=CFG.legal||{},who=L.operator||'the operator of SplitSheet',mail=L.email||'';
+  box.className='wrap legal';box.append(el('h2','pt','Privacy policy'),el('p','ps','Last updated 11 December 2026'));
+  const H=t=>box.appendChild(el('h3','',t)),P=t=>box.appendChild(el('p','',t)),U=a=>{const u=el('ul');a.forEach(t=>u.appendChild(el('li','',t)));box.appendChild(u)};
+  H('Who we are');P('SplitSheet (splitsheet.co.uk) is run by '+who+'. We decide how your personal data is used, which makes us the "controller" under UK data protection law.'+(mail?' You can reach us at '+mail+'.':''));
+  if(mail){const p=box.lastChild;p.textContent='';p.append(document.createTextNode('SplitSheet (splitsheet.co.uk) is run by '+who+'. We decide how your personal data is used, which makes us the "controller" under UK data protection law. You can reach us at '));const a=el('a','',mail);a.href='mailto:'+mail;p.append(a,document.createTextNode('.'))}
+  H('What SplitSheet does');P('You paste a ticket link or type event details, and SplitSheet draws a receipt image. You can save receipts to an account, share them, and browse receipts other people have made.');
+  H('What we collect, and why');
+  U(['Event details. What you type, or what we read from the public ticket page you link to: event name, venue, city, date, times, lineup, ticket prices and the link itself. We use it to make your receipt. When you paste a link, our server fetches that page for you.',
+     'Your account. If you sign up: your email address and a password (stored scrambled, we cannot read it), or the name, email and picture your Google or Apple account shares with us. We use it to sign you in and keep your saved passes.',
+     'Saved passes. The receipts you choose to save, including a small preview image. They are private to your account.',
+     'Marketing emails. Only if you tick the box. We send a welcome email and one weekly email (Thursdays) with the weekend lineup, and keep a record that you opted in. You can switch it off in Account settings or with the unsubscribe link in every email.',
+     'Analytics. We count things like receipts made and downloaded, the platform a link came from, the city and the type of event. Events are sent through our own domain to PostHog. We do not use advertising cookies, and the analytics runs without storing cookies or other data on your device. If you are signed in, events are linked to your account ID and email.',
+     'Technical data. Our hosts (Cloudflare and Supabase) handle your IP address and browser details to serve the site and keep it secure.']);
+  H('The public wall and share links');
+  P('When you print, download or share a receipt, it is added to the public Explore wall unless you untick "List this receipt on Explore" under Edit more details. A wall entry shows the event title, venue, city, date, the ticket link, a picture of the receipt and the event details behind it. It does not show your name, email or account. Anyone can use Clone / Print Stub to copy an entry.');
+  P('If you use Share on WhatsApp, we also store the receipt and a preview image at a short link (splitsheet.co.uk/r/...). Anyone with that link can open it.');
+  P('To have something removed from the wall or a share link, email us with the link and we will take it down.');
+  H('Stored on your device');P('We keep your five most recent receipts, a few small settings and share-link records in your browser storage so they are there next time. Clearing your browser data removes them. We do not store them on our servers unless you save them to an account or they go on the wall.');
+  H('Who else handles your data');
+  U(['Supabase: our database, sign-in and file storage.','Cloudflare: hosting and delivery of the site.','Resend: sends our emails, only to people who opted in.','PostHog: product analytics.','Google or Apple: only if you choose to sign in with them.']);
+  P('Some of these companies are based outside the UK. Where data is transferred, it relies on safeguards recognised under UK law. We do not sell your data.');
+  H('Legal basis');U(['To make receipts, run accounts and keep the site working: this is needed to give you the service.','Marketing emails: your consent, which you can withdraw at any time.','Analytics, security and the public wall: our legitimate interest in running and improving a free tool, balanced against your rights.']);
+  H('How long we keep it');P('Saved passes and your account stay until you delete them. You can delete all your passes or your whole account from Account settings, which removes your saved passes and email preferences. Wall entries and share links stay until removed on request. Analytics data is kept for as long as it is useful for understanding how the site is used.');
+  H('Your rights');P('You can ask to see, correct, delete or take a copy of your data, object to how we use it, or withdraw consent. Most of this you can do yourself in Account settings; for the rest, email us. If you are unhappy with how we handle your data you can complain to the Information Commissioner\'s Office at ico.org.uk.');
+  H('Children');P('SplitSheet is not aimed at children, and accounts are for people aged 16 and over.');
+  H('Changes');P('If we change this policy we will update the date above. If the change matters, we will say so on the site.')}
 function renderExplore(box){
   box.append(el('h2','pt','Explore'),el('p','ps','What people are printing right now. Tap a receipt to take a look.'));
   let cat='all',city='';const bar=el('div','pills'),wall=el('div','wall'),status=el('p','ps');
@@ -697,7 +732,8 @@ async function ensurePrefs(){
 
 /* ----- pages: /passes and /account ----- */
 let pgEl=null;const baseTitle=document.title;
-const PGS={'/passes':'passes','/account':'account','/explore':'explore'};
+const PGS={'/passes':'passes','/account':'account','/explore':'explore','/privacy':'privacy'};
+$('#plink').onclick=()=>go('/privacy');
 function go(p){if(location.pathname!==p)history.pushState({},'',p);route()}
 let sharedLoaded='';
 function route(){const path=location.pathname.replace(/\/+$/,'')||'/',k=PGS[path];if(!k){hidePg();const m=path.match(/^\/r\/([a-z0-9]{8,12})$/i);if(m&&sharedLoaded!==m[1].toLowerCase()){sharedLoaded=m[1].toLowerCase();loadShared(sharedLoaded)}return}showPg(k)}
@@ -707,9 +743,9 @@ function showPg(k){
   pgEl.className='pg'+(document.body.classList.contains('dark')?' dk':'');pgEl.textContent='';
   const hd=el('div','hd'),lg=el('button','lg');lg.type='button';lg.appendChild(document.createElement('i'));lg.appendChild(document.createTextNode('splitsheet'));lg.onclick=()=>go('/');
   const ac=el('div','acct');hd.append(lg,ac);const wrap=el('div','wrap');pgEl.append(hd,wrap);
-  document.title=({passes:'My passes',account:'Account settings',explore:'Explore'}[k])+' · splitsheet';pgEl.scrollTop=0;renderAcct();wrap.classList.toggle('wide',k==='explore');
-  if(k==='passes')renderPasses(wrap);else if(k==='explore')renderExplore(wrap);else renderAccount(wrap)}
-function refreshPg(){if(pgEl){const k=PGS[location.pathname.replace(/\/+$/,'')];const w=pgEl.querySelector('.wrap');if(k&&w){w.textContent='';k==='passes'?renderPasses(w):k==='explore'?renderExplore(w):renderAccount(w)}}}
+  document.title=({passes:'My passes',account:'Account settings',explore:'Explore',privacy:'Privacy policy'}[k])+' · splitsheet';pgEl.scrollTop=0;renderAcct();wrap.classList.toggle('wide',k==='explore');
+  if(k==='passes')renderPasses(wrap);else if(k==='explore')renderExplore(wrap);else if(k==='privacy')renderPrivacy(wrap);else renderAccount(wrap)}
+function refreshPg(){if(pgEl){const k=PGS[location.pathname.replace(/\/+$/,'')];const w=pgEl.querySelector('.wrap');if(k&&w){w.textContent='';k==='passes'?renderPasses(w):k==='explore'?renderExplore(w):k==='privacy'?renderPrivacy(w):renderAccount(w)}}}
 function passCard(title,thumb,acts){const c=el('div','card'),th=el('div','th');
   if(thumb){const im=new Image();im.src=thumb;im.alt=title||'Receipt';th.appendChild(im)}else th.textContent='No preview';
   c.appendChild(th);c.appendChild(el('b','',title||'Untitled'));const ac=el('div','ac');
